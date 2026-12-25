@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q-tdd",
+  "type": "choice",
+  "origin": "review",
+  "title": "测试驱动",
+  "prompt": "测试驱动开发（TDD）的第一步是什么？",
+  "options": [
+   "先写一个会失败的测试",
+   "先写完功能再补测试",
+   "先做性能优化"
+  ],
+  "answer": 0,
+  "explain": "先看到它按预期原因失败，再写刚好让它通过的代码，然后重构。"
+ },
+ {
+  "id": "q-lines",
+  "type": "text",
+  "origin": "review",
+  "title": "过滤行",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let text = \"Rust:\\nsafe, fast.\\nPick three.\";\n    for line in text.lines() {\n        if line.contains(\"fast\") {\n            println!(\"{line}\");\n        }\n    }\n}\n```",
+  "answer": [
+   "safe, fast."
+  ],
+  "explain": "只有第二行包含 `fast`。`lines` 按行切分，`contains` 判断子串。"
+ }
+]

@@ -1,0 +1,5095 @@
+{
+ "format": "hiana-course@1",
+ "slug": "hello-algo",
+ "title": "Hello 算法：动画图解的数据结构与算法入门",
+ "titleEn": "Hello Algo",
+ "category": "数据结构与算法",
+ "provider": "开源社区",
+ "instructors": [
+  "靳宇栋（krahets）"
+ ],
+ "language": "C、Python",
+ "prerequisites": "学过一门编程语言的基本语法（C 语言的变量、循环、函数、数组、指针即可）",
+ "difficulty": 2,
+ "hours": "约 60 小时",
+ "summary": "开源的中文算法入门书：重要概念都配图解，每个算法都有能跑的代码。零基础可读，也适合考研 408 数据结构打底。",
+ "tags": [
+  "零基础",
+  "C 语言",
+  "考研 408"
+ ],
+ "license": "正文、插图与代码 © 靳宇栋（krahets）及贡献者，CC BY-NC-SA 4.0；站内排版转换与自编练手题 海纳协会，按同一协议共享",
+ "intro": {
+  "community": "《Hello 算法》是一本开源、免费的数据结构与算法入门书，由靳宇栋（krahets）和社区贡献者一起维护，中文版是原文，另有官方英文版。\n\n它和其他算法教材最大的不同是**先看图、再看代码**：几百张分步图解把指针怎么移动、树怎么旋转、递归怎么展开画给你看，读完马上能对着一段可以运行的代码验证。\n\n**适合谁**\n\n- 刚学完 C 语言，准备学数据结构的大一、大二同学；\n- 准备考研 408，想先建立直觉再啃教材的同学；\n- 学过算法但忘得差不多了，想快速捡起来的人。\n\n站内版本保留 C 和 Python 两种代码，C 直接展开，Python 点开就能看；每一章末尾有原书的练习和参考答案。",
+  "communitySource": {
+   "kind": "repo",
+   "label": "krahets/hello-algo",
+   "url": "https://github.com/krahets/hello-algo"
+  }
+ },
+ "links": [
+  {
+   "kind": "website",
+   "label": "在线阅读（官方网站，含 14 种语言的代码）",
+   "url": "https://www.hello-algo.com"
+  },
+  {
+   "kind": "repo",
+   "label": "源码仓库 krahets/hello-algo",
+   "url": "https://github.com/krahets/hello-algo"
+  },
+  {
+   "kind": "textbook",
+   "label": "PDF 与 EPUB 下载（官方 Releases）",
+   "url": "https://github.com/krahets/hello-algo/releases"
+  }
+ ],
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：怎样走完这门课",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南：怎样走完这门课"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "preface",
+   "title": "第 0 章：前言",
+   "items": [
+    {
+     "id": "about-the-book",
+     "kind": "reading",
+     "title": "关于本书",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "about-the-book",
+       "title": "关于本书"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "suggestions",
+     "kind": "reading",
+     "title": "如何使用本书",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "suggestions",
+       "title": "如何使用本书"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "introduction",
+   "title": "第 1 章：初识算法",
+   "items": [
+    {
+     "id": "algorithms-are-everywhere",
+     "kind": "lecture",
+     "title": "算法无处不在",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "algorithms-are-everywhere",
+       "title": "算法无处不在"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-change-greedy",
+       "type": "choice",
+       "origin": "review",
+       "title": "按书中思路找零",
+       "prompt": "按书中例三的做法（每次拿不超过剩余金额的最大面额），可用面额是 1、5、10、20 元，需要找 48 元。一共会用掉几张纸币？",
+       "options": [
+        "4 张",
+        "7 张",
+        "5 张",
+        "6 张"
+       ],
+       "answer": 3,
+       "explain": "依次拿 20、20，剩 8 元；8 元里放不下 10，拿 5，剩 3 元，再拿三张 1 元。共 2 + 1 + 3 = 6 张。漏数末尾的三张 1 元是最常见的错误。"
+      },
+      {
+       "id": "q-dictionary-kind",
+       "type": "choice",
+       "origin": "review",
+       "title": "生活里的算法",
+       "prompt": "整理扑克牌时，每次从无序部分抽一张，插到有序部分的正确位置。这对应哪种算法？",
+       "options": [
+        "二分查找",
+        "插入排序",
+        "归并排序",
+        "贪心找零"
+       ],
+       "answer": 1,
+       "explain": "手里的牌分成有序和无序两部分，每轮把一张插入有序部分，正是插入排序。二分查找对应的是查字典：每次排除一半范围。"
+      }
+     ]
+    },
+    {
+     "id": "what-is-dsa",
+     "kind": "lecture",
+     "title": "算法是什么",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "what-is-dsa",
+       "title": "算法是什么"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-algo-property",
+       "type": "choice",
+       "origin": "review",
+       "title": "哪个不是算法特性",
+       "prompt": "下面哪一种「步骤」**不符合**书中给出的算法特性？",
+       "options": [
+        "输入和输出都有清晰的定义，并能在有限步内结束",
+        "同样的输入、同样的条件下，每次运行可能给出不同结果",
+        "在给定的时间和内存内能够实际完成",
+        "每一步都有确定含义，执行者不需要自己猜测"
+       ],
+       "answer": 1,
+       "explain": "书中要求算法在相同输入和运行条件下输出始终相同。其余三项分别是问题明确且有限、步骤确定、具有可行性。"
+      },
+      {
+       "id": "q-dsa-relation",
+       "type": "choice",
+       "origin": "review",
+       "title": "积木类比",
+       "prompt": "书中把数据结构与算法类比为拼装积木。「算法」对应什么？",
+       "options": [
+        "积木的形状、大小和连接方式等组织形式",
+        "把积木拼成目标形态的一系列操作步骤",
+        "拼好之后得到的积木模型",
+        "还没有拼装的一堆积木"
+       ],
+       "answer": 1,
+       "explain": "算法是操作步骤。积木的组织形式对应数据结构，未拼装的积木对应输入数据，成品对应输出数据。"
+      }
+     ]
+    },
+    {
+     "id": "introduction-summary",
+     "kind": "reading",
+     "title": "初识算法：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "introduction-summary",
+       "title": "初识算法：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "computational-complexity",
+   "title": "第 2 章：复杂度分析",
+   "items": [
+    {
+     "id": "performance-evaluation",
+     "kind": "lecture",
+     "title": "算法效率评估",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "performance-evaluation",
+       "title": "算法效率评估"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-real-test-limit",
+       "type": "choice",
+       "origin": "review",
+       "title": "实际测试的问题",
+       "prompt": "同学在自己的笔记本上测得：处理 100 个数时算法 A 比算法 B 快。据此能得出什么结论？",
+       "options": [
+        "只能说明在这台机器、这个规模下 A 较快",
+        "任何机器上 A 都比 B 快",
+        "数据量很大时 A 也一定比 B 快",
+        "A 占用的内存一定比 B 少"
+       ],
+       "answer": 0,
+       "explain": "实际测试受硬件等环境影响，而且小规模的胜负到大规模时可能反过来。运行时间也不能直接说明内存占用。"
+      },
+      {
+       "id": "q-complexity-meaning",
+       "type": "choice",
+       "origin": "review",
+       "title": "复杂度描述什么",
+       "prompt": "复杂度分析描述的是什么？",
+       "options": [
+        "程序第一次运行与第二次运行的时间差",
+        "源代码的行数和变量个数随功能增加的变化",
+        "程序在指定电脑上运行需要的具体秒数",
+        "输入规模增大时，所需时间和空间的增长趋势"
+       ],
+       "answer": 3,
+       "explain": "复杂度分析不需要实际运行，关心的是增长快慢而不是具体数值；代码行数与运行量没有直接对应关系。"
+      }
+     ]
+    },
+    {
+     "id": "iteration-and-recursion",
+     "kind": "lecture",
+     "title": "迭代与递归",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "iteration-and-recursion",
+       "title": "迭代与递归"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-while-two-updates",
+       "type": "text",
+       "origin": "review",
+       "title": "跟踪 while 循环",
+       "prompt": "```c\nint res = 0, i = 1;\nwhile (i <= 10) {\n    res += i;\n    i++;\n    i *= 2;\n}\n```\n\n循环结束后 `res` 是多少？（填整数）",
+       "answer": [
+        "15"
+       ],
+       "explain": "`i` 依次为 1、4、10：第一轮后 `i` 变为 (1+1)×2 = 4，第二轮后变为 10，第三轮后为 22 退出。累加得 1 + 4 + 10 = 15。常见错误是只做 `i++`，忘了后面的乘 2。"
+      },
+      {
+       "id": "q-tail-recursion",
+       "type": "choice",
+       "origin": "review",
+       "title": "识别尾递归",
+       "prompt": "下面哪个返回语句写法属于尾递归（递归调用是返回前的最后一步）？",
+       "options": [
+        "`return f(n / 2) + 1;`",
+        "`return f(n - 1) + f(n - 2);`",
+        "`return n + f(n - 1);`",
+        "`return f(n - 1, res + n);`"
+       ],
+       "answer": 3,
+       "explain": "尾递归要求递归调用返回后不再做任何运算。其余写法都要在「归」的阶段继续做加法，必须保留当前层的上下文。"
+      },
+      {
+       "id": "q-recursion-depth",
+       "type": "choice",
+       "origin": "review",
+       "title": "递归深度",
+       "prompt": "函数 `recur(n)` 在 `n == 1` 时返回，否则调用 `recur(n - 1)` 后加上 `n`。调用 `recur(100)`，同时存在的未返回函数最多有几个？",
+       "options": [
+        "50 个",
+        "200 个",
+        "100 个",
+        "1 个"
+       ],
+       "answer": 2,
+       "explain": "从 `recur(100)` 一路递到 `recur(1)`，此前没有任何一层返回，所以最深时有 100 层。这就是递归深度，也是栈帧空间随 `n` 线性增长的原因。"
+      }
+     ]
+    },
+    {
+     "id": "time-complexity",
+     "kind": "lecture",
+     "title": "时间复杂度",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "time-complexity",
+       "title": "时间复杂度"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-nested-count",
+       "type": "choice",
+       "origin": "review",
+       "title": "判断时间复杂度",
+       "prompt": "下面函数的时间复杂度是多少？\n\n```c\nfor (int i = 0; i < n; i++)\n    for (int j = 1; j < n; j *= 2)\n        count++;\n```",
+       "options": [
+        "$O(\\log n)$",
+        "$O(n)$",
+        "$O(n^2)$",
+        "$O(n \\log n)$"
+       ],
+       "answer": 3,
+       "explain": "外层执行 `n` 次，内层 `j` 每次翻倍，只执行约 $\\log_2 n$ 次，相乘得 $O(n \\log n)$。看到两层循环就答平方阶是常见错误。"
+      },
+      {
+       "id": "q-drop-constant",
+       "type": "choice",
+       "origin": "review",
+       "title": "保留最高阶",
+       "prompt": "操作数量 $T(n) = 3n^2 + 10000n + 5$，时间复杂度是多少？",
+       "options": [
+        "$O(n^2)$",
+        "$O(n)$",
+        "$O(10000n)$",
+        "$O(3n^2 + 10000n)$"
+       ],
+       "answer": 0,
+       "explain": "复杂度由最高阶项决定，系数和低阶项都省略。$10000n$ 在 `n` 较小时更大，但 `n` 趋于无穷时 $n^2$ 占主导。"
+      },
+      {
+       "id": "q-best-worst",
+       "type": "choice",
+       "origin": "review",
+       "title": "最差时间复杂度",
+       "prompt": "在长度为 `n` 的数组里从头到尾查找目标值，找到就返回。最差时间复杂度是多少？",
+       "options": [
+        "$O(n)$",
+        "$O(1)$",
+        "$O(\\log n)$",
+        "$O(n^2)$"
+       ],
+       "answer": 0,
+       "explain": "最差情况是目标在末尾或不存在，需要看完 `n` 个元素。$O(1)$ 只是目标恰好在开头的最佳情况，不能当作效率保证。"
+      }
+     ]
+    },
+    {
+     "id": "space-complexity",
+     "kind": "lecture",
+     "title": "空间复杂度",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "space-complexity",
+       "title": "空间复杂度"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-loop-vs-recur-space",
+       "type": "choice",
+       "origin": "review",
+       "title": "循环与递归的空间",
+       "prompt": "两段代码都执行 `n` 次空操作函数 `func()`：甲用 `for` 循环调用，乙让函数递归调用自己 `n` 层。空间复杂度分别是？",
+       "options": [
+        "甲 $O(1)$，乙 $O(1)$",
+        "甲 $O(n)$，乙 $O(1)$",
+        "甲 $O(1)$，乙 $O(n)$",
+        "甲 $O(n)$，乙 $O(n)$"
+       ],
+       "answer": 2,
+       "explain": "循环里每次调用返回后栈帧就释放，不累积；递归的 `n` 层同时未返回，栈帧同时存在。时间复杂度两者都是 $O(n)$，不要和空间混淆。"
+      },
+      {
+       "id": "q-matrix-space",
+       "type": "choice",
+       "origin": "review",
+       "title": "二维数组的空间",
+       "prompt": "函数内申请了一个 `n × n` 的整型矩阵，另外还有 3 个整型变量。空间复杂度是多少？",
+       "options": [
+        "$O(n)$",
+        "$O(n^2)$",
+        "$O(1)$",
+        "$O(2n)$"
+       ],
+       "answer": 1,
+       "explain": "矩阵有 $n^2$ 个元素，占主导；3 个变量是常数，可以忽略。二维矩阵的元素个数是两个边长相乘，不是相加。"
+      }
+     ]
+    },
+    {
+     "id": "computational-complexity-summary",
+     "kind": "reading",
+     "title": "复杂度分析：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "computational-complexity-summary",
+       "title": "复杂度分析：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "computational-complexity-exercises",
+     "kind": "assignment",
+     "title": "复杂度分析：课后练习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "computational-complexity-exercises",
+       "title": "复杂度分析：课后练习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-three-loops-order",
+       "type": "choice",
+       "origin": "official",
+       "title": "三段代码排序",
+       "prompt": "甲：`i` 从 0 到 `n-1` 做一层循环；乙：外层 `i` 从 0 到 `n-1`，内层 `j` 从 `i` 到 `n-1`；丙：`while (n > 1) n /= 2;`。按时间复杂度**从低到高**排列：",
+       "options": [
+        "丙、乙、甲",
+        "乙、甲、丙",
+        "丙、甲、乙",
+        "甲、丙、乙"
+       ],
+       "answer": 2,
+       "explain": "丙每次减半，是 $O(\\log n)$；甲是 $O(n)$；乙的总次数是 $n(n+1)/2$，仍为 $O(n^2)$。内层越来越短只影响系数，不会把平方阶变成线性。"
+      },
+      {
+       "id": "q-fib-loop",
+       "type": "code",
+       "origin": "official",
+       "title": "循环求斐波那契数",
+       "prompt": "斐波那契数列满足 $F(0)=0$、$F(1)=1$，当 $n\\ge2$ 时 $F(n)=F(n-1)+F(n-2)$。\n\n输入一个非负整数 `n`（`0 ≤ n ≤ 90`），用循环计算并输出 $F(n)$。\n\n样例输入：\n\n```\n10\n```\n\n样例输出：\n\n```\n55\n```",
+       "lang": "python",
+       "starter": "def fib(n):\n    # 只保留前两项，用循环向后推\n    return 0\n\nprint(fib(int(input())))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "10\n",
+         "stdout": "55\n"
+        },
+        {
+         "name": "n = 0",
+         "stdin": "0\n",
+         "stdout": "0\n"
+        },
+        {
+         "name": "n = 1",
+         "stdin": "1\n",
+         "stdout": "1\n"
+        },
+        {
+         "name": "n = 2",
+         "stdin": "2\n",
+         "stdout": "1\n"
+        },
+        {
+         "name": "较大的 n",
+         "stdin": "80\n",
+         "stdout": "23416728348467685\n"
+        }
+       ],
+       "hint": "两个变量可以同时赋值：`a, b = b, a + b`。",
+       "explain": "只需两个变量滚动更新，时间 $O(n)$、空间 $O(1)$。直接递归会反复计算同样的项，`n = 80` 时根本跑不完。常见错误是先覆盖了旧值再用它算下一项。"
+      },
+      {
+       "id": "q-reverse-inplace",
+       "type": "code",
+       "origin": "official",
+       "title": "原地反转数组",
+       "prompt": "第一行输入 `n`，第二行输入 `n` 个整数。请用两个下标从两端向中间交换的方法原地反转数组，输出反转后的元素（空格分隔）。\n\n样例输入：\n\n```\n5\n1 3 2 5 4\n```\n\n样例输出：\n\n```\n4 5 2 3 1\n```",
+       "lang": "python",
+       "starter": "def reverse(nums):\n    # 原地交换，不要另建一个数组\n    pass\n\nn = int(input())\nnums = list(map(int, input().split()))\nreverse(nums)\nprint(*nums)\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "5\n1 3 2 5 4\n",
+         "stdout": "4 5 2 3 1\n"
+        },
+        {
+         "name": "偶数个",
+         "stdin": "4\n1 2 3 4\n",
+         "stdout": "4 3 2 1\n"
+        },
+        {
+         "name": "只有一个",
+         "stdin": "1\n7\n",
+         "stdout": "7\n"
+        },
+        {
+         "name": "含负数",
+         "stdin": "6\n-3 0 5 5 -1 9\n",
+         "stdout": "9 -1 5 5 0 -3\n"
+        }
+       ],
+       "hint": "循环条件是 `while i < j`。",
+       "explain": "`i` 从 0、`j` 从 `n-1` 出发，交换后向中间靠拢，当 `i >= j` 时停止，空间 $O(1)$。如果循环跑满整个数组，元素会被交换两次，结果和原来一样。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-structure",
+   "title": "第 3 章：数据结构",
+   "items": [
+    {
+     "id": "classification-of-data-structure",
+     "kind": "lecture",
+     "title": "数据结构分类",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "classification-of-data-structure",
+       "title": "数据结构分类"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-linear-pick",
+       "type": "choice",
+       "origin": "review",
+       "title": "线性与非线性",
+       "prompt": "下面哪一组**全部**是线性数据结构？",
+       "options": [
+        "栈、队列、图、堆",
+        "链表、哈希表、树、图",
+        "数组、链表、栈、队列",
+        "数组、链表、树、堆"
+       ],
+       "answer": 2,
+       "explain": "线性结构中元素是一对一的顺序关系。树和堆是一对多，图是多对多，都属于非线性结构。"
+      },
+      {
+       "id": "q-logic-physic",
+       "type": "choice",
+       "origin": "review",
+       "title": "两种分类维度",
+       "prompt": "「栈既可以用数组实现，也可以用链表实现」说明了什么？",
+       "options": [
+        "同一种逻辑结构可以采用不同的物理结构",
+        "栈同时属于线性和非线性两类结构",
+        "数组和链表在内存里的存放方式相同",
+        "物理结构由元素的数据类型决定"
+       ],
+       "answer": 0,
+       "explain": "逻辑结构说的是元素之间的关系，物理结构说的是在内存里怎么放（连续或分散）。两个维度互相独立。"
+      }
+     ]
+    },
+    {
+     "id": "basic-data-types",
+     "kind": "lecture",
+     "title": "基本数据类型",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "basic-data-types",
+       "title": "基本数据类型"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-byte-count",
+       "type": "text",
+       "origin": "review",
+       "title": "1 字节能表示几个数",
+       "prompt": "`byte` 类型占 1 字节。它一共可以表示多少个不同的整数？（填整数）",
+       "answer": [
+        "256"
+       ],
+       "explain": "1 字节是 8 比特，每个比特两种状态，共 $2^8 = 256$ 个。取值范围是 $-128$ 到 $127$，不要误填 127 或 255。"
+      },
+      {
+       "id": "q-type-vs-structure",
+       "type": "choice",
+       "origin": "review",
+       "title": "内容类型与组织方式",
+       "prompt": "把 `int scores[10]` 改成 `float scores[10]`，改变了什么？",
+       "options": [
+        "组织方式从数组变成了链表",
+        "元素的内容类型改变，组织方式仍是数组",
+        "逻辑结构从线性变成了非线性",
+        "组织方式改变，内容类型没有变化"
+       ],
+       "answer": 1,
+       "explain": "基本数据类型决定「存什么」，数据结构决定「怎么组织」。换元素类型后仍是按顺序排列的数组。"
+      }
+     ]
+    },
+    {
+     "id": "number-encoding",
+     "kind": "lecture",
+     "title": "数字编码",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "number-encoding",
+       "title": "数字编码"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-twos-complement",
+       "type": "text",
+       "origin": "review",
+       "title": "求补码",
+       "prompt": "在 8 位补码表示下，`-5` 写成 8 个二进制位是什么？（不加空格）",
+       "answer": [
+        "11111011"
+       ],
+       "explain": "`-5` 的原码是 `10000101`；符号位不变、其余取反得反码 `11111010`；再加 1 得补码 `11111011`。常见错误是停在反码，忘了加 1。"
+      },
+      {
+       "id": "q-why-complement",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么用补码",
+       "prompt": "计算机用补码存整数，主要好处是什么？",
+       "options": [
+        "能够直接精确地表示带小数点的数值",
+        "让正数和负数的可表示个数完全相等",
+        "加减法能用同一套加法电路，且 0 只有一种表示",
+        "每个整数可以少占一个字节的内存空间"
+       ],
+       "answer": 2,
+       "explain": "补码下减法可以转成加法，并且没有 $+0$、$-0$ 两种写法。负数反而比正数多一个（如 $-128$ 到 $127$）。"
+      },
+      {
+       "id": "q-float-range",
+       "type": "choice",
+       "origin": "review",
+       "title": "float 的代价",
+       "prompt": "`float` 和 `int` 都占 4 字节，`float` 的取值范围却大得多。代价是什么？",
+       "options": [
+        "运算结果总是会被自动截断为整数",
+        "精度有限，数值越大相邻可表示数的间隔越大",
+        "必须占用连续的 8 字节内存才能计算",
+        "只能表示非负数，没有符号位"
+       ],
+       "answer": 1,
+       "explain": "`float` 拿出一部分位做指数位，换来大范围，留给有效数字的位变少。它有专门的符号位，可以表示负数。"
+      }
+     ]
+    },
+    {
+     "id": "character-encoding",
+     "kind": "lecture",
+     "title": "字符编码",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "character-encoding",
+       "title": "字符编码"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-utf8-bytes",
+       "type": "text",
+       "origin": "review",
+       "title": "UTF-8 占几个字节",
+       "prompt": "按书中的说法（常用汉字 3 字节，ASCII 字符 1 字节），字符串 `Hi算法` 用 UTF-8 编码共占多少字节？（填整数）",
+       "answer": [
+        "8"
+       ],
+       "explain": "`H`、`i` 各 1 字节，「算」「法」各 3 字节，共 $1+1+3+3=8$。按每个字符 2 字节算是把它当成了定长编码。"
+      },
+      {
+       "id": "q-unicode-utf8",
+       "type": "choice",
+       "origin": "review",
+       "title": "字符集与编码",
+       "prompt": "关于 Unicode 和 UTF-8，哪种说法正确？",
+       "options": [
+        "两者是同一个标准的两个名字，可以随意混用",
+        "Unicode 规定每个字符固定占 2 字节存储",
+        "Unicode 给字符分配码点，UTF-8 规定码点怎么存成字节",
+        "UTF-8 是字符集，Unicode 是它的一种存储方式"
+       ],
+       "answer": 2,
+       "explain": "Unicode 只规定「哪个字符是几号」，不规定存储方式；UTF-8 是其中一种变长编码（1～4 字节），并兼容 ASCII。"
+      }
+     ]
+    },
+    {
+     "id": "data-structure-summary",
+     "kind": "reading",
+     "title": "数据结构：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "data-structure-summary",
+       "title": "数据结构：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "data-structure-exercises",
+     "kind": "assignment",
+     "title": "数据结构：课后练习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "data-structure-exercises",
+       "title": "数据结构：课后练习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-structure-road",
+       "type": "choice",
+       "origin": "official",
+       "title": "判断数据关系",
+       "prompt": "城市道路连接多个路口，一个路口能通往多个路口，路线还可能绕成环。最适合用哪类结构描述？",
+       "options": [
+        "树形结构",
+        "网状结构",
+        "线性结构"
+       ],
+       "answer": 1,
+       "explain": "元素之间是多对多且有环，是网状结构（图）。树形结构是分层的一对多关系，不允许成环。"
+      },
+      {
+       "id": "q-logical-order",
+       "type": "choice",
+       "origin": "official",
+       "title": "地址乱序的链式存储",
+       "prompt": "`A`、`B`、`C` 分别放在 20、7、31 号内存格中，`A` 记录 `B` 的位置，`B` 记录 `C` 的位置。表示的逻辑顺序是？",
+       "options": [
+        "C → A → B",
+        "无法确定顺序",
+        "A → B → C",
+        "B → A → C"
+       ],
+       "answer": 2,
+       "explain": "链式存储的逻辑顺序由节点间记录的连接决定，与内存编号大小无关。按编号排成 B、A、C 是错把地址当顺序。"
+      },
+      {
+       "id": "q-count-ones",
+       "type": "code",
+       "origin": "official",
+       "title": "统计二进制中的 1",
+       "prompt": "输入一个非负整数 `n`（`n < 2^32`），用位运算统计它的二进制表示中有几个 1。不要转成字符串。\n\n样例输入：\n\n```\n11\n```\n\n样例输出：\n\n```\n3\n```",
+       "lang": "python",
+       "starter": "def count_ones(n):\n    count = 0\n    # 用 n & 1 和 n >>= 1 逐位检查\n    return count\n\nprint(count_ones(int(input())))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "11\n",
+         "stdout": "3\n"
+        },
+        {
+         "name": "n = 0",
+         "stdin": "0\n",
+         "stdout": "0\n"
+        },
+        {
+         "name": "只有一个 1",
+         "stdin": "1024\n",
+         "stdout": "1\n"
+        },
+        {
+         "name": "全是 1",
+         "stdin": "4294967295\n",
+         "stdout": "32\n"
+        },
+        {
+         "name": "一般情况",
+         "stdin": "2024\n",
+         "stdout": "7\n"
+        }
+       ],
+       "hint": "`while n:` 当 `n` 变成 0 时结束。",
+       "explain": "循环执行：`count += n & 1`，然后 `n >>= 1`，直到 `n` 为 0。也可以反复做 `n &= n - 1`，每次消掉最右边的一个 1，循环次数正好等于 1 的个数。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "array-and-linkedlist",
+   "title": "第 4 章：数组与链表",
+   "items": [
+    {
+     "id": "array",
+     "kind": "lecture",
+     "title": "数组",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "array",
+       "title": "数组"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-address-calc",
+       "type": "text",
+       "origin": "review",
+       "title": "算元素地址",
+       "prompt": "一个 `int` 数组首地址为 1000，每个元素占 4 字节。下标为 6 的元素地址是多少？（填整数）",
+       "answer": [
+        "1024"
+       ],
+       "explain": "地址 = 首地址 + 下标 × 元素大小 = 1000 + 6 × 4 = 1024。下标就是相对首元素的偏移量，填 1020 是把下标当成了从 1 开始。"
+      },
+      {
+       "id": "q-insert-result",
+       "type": "choice",
+       "origin": "review",
+       "title": "插入后数组变成什么",
+       "prompt": "长度固定为 5 的数组 `[1, 3, 2, 5, 4]`，按书中做法在下标 1 处插入 `6`。结果是？",
+       "options": [
+        "`[1, 6, 3, 2, 5]`",
+        "`[1, 6, 3, 2, 5, 4]`",
+        "`[1, 6, 2, 5, 4]`",
+        "`[6, 1, 3, 2, 5]`"
+       ],
+       "answer": 0,
+       "explain": "下标 1 及之后的元素依次后移一位，末尾的 4 被挤掉，数组长度不变。覆盖原位置而不后移会得到 `[1, 6, 2, 5, 4]`。"
+      },
+      {
+       "id": "q-array-weak",
+       "type": "choice",
+       "origin": "review",
+       "title": "数组的短板",
+       "prompt": "下面哪个操作在数组上需要 $O(n)$ 时间？",
+       "options": [
+        "读取下标为 `n/2` 的元素",
+        "在开头插入一个元素",
+        "根据下标交换两个元素",
+        "修改最后一个元素的值"
+       ],
+       "answer": 1,
+       "explain": "开头插入要把所有元素后移。按下标读写都能直接算出地址，是 $O(1)$。"
+      }
+     ]
+    },
+    {
+     "id": "linked-list",
+     "kind": "lecture",
+     "title": "链表",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "linked-list",
+       "title": "链表"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-insert-order",
+       "type": "choice",
+       "origin": "review",
+       "title": "插入节点的顺序",
+       "prompt": "要在 `n0` 和 `n1` 之间插入节点 `P`，下面哪种写法**会丢失** `n1` 及其后面的节点？",
+       "options": [
+        "先写 `n0->next = P;`，再写 `P->next = n0->next;`",
+        "先写 `P->next = n0->next;`，再写 `n0->next = P;`",
+        "先保存 `n1 = n0->next;`，再接 `P->next = n1;` 和 `n0->next = P;`",
+        "先写 `P->next = n1;`（`n1` 已保存），再写 `n0->next = P;`"
+       ],
+       "answer": 0,
+       "explain": "先把 `n0->next` 改成 `P`，原来指向 `n1` 的引用就没了；随后 `P->next = n0->next` 让 `P` 指向自己。要先接后面，再改前面。"
+      },
+      {
+       "id": "q-access-cost",
+       "type": "choice",
+       "origin": "review",
+       "title": "访问第 i 个节点",
+       "prompt": "链表和数组相比，哪一项是链表的劣势？",
+       "options": [
+        "按下标访问元素需要从头逐个向后走",
+        "在已知节点后面插入新节点需要移动大量元素",
+        "长度固定，无法在运行中增加节点",
+        "必须占用一整块连续的内存空间"
+       ],
+       "answer": 0,
+       "explain": "链表访问第 `i` 个节点是 $O(n)$。插入只改引用、长度可变、节点分散存放，恰好是链表的优点。"
+      },
+      {
+       "id": "q-build-list",
+       "type": "code",
+       "origin": "review",
+       "title": "遍历链表查找",
+       "prompt": "第一行输入链表各节点的值（空格分隔，至少 1 个），第二行输入目标值 `target`。输出链表中第一个值等于 `target` 的节点索引（从 0 开始），找不到输出 `-1`。起始代码已经建好链表。\n\n样例输入：\n\n```\n1 3 2 5 4\n2\n```\n\n样例输出：\n\n```\n2\n```",
+       "lang": "python",
+       "starter": "class ListNode:\n    def __init__(self, val):\n        self.val = val\n        self.next = None\n\ndef find(head, target):\n    # 沿 next 向后走，同时记录索引\n    return -1\n\nvals = list(map(int, input().split()))\ntarget = int(input())\nhead = ListNode(vals[0])\ncur = head\nfor v in vals[1:]:\n    cur.next = ListNode(v)\n    cur = cur.next\nprint(find(head, target))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "1 3 2 5 4\n2\n",
+         "stdout": "2\n"
+        },
+        {
+         "name": "目标在开头",
+         "stdin": "9 8 7\n9\n",
+         "stdout": "0\n"
+        },
+        {
+         "name": "目标在末尾",
+         "stdin": "4 5 6\n6\n",
+         "stdout": "2\n"
+        },
+        {
+         "name": "不存在",
+         "stdin": "1 2 3\n10\n",
+         "stdout": "-1\n"
+        },
+        {
+         "name": "重复值取第一个",
+         "stdin": "2 7 7 7\n7\n",
+         "stdout": "1\n"
+        }
+       ],
+       "hint": "`while head:` 循环里先比较 `head.val`，再后移。",
+       "explain": "从头节点出发，每走一步索引加 1，直到节点为 `None`。链表不能按下标跳转，只能顺序查找，时间 $O(n)$。忘记写 `head = head.next` 会造成死循环。"
+      }
+     ]
+    },
+    {
+     "id": "list",
+     "kind": "lecture",
+     "title": "列表",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "list",
+       "title": "列表"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-dynamic-array-ops",
+       "type": "choice",
+       "origin": "review",
+       "title": "动态数组的效率",
+       "prompt": "用动态数组实现的列表，下面哪个操作的时间复杂度是 $O(n)$？",
+       "options": [
+        "按下标修改任意一个元素",
+        "在尾部添加元素（不触发扩容）",
+        "在列表中间插入一个元素",
+        "按下标读取任意一个元素"
+       ],
+       "answer": 2,
+       "explain": "中间插入要把后面的元素整体后移。列表本质是数组，按下标读写和尾部添加都是 $O(1)$。"
+      },
+      {
+       "id": "q-capacity-grow",
+       "type": "text",
+       "origin": "review",
+       "title": "扩容后的容量",
+       "prompt": "某列表初始容量 10，容量不足时扩为原来的 2 倍。从空列表开始连续追加 25 个元素后，容量是多少？（填整数）",
+       "answer": [
+        "40"
+       ],
+       "explain": "追加第 11 个元素时扩到 20，追加第 21 个时扩到 40。25 个元素放在容量 40 的数组里。容量按倍数增长，不会刚好等于元素个数。"
+      }
+     ]
+    },
+    {
+     "id": "ram-and-cache",
+     "kind": "lecture",
+     "title": "内存与缓存",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ram-and-cache",
+       "title": "内存与缓存"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-cache-array",
+       "type": "choice",
+       "origin": "review",
+       "title": "数组为什么快",
+       "prompt": "同样遍历 100 万个整数，数组通常比链表快。主要原因是什么？",
+       "options": [
+        "数组的元素在断电后仍然能够保留",
+        "链表节点保存在硬盘上而不是内存里",
+        "数组遍历的时间复杂度比链表低一个数量级",
+        "数组元素连续存放，缓存命中率更高"
+       ],
+       "answer": 3,
+       "explain": "两者遍历都是 $O(n)$，差别在缓存：缓存按缓存行加载，连续数据一次能带进多个有用元素。链表节点同样在内存里。"
+      },
+      {
+       "id": "q-storage-levels",
+       "type": "choice",
+       "origin": "review",
+       "title": "存储层次排序",
+       "prompt": "按访问速度**从快到慢**排列，正确的是哪一项？",
+       "options": [
+        "缓存、硬盘、内存",
+        "硬盘、内存、缓存",
+        "缓存、内存、硬盘",
+        "内存、缓存、硬盘"
+       ],
+       "answer": 2,
+       "explain": "越靠近 CPU 的存储越快、容量越小、价格越高：缓存最快，硬盘最慢但能长期保存数据。"
+      }
+     ]
+    },
+    {
+     "id": "array-and-linkedlist-summary",
+     "kind": "reading",
+     "title": "数组与链表：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "array-and-linkedlist-summary",
+       "title": "数组与链表：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "array-and-linkedlist-exercises",
+     "kind": "assignment",
+     "title": "数组与链表：课后练习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "array-and-linkedlist-exercises",
+       "title": "数组与链表：课后练习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-capacity-append",
+       "type": "choice",
+       "origin": "official",
+       "title": "追加时复制几个",
+       "prompt": "列表内容为 `[A, B, C, D]`，`size = 4`、`capacity = 4`。规定容量不足时扩为 2 倍。追加 `E` 时需要复制几个原有元素，新容量是多少？",
+       "options": [
+        "复制 4 个，容量 5",
+        "不用复制，容量 8",
+        "复制 4 个，容量 8",
+        "复制 5 个，容量 8"
+       ],
+       "answer": 2,
+       "explain": "旧数组放不下，要新建容量 8 的数组，把原有 4 个元素复制过去，再写入 `E`。数组本身不能原地变长。"
+      },
+      {
+       "id": "q-plus-one",
+       "type": "code",
+       "origin": "official",
+       "title": "数组加一",
+       "prompt": "数组 `digits` 从左到右保存一个非负整数的各位数字。请模拟竖式加法把它加 1。\n\n第一行输入各位数字（空格分隔，除单独的 `0` 外首位不为 0），输出加 1 后的各位数字（空格分隔）。\n\n样例输入：\n\n```\n3 0 8\n```\n\n样例输出：\n\n```\n3 0 9\n```",
+       "lang": "python",
+       "starter": "def plus_one(digits):\n    # 从最后一位向前处理进位\n    return digits\n\nprint(*plus_one(list(map(int, input().split()))))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "3 0 8\n",
+         "stdout": "3 0 9\n"
+        },
+        {
+         "name": "末位是 9",
+         "stdin": "1 2 9\n",
+         "stdout": "1 3 0\n"
+        },
+        {
+         "name": "全是 9",
+         "stdin": "9 9 9\n",
+         "stdout": "1 0 0 0\n"
+        },
+        {
+         "name": "零",
+         "stdin": "0\n",
+         "stdout": "1\n"
+        },
+        {
+         "name": "超长整数",
+         "stdin": "9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 1 9\n",
+         "stdout": "9 8 7 6 5 4 3 2 1 0 9 8 7 6 5 4 3 2 2 0\n"
+        }
+       ],
+       "hint": "循环 `for i in range(len(digits) - 1, -1, -1):`；循环走完说明全是 9。",
+       "explain": "从末位开始：小于 9 就加 1 并立即返回；等于 9 就置 0 继续向前。全部是 9 时要在最前面补 1。只处理最后一位会在进位时出错。"
+      },
+      {
+       "id": "q-reverse-list",
+       "type": "code",
+       "origin": "official",
+       "title": "反转单向链表",
+       "prompt": "给定单向链表，请用迭代方法反转节点间的连接，不创建新节点。\n\n第一行输入节点值（空格分隔，至少 1 个），按反转后的顺序输出（空格分隔）。起始代码负责建链表和打印。\n\n样例输入：\n\n```\n1 2 3 4\n```\n\n样例输出：\n\n```\n4 3 2 1\n```",
+       "lang": "python",
+       "starter": "class ListNode:\n    def __init__(self, val):\n        self.val = val\n        self.next = None\n\ndef reverse(head):\n    prev = None\n    cur = head\n    # 改写 cur.next 之前先保存下一个节点\n    return head\n\nvals = input().split()\nhead = ListNode(vals[0])\nt = head\nfor v in vals[1:]:\n    t.next = ListNode(v)\n    t = t.next\nh = reverse(head)\nout = []\nwhile h:\n    out.append(h.val)\n    h = h.next\nprint(*out)\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "1 2 3 4\n",
+         "stdout": "4 3 2 1\n"
+        },
+        {
+         "name": "两个节点",
+         "stdin": "1 2\n",
+         "stdout": "2 1\n"
+        },
+        {
+         "name": "单个节点",
+         "stdin": "5\n",
+         "stdout": "5\n"
+        },
+        {
+         "name": "含重复值",
+         "stdin": "3 3 1 3\n",
+         "stdout": "3 1 3 3\n"
+        },
+        {
+         "name": "含负数",
+         "stdin": "-1 0 -2 4\n",
+         "stdout": "4 -2 0 -1\n"
+        }
+       ],
+       "hint": "循环结束时 `cur` 为 `None`，新的头节点是 `prev`。",
+       "explain": "每轮：`nxt = cur.next`，`cur.next = prev`，`prev = cur`，`cur = nxt`，结束后返回 `prev`。不先保存 `nxt` 会丢掉后面的整段链表；返回 `head` 则只剩一个节点。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stack-and-queue",
+   "title": "第 5 章：栈与队列",
+   "items": [
+    {
+     "id": "stack",
+     "kind": "lecture",
+     "title": "栈",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "stack",
+       "title": "栈"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-stack-sequence",
+       "type": "choice",
+       "origin": "review",
+       "title": "模拟入栈出栈",
+       "prompt": "对空栈依次执行：`push(1)`、`push(2)`、`pop()`、`push(3)`、`push(4)`、`pop()`。此时从栈底到栈顶是什么？",
+       "options": [
+        "3、4",
+        "2、4",
+        "1、3",
+        "1、2"
+       ],
+       "answer": 2,
+       "explain": "第一次 `pop` 移除 2，之后压入 3、4，第二次 `pop` 移除 4，剩下 1（栈底）和 3。栈总是移除最近压入的元素。"
+      },
+      {
+       "id": "q-stack-head",
+       "type": "choice",
+       "origin": "review",
+       "title": "链表实现栈",
+       "prompt": "用单向链表实现栈时，把哪一端当作栈顶最合适？",
+       "options": [
+        "任意一端都一样，效率没有任何差别",
+        "链表中间，两边的节点数可以保持平衡",
+        "尾节点一端，删除尾节点只需 $O(1)$",
+        "头节点一端，插入和删除都是 $O(1)$"
+       ],
+       "answer": 3,
+       "explain": "单向链表删除尾节点前要先找到它的前一个节点，需要 $O(n)$。头插法和删除头节点只改一个引用。"
+      },
+      {
+       "id": "q-impossible-order",
+       "type": "choice",
+       "origin": "review",
+       "title": "不可能的出栈序列",
+       "prompt": "元素按 1、2、3 的顺序依次入栈，期间可以随时出栈。下面哪个出栈顺序**做不到**？",
+       "options": [
+        "3、1、2",
+        "1、2、3",
+        "2、1、3",
+        "3、2、1"
+       ],
+       "answer": 0,
+       "explain": "先出 3 说明 1、2 还在栈里且 2 在上面，下一个只能出 2，不可能先出 1。"
+      }
+     ]
+    },
+    {
+     "id": "queue",
+     "kind": "lecture",
+     "title": "队列",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "queue",
+       "title": "队列"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-ring-index",
+       "type": "text",
+       "origin": "review",
+       "title": "环形队列下标",
+       "prompt": "环形数组容量为 8，`front = 6`，`size = 4`。下一个入队元素应写到哪个下标？（填整数）",
+       "answer": [
+        "2"
+       ],
+       "explain": "`rear = (front + size) % capacity = (6 + 4) % 8 = 2`。忘记取余会得到越界的 10。"
+      },
+      {
+       "id": "q-queue-array",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么用环形数组",
+       "prompt": "用普通数组实现队列时，如果每次出队都把剩下元素整体前移，出队是 $O(n)$。书中的改进办法是什么？",
+       "options": [
+        "用 `front` 指向队首，出队时只让它后移，并用取余绕回",
+        "出队时只删除队尾元素，这样就不用移动任何数据",
+        "每次出队前先把数组扩容到原来的两倍大小",
+        "把元素按从小到大排好序之后再依次取出"
+       ],
+       "answer": 0,
+       "explain": "移动下标代替移动数据；下标走到数组末尾时用取余回到开头。删队尾会变成后进先出，不再是队列。"
+      }
+     ]
+    },
+    {
+     "id": "deque",
+     "kind": "lecture",
+     "title": "双向队列",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "deque",
+       "title": "双向队列"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-deque-ops",
+       "type": "choice",
+       "origin": "review",
+       "title": "双向队列模拟",
+       "prompt": "对空双向队列依次执行：`push_last(1)`、`push_first(2)`、`push_last(3)`、`pop_first()`、`push_first(4)`。从队首到队尾是什么？",
+       "options": [
+        "1、3、4",
+        "4、2、1",
+        "2、1、3",
+        "4、1、3"
+       ],
+       "answer": 3,
+       "explain": "执行到第三步是 `[2, 1, 3]`，弹出队首 2 得 `[1, 3]`，再把 4 放到队首得 `[4, 1, 3]`。"
+      },
+      {
+       "id": "q-deque-undo",
+       "type": "choice",
+       "origin": "review",
+       "title": "撤销步数上限",
+       "prompt": "软件最多保存 50 步撤销记录，超过时丢掉最早的一步。为什么此时用双向队列比用栈合适？",
+       "options": [
+        "双向队列能自动把记录按时间重新排序",
+        "栈无法按照后做先撤的顺序取出记录",
+        "栈的入栈操作时间复杂度比双向队列高很多",
+        "需要在栈底一端删除元素，而栈只能操作栈顶"
+       ],
+       "answer": 3,
+       "explain": "撤销本身仍是后进先出，但淘汰最早记录要操作另一端，超出了栈的定义。两者入栈都是 $O(1)$。"
+      }
+     ]
+    },
+    {
+     "id": "stack-and-queue-summary",
+     "kind": "reading",
+     "title": "栈与队列：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "stack-and-queue-summary",
+       "title": "栈与队列：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "stack-and-queue-exercises",
+     "kind": "assignment",
+     "title": "栈与队列：课后练习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "stack-and-queue-exercises",
+       "title": "栈与队列：课后练习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-stack-queue-order",
+       "type": "choice",
+       "origin": "official",
+       "title": "谁先被取出",
+       "prompt": "对栈和队列执行同样的操作：加入 `A`、加入 `B`、移除一个、加入 `C`、全部移除。**栈**的移除顺序是？",
+       "options": [
+        "A、B、C",
+        "B、C、A",
+        "C、B、A",
+        "B、A、C"
+       ],
+       "answer": 1,
+       "explain": "先移除最新的 `B`，再压入 `C`，之后依次弹出 `C`、`A`。`A、B、C` 是队列（先进先出）的顺序。"
+      },
+      {
+       "id": "q-brackets",
+       "type": "code",
+       "origin": "official",
+       "title": "括号是否匹配",
+       "prompt": "输入一个只含 `()[]{}` 的字符串，判断它是否合法：每个右括号与最近的未配对左括号类型一致，且最后没有多余的左括号。合法输出 `true`，否则输出 `false`。\n\n样例输入：\n\n```\n([]){}\n```\n\n样例输出：\n\n```\ntrue\n```",
+       "lang": "python",
+       "starter": "def is_valid(s):\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    stack = []\n    # 左括号入栈，右括号和栈顶比较\n    return False\n\nprint(\"true\" if is_valid(input()) else \"false\")\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "([]){}\n",
+         "stdout": "true\n"
+        },
+        {
+         "name": "嵌套",
+         "stdin": "{[()()]}\n",
+         "stdout": "true\n"
+        },
+        {
+         "name": "交叉",
+         "stdin": "([)]\n",
+         "stdout": "false\n"
+        },
+        {
+         "name": "只有左括号",
+         "stdin": "(((\n",
+         "stdout": "false\n"
+        },
+        {
+         "name": "右括号开头",
+         "stdin": "}{\n",
+         "stdout": "false\n"
+        },
+        {
+         "name": "并列",
+         "stdin": "()[]{}\n",
+         "stdout": "true\n"
+        }
+       ],
+       "hint": "最后返回 `len(stack) == 0`。",
+       "explain": "遇右括号时要先判断栈是否为空，再看栈顶是否匹配；遍历完栈必须为空。只数左右括号个数会把 `([)]` 误判为合法。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hashing",
+   "title": "第 6 章：哈希表",
+   "items": [
+    {
+     "id": "hash-map",
+     "kind": "lecture",
+     "title": "哈希表",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "hash-map",
+       "title": "哈希表"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-hash-index",
+       "type": "choice",
+       "origin": "review",
+       "title": "算桶下标",
+       "prompt": "哈希表容量为 100，`hash(key) = key`。下面哪个学号会和 `12836` 落到同一个桶？",
+       "options": [
+        "36128",
+        "21360",
+        "20336",
+        "12863"
+       ],
+       "answer": 2,
+       "explain": "桶下标是 `key % 100`。`12836` 和 `20336` 都得 36。看起来相近的 `12863` 得 63。"
+      },
+      {
+       "id": "q-load-factor",
+       "type": "text",
+       "origin": "review",
+       "title": "计算负载因子",
+       "prompt": "哈希表有 16 个桶，当前存了 12 个键值对。负载因子是多少？（填小数）",
+       "answer": [
+        "0.75",
+        ".75"
+       ],
+       "explain": "负载因子 = 元素数量 ÷ 桶数量 = 12 ÷ 16 = 0.75。它越大，冲突越严重，常作为扩容的触发条件。"
+      },
+      {
+       "id": "q-hash-resize",
+       "type": "choice",
+       "origin": "review",
+       "title": "扩容要做什么",
+       "prompt": "哈希表从 10 个桶扩容到 20 个桶时，原有键值对应如何处理？",
+       "options": [
+        "原有数据留在旧表，只有新数据写入新表",
+        "把每个桶里的数据复制两份分别放置",
+        "按新容量重新计算每个键的桶下标再搬过去",
+        "按原下标原样复制到新数组的前 10 个桶"
+       ],
+       "answer": 2,
+       "explain": "下标由 `hash(key) % capacity` 决定，容量变了下标就可能变。原样复制后会查不到原来的键。"
+      }
+     ]
+    },
+    {
+     "id": "hash-collision",
+     "kind": "lecture",
+     "title": "哈希冲突",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "hash-collision",
+       "title": "哈希冲突"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-linear-probe",
+       "type": "choice",
+       "origin": "review",
+       "title": "线性探测放哪",
+       "prompt": "容量 10 的开放寻址表，`h(x) = x % 10`，步长 1。依次插入 12、22、32、13。`13` 最终放在哪个下标？",
+       "options": [
+        "3",
+        "5",
+        "2",
+        "4"
+       ],
+       "answer": 1,
+       "explain": "12 放 2；22 冲突放 3；32 放 4；13 本应在 3，但 3、4 已占，放到 5。其他键的探测也会占掉别人的「本位」。"
+      },
+      {
+       "id": "q-tombstone",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么不能直接删",
+       "prompt": "开放寻址哈希表删除元素时，为什么要放「删除标记」而不是直接清空？",
+       "options": [
+        "清空后查找会在空桶处停止，找不到排在后面的元素",
+        "清空会让数组长度自动缩短，从而打乱所有下标",
+        "清空后这个位置就永远不能再插入任何元素",
+        "清空操作的时间复杂度比放标记高一个数量级"
+       ],
+       "answer": 0,
+       "explain": "探测链上出现空桶会被当作「查找结束」。标记表示「这里删过，继续往后找」，插入时仍可复用该位置。"
+      },
+      {
+       "id": "q-chaining",
+       "type": "choice",
+       "origin": "review",
+       "title": "链式地址查找",
+       "prompt": "链式地址哈希表中，若所有键都落到同一个桶，查找的时间复杂度是多少？",
+       "options": [
+        "$O(n^2)$",
+        "$O(n \\log n)$",
+        "$O(n)$",
+        "$O(1)$"
+       ],
+       "answer": 2,
+       "explain": "此时整张表退化成一条链表，只能逐个比较。链表很长时可换成平衡树，把查找降到 $O(\\log n)$。"
+      }
+     ]
+    },
+    {
+     "id": "hash-algorithm",
+     "kind": "lecture",
+     "title": "哈希算法",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "hash-algorithm",
+       "title": "哈希算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-additive-hash",
+       "type": "choice",
+       "origin": "review",
+       "title": "加法哈希的缺陷",
+       "prompt": "加法哈希把各字符的 ASCII 码相加后取模。下面哪一对字符串**必然**冲突？",
+       "options": [
+        "`ab` 和 `abc`",
+        "`aaa` 和 `aab`",
+        "`abc` 和 `abd`",
+        "`abc` 和 `cab`"
+       ],
+       "answer": 3,
+       "explain": "加法满足交换律，字符相同、顺序不同的字符串总和一样。另外几对字符组成不同，总和不同。"
+      },
+      {
+       "id": "q-prime-mod",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么对质数取模",
+       "prompt": "键是 0、3、6、9、12……（3 的倍数）。模数取 9 和取 13 相比，会怎样？",
+       "options": [
+        "取 9 时只会用到 0、3、6 三个结果，聚集严重",
+        "取 9 时结果更均匀，因为 9 是 3 的倍数",
+        "取 13 时只会用到 0、3、6、9 四个结果",
+        "两者分布完全相同，模数是什么无关紧要"
+       ],
+       "answer": 0,
+       "explain": "3 的倍数对 9 取余只能得 0、3、6。13 和 3 没有公约数，结果能铺满 0～12。"
+      },
+      {
+       "id": "q-hashable-key",
+       "type": "choice",
+       "origin": "review",
+       "title": "什么能做 key",
+       "prompt": "在 Python 中，为什么列表不能直接作为字典的 `key`？",
+       "options": [
+        "列表内容可变，内容一变哈希值就对不上原位置",
+        "列表占用内存太大，超过了字典允许的上限",
+        "列表里的元素不是连续存放的，无法计算下标",
+        "字典只接受整数和字符串两种类型的键"
+       ],
+       "answer": 0,
+       "explain": "查找依赖哈希值保持不变，因此通常要求不可变对象。元组内容不可变，可以做键。"
+      }
+     ]
+    },
+    {
+     "id": "hashing-summary",
+     "kind": "reading",
+     "title": "哈希表：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "hashing-summary",
+       "title": "哈希表：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "hashing-exercises",
+     "kind": "assignment",
+     "title": "哈希表：课后练习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "hashing-exercises",
+       "title": "哈希表：课后练习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-rehash-7",
+       "type": "choice",
+       "origin": "official",
+       "title": "扩容后去哪个桶",
+       "prompt": "链式地址表由 5 个桶扩到 7 个，哈希函数由 `x % 5` 改为 `x % 7`。原来同在 1 号桶的键 1、6、11，扩容后分别在几号桶？",
+       "options": [
+        "1、1、1",
+        "1、6、4",
+        "3、6、4",
+        "1、6、5"
+       ],
+       "answer": 1,
+       "explain": "1 % 7 = 1，6 % 7 = 6，11 % 7 = 4。所以必须重新计算每个键的位置，不能整桶复制。"
+      },
+      {
+       "id": "q-probe-path",
+       "type": "choice",
+       "origin": "official",
+       "title": "查找经过哪些下标",
+       "prompt": "5 个位置的开放寻址表，`h(x) = x % 5`，向右探测。依次插入 1、6、11 后查找 11，依次检查哪些下标？",
+       "options": [
+        "1、2、3",
+        "只检查 1",
+        "1、3",
+        "0、1、2"
+       ],
+       "answer": 0,
+       "explain": "三个键本位都是 1，依次放在 1、2、3。查找沿同样的探测顺序进行。"
+      },
+      {
+       "id": "q-anagram",
+       "type": "code",
+       "origin": "official",
+       "title": "字母组成是否相同",
+       "prompt": "输入两行小写字母字符串 `s` 和 `t`。如果重排 `s` 的字符能得到 `t`，输出 `true`，否则输出 `false`。请用字典计数，不要排序。\n\n样例输入：\n\n```\nlisten\nsilent\n```\n\n样例输出：\n\n```\ntrue\n```",
+       "lang": "python",
+       "starter": "def is_anagram(s, t):\n    count = {}\n    # s 中的字母加 1，t 中的字母减 1\n    return False\n\ns = input()\nt = input()\nprint(\"true\" if is_anagram(s, t) else \"false\")\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "listen\nsilent\n",
+         "stdout": "true\n"
+        },
+        {
+         "name": "长度不同",
+         "stdin": "ab\nabc\n",
+         "stdout": "false\n"
+        },
+        {
+         "name": "种类相同次数不同",
+         "stdin": "aabc\nabcc\n",
+         "stdout": "false\n"
+        },
+        {
+         "name": "单个字母",
+         "stdin": "z\nz\n",
+         "stdout": "true\n"
+        },
+        {
+         "name": "完全相同",
+         "stdin": "hello\nhello\n",
+         "stdout": "true\n"
+        }
+       ],
+       "hint": "`count[c] = count.get(c, 0) + 1`。",
+       "explain": "长度不同直接 `false`；否则用字典记录次数，一加一减后全为 0 才是 `true`。只比较出现过哪些字母会漏掉次数差别。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tree",
+   "title": "第 7 章：树",
+   "items": [
+    {
+     "id": "binary-tree",
+     "kind": "lecture",
+     "title": "二叉树",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "binary-tree",
+       "title": "二叉树"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-perfect-count",
+       "type": "text",
+       "origin": "review",
+       "title": "完美二叉树节点数",
+       "prompt": "按书中定义（高度是经过的边数），高度为 4 的完美二叉树共有多少个节点？（填整数）",
+       "answer": [
+        "31"
+       ],
+       "explain": "节点总数是 $2^{h+1}-1 = 2^5-1 = 31$。填 15 是把高度当成了层数：高度 4 的树有 5 层。"
+      },
+      {
+       "id": "q-tree-type",
+       "type": "choice",
+       "origin": "review",
+       "title": "判断树的类型",
+       "prompt": "某棵二叉树除叶节点外，每个节点都恰好有两个子节点，但叶节点分布在不同的层。它一定属于哪一类？",
+       "options": [
+        "完美二叉树",
+        "完满二叉树",
+        "平衡二叉树",
+        "完全二叉树"
+       ],
+       "answer": 1,
+       "explain": "「非叶节点都有两个孩子」正是完满二叉树的定义。完美要求所有层填满；完全要求最底层靠左；平衡要求左右子树高度差不超过 1，这些都不能由条件推出。"
+      },
+      {
+       "id": "q-height-depth",
+       "type": "choice",
+       "origin": "review",
+       "title": "高度和深度",
+       "prompt": "根节点有左右两个孩子，左孩子又有一个孩子。按边数计算，左孩子节点的**深度**和**高度**分别是多少？",
+       "options": [
+        "深度 1，高度 2",
+        "深度 1，高度 1",
+        "深度 2，高度 2",
+        "深度 2，高度 1"
+       ],
+       "answer": 1,
+       "explain": "深度从根往下数：根到左孩子 1 条边。高度从该节点往下到最远叶节点：也是 1 条边。"
+      }
+     ]
+    },
+    {
+     "id": "binary-tree-traversal",
+     "kind": "lecture",
+     "title": "二叉树遍历",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "binary-tree-traversal",
+       "title": "二叉树遍历"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-preorder",
+       "type": "choice",
+       "origin": "review",
+       "title": "写前序遍历",
+       "prompt": "一棵树：根 `1`，左孩子 `2`、右孩子 `3`；`2` 的左孩子 `4`、右孩子 `5`。**前序**遍历结果是？",
+       "options": [
+        "1、2、3、4、5",
+        "1、2、4、5、3",
+        "4、2、5、1、3",
+        "4、5、2、3、1"
+       ],
+       "answer": 1,
+       "explain": "前序是「根、左、右」。其余三个依次是中序、后序和层序遍历的结果。"
+      },
+      {
+       "id": "q-traversal-struct",
+       "type": "choice",
+       "origin": "review",
+       "title": "遍历用什么结构",
+       "prompt": "层序遍历通常借助哪种数据结构实现，原因是什么？",
+       "options": [
+        "堆，每次取出值最小的节点作为下一个",
+        "哈希表，可以按节点的值直接跳到下一层",
+        "栈，后进先出正好让上一层先于下一层被访问",
+        "队列，先进先出正好让上一层先于下一层被访问"
+       ],
+       "answer": 3,
+       "explain": "出队一个节点时把它的孩子排到队尾，就能一层层推进。用栈会变成深度优先。"
+      }
+     ]
+    },
+    {
+     "id": "array-representation-of-tree",
+     "kind": "lecture",
+     "title": "二叉树数组表示",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "array-representation-of-tree",
+       "title": "二叉树数组表示"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-child-parent",
+       "type": "text",
+       "origin": "review",
+       "title": "下标换算",
+       "prompt": "二叉树按层序存在数组里（下标从 0 开始）。下标 `5` 的节点，其父节点下标是多少？（填整数）",
+       "answer": [
+        "2"
+       ],
+       "explain": "父节点下标是 `(i - 1) // 2 = 2`。下标 2 的孩子是 5 和 6，可以反向验证。"
+      },
+      {
+       "id": "q-right-child",
+       "type": "choice",
+       "origin": "review",
+       "title": "找右孩子",
+       "prompt": "数组 `[1, 2, 3, 4, None, 6, 7]` 按层序表示二叉树。值为 `3` 的节点，右孩子是谁？",
+       "options": [
+        "6",
+        "7",
+        "没有右孩子",
+        "4"
+       ],
+       "answer": 1,
+       "explain": "`3` 的下标是 2，右孩子下标 `2×2+2 = 6`，值为 7。下标 5 的 6 是左孩子。"
+      },
+      {
+       "id": "q-array-fit",
+       "type": "choice",
+       "origin": "review",
+       "title": "什么树适合数组存",
+       "prompt": "哪种二叉树用数组存储最省空间？",
+       "options": [
+        "任意二叉树都一样，没有空间差别",
+        "节点很少但高度很大的稀疏二叉树",
+        "所有节点都只有右孩子的链状二叉树",
+        "完全二叉树，空位都集中在末尾可以省略"
+       ],
+       "answer": 3,
+       "explain": "完全二叉树层序排列时中间没有空位。链状树按下标映射需要大量 `None` 占位，非常浪费。"
+      }
+     ]
+    },
+    {
+     "id": "binary-search-tree",
+     "kind": "lecture",
+     "title": "二叉搜索树",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "binary-search-tree",
+       "title": "二叉搜索树"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-bst-insert",
+       "type": "choice",
+       "origin": "review",
+       "title": "插入后的形状",
+       "prompt": "向空的二叉搜索树依次插入 `8、3、10、1、6`。节点 `6` 的位置是？",
+       "options": [
+        "节点 10 的左孩子",
+        "节点 1 的右孩子",
+        "节点 3 的右孩子",
+        "节点 8 的右孩子"
+       ],
+       "answer": 2,
+       "explain": "6 < 8 向左到 3，6 > 3 向右，位置为空就插在这里。"
+      },
+      {
+       "id": "q-bst-delete",
+       "type": "choice",
+       "origin": "review",
+       "title": "删除双子节点",
+       "prompt": "删除一个有两个子节点的节点时，书中用什么来顶替它？",
+       "options": [
+        "右子树中的最小节点（或左子树中的最大节点）",
+        "左子节点本身，右子树整个丢弃不再保留",
+        "树中层数最深、最靠右的那个叶节点",
+        "根节点的值，再把根节点删除掉"
+       ],
+       "answer": 0,
+       "explain": "顶替者必须比左子树所有值大、比右子树所有值小，只有中序前驱或后继满足。随便拿一个叶节点会破坏大小关系。"
+      },
+      {
+       "id": "q-bst-search-path",
+       "type": "code",
+       "origin": "review",
+       "title": "记录查找路径",
+       "prompt": "第一行是若干互不相同的整数，按顺序插入一棵空二叉搜索树；第二行是要查找的数。输出查找时依次经过的节点值（空格分隔），最后再换行输出 `found` 或 `not found`。\n\n样例输入：\n\n```\n4 2 6 1 3\n3\n```\n\n样例输出：\n\n```\n4 2 3\nfound\n```",
+       "lang": "python",
+       "starter": "class Node:\n    def __init__(self, v):\n        self.val, self.left, self.right = v, None, None\n\ndef insert(root, v):\n    if root is None:\n        return Node(v)\n    if v < root.val:\n        root.left = insert(root.left, v)\n    else:\n        root.right = insert(root.right, v)\n    return root\n\nroot = None\nfor v in map(int, input().split()):\n    root = insert(root, v)\ntarget = int(input())\n\npath = []\ncur = root\n# 从根出发，按大小关系向左或向右走，把经过的值记入 path\nprint(*path)\nprint(\"not found\")\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "4 2 6 1 3\n3\n",
+         "stdout": "4 2 3\nfound\n"
+        },
+        {
+         "name": "查根节点",
+         "stdin": "5 3 7\n5\n",
+         "stdout": "5\nfound\n"
+        },
+        {
+         "name": "退化成链表",
+         "stdin": "1 2 3 4 5\n5\n",
+         "stdout": "1 2 3 4 5\nfound\n"
+        },
+        {
+         "name": "找不到",
+         "stdin": "50 30 70 20 40\n35\n",
+         "stdout": "50 30 40\nnot found\n"
+        },
+        {
+         "name": "负数",
+         "stdin": "0 -5 5 -8\n-8\n",
+         "stdout": "0 -5 -8\nfound\n"
+        }
+       ],
+       "hint": "`while cur:` 中先 `path.append(cur.val)`，相等就停，否则按大小选 `cur.left` 或 `cur.right`。",
+       "explain": "每次比较排除一整棵子树，经过的节点数不超过树高加 1。按递增顺序插入会退化成链表，查找变成 $O(n)$。"
+      }
+     ]
+    },
+    {
+     "id": "avl-tree",
+     "kind": "lecture",
+     "title": "AVL 树",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "avl-tree",
+       "title": "AVL 树"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-balance-factor",
+       "type": "choice",
+       "origin": "review",
+       "title": "算平衡因子",
+       "prompt": "某节点左子树高度为 2，右子节点是一个叶节点（高度 0）。它的平衡因子是多少，是否失衡？",
+       "options": [
+        "-2，失衡",
+        "0，不失衡",
+        "2，失衡",
+        "1，不失衡"
+       ],
+       "answer": 2,
+       "explain": "平衡因子 = 左子树高度 − 右子树高度 = 2 − 0 = 2，绝对值大于 1，失衡。空子树高度记为 −1，但这里右子树非空。"
+      },
+      {
+       "id": "q-rotation-pick",
+       "type": "choice",
+       "origin": "review",
+       "title": "选哪种旋转",
+       "prompt": "空 AVL 树依次插入 `3、1、2`。节点 3 失衡，应如何调整？",
+       "options": [
+        "直接对节点 3 左旋一次即可恢复平衡",
+        "先对节点 1 右旋，再对节点 3 左旋",
+        "先对节点 1 左旋，再对节点 3 右旋",
+        "直接对节点 3 右旋一次即可恢复平衡"
+       ],
+       "answer": 2,
+       "explain": "节点 3 左偏（因子 2），左孩子 1 的因子为 −1（小于 0），属于「左右」情况，要先左旋后右旋。只右旋一次仍然不平衡。"
+      },
+      {
+       "id": "q-avl-after-rotate",
+       "type": "choice",
+       "origin": "review",
+       "title": "旋转后的根",
+       "prompt": "空 AVL 树依次插入 `1、2、3`，调整后根节点是哪个？",
+       "options": [
+        "2",
+        "1",
+        "3"
+       ],
+       "answer": 0,
+       "explain": "节点 1 右偏（因子 −2），子节点因子 −1，做一次左旋，2 成为根，1、3 是它的左右孩子。"
+      }
+     ]
+    },
+    {
+     "id": "tree-summary",
+     "kind": "reading",
+     "title": "树：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "tree-summary",
+       "title": "树：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "tree-exercises",
+     "kind": "assignment",
+     "title": "树：课后练习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "tree-exercises",
+       "title": "树：课后练习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-complete-or-full",
+       "type": "choice",
+       "origin": "official",
+       "title": "完全还是完满",
+       "prompt": "按层序表示的树 `[1, 2, 3, None, None, 6, 7]`（`None` 为空位）是什么树？",
+       "options": [
+        "完全二叉树，但不是完满二叉树",
+        "完满二叉树，但不是完全二叉树",
+        "既不是完全二叉树也不是完满二叉树",
+        "既是完全二叉树也是完满二叉树"
+       ],
+       "answer": 1,
+       "explain": "节点 1、3 各有两个孩子，其余是叶节点，所以完满；最底层左边空着而右边有节点，不是完全二叉树。"
+      },
+      {
+       "id": "q-max-depth",
+       "type": "code",
+       "origin": "official",
+       "title": "二叉树的最大深度",
+       "prompt": "二叉树按层序给出，空位写 `null`（下标 `i` 的孩子是 `2i+1`、`2i+2`，空节点的孩子也写 `null` 或省略）。用递归求最大深度，即从根到最远叶节点经过的**节点数**，空树为 0。\n\n样例输入：\n\n```\n3 9 20 null null 15 7\n```\n\n样例输出：\n\n```\n3\n```",
+       "lang": "python",
+       "starter": "vals = input().split()\n\ndef depth(i):\n    # 下标越界或为 null 表示空节点\n    return 0\n\nprint(depth(0))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "3 9 20 null null 15 7\n",
+         "stdout": "3\n"
+        },
+        {
+         "name": "只有根",
+         "stdin": "1\n",
+         "stdout": "1\n"
+        },
+        {
+         "name": "空树",
+         "stdin": "null\n",
+         "stdout": "0\n"
+        },
+        {
+         "name": "偏向一侧",
+         "stdin": "1 2 null 3\n",
+         "stdout": "3\n"
+        },
+        {
+         "name": "完美二叉树",
+         "stdin": "1 2 3 4 5 6 7\n",
+         "stdout": "3\n"
+        }
+       ],
+       "hint": "两个终止条件：`i >= len(vals)` 或 `vals[i] == \"null\"`。",
+       "explain": "空节点返回 0，非空节点返回 `max(左, 右) + 1`。用「数组长度取对数」在树不完全时会出错。"
+      },
+      {
+       "id": "q-kth-smallest",
+       "type": "code",
+       "origin": "official",
+       "title": "BST 第 k 小的值",
+       "prompt": "第一行是若干互不相同的整数，按顺序插入二叉搜索树；第二行是 `k`（`1 ≤ k ≤ n`）。用中序遍历找到第 `k` 小的值并输出。\n\n样例输入：\n\n```\n4 2 6 1 3 5 7\n3\n```\n\n样例输出：\n\n```\n3\n```",
+       "lang": "python",
+       "starter": "class Node:\n    def __init__(self, v):\n        self.val, self.left, self.right = v, None, None\n\ndef insert(root, v):\n    if root is None:\n        return Node(v)\n    if v < root.val:\n        root.left = insert(root.left, v)\n    else:\n        root.right = insert(root.right, v)\n    return root\n\ndef kth(root, k):\n    # 中序遍历，数到第 k 个节点\n    return root.val\n\nroot = None\nfor v in map(int, input().split()):\n    root = insert(root, v)\nprint(kth(root, int(input())))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "4 2 6 1 3 5 7\n3\n",
+         "stdout": "3\n"
+        },
+        {
+         "name": "最小值",
+         "stdin": "5 3 6 2 4 1\n1\n",
+         "stdout": "1\n"
+        },
+        {
+         "name": "最大值",
+         "stdin": "5 3 6 2 4 1\n6\n",
+         "stdout": "6\n"
+        },
+        {
+         "name": "单节点",
+         "stdin": "9\n1\n",
+         "stdout": "9\n"
+        },
+        {
+         "name": "链状树",
+         "stdin": "1 2 3 4 5 6 7 8\n5\n",
+         "stdout": "5\n"
+        }
+       ],
+       "hint": "可以用显式栈：一路向左入栈，弹出时 `k -= 1`，再转向右子树。",
+       "explain": "二叉搜索树的中序遍历是升序的，数到第 `k` 个即为答案，可以提前停止。前序遍历得到的不是有序序列。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "heap",
+   "title": "第 8 章：堆",
+   "items": [
+    {
+     "id": "heap-intro",
+     "kind": "lecture",
+     "title": "堆",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "heap-intro",
+       "title": "堆"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-is-heap",
+       "type": "choice",
+       "origin": "review",
+       "title": "判断大顶堆",
+       "prompt": "下面哪个数组（按层序表示完全二叉树）是大顶堆？",
+       "options": [
+        "`[9, 8, 5, 7, 4, 6]`",
+        "`[5, 9, 8, 2, 4, 7]`",
+        "`[9, 5, 8, 2, 4, 7]`",
+        "`[9, 5, 8, 6, 4, 7]`"
+       ],
+       "answer": 2,
+       "explain": "要求每个节点不小于它的孩子。第二个数组中 5 的孩子是 6；第三个中 5 的孩子是 6；第四个堆顶小于孩子。"
+      },
+      {
+       "id": "q-heap-op-cost",
+       "type": "choice",
+       "origin": "review",
+       "title": "堆操作复杂度",
+       "prompt": "大顶堆有 `n` 个元素。「查看最大值」和「弹出最大值」的时间复杂度分别是？",
+       "options": [
+        "$O(1)$ 和 $O(n)$",
+        "$O(\\log n)$ 和 $O(\\log n)$",
+        "$O(1)$ 和 $O(1)$",
+        "$O(1)$ 和 $O(\\log n)$"
+       ],
+       "answer": 3,
+       "explain": "最大值就在数组开头。弹出后要把堆底元素换到堆顶再向下堆化，经过的层数是树高 $O(\\log n)$。"
+      },
+      {
+       "id": "q-pop-result",
+       "type": "text",
+       "origin": "review",
+       "title": "弹出堆顶之后",
+       "prompt": "大顶堆 `[9, 8, 6, 6, 7, 5, 2]` 弹出一次堆顶后，数组第一个元素是多少，第二个呢？按 `a b` 的形式填两个数。",
+       "answer": [
+        "8 7"
+       ],
+       "explain": "交换 9 和堆底 2 并删除 9，得 `[2, 8, 6, 6, 7, 5]`。2 与较大的孩子 8 交换，再与较大的孩子 7 交换，结果 `[8, 7, 6, 6, 2, 5]`。"
+      }
+     ]
+    },
+    {
+     "id": "build-heap",
+     "kind": "lecture",
+     "title": "建堆操作",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "build-heap",
+       "title": "建堆操作"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-build-complexity",
+       "type": "choice",
+       "origin": "review",
+       "title": "建堆复杂度",
+       "prompt": "用「从最后一个非叶节点起倒序向下堆化」的方法建堆，时间复杂度是多少？",
+       "options": [
+        "$O(\\log n)$",
+        "$O(n^2)$",
+        "$O(n)$",
+        "$O(n \\log n)$"
+       ],
+       "answer": 2,
+       "explain": "大多数节点靠近底层，能下沉的距离很短，求和后是 $O(n)$。$O(n \\log n)$ 是逐个入堆的方法，或者把每个节点都按树高估算的粗略结果。"
+      },
+      {
+       "id": "q-first-heapify",
+       "type": "text",
+       "origin": "review",
+       "title": "从哪个下标开始",
+       "prompt": "对长度为 11 的数组按倒序堆化建堆（下标从 0 开始），第一个被堆化的节点下标是多少？（填整数）",
+       "answer": [
+        "4"
+       ],
+       "explain": "从最后一个节点（下标 10）的父节点开始：`(10 - 1) // 2 = 4`。下标 5 到 10 都是叶节点，无须堆化。"
+      }
+     ]
+    },
+    {
+     "id": "top-k",
+     "kind": "lecture",
+     "title": "Top-k 问题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "top-k",
+       "title": "Top-k 问题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-topk-heap-kind",
+       "type": "choice",
+       "origin": "review",
+       "title": "用哪种堆",
+       "prompt": "从很长的数据流里持续保留最大的 `k` 个数，应该用哪种堆？",
+       "options": [
+        "大小为 `k` 的大顶堆",
+        "大小为 `k` 的小顶堆",
+        "大小为 1 的大顶堆",
+        "大小为 `n` 的小顶堆"
+       ],
+       "answer": 1,
+       "explain": "需要随时知道保留下来的数里最小的那个，新数比它大才替换，所以用小顶堆。大顶堆的堆顶是最大值，无法判断该淘汰谁。"
+      },
+      {
+       "id": "q-topk-cost",
+       "type": "choice",
+       "origin": "review",
+       "title": "时间复杂度",
+       "prompt": "用堆解决 Top-k（`k ≥ 2`），时间复杂度是多少？",
+       "options": [
+        "$O(k \\log n)$",
+        "$O(nk)$",
+        "$O(n \\log n)$",
+        "$O(n \\log k)$"
+       ],
+       "answer": 3,
+       "explain": "遍历 `n` 个元素，每次堆操作的堆大小不超过 `k`。$O(nk)$ 是逐轮选择法。"
+      },
+      {
+       "id": "q-topk-trace",
+       "type": "text",
+       "origin": "review",
+       "title": "追踪堆内容",
+       "prompt": "数据依次为 `4, 1, 7, 3, 8`，用小顶堆保留最大的 3 个数。处理完 `3` 时堆顶是多少？（填整数）",
+       "answer": [
+        "3"
+       ],
+       "explain": "前三个数 4、1、7 入堆，堆顶 1。读到 3 大于 1，弹出 1、放入 3，堆中是 {3, 4, 7}，堆顶为 3。"
+      }
+     ]
+    },
+    {
+     "id": "heap-summary",
+     "kind": "reading",
+     "title": "堆：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "heap-summary",
+       "title": "堆：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "heap-exercises",
+     "kind": "assignment",
+     "title": "堆：课后练习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "heap-exercises",
+       "title": "堆：课后练习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-push-ten",
+       "type": "text",
+       "origin": "official",
+       "title": "入堆交换几次",
+       "prompt": "大顶堆 `[9, 7, 8, 3, 5]` 中插入 10，向上堆化一共交换几次？（填整数）",
+       "answer": [
+        "2"
+       ],
+       "explain": "10 放在下标 5，父节点下标 2 的值为 8，交换；再与根 9 交换，到达堆顶。"
+      },
+      {
+       "id": "q-minheap-fix",
+       "type": "choice",
+       "origin": "official",
+       "title": "哪里违反小顶堆",
+       "prompt": "小顶堆检查：`[1, 4, 3, 7, 6, 2]`。应交换哪两个值才能满足规则？",
+       "options": [
+        "4 和 3",
+        "6 和 2",
+        "3 和 2",
+        "1 和 2"
+       ],
+       "answer": 2,
+       "explain": "下标 2 的值 3 大于它的孩子（下标 5 的 2），交换后 `[1, 4, 2, 7, 6, 3]` 所有父子关系成立。"
+      },
+      {
+       "id": "q-kth-largest",
+       "type": "code",
+       "origin": "official",
+       "title": "第 k 大的元素",
+       "prompt": "第一行输入整数数组（空格分隔），第二行输入 `k`。输出从大到小排列后第 `k` 个元素（重复元素分别计数）。请用大小不超过 `k` 的小顶堆完成。\n\n样例输入：\n\n```\n3 2 1 5 6 4\n2\n```\n\n样例输出：\n\n```\n5\n```",
+       "lang": "python",
+       "starter": "import heapq\n\nnums = list(map(int, input().split()))\nk = int(input())\nheap = []\n# 依次入堆，超过 k 个就弹出最小值\nprint(0)\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "3 2 1 5 6 4\n2\n",
+         "stdout": "5\n"
+        },
+        {
+         "name": "有重复",
+         "stdin": "5 5 2\n2\n",
+         "stdout": "5\n"
+        },
+        {
+         "name": "k = 1",
+         "stdin": "-4 -9 -1 -7\n1\n",
+         "stdout": "-1\n"
+        },
+        {
+         "name": "k = n",
+         "stdin": "8 3 6\n3\n",
+         "stdout": "3\n"
+        },
+        {
+         "name": "长一些",
+         "stdin": "3 2 3 1 2 4 5 5 6\n4\n",
+         "stdout": "4\n"
+        }
+       ],
+       "hint": "`heapq.heappush` 后若 `len(heap) > k` 就 `heapq.heappop`，最后看 `heap[0]`。",
+       "explain": "堆里始终是目前最大的 `k` 个数，堆顶是其中最小者，正是第 `k` 大。用 `set` 去重会算错重复元素的名次。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "graph",
+   "title": "第 9 章：图",
+   "items": [
+    {
+     "id": "graph-intro",
+     "kind": "lecture",
+     "title": "图",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "graph-intro",
+       "title": "图"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-degree",
+       "type": "text",
+       "origin": "review",
+       "title": "数顶点的度",
+       "prompt": "无向图的边为 `(1,2) (1,3) (1,5) (2,3) (2,4) (2,5) (4,5)`。顶点 2 的度是多少？（填整数）",
+       "answer": [
+        "4"
+       ],
+       "explain": "和 2 相连的边有 `(1,2) (2,3) (2,4) (2,5)`，共 4 条。"
+      },
+      {
+       "id": "q-matrix-or-list",
+       "type": "choice",
+       "origin": "review",
+       "title": "怎么选表示法",
+       "prompt": "图有 10000 个顶点，只有约 2 万条边。用哪种表示更省空间？",
+       "options": [
+        "两者占用空间完全一样",
+        "邻接矩阵，因为它不需要保存指针",
+        "邻接矩阵，因为查找任意一条边更快",
+        "邻接表，只记录实际存在的边"
+       ],
+       "answer": 3,
+       "explain": "矩阵要开 $10^8$ 个格子，绝大部分是 0；邻接表空间是 $O(n+m)$。题目问的是空间，查边快不能说明省空间。"
+      },
+      {
+       "id": "q-directed",
+       "type": "choice",
+       "origin": "review",
+       "title": "有向与无向",
+       "prompt": "下面哪种关系最适合用**有向图**表示？",
+       "options": [
+        "同学之间的「同寝室」关系",
+        "两个城市之间的双向道路",
+        "微信用户之间的「好友」",
+        "微博用户之间的「关注」"
+       ],
+       "answer": 3,
+       "explain": "关注可以是单方面的，方向有意义。其余关系都是相互的，用无向边即可。"
+      }
+     ]
+    },
+    {
+     "id": "graph-operations",
+     "kind": "lecture",
+     "title": "图的基础操作",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "graph-operations",
+       "title": "图的基础操作"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-matrix-delete",
+       "type": "choice",
+       "origin": "review",
+       "title": "矩阵删顶点",
+       "prompt": "邻接矩阵表示的图有 `n` 个顶点，删除一个顶点的最坏时间复杂度是多少？",
+       "options": [
+        "$O(n^2)$",
+        "$O(1)$",
+        "$O(n)$",
+        "$O(\\log n)$"
+       ],
+       "answer": 0,
+       "explain": "要删掉一行一列，最坏（删首行首列）时其余约 $(n-1)^2$ 个元素都要移动。增删边才是 $O(1)$。"
+      },
+      {
+       "id": "q-list-remove-vertex",
+       "type": "choice",
+       "origin": "review",
+       "title": "邻接表删顶点",
+       "prompt": "在邻接表中删除一个顶点 `v`，除了删掉 `v` 自己的链表，还必须做什么？",
+       "options": [
+        "什么都不用做，其余列表不受影响",
+        "把 `v` 的邻居两两之间补上一条边",
+        "把其他顶点按值从小到大重新排序",
+        "从其他顶点的邻接列表中去掉 `v`"
+       ],
+       "answer": 3,
+       "explain": "无向边在两端各记了一次，只删 `v` 的列表会留下指向不存在顶点的记录。"
+      },
+      {
+       "id": "q-build-adj",
+       "type": "code",
+       "origin": "review",
+       "title": "由边建邻接表",
+       "prompt": "第一行 `n m`，接下来 `m` 行每行 `u v` 表示无向边（顶点编号 `0` 到 `n-1`，无重复边）。按编号顺序输出每个顶点的邻居（从小到大，空格分隔）；没有邻居输出 `-`。\n\n样例输入：\n\n```\n3 2\n0 1\n0 2\n```\n\n样例输出：\n\n```\n1 2\n0\n0\n```",
+       "lang": "python",
+       "starter": "n, m = map(int, input().split())\nadj = [[] for _ in range(n)]\nfor _ in range(m):\n    u, v = map(int, input().split())\n    # 无向边两个方向都要记\n\nfor nb in adj:\n    print(*sorted(nb) if nb else [\"-\"])\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "3 2\n0 1\n0 2\n",
+         "stdout": "1 2\n0\n0\n"
+        },
+        {
+         "name": "没有边",
+         "stdin": "3 0\n",
+         "stdout": "-\n-\n-\n"
+        },
+        {
+         "name": "一条边",
+         "stdin": "2 1\n1 0\n",
+         "stdout": "1\n0\n"
+        },
+        {
+         "name": "星形",
+         "stdin": "4 3\n2 0\n2 3\n1 2\n",
+         "stdout": "2\n2\n0 1 3\n2\n"
+        },
+        {
+         "name": "有孤立点",
+         "stdin": "4 2\n0 1\n1 3\n",
+         "stdout": "1\n0 3\n-\n1\n"
+        }
+       ],
+       "hint": "循环里写两行 `append`。",
+       "explain": "无向图要同时执行 `adj[u].append(v)` 和 `adj[v].append(u)`。只记一个方向就成了有向图。"
+      }
+     ]
+    },
+    {
+     "id": "graph-traversal",
+     "kind": "lecture",
+     "title": "图的遍历",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "graph-traversal",
+       "title": "图的遍历"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-bfs-order",
+       "type": "choice",
+       "origin": "review",
+       "title": "BFS 访问顺序",
+       "prompt": "无向图的边为 `A-B、A-C、B-D、C-D、D-E`。从 `A` 出发做 BFS，同层按字母顺序，访问顺序是？",
+       "options": [
+        "A、B、D、C、E",
+        "A、B、C、D、E",
+        "A、C、E、D、B",
+        "A、B、D、E、C"
+       ],
+       "answer": 1,
+       "explain": "BFS 由近及远：A，然后距离 1 的 B、C，再是 D，最后 E。`A、B、D、C、E` 是按字母优先的 DFS 顺序。"
+      },
+      {
+       "id": "q-visited-set",
+       "type": "choice",
+       "origin": "review",
+       "title": "visited 的作用",
+       "prompt": "图的遍历中为什么需要 `visited` 集合？",
+       "options": [
+        "避免沿环路或双向边反复访问同一顶点",
+        "让遍历结果一定按照顶点编号排序",
+        "把时间复杂度从指数阶降到常数阶",
+        "让 BFS 可以用栈来代替队列实现"
+       ],
+       "answer": 0,
+       "explain": "树没有环、且只从父走向子，可以不记；图不行，否则可能无限循环。"
+      },
+      {
+       "id": "q-bfs-complexity",
+       "type": "choice",
+       "origin": "review",
+       "title": "遍历的复杂度",
+       "prompt": "用邻接表对有 $|V|$ 个顶点、$|E|$ 条边的无向图做 BFS，时间复杂度是？",
+       "options": [
+        "$O(|E| \\log |V|)$",
+        "$O(|V|^2 \\log |V|)$",
+        "$O(|V| \\times |E|)$",
+        "$O(|V| + |E|)$"
+       ],
+       "answer": 3,
+       "explain": "每个顶点进出队一次，每条边从两端各检查一次，相加即可，不是相乘。"
+      }
+     ]
+    },
+    {
+     "id": "graph-summary",
+     "kind": "reading",
+     "title": "图：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "graph-summary",
+       "title": "图：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "graph-exercises",
+     "kind": "assignment",
+     "title": "图：课后练习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "graph-exercises",
+       "title": "图：课后练习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-components",
+       "type": "choice",
+       "origin": "official",
+       "title": "几个连通分量",
+       "prompt": "无向图顶点为 `A`～`F`，边只有 `A-B、B-C、D-E`。有几个连通分量？",
+       "options": [
+        "3",
+        "2",
+        "4",
+        "6"
+       ],
+       "answer": 0,
+       "explain": "`{A,B,C}`、`{D,E}` 和单独的 `F`。没有任何边的顶点也算一个分量。"
+      },
+      {
+       "id": "q-path-exists",
+       "type": "code",
+       "origin": "official",
+       "title": "两点之间有路吗",
+       "prompt": "第一行 `n m`，接下来 `m` 行每行一条无向边 `u v`（顶点 `0` 到 `n-1`），最后一行 `source destination`。存在路径输出 `true`，否则输出 `false`。\n\n样例输入：\n\n```\n3 2\n0 1\n1 2\n0 2\n```\n\n样例输出：\n\n```\ntrue\n```",
+       "lang": "python",
+       "starter": "from collections import deque\n\nn, m = map(int, input().split())\nadj = [[] for _ in range(n)]\nfor _ in range(m):\n    u, v = map(int, input().split())\n    adj[u].append(v)\n    adj[v].append(u)\ns, t = map(int, input().split())\n\n# 从 s 出发做 BFS 或 DFS，记得记录访问过的顶点\nprint(\"false\")\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "3 2\n0 1\n1 2\n0 2\n",
+         "stdout": "true\n"
+        },
+        {
+         "name": "不连通",
+         "stdin": "6 3\n0 1\n1 2\n3 4\n0 4\n",
+         "stdout": "false\n"
+        },
+        {
+         "name": "起点即终点",
+         "stdin": "1 0\n0 0\n",
+         "stdout": "true\n"
+        },
+        {
+         "name": "有环",
+         "stdin": "4 4\n0 1\n1 2\n2 0\n2 3\n0 3\n",
+         "stdout": "true\n"
+        },
+        {
+         "name": "反方向走边",
+         "stdin": "3 2\n1 0\n2 1\n0 2\n",
+         "stdout": "true\n"
+        }
+       ],
+       "hint": "队列初值 `[s]`、`visited = {s}`，邻居未访问才入队。",
+       "explain": "从起点遍历，遇到终点返回 `true`。必须记录访问过的顶点，否则图中有环时会死循环。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "searching",
+   "title": "第 10 章：搜索",
+   "items": [
+    {
+     "id": "binary-search",
+     "kind": "lecture",
+     "title": "二分查找",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "binary-search",
+       "title": "二分查找"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-trace-mid",
+       "type": "text",
+       "origin": "review",
+       "title": "追踪中点",
+       "prompt": "在 `[1, 3, 6, 8, 12, 15, 23]` 中用双闭区间二分查找 `23`，依次访问的中点**下标**是哪些？（用空格分隔）",
+       "answer": [
+        "3 5 6"
+       ],
+       "explain": "初始 `[0, 6]`，`m = 3`（值 8）小于 23，`i = 4`；`m = 5`（值 15）仍小于，`i = 6`；`m = 6` 命中。"
+      },
+      {
+       "id": "q-loop-condition",
+       "type": "choice",
+       "origin": "review",
+       "title": "循环条件写错",
+       "prompt": "双闭区间写法中，把 `while (i <= j)` 误写成 `while (i < j)`，会出现什么问题？",
+       "options": [
+        "循环永远不会结束，程序陷入死循环",
+        "时间复杂度从对数阶退化成线性阶",
+        "区间只剩一个元素时不再检查，可能漏掉目标",
+        "指针会越过数组末尾，造成越界访问"
+       ],
+       "answer": 2,
+       "explain": "`i == j` 时区间里还有一个元素没比较过。比如数组 `[5]` 查找 5，循环一次也不执行，错误地返回 −1。"
+      },
+      {
+       "id": "q-binary-precondition",
+       "type": "choice",
+       "origin": "review",
+       "title": "什么时候能用二分",
+       "prompt": "下面哪种情况**最适合**用二分查找？",
+       "options": [
+        "在按值有序的单向链表里查找",
+        "在频繁插入元素的无序数据里查找",
+        "在很大的有序数组里反复查找",
+        "在无序数组里只查找一次"
+       ],
+       "answer": 2,
+       "explain": "二分要求有序且能按下标跳转。链表跳到中点要逐个走；无序数据只查一次时，为此排序得不偿失。"
+      }
+     ]
+    },
+    {
+     "id": "binary-search-insertion",
+     "kind": "lecture",
+     "title": "二分查找插入点",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "binary-search-insertion",
+       "title": "二分查找插入点"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-insert-dup",
+       "type": "text",
+       "origin": "review",
+       "title": "重复元素的插入点",
+       "prompt": "数组 `[1, 3, 6, 6, 6, 8, 10]` 中要插入 `6`，规定放在所有相等元素左边。插入下标是多少？（填整数）",
+       "answer": [
+        "2"
+       ],
+       "explain": "下标 2 是第一个 6。普通二分可能先命中下标 3 就返回，得不到最左位置。"
+      },
+      {
+       "id": "q-equal-branch",
+       "type": "choice",
+       "origin": "review",
+       "title": "相等时怎么走",
+       "prompt": "在查找「最左插入点」的二分代码里，当 `nums[m] == target` 时应该做什么？",
+       "options": [
+        "`return m`，已经找到可以结束",
+        "`j = m - 1`，继续向左边收缩",
+        "`j = m`，并保持 `i` 不变",
+        "`i = m + 1`，继续向右边收缩"
+       ],
+       "answer": 1,
+       "explain": "左边可能还有相等元素，要继续向左找；循环结束时 `i` 停在最左的 `target` 上。`j = m` 在 `while (i <= j)` 写法里可能死循环。"
+      },
+      {
+       "id": "q-insert-missing",
+       "type": "choice",
+       "origin": "review",
+       "title": "目标不存在时",
+       "prompt": "无重复的有序数组中不含 `target`，二分循环结束后（双闭区间），插入下标是哪个？",
+       "options": [
+        "`i`，即第一个大于 `target` 的位置",
+        "`j`，即最后一个小于 `target` 的位置",
+        "最后一次计算的 `m`，不需要再调整",
+        "数组长度 `n`，也就是插到末尾"
+       ],
+       "answer": 0,
+       "explain": "结束时 `j = i - 1`，`i` 指向首个大于 `target` 的元素，插在这里正好保持有序。`j` 会插到比它小的元素前面。"
+      }
+     ]
+    },
+    {
+     "id": "binary-search-edge",
+     "kind": "lecture",
+     "title": "二分查找边界",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "binary-search-edge",
+       "title": "二分查找边界"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-right-edge",
+       "type": "choice",
+       "origin": "review",
+       "title": "复用左边界",
+       "prompt": "想找有序整数数组中最右一个 `target`，可以先求 `target + 1` 的最左插入点 `i`。最右 `target` 的下标（存在时）是？",
+       "options": [
+        "`i - 1`",
+        "`i`",
+        "`i + 1`",
+        "`n - i`"
+       ],
+       "answer": 0,
+       "explain": "`i` 是第一个不小于 `target + 1` 的位置，前一个就是最后一个 `target`。"
+      },
+      {
+       "id": "q-left-edge-check",
+       "type": "choice",
+       "origin": "review",
+       "title": "什么时候返回 −1",
+       "prompt": "用插入点函数求左边界得到 `i` 后，哪种情况应返回 −1？",
+       "options": [
+        "`i` 等于数组长度，或 `nums[i] != target`",
+        "`i` 等于 0，或 `nums[i]` 小于 `target`",
+        "只要 `i` 不在数组的正中间位置",
+        "`nums[i]` 和 `nums[i+1]` 相等时"
+       ],
+       "answer": 0,
+       "explain": "插入点可能越界，或落在一个更大的元素上，两者都说明没有 `target`。`i == 0` 完全可能是正常答案。"
+      }
+     ]
+    },
+    {
+     "id": "replace-linear-by-hashing",
+     "kind": "lecture",
+     "title": "哈希优化策略",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "replace-linear-by-hashing",
+       "title": "哈希优化策略"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-two-sum-trace",
+       "type": "choice",
+       "origin": "review",
+       "title": "两数之和过程",
+       "prompt": "对 `nums = [2, 7, 11, 15]`、`target = 18` 做单层循环 + 哈希表查找。返回时哈希表里存了哪些键？",
+       "options": [
+        "18、2、7",
+        "7、11",
+        "2、7、11",
+        "2、7"
+       ],
+       "answer": 3,
+       "explain": "读到 11 时发现 `18 - 11 = 7` 已在表中，直接返回下标 1、2，此时 11 还没放进表里。"
+      },
+      {
+       "id": "q-hash-tradeoff",
+       "type": "choice",
+       "origin": "review",
+       "title": "换来了什么",
+       "prompt": "用哈希查找代替内层循环后，两数之和的时间、空间复杂度变为？",
+       "options": [
+        "时间 $O(\\log n)$，空间 $O(n)$",
+        "时间 $O(n^2)$，空间 $O(n)$",
+        "时间 $O(n)$，空间 $O(1)$",
+        "时间 $O(n)$，空间 $O(n)$"
+       ],
+       "answer": 3,
+       "explain": "只扫一遍数组，但最多要存 `n` 个键值对，是典型的以空间换时间。"
+      }
+     ]
+    },
+    {
+     "id": "searching-algorithm-revisited",
+     "kind": "lecture",
+     "title": "重识搜索算法",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "searching-algorithm-revisited",
+       "title": "重识搜索算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-search-pick",
+       "type": "choice",
+       "origin": "review",
+       "title": "查一次选什么",
+       "prompt": "一个无序数组只需查找一次某个值，最合适的做法是？",
+       "options": [
+        "先建二叉搜索树再查找",
+        "先建哈希表再查找",
+        "直接线性查找",
+        "先排序再二分查找"
+       ],
+       "answer": 2,
+       "explain": "后三种都要先处理完全部元素（排序、建树、建表），只查一次时总工作量不比直接扫一遍少。"
+      },
+      {
+       "id": "q-range-query",
+       "type": "choice",
+       "origin": "review",
+       "title": "需要范围查找",
+       "prompt": "数据经常增删，还要查询「值在 100 到 200 之间的所有元素」。下面哪种结构最合适？",
+       "options": [
+        "AVL 树这类平衡二叉搜索树",
+        "哈希表，平均查找是 $O(1)$",
+        "无序数组，插入非常快",
+        "链表，插入删除只改引用"
+       ],
+       "answer": 0,
+       "explain": "范围查找需要数据保持有序；哈希表不维护顺序。平衡树增删查都是 $O(\\log n)$。"
+      }
+     ]
+    },
+    {
+     "id": "searching-summary",
+     "kind": "reading",
+     "title": "搜索：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "searching-summary",
+       "title": "搜索：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "searching-exercises",
+     "kind": "assignment",
+     "title": "搜索：课后练习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "searching-exercises",
+       "title": "搜索：课后练习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-boundary-claim",
+       "type": "choice",
+       "origin": "official",
+       "title": "找到就返回对吗",
+       "prompt": "在 `[1, 2, 2, 2, 4, 6]` 中二分找 2，第一次就在下标 2 命中。数字 2 的左、右边界下标是？",
+       "options": [
+        "1 和 4",
+        "2 和 3",
+        "2 和 2",
+        "1 和 3"
+       ],
+       "answer": 3,
+       "explain": "命中只说明找到了某一个 2。左边界下标 1、右边界下标 3，需要在相等时继续向一侧收缩。"
+      },
+      {
+       "id": "q-binary-search",
+       "type": "code",
+       "origin": "official",
+       "title": "实现二分查找",
+       "prompt": "第一行输入严格递增的整数数组，第二行输入 `target`。用二分查找输出它的下标，不存在输出 `-1`。\n\n样例输入：\n\n```\n2 5 8 12 16 23 38\n16\n```\n\n样例输出：\n\n```\n4\n```",
+       "lang": "python",
+       "starter": "def search(nums, target):\n    left, right = 0, len(nums) - 1\n    # 双闭区间二分\n    return -2\n\nnums = list(map(int, input().split()))\nprint(search(nums, int(input())))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "2 5 8 12 16 23 38\n16\n",
+         "stdout": "4\n"
+        },
+        {
+         "name": "首元素",
+         "stdin": "2 5 8 12\n2\n",
+         "stdout": "0\n"
+        },
+        {
+         "name": "末元素",
+         "stdin": "2 5 8 12\n12\n",
+         "stdout": "3\n"
+        },
+        {
+         "name": "不存在",
+         "stdin": "2 5 8 12\n6\n",
+         "stdout": "-1\n"
+        },
+        {
+         "name": "单元素不命中",
+         "stdin": "7\n3\n",
+         "stdout": "-1\n"
+        }
+       ],
+       "hint": "`mid = (left + right) // 2`。",
+       "explain": "循环条件 `left <= right`，每次把边界移到 `mid ± 1`。写成 `left = mid` 可能死循环。"
+      },
+      {
+       "id": "q-search-insert",
+       "type": "code",
+       "origin": "official",
+       "title": "插入位置",
+       "prompt": "第一行输入严格递增的整数数组，第二行输入 `target`。若存在输出其下标，否则输出插入后仍有序的位置。要求二分查找。\n\n样例输入：\n\n```\n1 3 5 6\n4\n```\n\n样例输出：\n\n```\n2\n```",
+       "lang": "python",
+       "starter": "def search_insert(nums, target):\n    left, right = 0, len(nums) - 1\n    # 循环结束时 left 就是插入位置\n    return 0\n\nnums = list(map(int, input().split()))\nprint(search_insert(nums, int(input())))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "1 3 5 6\n4\n",
+         "stdout": "2\n"
+        },
+        {
+         "name": "插到开头",
+         "stdin": "3 5 7\n1\n",
+         "stdout": "0\n"
+        },
+        {
+         "name": "插到末尾",
+         "stdin": "3 5 7\n9\n",
+         "stdout": "3\n"
+        },
+        {
+         "name": "已存在",
+         "stdin": "3 5 7\n5\n",
+         "stdout": "1\n"
+        },
+        {
+         "name": "单元素",
+         "stdin": "4\n8\n",
+         "stdout": "1\n"
+        }
+       ],
+       "hint": "和二分查找几乎一样，只是最后返回 `left`。",
+       "explain": "当 `nums[mid] >= target` 时 `right = mid - 1`，否则 `left = mid + 1`；结束时 `left` 左边都比 `target` 小。返回值可能等于数组长度。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sorting",
+   "title": "第 11 章：排序",
+   "items": [
+    {
+     "id": "sorting-algorithm",
+     "kind": "lecture",
+     "title": "排序算法",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "sorting-algorithm",
+       "title": "排序算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-stable-def",
+       "type": "choice",
+       "origin": "review",
+       "title": "什么是稳定",
+       "prompt": "按年龄对 `(A,19)、(B,18)、(C,21)、(D,19)` 做**稳定**排序，结果是？",
+       "options": [
+        "C、A、D、B",
+        "A、B、C、D",
+        "B、D、A、C",
+        "B、A、D、C"
+       ],
+       "answer": 3,
+       "explain": "稳定排序保持相等元素原来的先后：A 原本在 D 前面，排序后仍在前面。"
+      },
+      {
+       "id": "q-compare-bound",
+       "type": "choice",
+       "origin": "review",
+       "title": "比较排序下界",
+       "prompt": "基于比较的排序算法，最坏时间复杂度的下界是？",
+       "options": [
+        "$\\Omega(n^2)$",
+        "$\\Omega(\\log n)$",
+        "$\\Omega(n \\log n)$",
+        "$\\Omega(n)$"
+       ],
+       "answer": 2,
+       "explain": "只靠两两比较，最坏情况至少需要约 $n\\log n$ 次。计数排序能到线性，是因为它不靠比较。"
+      }
+     ]
+    },
+    {
+     "id": "selection-sort",
+     "kind": "lecture",
+     "title": "选择排序",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "selection-sort",
+       "title": "选择排序"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-selection-round",
+       "type": "text",
+       "origin": "review",
+       "title": "模拟选择排序",
+       "prompt": "对 `[4, 1, 3, 1, 5, 2]` 做选择排序，**两轮**结束后数组是什么？（用空格分隔）",
+       "answer": [
+        "1 1 3 4 5 2"
+       ],
+       "explain": "第一轮把下标 1 的 1 与首位交换得 `[1,4,3,1,5,2]`；第二轮在下标 1 之后找到最小的 1（下标 3）与下标 1 交换，得 `[1,1,3,4,5,2]`。"
+      },
+      {
+       "id": "q-selection-sorted-input",
+       "type": "choice",
+       "origin": "review",
+       "title": "有序输入快吗",
+       "prompt": "给已经有序的数组做选择排序，时间复杂度是多少？",
+       "options": [
+        "仍是 $O(n^2)$",
+        "变成 $O(n)$",
+        "变成 $O(n \\log n)$",
+        "变成 $O(1)$"
+       ],
+       "answer": 0,
+       "explain": "每轮都要扫完未排序区间才能确认最小值，和输入顺序无关，所以它是非自适应的。"
+      }
+     ]
+    },
+    {
+     "id": "bubble-sort",
+     "kind": "lecture",
+     "title": "冒泡排序",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "bubble-sort",
+       "title": "冒泡排序"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-bubble-swaps",
+       "type": "text",
+       "origin": "review",
+       "title": "一轮交换几次",
+       "prompt": "对 `[4, 2, 5, 1, 3]` 执行一轮从左到右的冒泡，一共交换几次？（填整数）",
+       "answer": [
+        "3"
+       ],
+       "explain": "4 与 2 换；4 与 5 不换；5 与 1 换；5 与 3 换。共 3 次，之后 5 到了末尾。"
+      },
+      {
+       "id": "q-bubble-flag",
+       "type": "choice",
+       "origin": "review",
+       "title": "flag 优化的效果",
+       "prompt": "给冒泡排序加上「一轮没有交换就退出」的标志后，什么情况下只需 $O(n)$？",
+       "options": [
+        "输入的所有元素都是负数",
+        "数组长度是 2 的整数次幂",
+        "输入本来就是有序的",
+        "输入恰好完全倒序"
+       ],
+       "answer": 2,
+       "explain": "第一轮比较 `n-1` 次没有任何交换就结束。完全倒序时每轮都有交换，仍是 $O(n^2)$。"
+      }
+     ]
+    },
+    {
+     "id": "insertion-sort",
+     "kind": "lecture",
+     "title": "插入排序",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "insertion-sort",
+       "title": "插入排序"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-insertion-step",
+       "type": "text",
+       "origin": "review",
+       "title": "模拟插入排序",
+       "prompt": "对 `[5, 2, 4, 6, 1]` 做插入排序，处理完第 3 个元素后数组是什么？（用空格分隔）",
+       "answer": [
+        "2 4 5 6 1"
+       ],
+       "explain": "处理 2 后得 `[2,5,4,6,1]`，处理 4 后得 `[2,4,5,6,1]`。后面的元素此时还没动。"
+      },
+      {
+       "id": "q-insertion-nearly",
+       "type": "choice",
+       "origin": "review",
+       "title": "几乎有序的数据",
+       "prompt": "一个很大的数组只有少数几个元素稍稍放错了位置。下面哪种 $O(n^2)$ 排序处理它最快？",
+       "options": [
+        "选择排序",
+        "插入排序",
+        "三者耗时完全相同",
+        "不带优化的冒泡排序"
+       ],
+       "answer": 1,
+       "explain": "插入排序遇到已经在位的元素几乎不用移动，接近 $O(n)$。选择排序无论如何都要做约 $n^2/2$ 次比较。"
+      }
+     ]
+    },
+    {
+     "id": "quick-sort",
+     "kind": "lecture",
+     "title": "快速排序",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "quick-sort",
+       "title": "快速排序"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-partition-meaning",
+       "type": "choice",
+       "origin": "review",
+       "title": "划分之后",
+       "prompt": "以某个元素为基准做完一次哨兵划分后，哪一项一定成立？",
+       "options": [
+        "左边元素都不大于基准，右边都不小于基准",
+        "左右两个子数组内部都已经从小到大排好",
+        "左右两个子数组的长度一定大致相等",
+        "基准数一定被放在数组的正中间位置"
+       ],
+       "answer": 0,
+       "explain": "划分只保证基准到达最终位置，两侧内部仍是乱的，长度也取决于基准选得好不好。"
+      },
+      {
+       "id": "q-quick-worst",
+       "type": "choice",
+       "origin": "review",
+       "title": "什么时候最慢",
+       "prompt": "固定选最左元素做基准，下面哪种输入会让快速排序退化到 $O(n^2)$？",
+       "options": [
+        "基准数恰好是中位数的数组",
+        "长度为 2 的幂的数组",
+        "元素随机打乱的数组",
+        "完全倒序的数组"
+       ],
+       "answer": 3,
+       "explain": "每次基准都是最大值或最小值，划分出的子数组长度是 `n-1` 和 0。三数取中能缓解。"
+      },
+      {
+       "id": "q-quick-shallow",
+       "type": "choice",
+       "origin": "review",
+       "title": "限制递归深度",
+       "prompt": "为了让快速排序的递归深度不超过 $\\log n$，书中的做法是什么？",
+       "options": [
+        "把基准数固定为最左端元素，保证划分稳定",
+        "每层递归开始前先把数组复制一份到辅助空间",
+        "只对较短的子数组递归，较长的用循环继续处理",
+        "每次都先递归较长的那个子数组，再处理较短的"
+       ],
+       "answer": 2,
+       "explain": "较短的一侧长度至多一半，所以递归层数最多 $\\log n$。"
+      }
+     ]
+    },
+    {
+     "id": "merge-sort",
+     "kind": "lecture",
+     "title": "归并排序",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "merge-sort",
+       "title": "归并排序"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-merge-compare",
+       "type": "text",
+       "origin": "review",
+       "title": "合并两个有序段",
+       "prompt": "合并 `[1, 5, 9]` 和 `[2, 3, 10]`，用两个指针每次取较小者。需要做几次元素比较，才会有一边被取完？（填整数）",
+       "answer": [
+        "5"
+       ],
+       "explain": "比较 (1,2)、(5,2)、(5,3)、(5,10)、(9,10) 共 5 次，此时左段取完，10 直接接在后面。"
+      },
+      {
+       "id": "q-merge-order",
+       "type": "choice",
+       "origin": "review",
+       "title": "和哪种遍历像",
+       "prompt": "归并排序的递归顺序和二叉树的哪种遍历一致？",
+       "options": [
+        "后序遍历",
+        "前序遍历",
+        "中序遍历",
+        "层序遍历"
+       ],
+       "answer": 0,
+       "explain": "先处理左半、再处理右半、最后合并（处理根），即「左、右、根」。"
+      },
+      {
+       "id": "q-merge-features",
+       "type": "choice",
+       "origin": "review",
+       "title": "归并排序特性",
+       "prompt": "关于数组上的归并排序，哪项正确？",
+       "options": [
+        "原地排序，只需 $O(1)$ 的辅助空间",
+        "稳定，但需要 $O(n)$ 的辅助空间",
+        "最坏时间复杂度是 $O(n^2)$",
+        "有序输入时时间复杂度降为 $O(n)$"
+       ],
+       "answer": 1,
+       "explain": "合并时相等元素先取左边，所以稳定；需要辅助数组。任何输入都是 $O(n\\log n)$。"
+      }
+     ]
+    },
+    {
+     "id": "heap-sort",
+     "kind": "lecture",
+     "title": "堆排序",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "heap-sort",
+       "title": "堆排序"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-heap-sort-type",
+       "type": "choice",
+       "origin": "review",
+       "title": "用哪种堆升序",
+       "prompt": "想原地把数组从小到大排序，应该建哪种堆？",
+       "options": [
+        "小顶堆，每次把堆顶换到当前末尾",
+        "大顶堆，每次把堆顶换到当前末尾",
+        "任意一种堆，结果都是升序排列",
+        "大顶堆，每次把堆顶换到数组开头"
+       ],
+       "answer": 1,
+       "explain": "最大值应该落在末尾。用小顶堆做同样的交换会得到降序。"
+      },
+      {
+       "id": "q-heapsort-first",
+       "type": "text",
+       "origin": "review",
+       "title": "第一次交换之后",
+       "prompt": "大顶堆 `[9, 7, 8, 3, 5]` 执行堆排序的第一轮（交换首尾、缩小堆、向下堆化）后，整个数组是什么？（用空格分隔）",
+       "answer": [
+        "8 7 5 3 9"
+       ],
+       "explain": "交换得 `[5,7,8,3,9]`，堆长度 4。5 与较大的孩子 8 交换得 `[8,7,5,3,9]`，末尾的 9 已归位。"
+      }
+     ]
+    },
+    {
+     "id": "bucket-sort",
+     "kind": "lecture",
+     "title": "桶排序",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "bucket-sort",
+       "title": "桶排序"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-bucket-worst",
+       "type": "choice",
+       "origin": "review",
+       "title": "桶排序最坏情况",
+       "prompt": "桶内用 $O(m^2)$ 的排序时，桶排序何时达到 $O(n^2)$？",
+       "options": [
+        "元素均匀分布在各个桶中",
+        "所有元素都落进同一个桶",
+        "输入数组本来就已经有序",
+        "桶的数量比元素数量多"
+       ],
+       "answer": 1,
+       "explain": "一个桶装下全部 `n` 个元素，分桶等于没分。均匀分布时才能接近线性。"
+      },
+      {
+       "id": "q-bucket-index",
+       "type": "text",
+       "origin": "review",
+       "title": "元素进哪个桶",
+       "prompt": "数据在 $[0, 1)$ 内，设 10 个桶（下标 0～9），元素 `x` 放进第 `int(x * 10)` 个桶。`0.57` 放进几号桶？（填整数）",
+       "answer": [
+        "5"
+       ],
+       "explain": "`0.57 × 10 = 5.7`，取整得 5。"
+      }
+     ]
+    },
+    {
+     "id": "counting-sort",
+     "kind": "lecture",
+     "title": "计数排序",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "counting-sort",
+       "title": "计数排序"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-prefix-sum",
+       "type": "text",
+       "origin": "review",
+       "title": "算前缀和",
+       "prompt": "数组 `[1, 0, 1, 3, 1, 0]` 的计数数组是 `counter = [2, 3, 0, 1]`。它的前缀和数组是什么？（用空格分隔）",
+       "answer": [
+        "2 5 5 6"
+       ],
+       "explain": "依次累加：2、2+3、5+0、5+1。末尾值 6 等于元素总数，可以自查。"
+      },
+      {
+       "id": "q-counting-fit",
+       "type": "choice",
+       "origin": "review",
+       "title": "适合计数排序吗",
+       "prompt": "下面哪种数据最适合计数排序？",
+       "options": [
+        "100 个范围在 0～10 亿的整数",
+        "100 万个 0～100 的整数考试分数",
+        "一组需要按字典序排列的长字符串",
+        "10 万个任意精度的小数"
+       ],
+       "answer": 1,
+       "explain": "元素多而取值范围小时，计数数组很短、总时间接近线性。范围远大于元素个数时，大量计数位置白白浪费。"
+      },
+      {
+       "id": "q-counting-stable",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么倒序填",
+       "prompt": "完整版计数排序按前缀和放元素时，为什么要**倒序**遍历原数组？",
+       "options": [
+        "让前缀和数组可以不用计算",
+        "让相等元素保持原来的先后次序",
+        "让负整数也能直接参与计数",
+        "让时间复杂度降到对数阶"
+       ],
+       "answer": 1,
+       "explain": "前缀和给出的是某个值最后一个位置。从后往前放，原来靠后的元素落在靠后的位置，保证稳定。"
+      }
+     ]
+    },
+    {
+     "id": "radix-sort",
+     "kind": "lecture",
+     "title": "基数排序",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "radix-sort",
+       "title": "基数排序"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-radix-round",
+       "type": "text",
+       "origin": "review",
+       "title": "做一轮基数排序",
+       "prompt": "对 `[329, 457, 657, 839, 436, 720, 355]` 从个位开始做基数排序（每轮稳定）。**只做完个位这一轮**后数组是什么？（用空格分隔）",
+       "answer": [
+        "720 355 436 457 657 329 839"
+       ],
+       "explain": "按个位 0、5、6、7、7、9、9 排；个位相同的保持原顺序：457 在 657 前，329 在 839 前。"
+      },
+      {
+       "id": "q-radix-why-low",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么从低位开始",
+       "prompt": "基数排序从最低位开始，每一轮对单个数位的排序必须具备什么性质？",
+       "options": [
+        "基于比较，两两比较整个数字大小",
+        "自适应，有序输入时运行得更快",
+        "原地，不使用任何额外的辅助数组",
+        "稳定，不打乱当前位相同元素的原顺序"
+       ],
+       "answer": 3,
+       "explain": "高位相同时要靠此前低位排好的顺序；不稳定就会把它打乱，得到错误结果。"
+      }
+     ]
+    },
+    {
+     "id": "sorting-summary",
+     "kind": "reading",
+     "title": "排序：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "sorting-summary",
+       "title": "排序：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "sorting-exercises",
+     "kind": "assignment",
+     "title": "排序：课后练习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "sorting-exercises",
+       "title": "排序：课后练习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-selection-unstable",
+       "type": "choice",
+       "origin": "official",
+       "title": "相等元素会换位吗",
+       "prompt": "数组 `[2a, 2b, 1]`（`2a`、`2b` 数值都是 2），选择排序第一轮结束后是？",
+       "options": [
+        "`[1, 2a, 2b]`",
+        "`[1, 2b, 2a]`",
+        "`[2a, 2b, 1]`",
+        "`[2a, 1, 2b]`"
+       ],
+       "answer": 1,
+       "explain": "最小值 1 和首位的 `2a` 直接交换，`2a` 越过了 `2b`，说明选择排序不稳定。"
+      },
+      {
+       "id": "q-merge-sort",
+       "type": "code",
+       "origin": "official",
+       "title": "实现归并排序",
+       "prompt": "输入一行整数，用归并排序从小到大排列后输出（空格分隔）。不要调用 `sorted` 或 `sort`。\n\n样例输入：\n\n```\n5 2 4 1 3\n```\n\n样例输出：\n\n```\n1 2 3 4 5\n```",
+       "lang": "python",
+       "starter": "def merge_sort(a):\n    if len(a) <= 1:\n        return a\n    mid = len(a) // 2\n    left = merge_sort(a[:mid])\n    right = merge_sort(a[mid:])\n    # 用两个指针合并 left 和 right\n    return a\n\nprint(*merge_sort(list(map(int, input().split()))))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "5 2 4 1 3\n",
+         "stdout": "1 2 3 4 5\n"
+        },
+        {
+         "name": "单个元素",
+         "stdin": "8\n",
+         "stdout": "8\n"
+        },
+        {
+         "name": "倒序",
+         "stdin": "9 7 5 3 1\n",
+         "stdout": "1 3 5 7 9\n"
+        },
+        {
+         "name": "有重复",
+         "stdin": "2 2 1 1 3 3\n",
+         "stdout": "1 1 2 2 3 3\n"
+        },
+        {
+         "name": "含负数",
+         "stdin": "0 -10 7 -3 7\n",
+         "stdout": "-10 -3 0 7 7\n"
+        }
+       ],
+       "hint": "`res += left[i:]` 和 `res += right[j:]`。",
+       "explain": "取两段当前较小者放入结果，一段用完后把另一段剩余部分整个接上。忘记接剩余部分会丢元素。"
+      },
+      {
+       "id": "q-counting-sort",
+       "type": "code",
+       "origin": "official",
+       "title": "实现计数排序",
+       "prompt": "第一行输入 `K`，第二行输入若干个 `0` 到 `K` 之间的整数。用计数排序从小到大输出（空格分隔），不要比较元素大小，也不要调用排序函数。\n\n样例输入：\n\n```\n5\n3 1 5 1 0\n```\n\n样例输出：\n\n```\n0 1 1 3 5\n```",
+       "lang": "python",
+       "starter": "k = int(input())\nnums = list(map(int, input().split()))\n\ncounter = [0] * (k + 1)\n# 第一遍计数，第二遍按下标从小到大写回\n\nprint(*nums)\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "5\n3 1 5 1 0\n",
+         "stdout": "0 1 1 3 5\n"
+        },
+        {
+         "name": "K = 0",
+         "stdin": "0\n0 0 0\n",
+         "stdout": "0 0 0\n"
+        },
+        {
+         "name": "有空缺的值",
+         "stdin": "10\n10 0 10 5\n",
+         "stdout": "0 5 10 10\n"
+        },
+        {
+         "name": "单个元素",
+         "stdin": "3\n2\n",
+         "stdout": "2\n"
+        },
+        {
+         "name": "大量重复",
+         "stdin": "2\n2 1 0 2 1 0 2\n",
+         "stdout": "0 0 1 1 2 2 2\n"
+        }
+       ],
+       "hint": "写回时可用 `nums[i:i+c] = [v] * c`，或者新建一个结果列表。",
+       "explain": "元素值直接做下标；按 0～K 扫描计数数组，出现几次就写几个。计数数组长度要开 `K + 1`。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "divide-and-conquer",
+   "title": "第 12 章：分治",
+   "items": [
+    {
+     "id": "divide-and-conquer-intro",
+     "kind": "lecture",
+     "title": "分治算法",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "divide-and-conquer-intro",
+       "title": "分治算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-dc-criteria",
+       "type": "choice",
+       "origin": "review",
+       "title": "什么问题适合分治",
+       "prompt": "下面哪一项**不是**判断能否用分治的依据？",
+       "options": [
+        "子问题的解能够合并成原问题的解",
+        "子问题之间互相独立，可以分别求解",
+        "原问题可以分解成规模更小的同类问题",
+        "子问题之间大量重叠，需要反复求解"
+       ],
+       "answer": 3,
+       "explain": "分治要求子问题独立。大量重叠子问题是动态规划的特征。"
+      },
+      {
+       "id": "q-dc-split-gain",
+       "type": "choice",
+       "origin": "review",
+       "title": "分一次能省多少",
+       "prompt": "冒泡排序需约 $n^2$ 次操作。分成两半各自冒泡再合并，约需 $n^2/2 + 2n$ 次。关于这一步，正确的是？",
+       "options": [
+        "复杂度仍是 $O(n^2)$，但常数变小了",
+        "复杂度直接降为 $O(n \\log n)$",
+        "复杂度降为 $O(n)$，因为分成了两半",
+        "没有任何收益，操作次数完全不变"
+       ],
+       "answer": 0,
+       "explain": "只分一层时最高阶仍是 $n^2$；一直递归分下去才变成归并排序的 $O(n\\log n)$。"
+      }
+     ]
+    },
+    {
+     "id": "binary-search-recur",
+     "kind": "lecture",
+     "title": "分治搜索策略",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "binary-search-recur",
+       "title": "分治搜索策略"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-recur-merge",
+       "type": "choice",
+       "origin": "review",
+       "title": "要不要合并",
+       "prompt": "用分治实现二分查找时，和归并排序相比有什么不同？",
+       "options": [
+        "每次只处理一个子问题，解无须合并",
+        "要处理两个子问题，最后把结果相加",
+        "子问题之间相互重叠，需要记忆化",
+        "必须先把数组复制成两份再递归"
+       ],
+       "answer": 0,
+       "explain": "比较中点后直接丢掉一半，剩下那个子问题的答案就是原问题的答案。"
+      },
+      {
+       "id": "q-recur-calls",
+       "type": "text",
+       "origin": "review",
+       "title": "递归调用序列",
+       "prompt": "数组 `[1, 3, 6, 8, 12, 15]` 中递归二分查找 `3`（双闭区间，`m = (i + j) // 2`）。依次访问的中点下标是哪些？（用空格分隔）",
+       "answer": [
+        "2 0 1"
+       ],
+       "explain": "`f(0,5)`：`m=2`（6 > 3）；`f(0,1)`：`m=0`（1 < 3）；`f(1,1)`：`m=1` 命中。"
+      }
+     ]
+    },
+    {
+     "id": "build-binary-tree-problem",
+     "kind": "lecture",
+     "title": "构建二叉树问题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "build-binary-tree-problem",
+       "title": "构建二叉树问题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-preorder-root",
+       "type": "choice",
+       "origin": "review",
+       "title": "找根节点",
+       "prompt": "前序 `[3, 9, 2, 1, 7]`、中序 `[9, 3, 1, 2, 7]`。右子树包含哪些节点？",
+       "options": [
+        "9、1、2、7",
+        "2、1",
+        "9 和 3",
+        "1、2、7"
+       ],
+       "answer": 3,
+       "explain": "前序首元素 3 是根；在中序里 3 右边的 `1、2、7` 就是右子树。"
+      },
+      {
+       "id": "q-build-postorder",
+       "type": "text",
+       "origin": "review",
+       "title": "求后序遍历",
+       "prompt": "某二叉树前序为 `A B D E C`，中序为 `D B E A C`。它的后序遍历是什么？（用空格分隔）",
+       "answer": [
+        "D E B C A"
+       ],
+       "explain": "根是 A，左子树中序 `D B E`（根 B，左 D 右 E），右子树只有 C。后序「左、右、根」得 `D E B C A`。"
+      }
+     ]
+    },
+    {
+     "id": "hanota-problem",
+     "kind": "lecture",
+     "title": "汉诺塔问题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "hanota-problem",
+       "title": "汉诺塔问题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-hanota-count",
+       "type": "text",
+       "origin": "review",
+       "title": "最少移动几次",
+       "prompt": "汉诺塔有 6 个圆盘，按书中的分治策略需要移动多少次？（填整数）",
+       "answer": [
+        "63"
+       ],
+       "explain": "移动次数是 $2^n - 1 = 63$，满足 $T(n) = 2T(n-1) + 1$。"
+      },
+      {
+       "id": "q-hanota-third",
+       "type": "choice",
+       "origin": "review",
+       "title": "第三个子问题",
+       "prompt": "把 `n` 个盘从 `A` 移到 `C`：先把上面 `n-1` 个移到 `B`，再把最大盘移到 `C`。第三步是什么？",
+       "options": [
+        "把最大盘再从 `C` 移回到 `B` 上",
+        "把 `B` 顶部的一个盘直接移到 `C`，其余不动",
+        "把 `B` 上的 `n-1` 个盘借助 `A` 移到 `C`",
+        "把 `B` 上的 `n-1` 个盘借助 `C` 移到 `A`"
+       ],
+       "answer": 2,
+       "explain": "此时 `A` 已空，可作缓冲柱，把 `n-1` 个盘整体叠到最大盘上。一次只能移一个盘，所以要递归完成。"
+      }
+     ]
+    },
+    {
+     "id": "divide-and-conquer-summary",
+     "kind": "reading",
+     "title": "分治：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "divide-and-conquer-summary",
+       "title": "分治：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "divide-and-conquer-exercises",
+     "kind": "assignment",
+     "title": "分治：课后练习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "divide-and-conquer-exercises",
+       "title": "分治：课后练习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-dc-stack-ops",
+       "type": "choice",
+       "origin": "official",
+       "title": "能否独立处理两半",
+       "prompt": "「按顺序执行一串 `push`、`pop` 并输出每次弹出的值」能否直接从中间分成两半独立计算？",
+       "options": [
+        "能，但需要先把操作按值从小到大排序",
+        "不能，因为栈操作无法用递归来表达",
+        "不能，后半段的结果依赖前半段留下的栈内容",
+        "能，两半互不影响，最后把输出接起来即可"
+       ],
+       "answer": 2,
+       "explain": "后半段一开始栈里有什么，由前半段决定，子问题不独立。"
+      },
+      {
+       "id": "q-fastpow-calls",
+       "type": "text",
+       "origin": "official",
+       "title": "快速幂调用几次",
+       "prompt": "递归快速幂 `fastPow(x, n)` 每次递归 `fastPow(x, n / 2)` 一次，`n == 0` 返回。计算 `fastPow(3, 13)` 一共调用了几次 `fastPow`（含第一次）？（填整数）",
+       "answer": [
+        "5"
+       ],
+       "explain": "参数依次为 13、6、3、1、0，共 5 次。指数每次减半，调用次数是对数级。"
+      },
+      {
+       "id": "q-fast-pow",
+       "type": "code",
+       "origin": "official",
+       "title": "快速幂",
+       "prompt": "输入整数 `x` 和非负整数 `n`，计算 $x^n$ 对 `1000000007` 取模的结果（`x^0 = 1`）。要求用递归分治：每次指数减半并复用结果，不要用 `**` 或 `pow`。\n\n样例输入：\n\n```\n2 10\n```\n\n样例输出：\n\n```\n1024\n```",
+       "lang": "python",
+       "starter": "MOD = 1000000007\n\ndef fast_pow(x, n):\n    if n == 0:\n        return 1\n    # 递归求 half = x 的 n//2 次方，只调用一次\n    return x % MOD\n\nx, n = map(int, input().split())\nprint(fast_pow(x, n))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "2 10\n",
+         "stdout": "1024\n"
+        },
+        {
+         "name": "指数为 0",
+         "stdin": "7 0\n",
+         "stdout": "1\n"
+        },
+        {
+         "name": "指数为 1",
+         "stdin": "5 1\n",
+         "stdout": "5\n"
+        },
+        {
+         "name": "超大指数",
+         "stdin": "3 1000000000000\n",
+         "stdout": "570188345\n"
+        },
+        {
+         "name": "负底数",
+         "stdin": "-2 3\n",
+         "stdout": "999999999\n"
+        }
+       ],
+       "hint": "`n % 2` 判断奇偶；Python 的 `%` 对负数也返回非负结果。",
+       "explain": "`half = fast_pow(x, n // 2)`，偶数返回 `half*half`，奇数再乘 `x`，每步取模。递归两次或循环 `n` 次在超大指数时会超时。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "backtracking",
+   "title": "第 13 章：回溯",
+   "items": [
+    {
+     "id": "backtracking-algorithm",
+     "kind": "lecture",
+     "title": "回溯算法",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "backtracking-algorithm",
+       "title": "回溯算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-backtrack-undo",
+       "type": "choice",
+       "origin": "review",
+       "title": "回退做什么",
+       "prompt": "在搜索路径的回溯代码中，递归返回前执行 `path.pop()` 的作用是什么？",
+       "options": [
+        "删除已经记录到结果里的那条解",
+        "撤销本次尝试，恢复进入该节点之前的状态",
+        "跳过当前节点的右子树不再访问",
+        "提前结束整个搜索过程并返回结果"
+       ],
+       "answer": 1,
+       "explain": "兄弟分支共享同一个 `path`，不撤销就会带着上一分支的节点。结果中保存的是副本，不受影响。"
+      },
+      {
+       "id": "q-pruning",
+       "type": "choice",
+       "origin": "review",
+       "title": "剪枝",
+       "prompt": "例题三要求路径不含值为 3 的节点。书中如何剪枝？",
+       "options": [
+        "先搜完整棵树，再从结果中删除含 3 的路径",
+        "遇到值为 3 的节点直接返回，不再向下搜索",
+        "只访问左子树，忽略右子树上的节点",
+        "遇到值为 3 的节点时把它的值改成 0 继续"
+       ],
+       "answer": 1,
+       "explain": "子树里任何路径都会经过这个 3，继续搜纯属浪费；事后过滤结果对但没有剪枝。"
+      }
+     ]
+    },
+    {
+     "id": "permutations-problem",
+     "kind": "lecture",
+     "title": "全排列问题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "permutations-problem",
+       "title": "全排列问题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-perm-count",
+       "type": "choice",
+       "origin": "review",
+       "title": "重复元素的排列数",
+       "prompt": "数组 `[1, 1, 2]` 的**不重复**全排列有几个？",
+       "options": [
+        "3",
+        "6",
+        "2",
+        "4"
+       ],
+       "answer": 0,
+       "explain": "只有 `112、121、211` 三种。直接套无重复版本会得到 6 个结果，需要在同一轮内跳过相同的值。"
+      },
+      {
+       "id": "q-selected-vs-dup",
+       "type": "choice",
+       "origin": "review",
+       "title": "两种剪枝的区别",
+       "prompt": "全排列代码里的 `duplicated` 集合记录什么？",
+       "options": [
+        "所有已经生成的完整排列结果",
+        "整个搜索过程中被剪掉的分支数",
+        "本轮循环中已经尝试过的元素值",
+        "当前路径里已经选过的元素位置"
+       ],
+       "answer": 2,
+       "explain": "每层调用各有一个 `duplicated`，防止同一位置上两次放相等的值。记录「路径里选过谁」的是 `selected`。"
+      },
+      {
+       "id": "q-permutations-order",
+       "type": "code",
+       "origin": "review",
+       "title": "按序输出全排列",
+       "prompt": "输入若干互不相同的整数（已从小到大排列），用回溯按字典序输出全部排列，每行一个。\n\n样例输入：\n\n```\n1 2 3\n```\n\n样例输出：\n\n```\n1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1\n```",
+       "lang": "python",
+       "starter": "def backtrack(path, used):\n    if len(path) == len(nums):\n        print(*path)\n        return\n    for i in range(len(nums)):\n        # 跳过用过的元素；选择、递归、撤销\n        pass\n\nnums = list(map(int, input().split()))\nbacktrack([], [False] * len(nums))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "1 2 3\n",
+         "stdout": "1 2 3\n1 3 2\n2 1 3\n2 3 1\n3 1 2\n3 2 1\n"
+        },
+        {
+         "name": "单个元素",
+         "stdin": "5\n",
+         "stdout": "5\n"
+        },
+        {
+         "name": "两个元素",
+         "stdin": "1 2\n",
+         "stdout": "1 2\n2 1\n"
+        },
+        {
+         "name": "四个元素",
+         "stdin": "1 2 3 4\n",
+         "stdout": "1 2 3 4\n1 2 4 3\n1 3 2 4\n1 3 4 2\n1 4 2 3\n1 4 3 2\n2 1 3 4\n2 1 4 3\n2 3 1 4\n2 3 4 1\n2 4 1 3\n2 4 3 1\n3 1 2 4\n3 1 4 2\n3 2 1 4\n3 2 4 1\n3 4 1 2\n3 4 2 1\n4 1 2 3\n4 1 3 2\n4 2 1 3\n4 2 3 1\n4 3 1 2\n4 3 2 1\n"
+        },
+        {
+         "name": "含负数",
+         "stdin": "-1 0 9\n",
+         "stdout": "-1 0 9\n-1 9 0\n0 -1 9\n0 9 -1\n9 -1 0\n9 0 -1\n"
+        }
+       ],
+       "hint": "`used[i] = True`，递归，再恢复。",
+       "explain": "递归返回后要同时 `path.pop()` 和把 `used[i]` 改回 `False`；漏掉后者只能得到第一个排列。"
+      }
+     ]
+    },
+    {
+     "id": "subset-sum-problem",
+     "kind": "lecture",
+     "title": "子集和问题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "subset-sum-problem",
+       "title": "子集和问题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-start-index",
+       "type": "choice",
+       "origin": "review",
+       "title": "start 的作用",
+       "prompt": "子集和（元素可重复选取）中，选了下标 `i` 的元素后，下一层从下标 `i` 开始遍历。目的是什么？",
+       "options": [
+        "保证总和超过目标时能自动停止递归",
+        "让结果中的子集按元素个数从少到多",
+        "保证每个元素在结果中只能出现一次",
+        "避免同一组数以不同顺序被重复生成"
+       ],
+       "answer": 3,
+       "explain": "只允许下标不下降地选，`[4,5]` 出现后不会再出现 `[5,4]`。若要每个元素只用一次，才从 `i+1` 开始。"
+      },
+      {
+       "id": "q-subset-count",
+       "type": "text",
+       "origin": "review",
+       "title": "有几个子集和",
+       "prompt": "`nums = [2, 3, 5]`，元素可重复选取，和为 8 的不同组合有几个？（填整数）",
+       "answer": [
+        "3"
+       ],
+       "explain": "`2+2+2+2`、`2+3+3`、`3+5`，共 3 个。顺序不同的不重复计算。"
+      }
+     ]
+    },
+    {
+     "id": "n-queens-problem",
+     "kind": "lecture",
+     "title": "n 皇后问题",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "n-queens-problem",
+       "title": "n 皇后问题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-diagonal",
+       "type": "choice",
+       "origin": "review",
+       "title": "同一对角线",
+       "prompt": "两个格子 `(1, 2)` 和 `(3, 0)`，它们在同一条哪种对角线上？",
+       "options": [
+        "不在任何同一条对角线上",
+        "主对角线，因为行 − 列相等",
+        "次对角线，因为行 + 列相等",
+        "同一列，不是对角线关系"
+       ],
+       "answer": 2,
+       "explain": "1+2 = 3+0 = 3，是次对角线（`/`）。行减列分别是 −1 和 3，不相等。"
+      },
+      {
+       "id": "q-row-by-row",
+       "type": "choice",
+       "origin": "review",
+       "title": "逐行放置",
+       "prompt": "n 皇后逐行放置起到了什么作用？",
+       "options": [
+        "使对角线检查可以完全省略",
+        "使时间复杂度降到多项式级别",
+        "自动保证任意两个皇后不在同一列",
+        "自动排除同一行放两个皇后的所有分支"
+       ],
+       "answer": 3,
+       "explain": "每行恰好放一个，行冲突不会出现；列和对角线仍需检查。"
+      }
+     ]
+    },
+    {
+     "id": "backtracking-summary",
+     "kind": "reading",
+     "title": "回溯：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "backtracking-summary",
+       "title": "回溯：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "backtracking-exercises",
+     "kind": "assignment",
+     "title": "回溯：课后练习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "backtracking-exercises",
+       "title": "回溯：课后练习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-forget-unmark",
+       "type": "choice",
+       "origin": "official",
+       "title": "忘记恢复标记",
+       "prompt": "生成 `1、2、3` 的全排列时，返回时只从路径删掉元素，没有把它标回「未使用」。结果是什么？",
+       "options": [
+        "只能得到 `[1, 2, 3]` 这一个排列",
+        "能得到全部 6 个排列，只是顺序不同",
+        "得到 6 个排列，但其中有重复",
+        "程序陷入无限递归无法结束"
+       ],
+       "answer": 0,
+       "explain": "第一个排列之后三个数都仍标着已使用，后续分支没有可选项。"
+      },
+      {
+       "id": "q-queen-col",
+       "type": "text",
+       "origin": "official",
+       "title": "第三个皇后放哪列",
+       "prompt": "4×4 棋盘（下标从 0），已在 `(0, 1)`、`(1, 3)` 放了皇后。第 2 行可放的列是哪一列？（填整数）",
+       "answer": [
+        "0"
+       ],
+       "explain": "列 1、3 已占；`(2,2)` 与 `(1,3)` 同一对角线；只剩列 0。"
+      },
+      {
+       "id": "q-combination-sum",
+       "type": "code",
+       "origin": "review",
+       "title": "和为目标的组合",
+       "prompt": "第一行是互不相同的正整数（从小到大），第二行是目标值。每个数可重复使用，按字典序输出所有和为目标的组合（组合内从小到大），每行一个；没有则输出 `none`。\n\n样例输入：\n\n```\n3 4 5\n9\n```\n\n样例输出：\n\n```\n3 3 3\n4 5\n```",
+       "lang": "python",
+       "starter": "def backtrack(start, rest, path):\n    if rest == 0:\n        out.append(path[:])\n        return\n    for i in range(start, len(nums)):\n        # 超过剩余值可以直接 break；选择后递归，再撤销\n        pass\n\nnums = list(map(int, input().split()))\ntarget = int(input())\nout = []\nbacktrack(0, target, [])\nfor c in out:\n    print(*c)\nif not out:\n    print(\"none\")\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "3 4 5\n9\n",
+         "stdout": "3 3 3\n4 5\n"
+        },
+        {
+         "name": "没有组合",
+         "stdin": "4 6\n3\n",
+         "stdout": "none\n"
+        },
+        {
+         "name": "只有一种",
+         "stdin": "5\n10\n",
+         "stdout": "5 5\n"
+        },
+        {
+         "name": "含 1",
+         "stdin": "1 2\n4\n",
+         "stdout": "1 1 1 1\n1 1 2\n2 2\n"
+        },
+        {
+         "name": "多种组合",
+         "stdin": "2 3 5\n8\n",
+         "stdout": "2 2 2 2\n2 3 3\n3 5\n"
+        }
+       ],
+       "hint": "`path.append(nums[i])`、递归、`path.pop()`。",
+       "explain": "递归仍从 `i` 开始（可重复），`start` 保证不出现顺序不同的重复组合。数组有序时，一旦 `nums[i] > rest` 即可 `break`。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dynamic-programming",
+   "title": "第 14 章：动态规划",
+   "items": [
+    {
+     "id": "intro-to-dynamic-programming",
+     "kind": "lecture",
+     "title": "初探动态规划",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "intro-to-dynamic-programming",
+       "title": "初探动态规划"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-stairs-six",
+       "type": "text",
+       "origin": "review",
+       "title": "爬 6 阶",
+       "prompt": "每步上 1 阶或 2 阶，爬到第 6 阶共有几种方案？（填整数）",
+       "answer": [
+        "13"
+       ],
+       "explain": "`dp[1]=1, dp[2]=2`，之后 3、5、8、13。每一项是前两项之和。"
+      },
+      {
+       "id": "q-memo-why",
+       "type": "choice",
+       "origin": "review",
+       "title": "记忆化为什么快",
+       "prompt": "爬楼梯的暴力递归是 $O(2^n)$，加记忆化后变成 $O(n)$，原因是什么？",
+       "options": [
+        "递归调用的深度从 `n` 变成了常数",
+        "每个子问题只计算一次，之后直接查表",
+        "自动把递归改成了二分查找的过程",
+        "加法运算在查表时可以被省略掉"
+       ],
+       "answer": 1,
+       "explain": "暴力解法里 `dp[7]` 等子问题被反复计算。记忆化后只有约 `n` 个不同子问题；递归深度仍是 $O(n)$。"
+      },
+      {
+       "id": "q-rolling",
+       "type": "choice",
+       "origin": "review",
+       "title": "滚动变量",
+       "prompt": "爬楼梯只保留两个变量而不用数组，空间复杂度是多少？前提是什么？",
+       "options": [
+        "$O(n)$；变量个数随 `n` 增加而增加",
+        "$O(1)$；当前状态只依赖前两个状态",
+        "$O(\\log n)$；状态每次缩小一半",
+        "$O(1)$；需要所有历史状态才能计算"
+       ],
+       "answer": 1,
+       "explain": "`dp[i]` 只用到 `dp[i-1]`、`dp[i-2]`，更早的值可以丢掉。"
+      }
+     ]
+    },
+    {
+     "id": "dp-problem-features",
+     "kind": "lecture",
+     "title": "动态规划问题特性",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "dp-problem-features",
+       "title": "动态规划问题特性"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-min-cost",
+       "type": "text",
+       "origin": "review",
+       "title": "最小代价",
+       "prompt": "台阶 1～5 的代价依次为 `1, 100, 1, 1, 100`，每步 1 或 2 阶，从地面到第 5 阶的最小总代价是多少？（填整数）",
+       "answer": [
+        "102"
+       ],
+       "explain": "`dp = [1, 100, 2, 3, 102]`：`dp[5] = min(dp[4], dp[3]) + 100 = 2 + 100 = 102`。"
+      },
+      {
+       "id": "q-aftereffect",
+       "type": "choice",
+       "origin": "review",
+       "title": "无后效性",
+       "prompt": "「爬楼梯且不能连续两次跳 1 阶」为什么要把状态扩成 `[i, j]`？",
+       "options": [
+        "为了让状态转移时只需做一次加法",
+        "每个台阶的代价需要单独保存一份",
+        "台阶的数量超过了一维数组的最大长度",
+        "下一步能怎么跳还取决于上一步跳了几阶"
+       ],
+       "answer": 3,
+       "explain": "只知道在第 `i` 阶不足以决定未来，加上上一步的步长后，状态重新包含了所需信息。"
+      }
+     ]
+    },
+    {
+     "id": "dp-solution-pipeline",
+     "kind": "lecture",
+     "title": "动态规划解题思路",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "dp-solution-pipeline",
+       "title": "动态规划解题思路"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-min-path",
+       "type": "text",
+       "origin": "review",
+       "title": "最小路径和",
+       "prompt": "网格\n\n```\n1 3 1\n1 5 1\n4 2 1\n```\n\n只能向右或向下，左上到右下的最小路径和是多少？（填整数）",
+       "answer": [
+        "7"
+       ],
+       "explain": "路径 1→3→1→1→1 和为 7。每步贪心取较小的邻格（1→1→4…）反而更大。"
+      },
+      {
+       "id": "q-grid-border",
+       "type": "choice",
+       "origin": "review",
+       "title": "首行怎么算",
+       "prompt": "最小路径和中，首行格子 `dp[0][j]`（`j > 0`）应如何计算？",
+       "options": [
+        "`min(dp[0][j-1], 0) + grid[0][j]`",
+        "`dp[0][j-1] + dp[0][j]`",
+        "`dp[0][j-1] + grid[0][j]`",
+        "`grid[0][j]`"
+       ],
+       "answer": 2,
+       "explain": "首行只能从左边走来，要累加前面的代价。当成上方为 0 取 `min` 会漏掉之前的路径。"
+      }
+     ]
+    },
+    {
+     "id": "knapsack-problem",
+     "kind": "lecture",
+     "title": "0-1 背包问题",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "knapsack-problem",
+       "title": "0-1 背包问题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-knapsack-reverse",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么倒序",
+       "prompt": "0-1 背包用一维数组时，容量为什么要从大到小遍历？",
+       "options": [
+        "保证重量大的物品总是优先被放进背包",
+        "保证读到的 `dp[c-w]` 还是处理当前物品前的值",
+        "让时间复杂度比正序遍历低一个数量级",
+        "因为从小到大遍历会导致数组下标越界"
+       ],
+       "answer": 1,
+       "explain": "正序时 `dp[c-w]` 可能已经包含当前物品，导致它被放入两次。"
+      },
+      {
+       "id": "q-knapsack-cell",
+       "type": "text",
+       "origin": "review",
+       "title": "算一个格子",
+       "prompt": "物品重量 `[1, 2, 3]`、价值 `[5, 11, 15]`，容量 5，0-1 背包的最大价值是多少？（填整数）",
+       "answer": [
+        "26"
+       ],
+       "explain": "选第 2、3 件：重量 5，价值 26。第 1、3 件只有 20，按单位价值装 1、2 件只有 16。"
+      },
+      {
+       "id": "q-knapsack-complexity",
+       "type": "choice",
+       "origin": "review",
+       "title": "记忆化复杂度",
+       "prompt": "0-1 背包有 `n` 件物品、容量 `cap`，用 `dp` 表求解的时间复杂度是？",
+       "options": [
+        "$O(2^n)$",
+        "$O(n \\times cap)$",
+        "$O(n^2)$",
+        "$O(n + cap)$"
+       ],
+       "answer": 1,
+       "explain": "状态数为 $(n+1)(cap+1)$，每个状态做常数次操作。$O(2^n)$ 是暴力搜索。"
+      }
+     ]
+    },
+    {
+     "id": "unbounded-knapsack-problem",
+     "kind": "lecture",
+     "title": "完全背包问题",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "unbounded-knapsack-problem",
+       "title": "完全背包问题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-unbounded-value",
+       "type": "text",
+       "origin": "review",
+       "title": "完全背包",
+       "prompt": "重量 `[1, 2, 3]`、价值 `[5, 11, 15]`，容量 4，每件可重复选。最大价值是多少？（填整数）",
+       "answer": [
+        "22"
+       ],
+       "explain": "两个重量 2 的物品价值 22，高于 `3+1` 的 20 和四个 1 的 20。"
+      },
+      {
+       "id": "q-coin-change-inf",
+       "type": "choice",
+       "origin": "review",
+       "title": "无法凑出",
+       "prompt": "零钱兑换中，用 `amt + 1` 表示「无解」的原因是什么？",
+       "options": [
+        "它恰好等于硬币种类数加一",
+        "合法答案最多 `amt` 枚，且加 1 不会溢出",
+        "它让状态转移改用加法而非取最小",
+        "它能让数组下标永远不越界"
+       ],
+       "answer": 1,
+       "explain": "面值至少为 1，硬币数不超过 `amt`，所以更大的数可以安全当作无穷大。"
+      },
+      {
+       "id": "q-coin-ways",
+       "type": "text",
+       "origin": "review",
+       "title": "组合数量",
+       "prompt": "硬币面值 `[1, 2, 5]`（可重复），凑出 5 元有多少种组合？（不计顺序，填整数）",
+       "answer": [
+        "4"
+       ],
+       "explain": "`5`；`2+2+1`；`2+1+1+1`；`1+1+1+1+1`。把顺序不同算多种是常见错误。"
+      }
+     ]
+    },
+    {
+     "id": "edit-distance-problem",
+     "kind": "lecture",
+     "title": "编辑距离问题",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "edit-distance-problem",
+       "title": "编辑距离问题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-edit-small",
+       "type": "text",
+       "origin": "review",
+       "title": "编辑距离",
+       "prompt": "允许插入、删除、替换单个字符，`cat` 到 `cute` 的编辑距离是多少？（填整数）",
+       "answer": [
+        "2"
+       ],
+       "explain": "把 `a` 换成 `u`，末尾插入 `e`，共 2 步。长度差 1 说明至少 1 步，而仅插入无法得到结果。"
+      },
+      {
+       "id": "q-edit-same",
+       "type": "choice",
+       "origin": "review",
+       "title": "尾字符相同",
+       "prompt": "计算 `dp[i][j]` 时发现 `s[i-1] == t[j-1]`，应取什么？",
+       "options": [
+        "`dp[i-1][j-1] + 1`",
+        "`dp[i-1][j-1]`",
+        "`dp[i][j-1]`",
+        "`min(dp[i-1][j], dp[i][j-1]) + 1`"
+       ],
+       "answer": 1,
+       "explain": "末尾字符已经匹配，不需要任何操作，问题缩小为两个前缀。"
+      },
+      {
+       "id": "q-edit-border",
+       "type": "choice",
+       "origin": "review",
+       "title": "边界值",
+       "prompt": "`s` 为空、`t` 长度为 4 时，编辑距离是多少？",
+       "options": [
+        "0，空串无需操作",
+        "4，逐个插入",
+        "无穷大，无法完成",
+        "1，整体替换一次"
+       ],
+       "answer": 1,
+       "explain": "首行 `dp[0][j] = j`。每次操作只能处理一个字符。"
+      }
+     ]
+    },
+    {
+     "id": "dynamic-programming-summary",
+     "kind": "reading",
+     "title": "动态规划：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "dynamic-programming-summary",
+       "title": "动态规划：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "dynamic-programming-exercises",
+     "kind": "assignment",
+     "title": "动态规划：课后练习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "dynamic-programming-exercises",
+       "title": "动态规划：课后练习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-dp-or-not",
+       "type": "choice",
+       "origin": "official",
+       "title": "该不该用 DP",
+       "prompt": "「求 $1 + 2 + \\dots + n$」能写出递推式 `S(i) = S(i-1) + i`。需要用动态规划建 `dp` 表吗？",
+       "options": [
+        "不需要，因为它其实是回溯问题",
+        "需要，否则时间复杂度是指数级",
+        "需要，只要能写递推式就必须建表",
+        "不需要，没有重复子问题，循环或公式即可"
+       ],
+       "answer": 3,
+       "explain": "每个部分和只算一次，没有重叠子问题，一个变量就够了。"
+      },
+      {
+       "id": "q-climb-stairs",
+       "type": "code",
+       "origin": "official",
+       "title": "爬楼梯",
+       "prompt": "输入阶数 `n`（`1 ≤ n ≤ 80`），每次走 1 阶或 2 阶，输出走到第 `n` 阶的走法数。请用 `dp` 数组完成。\n\n样例输入：\n\n```\n5\n```\n\n样例输出：\n\n```\n8\n```",
+       "lang": "python",
+       "starter": "n = int(input())\ndp = [0] * (n + 1)\n# 先设好 n = 1、2 的值，再从第 3 阶填表\nprint(dp[n])\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "5\n",
+         "stdout": "8\n"
+        },
+        {
+         "name": "n = 1",
+         "stdin": "1\n",
+         "stdout": "1\n"
+        },
+        {
+         "name": "n = 2",
+         "stdin": "2\n",
+         "stdout": "2\n"
+        },
+        {
+         "name": "n = 10",
+         "stdin": "10\n",
+         "stdout": "89\n"
+        },
+        {
+         "name": "较大的 n",
+         "stdin": "80\n",
+         "stdout": "37889062373143906\n"
+        }
+       ],
+       "hint": "可先写 `if n <= 2: print(n)`。",
+       "explain": "`dp[i] = dp[i-1] + dp[i-2]`。`n = 1` 时数组长度只有 2，直接写 `dp[2]` 会越界。直接递归在大 `n` 时会超时。"
+      },
+      {
+       "id": "q-knapsack-01",
+       "type": "code",
+       "origin": "official",
+       "title": "0-1 背包",
+       "prompt": "第一行背包容量 `cap`，第二行各物品重量，第三行对应价值。每件最多选一次，输出最大总价值。请用一维 `dp`。\n\n样例输入：\n\n```\n4\n1 2 3\n5 11 15\n```\n\n样例输出：\n\n```\n20\n```",
+       "lang": "python",
+       "starter": "cap = int(input())\nwgt = list(map(int, input().split()))\nval = list(map(int, input().split()))\ndp = [0] * (cap + 1)\nfor w, v in zip(wgt, val):\n    # 注意容量的遍历顺序\n    pass\nprint(dp[cap])\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "4\n1 2 3\n5 11 15\n",
+         "stdout": "20\n"
+        },
+        {
+         "name": "容量为 0",
+         "stdin": "0\n1 2\n5 6\n",
+         "stdout": "0\n"
+        },
+        {
+         "name": "放不下任何物品",
+         "stdin": "1\n2 3\n10 20\n",
+         "stdout": "0\n"
+        },
+        {
+         "name": "不能重复选",
+         "stdin": "4\n2\n5\n",
+         "stdout": "5\n"
+        },
+        {
+         "name": "贪心会错",
+         "stdin": "50\n10 20 30\n60 100 120\n",
+         "stdout": "220\n"
+        }
+       ],
+       "hint": "`for c in range(cap, w - 1, -1):`。",
+       "explain": "容量从 `cap` 倒序到 `w`：`dp[c] = max(dp[c], dp[c-w] + v)`。正序会让同一物品被选多次（「不能重复选」会输出 10）。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "greedy",
+   "title": "第 15 章：贪心",
+   "items": [
+    {
+     "id": "greedy-algorithm",
+     "kind": "lecture",
+     "title": "贪心算法",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "greedy-algorithm",
+       "title": "贪心算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-greedy-fail",
+       "type": "text",
+       "origin": "review",
+       "title": "贪心找零用几枚",
+       "prompt": "硬币面值 `[1, 20, 50]`，金额 60。按贪心（每次取不超过剩余金额的最大面值）需要几枚硬币？（填整数）",
+       "answer": [
+        "11"
+       ],
+       "explain": "取一枚 50，剩 10 只能用十枚 1，共 11 枚；最优是 `20×3` 共 3 枚。"
+      },
+      {
+       "id": "q-greedy-property",
+       "type": "choice",
+       "origin": "review",
+       "title": "贪心选择性质",
+       "prompt": "贪心算法能保证得到最优解，需要问题具备什么？",
+       "options": [
+        "局部最优选择总能导向全局最优，且有最优子结构",
+        "问题的数据规模很小，可以把所有方案穷举一遍",
+        "子问题大量重叠，并且需要记录下每个子问题的解",
+        "输入数据事先按从小到大的顺序排列好"
+       ],
+       "answer": 0,
+       "explain": "书中列出贪心选择性质和最优子结构两项。排序只是某些贪心的预处理步骤，不保证正确。"
+      },
+      {
+       "id": "q-greedy-vs-dp",
+       "type": "choice",
+       "origin": "review",
+       "title": "贪心与动态规划",
+       "prompt": "下面哪项描述的是贪心与动态规划的区别？",
+       "options": [
+        "贪心一定比动态规划得到更优的解",
+        "动态规划每一步只看当前最好的选项",
+        "贪心需要保存所有子问题的最优解",
+        "贪心做出选择后不再回头考虑其他决策"
+       ],
+       "answer": 3,
+       "explain": "贪心一路向前缩小问题；动态规划比较多种决策并用子问题的解构造答案。"
+      }
+     ]
+    },
+    {
+     "id": "fractional-knapsack-problem",
+     "kind": "lecture",
+     "title": "分数背包问题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "fractional-knapsack-problem",
+       "title": "分数背包问题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-frac-order",
+       "type": "choice",
+       "origin": "review",
+       "title": "按什么排序",
+       "prompt": "分数背包应按什么从高到低选择物品？",
+       "options": [
+        "物品总价值 `val`",
+        "单位重量价值 `val / wgt`",
+        "价值与重量之和 `val + wgt`",
+        "物品重量 `wgt`"
+       ],
+       "answer": 1,
+       "explain": "背包限制的是总重量，每一单位容量要换到最多价值。只看总价值会先装又重又不划算的物品。"
+      },
+      {
+       "id": "q-frac-value",
+       "type": "text",
+       "origin": "review",
+       "title": "算最大价值",
+       "prompt": "容量 5，物品（重量，价值）为 `(2, 10)`、`(4, 12)`，可以切分。最大总价值是多少？（填整数）",
+       "answer": [
+        "19"
+       ],
+       "explain": "单位价值 5 和 3。先装第一件（价值 10，剩 3），再装第二件的 3/4（价值 9），共 19。"
+      }
+     ]
+    },
+    {
+     "id": "max-capacity-problem",
+     "kind": "lecture",
+     "title": "最大容量问题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "max-capacity-problem",
+       "title": "最大容量问题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-capacity-calc",
+       "type": "text",
+       "origin": "review",
+       "title": "算容量",
+       "prompt": "隔板高度 `[3, 8, 5, 2, 7, 6]`，选下标 1 和 4 的两块，容量是多少？（填整数）",
+       "answer": [
+        "21"
+       ],
+       "explain": "`min(8, 7) × (4 - 1) = 21`。高度由短板决定，宽度是下标之差。"
+      },
+      {
+       "id": "q-move-short",
+       "type": "choice",
+       "origin": "review",
+       "title": "移动哪个指针",
+       "prompt": "双指针求最大容量时，为什么每次移动短板？",
+       "options": [
+        "移动长板会导致两个指针永远无法相遇",
+        "移动短板可以保证下一次的高度一定变高",
+        "短板一定位于数组左侧，移动它就能遍历完数组",
+        "移动长板只会让宽度变小而高度不增，容量不会更大"
+       ],
+       "answer": 3,
+       "explain": "高度受短板限制，移动长板后容量只可能变小。移动短板不保证更高，但保留了变大的可能。"
+      }
+     ]
+    },
+    {
+     "id": "max-product-cutting-problem",
+     "kind": "lecture",
+     "title": "最大切分乘积问题",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "max-product-cutting-problem",
+       "title": "最大切分乘积问题"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-cut-eight",
+       "type": "text",
+       "origin": "review",
+       "title": "切 8",
+       "prompt": "把 8 切成至少两个正整数之和，乘积最大是多少？（填整数）",
+       "answer": [
+        "18"
+       ],
+       "explain": "余数为 2：`3+3+2`，乘积 18。`2+2+2+2` 只有 16，`4+4` 也是 16。"
+      },
+      {
+       "id": "q-cut-remainder",
+       "type": "choice",
+       "origin": "review",
+       "title": "余 1 怎么办",
+       "prompt": "按贪心切 3 后余数为 1 时（如 `n = 10`），应该怎么处理？",
+       "options": [
+        "把所有的 3 都改成 2 重新切分",
+        "把这个 1 加到一个 3 上，得到因子 4 后结束",
+        "直接保留这个 1 作为一个因子",
+        "把最后一个 3 和余下的 1 改成两个 2"
+       ],
+       "answer": 3,
+       "explain": "`2 × 2 = 4` 大于 `3 × 1 = 3`。`n = 10` 得 `3×3×2×2 = 36`。"
+      }
+     ]
+    },
+    {
+     "id": "greedy-summary",
+     "kind": "reading",
+     "title": "贪心：小结与答疑",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "greedy-summary",
+       "title": "贪心：小结与答疑"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "greedy-exercises",
+     "kind": "assignment",
+     "title": "贪心：课后练习",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "greedy-exercises",
+       "title": "贪心：课后练习"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-frac-ab",
+       "type": "choice",
+       "origin": "official",
+       "title": "先装哪件",
+       "prompt": "容量 4。物品 A 重 4 价值 20，物品 B 重 3 价值 18，可切分。最大价值是？",
+       "options": [
+        "23",
+        "20",
+        "18",
+        "38"
+       ],
+       "answer": 0,
+       "explain": "单位价值 B 为 6、A 为 5。装全部 B（18），再装 1 千克 A（5），共 23。"
+      },
+      {
+       "id": "q-fractional-knapsack",
+       "type": "code",
+       "origin": "official",
+       "title": "分数背包",
+       "prompt": "第一行容量 `cap`，第二行各物品重量，第三行价值。物品可切分，输出最大总价值，保留两位小数。\n\n样例输入：\n\n```\n4\n4 3\n20 18\n```\n\n样例输出：\n\n```\n23.00\n```",
+       "lang": "python",
+       "starter": "cap = int(input())\nwgt = list(map(int, input().split()))\nval = list(map(int, input().split()))\nitems = list(zip(wgt, val))\n# 按单位价值从高到低排序后依次装入\ntotal = 0\nprint(f\"{total:.2f}\")\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "4\n4 3\n20 18\n",
+         "stdout": "23.00\n"
+        },
+        {
+         "name": "全部装得下",
+         "stdin": "100\n10 20\n5 6\n",
+         "stdout": "11.00\n"
+        },
+        {
+         "name": "只装一部分",
+         "stdin": "1\n4 8\n3 4\n",
+         "stdout": "0.75\n"
+        },
+        {
+         "name": "容量为 0",
+         "stdin": "0\n1\n9\n",
+         "stdout": "0.00\n"
+        },
+        {
+         "name": "顺序打乱",
+         "stdin": "50\n30 10 20\n120 60 100\n",
+         "stdout": "240.00\n"
+        }
+       ],
+       "hint": "`items.sort(key=lambda x: x[1] / x[0], reverse=True)`。",
+       "explain": "按 `val/wgt` 降序装，装不下时取比例部分后结束。用整数除法 `//` 会丢掉小数。"
+      },
+      {
+       "id": "q-max-capacity",
+       "type": "code",
+       "origin": "review",
+       "title": "最大容量",
+       "prompt": "输入一行隔板高度（至少 2 个）。选两块使 `较短高度 × 下标差` 最大并输出。请用双指针，时间 $O(n)$。\n\n样例输入：\n\n```\n3 8 5 2 7 6\n```\n\n样例输出：\n\n```\n24\n```",
+       "lang": "python",
+       "starter": "ht = list(map(int, input().split()))\ni, j = 0, len(ht) - 1\nres = 0\n# 每次计算容量，然后移动短板\nprint(res)\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "3 8 5 2 7 6\n",
+         "stdout": "24\n"
+        },
+        {
+         "name": "两块",
+         "stdin": "4 9\n",
+         "stdout": "4\n"
+        },
+        {
+         "name": "高度相同",
+         "stdin": "5 5 5 5\n",
+         "stdout": "15\n"
+        },
+        {
+         "name": "中间高两端低",
+         "stdin": "1 9 9 1\n",
+         "stdout": "9\n"
+        },
+        {
+         "name": "递增",
+         "stdin": "1 2 3 4 5 6\n",
+         "stdout": "9\n"
+        }
+       ],
+       "hint": "`if ht[i] < ht[j]: i += 1` 否则 `j -= 1`。",
+       "explain": "循环 `while i < j`，更新 `res` 后移动较短的一侧。移动长板会错过最优解。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "appendix",
+   "title": "附录",
+   "items": [
+    {
+     "id": "installation",
+     "kind": "reading",
+     "title": "编程环境安装",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "installation",
+       "title": "编程环境安装"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "terminology",
+     "kind": "reading",
+     "title": "术语表",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "terminology",
+       "title": "术语表"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "title": "结课考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课限时考核",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "结课限时考核"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ]
+}

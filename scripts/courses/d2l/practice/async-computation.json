@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "异步执行",
+  "prompt": "PyTorch 在 GPU 上的运算默认怎样执行？",
+  "options": [
+   "前端发出指令后不等结果就继续",
+   "每条指令算完才返回 Python",
+   "全部运算推迟到程序退出时",
+   "只在打印语句处执行一次"
+  ],
+  "answer": 0,
+  "explain": "指令排队给后端，需要结果时才阻塞等待。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "正确计时",
+  "prompt": "测量 GPU 运算耗时，停止计时前应做什么？",
+  "options": [
+   "调用 `torch.cuda.synchronize`",
+   "调用 `net.eval()`",
+   "清空梯度缓冲区",
+   "重新初始化网络"
+  ],
+  "answer": 0,
+  "explain": "不同步的话量到的只是下发指令的时间。"
+ }
+]

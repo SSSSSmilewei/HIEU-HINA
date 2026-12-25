@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-long",
+  "type": "choice",
+  "origin": "review",
+  "title": "长期分支",
+  "prompt": "在长期分支工作流里，`master` 和 `develop` 通常怎样分工？",
+  "options": [
+   "`master` 只放稳定代码，`develop` 用来整合和测试",
+   "`develop` 放已发布版本，`master` 用来做试验",
+   "两者内容始终相同，互为备份"
+  ],
+  "answer": 0,
+  "explain": "前沿分支上的工作经过测试后才合并进稳定分支。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-topic",
+  "type": "choice",
+  "origin": "review",
+  "title": "主题分支",
+  "prompt": "下面哪种用法符合「主题分支」？",
+  "options": [
+   "为每位组员各建一个分支并永久保留",
+   "为修一个问题建短期分支，合并后删除",
+   "每次提交之前都先建一个与任务同名的新分支"
+  ],
+  "answer": 1,
+  "explain": "主题分支是围绕单一特性或任务的短期分支。",
+  "keepOrder": true
+ }
+]

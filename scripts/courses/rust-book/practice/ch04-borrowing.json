@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-two-mut",
+  "type": "choice",
+  "origin": "review",
+  "title": "两个可变引用",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let mut s = String::from(\"a\");\n    let r1 = &mut s;\n    let r2 = &mut s;\n    println!(\"{r1} {r2}\");\n}\n```",
+  "options": [
+   "不能：`r1` 还在用时又可变借用了 `s`",
+   "能，输出 aa aa",
+   "能，两个引用指向同一个值，不会冲突"
+  ],
+  "answer": 0,
+  "explain": "同一时间只能有一个可变引用。如果 `r1` 在创建 `r2` 之前就不再使用，才可以通过。"
+ },
+ {
+  "id": "q-nll",
+  "type": "text",
+  "origin": "review",
+  "title": "引用的作用域",
+  "prompt": "下面的程序可以编译，输出什么？\n\n```rust\nfn main() {\n    let mut s = String::from(\"ab\");\n    let r1 = &s;\n    print!(\"{r1} \");\n    let r2 = &mut s;\n    r2.push('c');\n    println!(\"{r2}\");\n}\n```",
+  "answer": [
+   "ab abc"
+  ],
+  "explain": "`r1` 在第一个 `println!` 之后不再使用，它的作用域到此结束，之后再可变借用是允许的。"
+ },
+ {
+  "id": "q-dangle",
+  "type": "choice",
+  "origin": "review",
+  "title": "悬垂引用",
+  "prompt": "函数里新建了一个 `String`，然后想返回它的引用 `&s`。结果是什么？",
+  "options": [
+   "编译失败：引用会比它指向的值活得久",
+   "运行时 panic",
+   "能编译运行，但读到的内容是不确定的垃圾数据"
+  ],
+  "answer": 0,
+  "explain": "函数结束时 `s` 被丢弃，编译器拒绝返回指向它的引用。直接返回 `String`（移出所有权）即可。"
+ }
+]

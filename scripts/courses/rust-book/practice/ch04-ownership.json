@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-move",
+  "type": "choice",
+  "origin": "review",
+  "title": "移动",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let s1 = String::from(\"hello\");\n    let s2 = s1;\n    println!(\"{s1}\");\n}\n```",
+  "options": [
+   "不能：`s1` 的值已经移动给 `s2`",
+   "能，输出 hello",
+   "能，但 `s1` 变成空串，输出一个空行"
+  ],
+  "answer": 0,
+  "explain": "`String` 赋值时移动所有权，之后 `s1` 失效。要保留两份可以用 `s1.clone()`。"
+ },
+ {
+  "id": "q-copy",
+  "type": "text",
+  "origin": "review",
+  "title": "栈上复制",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let x = 5;\n    let mut y = x;\n    y += 1;\n    println!(\"{x} {y}\");\n}\n```",
+  "answer": [
+   "5 6"
+  ],
+  "explain": "整数实现了 `Copy`，赋值是按位复制，`x` 仍然可用且不受 `y` 影响。"
+ },
+ {
+  "id": "q-func-move",
+  "type": "choice",
+  "origin": "review",
+  "title": "传参",
+  "prompt": "下面哪一行会让编译失败？\n\n```rust\nfn takes(_s: String) {}\nfn copies(_n: i32) {}\n\nfn main() {\n    let s = String::from(\"hi\");\n    let x = 5;\n    takes(s);\n    copies(x);\n    println!(\"{x}\");\n    println!(\"{s}\");\n}\n```",
+  "options": [
+   "最后的 `println!` 使用了 `s`",
+   "`takes(s)` 这一行",
+   "`println!(\"{x}\")` 这一行"
+  ],
+  "answer": 0,
+  "explain": "把 `String` 传给函数和赋值一样会移动所有权；`i32` 是复制，所以 `x` 仍可用。"
+ }
+]

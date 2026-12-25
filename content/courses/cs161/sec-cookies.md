@@ -52,7 +52,7 @@ Cookie 常用于让用户在多次请求和响应之间保持登录网站状态�
 - [2023 年夏季期末第 8 题：EvanBank](https://assets.cs161.org/exams/su23/su23final.pdf#page=13)
 - [2023 年春季期末第 7 题：Botgram](https://assets.cs161.org/exams/sp23/sp23final.pdf#page=12)
 
-[^1]：对 `Path` 属性缺乏限制在过去造成了问题，因为 Cookie 会以无序的名称/值对集合呈现给服务器和 JavaScript，但在内部存储为名称/路径/值元组，因此如果存在两个名称和主机相同但路径不同的 Cookie，两者都会以未指定的顺序呈现给服务器。
+[^1]: 对 `Path` 属性缺乏限制在过去造成了问题，因为 Cookie 会以无序的名称/值对集合呈现给服务器和 JavaScript，但在内部存储为名称/路径/值元组，因此如果存在两个名称和主机相同但路径不同的 Cookie，两者都会以未指定的顺序呈现给服务器。
 
 ## 20.5 Cookie 策略与同源策略
 

@@ -142,7 +142,7 @@ Let's discuss this in more detail below.
 
 #### Jump pseudoinstructions vs. real instructions
 
-Unconditional jumps are not particularly tricky to understand (we hope). However, it is important to note that of their many use cases, there are only two **real** unconditional jump instructions shown in tab-rv-jumps: `jal` and `jalr`. The rest (`jr`, `ret`, `j,` another `jal`) are **pseudoinstructions**.
+Unconditional jumps are not particularly tricky to understand (we hope). However, it is important to note that of their many use cases, there are only two **real** unconditional jump instructions shown in the table below: `jal` and `jalr`. The rest (`jr`, `ret`, `j,` another `jal`) are **pseudoinstructions**.
 
 | Instruction or Pseudoinstruction | Name | Description | If pseudo, translation |
 | --- | --- | --- | --- |
@@ -198,13 +198,13 @@ A RISC-V procedure can choose to use a stack frame by manipulating sp:
 
 * When the callee wraps up in the **epilogue**, deallocate/pop the stack frame by **incrementing** `sp`.
 
-The slidedeck in fig-rv-stack-anim animates allocation and deallocation on the stack via the stack pointer.
+The slidedeck in the figure below animates allocation and deallocation on the stack via the stack pointer.
 
 > 🎥 Official Lecture Video (YouTube): "Animation that steps through allocation and deallocation on the memory stack using the stack pointer, as detailed in this section. Access [original Google Slides](https://docs.google.com/presentation/d/1Ns11j8poIPDE7Bwg-qg5Dk6pokKuU-LdP_c8SwWpFTU/edit?usp=sharing)" <https://docs.google.com/presentation/d/e/2PACX-1vRmZPYooswNdpDJwrvmnf4LB5h0emERgb162lLWy88ytNPuWI-qcS0X_HiNt5XQgIPvtQ4Ed-6nW2I2/pubembed?start=false&loop=false>
 
 *An extended animation of stack memory management in RISC-V.*
 
-> **Note:** Explanation of fig-rv-stack-anim
+> **Note:** Explanation of the figure above
 >
 > 1. `main` allocates 12B of space for its stack frame by decrementing `sp` by `12`. This happens in the first line of `main`, implying that stack frame allocation is part of `main`'s prologue. From the perspective of `main`, the stack pointer `sp` holds `0xFFFFFFD4`, which is the bottom of `main`'s stack frame. At some point, `main` calls `fooA`.
 > 1. In `fooA`'s prologue, `fooA` allocates 8B of stack space by decrementing `sp` by `8`. From the perspective of `fooA`, the stack pointer `sp` holds `0xFFFFFFCC`, which is the bottom of `foo`'s stack frame.
@@ -220,8 +220,6 @@ The slidedeck in fig-rv-stack-anim animates allocation and deallocation on the s
 Like in C, pushing and popping stack frames simply corresponds to decrementing and incrementing the stack pointer. A previous callee's data may therefore stay in memory that is marked as "free" for the next callee to scribble over it. Refer to the [C stack discussion](/courses/cs61c/learn/lec05#learning-outcomes-1) for potential security issues.
 
 ## Calling Convention
-
-<!-- do not reference this one generally; reference sec-rv-calling-convention-->
 
 ### Learning Outcomes
 
@@ -332,7 +330,7 @@ In other words, to minimize expensive loads and stores between procedure calls, 
 > 1. **Caller expectation**: When the callee returns from executing, the caller should expect that volatile registers may have changed, but saved registers are unchanged.
 > 1. **Callee expectation**: The callee can change values in saved registers, but it must restore original values before returning. The callee can change values in temporary registers without restoring values.
 
-There are multiple ways of specifying this convention. The [ASM Manual](https://github.com/riscv-non-isa/riscv-asm-manual/blob/main/src/asm-manual.adoc#general-registers) specifies the convention as whether registers are preserved across a procedure call ("yes" or "no"). The convention in tab-calling-convention-copy specifies who must **save** the register values ("caller" or "callee").
+There are multiple ways of specifying this convention. The [ASM Manual](https://github.com/riscv-non-isa/riscv-asm-manual/blob/main/src/asm-manual.adoc#general-registers) specifies the convention as whether registers are preserved across a procedure call ("yes" or "no"). The convention in the table below specifies who must **save** the register values ("caller" or "callee").
 
 * **Caller-saved volatile registers**. The caller is responsible for saving these register values for itself before calling a callee. After the callee returns, the caller can then restore these values if needed.
 * **Callee-saved saved registers**. The callee is responsible for saving and restoring these register values. These two steps are often performed in the [prologue and epilogue](#fundamental-steps), respectively.
@@ -761,8 +759,6 @@ func_a:
 
 P&H 2.8
 
-<!-- ## Additional References -->
-
 ### Exercises
 
 Check your knowledge!
@@ -776,9 +772,7 @@ Check your knowledge!
 <details>
 <summary>Official Solution</summary>
 
-
 **False.** `a0` and `a1` registers are often used to store the return value from a function, so the function can set their values to its return values before returning.
-
 
 </details>
 
@@ -789,9 +783,7 @@ Check your knowledge!
 <details>
 <summary>Official Solution</summary>
 
-
 **True.** The saved registers are callee-saved, so we must save and restore them at the beginning and end of functions. This is frequently done in organized blocks of code called the "function prologue" and "function epilogue."
-
 
 </details>
 
@@ -802,8 +794,6 @@ Check your knowledge!
 <details>
 <summary>Official Solution</summary>
 
-
 **False.** While it is a good idea to create a separate 'prologue' and 'epilogue' to save callee registers onto the stack, the stack is mutable anywhere in the function. A good example is if you want to preserve the current value of a temporary register, you can decrement the sp to save the register onto the stack right before a function call.
-
 
 </details>

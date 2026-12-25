@@ -1,0 +1,43 @@
+[
+ {
+  "id": "q-branch-is",
+  "type": "choice",
+  "origin": "review",
+  "title": "分支是什么",
+  "prompt": "在 Git 中新建一个分支，实际发生了什么？",
+  "options": [
+   "项目文件被完整复制到一个新目录",
+   "生成了一个内容相同的新提交",
+   "多了一个指向当前提交的可移动指针"
+  ],
+  "answer": 2,
+  "explain": "分支只是指向提交对象的指针，所以创建和删除都很快。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-head",
+  "type": "choice",
+  "origin": "review",
+  "title": "谁向前移动",
+  "prompt": "当前在 `master`（指向提交 C2），执行下面的命令后，各分支指向哪里？\n\n```console\n$ git branch testing\n$ git commit -m C3\n```",
+  "options": [
+   "`master` 指向 C3，`testing` 仍在 C2",
+   "`testing` 指向 C3，`master` 仍在 C2",
+   "两个分支都指向 C3"
+  ],
+  "answer": 0,
+  "explain": "`git branch` 只创建分支、不切换，`HEAD` 还在 `master`，所以只有 `master` 随提交前进。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-create-switch",
+  "type": "text",
+  "origin": "review",
+  "title": "新建并切换",
+  "prompt": "用 `git checkout` 一条命令新建并切换到分支 `dev`，写出命令。",
+  "answer": [
+   "git checkout -b dev"
+  ],
+  "explain": "`-b` 表示先建分支再切过去；新版 Git 也可以用 `git switch -c dev`。"
+ }
+]

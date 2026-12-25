@@ -1,0 +1,43 @@
+[
+ {
+  "id": "q-snapshot",
+  "type": "choice",
+  "origin": "review",
+  "title": "Git 存什么",
+  "prompt": "提交时某个文件没有任何改动，Git 会怎样记录它？",
+  "options": [
+   "再完整复制一份相同内容的新副本",
+   "保留一个指向之前已存内容的链接",
+   "记录一条内容为空的差异补丁"
+  ],
+  "answer": 1,
+  "explain": "Git 把数据看作一系列快照；没改过的文件不重复存储，只链接到已有内容。按「差异」记录是其他一些版本控制系统的做法。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-three-areas",
+  "type": "choice",
+  "origin": "review",
+  "title": "三个区域",
+  "prompt": "你改了 `main.c`，运行 `git add main.c` 之后又改了一次，然后直接运行 `git commit`。提交里的 `main.c` 是哪一版？",
+  "options": [
+   "最后一次保存到磁盘的版本",
+   "上一次提交中的旧版本",
+   "`git add` 那一刻的版本"
+  ],
+  "answer": 2,
+  "explain": "提交记录的是暂存区的内容。`git add` 之后的改动还只在工作目录里，要再 `git add` 一次才会进入下一次提交。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-states",
+  "type": "text",
+  "origin": "review",
+  "title": "文件状态",
+  "prompt": "文件改好并放进暂存区、但还没提交，此时它处于哪种状态？填中文三个字。",
+  "answer": [
+   "已暂存"
+  ],
+  "explain": "已修改、已暂存、已提交是 Git 中文件的三种状态；放进暂存区的是「已暂存」。"
+ }
+]

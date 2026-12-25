@@ -1,12 +1,12 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
 ### 复杂状态
 
-在我们之前的例子中，应用的状态比较简单，只包括一个整数。如果我们的应用需要更复杂的状态呢？
+在前面的例子里，应用状态很简单，只是一个整数。如果应用需要更复杂的状态呢？
 
-在大多数情况下，最简单但也是最好的方法是通过多次使用_useState_函数来创建专门的状态“片段”。
+多数情况下，最简单也最好的办法是多次使用 _useState_ 函数，创建彼此独立的几「块」状态。
 
-在下面的代码中，我们为应用创建了两个名为_left_和_right_的状态片段，它们的初始值都是0：
+下面的代码为应用创建了两块状态，名为 _left_ 和 _right_，初始值都是 0：
 
 ```js
 const App = () => {
@@ -28,9 +28,9 @@ const App = () => {
 }
 ```
 
-该组件可以通过调用函数_setLeft_和_setRight_来更新这两个状态片段。
+组件拿到了函数 _setLeft_ 和 _setRight_，可以用它们更新这两块状态。
 
-组件的状态或状态的一部分可以是任何类型。我们可以通过将<i>left</i>和<i>right</i>按钮的点击次数保存在单个对象中来实现同样的功能：
+组件的状态或其中一块状态可以是任意类型。我们也可以把 <i>left</i> 和 <i>right</i> 两个按钮的点击次数保存到同一个对象里，实现同样的功能：
 
 ```js
 {
@@ -39,7 +39,7 @@ const App = () => {
 }
 ```
 
-在这种情况下，应用将如下所示：
+这样一来，应用是这样的：
 
 ```js
 const App = () => {
@@ -48,17 +48,17 @@ const App = () => {
   })
 
   const handleLeftClick = () => {
-    const newClicks = {
-      left: clicks.left + 1,
-      right: clicks.right
+    const newClicks = { 
+      left: clicks.left + 1, 
+      right: clicks.right 
     }
     setClicks(newClicks)
   }
 
   const handleRightClick = () => {
-    const newClicks = {
-      left: clicks.left,
-      right: clicks.right + 1
+    const newClicks = { 
+      left: clicks.left, 
+      right: clicks.right + 1 
     }
     setClicks(newClicks)
   }
@@ -74,21 +74,21 @@ const App = () => {
 }
 ```
 
-现在这个组件只有一个状态，事件处理函数必须处理<i>整个应用的状态</i>。
+现在组件只有一块状态，事件处理函数必须负责改变<i>整个应用状态</i>。
 
-事件处理函数看起来有点乱。当左键被点击时，以下函数被调用：
+事件处理函数看起来有点乱。点击左按钮时调用下面这个函数：
 
 ```js
 const handleLeftClick = () => {
-  const newClicks = {
-    left: clicks.left + 1,
-    right: clicks.right
+  const newClicks = { 
+    left: clicks.left + 1, 
+    right: clicks.right 
   }
   setClicks(newClicks)
 }
 ```
 
-应用的新状态被设为：
+下面这个对象设为应用的新状态：
 
 ```js
 {
@@ -97,39 +97,39 @@ const handleLeftClick = () => {
 }
 ```
 
-现在<i>left</i>属性的新值等同于之前状态的<i>left</i>的值<i>+ 1</i>，而<i>right</i>属性的新值等同于之前状态<i>right</i>属性的值。
+<i>left</i> 属性的新值就是上一个状态的 <i>left + 1</i>，<i>right</i> 属性的值与上一个状态的 <i>right</i> 属性值相同。
 
-我们可以通过使用2018年夏添加到语言规范中的[对象传播](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)语法来更整齐地定义新的状态对象：
+我们可以用 2018 年夏天加入语言规范的[对象展开（object spread）](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax)语法，把新状态对象定义得更简洁一些：
 
 ```js
 const handleLeftClick = () => {
-  const newClicks = {
-    ...clicks,
-    left: clicks.left + 1
+  const newClicks = { 
+    ...clicks, 
+    left: clicks.left + 1 
   }
   setClicks(newClicks)
 }
 
 const handleRightClick = () => {
-  const newClicks = {
-    ...clicks,
-    right: clicks.right + 1
+  const newClicks = { 
+    ...clicks, 
+    right: clicks.right + 1 
   }
   setClicks(newClicks)
 }
 ```
 
-这种语法第一眼看去可能有点奇怪。实际上<em>{ ...clicks }</em>创建了一个_clicks_对象的所有属性副本的新对象。当我们指定一个特定的属性——如<em>{ ...clicks, right: 1 }</em>中的<i>right</i>，新对象中的_right_属性值将是1。
+这个语法乍看可能有点奇怪。实际上，<em>{ ...clicks }</em> 创建一个新对象，它复制了 _clicks_ 对象的所有属性。当我们指定某个特定属性时，比如 <em>{ ...clicks, right: 1 }</em> 里的 <i>right</i>，新对象中 _right_ 属性的值就是 1。
 
-在上面的例子中：
+在上面的例子里，这段代码：
 
 ```js
 { ...clicks, right: clicks.right + 1 }
 ```
 
-创建一个_clicks_对象的副本，其中_right_属性的值增加了1。
+创建了 _clicks_ 对象的一个副本，其中 _right_ 属性的值加一。
 
-没有必要在事件处理函数中把对象赋值给一个变量，我们可以把函数简化为以下形式：
+事件处理函数里没有必要把对象赋给变量，函数可以简化成下面的形式：
 
 ```js
 const handleLeftClick = () =>
@@ -139,7 +139,7 @@ const handleRightClick = () =>
   setClicks({ ...clicks, right: clicks.right + 1 })
 ```
 
-有些读者可能想，为什么我们不像这样直接更新状态：
+有些读者可能会问，为什么不直接更新状态，像这样：
 
 ```js
 const handleLeftClick = () => {
@@ -148,15 +148,15 @@ const handleLeftClick = () => {
 }
 ```
 
-该应用似乎可以运行。然而，<i>在React中是禁止直接改变状态的</i>，因为[这可能导致意想不到的副作用](https://stackoverflow.com/a/40309023)。改变状态必须始终通过将状态设置为一个新的对象来完成。如果前一个状态对象的属性没有改变，那么只需要复制它们。这可以通过将这些属性复制到一个新的对象中，并将其设置为新的状态来完成。
+应用看起来能正常工作。然而，<i>React 禁止直接修改（mutate）状态</i>，因为[这可能导致意想不到的副作用](https://stackoverflow.com/a/40309023)。改变状态必须始终通过把状态设为一个新对象来完成。如果上一个状态对象里的某些属性没有变化，只需要复制它们，也就是把这些属性复制到一个新对象里，再把新对象设为新状态。
 
-对这个应用来说，将所有的状态存储在单个状态对象中是一个糟糕的选择；没有明显的好处，还会使应用变得更复杂。在这种情况下，将点击计数器存储在专门的状态片段中是一个更合适的选择。
+对这个应用来说，把全部状态存在一个状态对象里是个糟糕的选择：没有明显的好处，应用反而复杂得多。在这种情况下，把点击计数分别存进独立的状态块要合适得多。
 
-有些情况下，将一段应用的状态存储在一个更复杂的数据结构中会有好处。[React的官方文档](https://react.dev/learn/choosing-the-state-structure)包含了一些关于这个主题的有用指导。
+有些情形下，用更复杂的数据结构保存某块应用状态是有好处的。[React 官方文档](https://react.dev/learn/choosing-the-state-structure)里有一些关于这个话题的实用指导。
 
 ### 处理数组
 
-让我们为我们的应用添加一个数组_allClicks_的状态片段来记录应用中发生的每一次点击。
+我们给应用添加一块状态：数组 _allClicks_，它记录应用中发生过的每一次点击。
 
 ```js
 const App = () => {
@@ -169,14 +169,14 @@ const App = () => {
     setAll(allClicks.concat('L'))
     setLeft(left + 1)
   }
-// highlight-end
+// highlight-end  
 
 // highlight-start
   const handleRightClick = () => {
     setAll(allClicks.concat('R'))
     setRight(right + 1)
   }
-// highlight-end
+// highlight-end  
 
   return (
     <div>
@@ -190,13 +190,13 @@ const App = () => {
 }
 ```
 
-每一次点击都被存储在一个专门的状态片段_allClicks_中。_allClicks_一开始是一个空数组：
+每次点击都存进一块名为 _allClicks_ 的独立状态里，它初始化为空数组：
 
 ```js
 const [allClicks, setAll] = useState([])
 ```
 
-当<i>left</i>按钮被点击时，我们将字母<i>L</i>添加到_allClicks_数组中：
+点击 <i>left</i> 按钮时，我们把字母 <i>L</i> 添加到 _allClicks_ 数组：
 
 ```js
 const handleLeftClick = () => {
@@ -205,9 +205,9 @@ const handleLeftClick = () => {
 }
 ```
 
-存储在_allClicks_中的状态片段现在被设为了一个包含之前状态数组的所有项目加上字母<i>L</i>的新数组。将新项添加到数组中是通过[concat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat)方法完成的，该方法并不改变当前的数组，而是返回一个添加了新项的<i>数组的新副本</i>。
+现在 _allClicks_ 里存的状态块设为一个新数组，包含上一个状态数组的全部元素，外加字母 <i>L</i>。向数组添加新元素是用 [concat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat) 方法完成的，它不修改现有数组，而是返回一个添加了该元素的<i>数组新副本</i>。
 
-之前提到过，在JavaScript中也可以用[push](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push)方法向数组中添加项。如果我们通过把新项“push”到_allClicks_数组中，然后更新状态来添加项，这个应用看起来仍然可以运行。
+前面提到过，在 JavaScript 中也可以用 [push](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push) 方法向数组添加元素。如果先把元素 push 进 _allClicks_ 数组，再更新状态，应用看起来仍然能工作：
 
 ```js
 const handleLeftClick = () => {
@@ -217,9 +217,9 @@ const handleLeftClick = () => {
 }
 ```
 
-然而，__不要__这样做。之前提到过，像_allClicks_这样的React组件的状态是不能直接更改的。即使改变状态在某些情况下看起来是有效的，它也会导致一些很难调试的问题。
+但是，__不要__这么做。前面说过，React 组件的状态（比如 _allClicks_）绝不能直接修改。即使修改状态在某些情况下看似可行，也可能导致非常难调试的问题。
 
-让我们仔细看一下点击的情况是如何被渲染到页面上的：
+仔细看看点击记录是怎样渲染到页面上的：
 
 ```js
 const App = () => {
@@ -237,11 +237,11 @@ const App = () => {
 }
 ```
 
-我们在_allClicks_数组上调用[join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join)方法，将所有项连接成单个字符串，并用函数参数传递的字符串（在这个的例子中是一个空格）分开。
+我们对 _allClicks_ 数组调用 [join](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/join) 方法，它把所有元素连接成一个字符串，元素之间用传给函数的参数字符串分隔，这里是一个空格。
 
-### 状态的更新是异步的
+### 状态更新是异步的
 
-让我们给我们的应用添加一个记录按钮点击总次数的状态_total_。每次点击按钮的时候，都更新_total_的值。
+我们来扩展应用，让它用状态 _total_ 记录按钮按下的总次数，每次按按钮时都更新它的值：
 
 ```js
 const App = () => {
@@ -275,13 +275,13 @@ const App = () => {
 }
 ```
 
-这样写不大对：
+这个方案不太对劲：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/33.png)
+![浏览器显示 left 2，right 1，历史 RLL，total 2](/learn/fullstackopen/img/i-1-33.webp)
 
-出于什么原因，按钮点击次数的总数总是比实际点击的次数少一次。
+不知为何，按钮按下总次数总是比实际次数少一。
 
-让我们向事件处理函数里添加一些console.log语句。
+我们在事件处理函数里加几条 console.log 语句：
 
 ```js
 const App = () => {
@@ -298,19 +298,19 @@ const App = () => {
 }
 ```
 
-控制台揭示了问题
+控制台揭示了问题所在
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/32.png)
+![开发者工具控制台显示 left before 4 和 left after 4](/learn/fullstackopen/img/i-1-32.webp)
 
-即使已经调用_setLeft(left + 1)_来更新_left_的值，_left_的值还是旧的，并没有更新。结果，尝试计算按钮点击总次数的结果总是比实际值要小：
+虽然调用 _setLeft(left + 1)_ 给 _left_ 设了新值，但更新之后旧值依然保留着。结果，统计按钮按下次数得到的数偏小：
 
 ```js
 setTotal(left + right) 
 ```
 
-原因在于在React中，状态的更新是[异步](https://react.dev/learn/queueing-a-series-of-state-updates)进行的，也就是说，状态的更新并非立即生效，而是在组件再次渲染前的“某一刻”进行的。
+原因是 React 中的状态更新是[异步（asynchronously）](https://react.dev/learn/queueing-a-series-of-state-updates)发生的，也就是说不是立即发生，而是在当前组件函数执行完之后、组件再次渲染之前的「某个时刻」发生。
 
-我们可以这样修代码：
+我们可以这样修复应用：
 
 ```js
 const App = () => {
@@ -326,9 +326,9 @@ const App = () => {
 }
 ```
 
-现在点击按钮的次数和实际按左侧按钮的次数一样了。
+现在按钮按下次数肯定是基于正确的左按钮按下次数算出来的。
 
-我们对右侧按钮也用同样的方式处理异步更新：
+右按钮的异步更新也可以同样处理：
 
 ```js
 const App = () => {
@@ -346,7 +346,7 @@ const App = () => {
 
 ### 条件渲染
 
-让我们修改我们的应用，让点击历史的渲染由一个新的<i>History</i>组件来处理。
+我们来修改应用，让点击历史的渲染交给一个新的 <i>History</i> 组件处理：
 
 ```js
 // highlight-start
@@ -382,13 +382,13 @@ const App = () => {
 }
 ```
 
-现在，该组件的行为取决于是否有任何按钮被点击过。如果没有，意味着<em>allClicks</em>数组是空的，那么组件会渲染一个带有使用说明的div元素：
+现在组件的行为取决于是否点击过任何按钮。如果没有点过，也就是 <em>allClicks</em> 数组为空，组件就渲染一个带使用说明的 div 元素：
 
 ```js
 <div>the app is used by pressing the buttons</div>
 ```
 
-而在其他所有情况下，该组件会渲染点击历史：
+其他所有情况下，组件渲染点击历史：
 
 ```js
 <div>
@@ -396,11 +396,11 @@ const App = () => {
 </div>
 ```
 
-<i>History</i>组件根据应用的状态渲染完全不同的React元素。这被称为<i>条件渲染</i>。
+<i>History</i> 组件根据应用状态渲染完全不同的 React 元素。这叫做<i>条件渲染（conditional rendering）</i>。
 
-React还提供了许多其他的方法来进行[条件渲染](https://react.dev/learn/conditional-rendering)。我们将在[第2章节](https://fullstackopen.com/zh/part2)中仔细研究。
+React 还提供了许多其他的[条件渲染](https://react.dev/learn/conditional-rendering)方式。我们会在[第 2 部分](https://fullstackopen.com/en/part2)仔细研究。
 
-让我们对我们的应用做最后一次修改，使用我们先前定义的_Button_组件重构它：
+我们对应用做最后一处修改，重构它，让它使用前面定义的 _Button_ 组件：
 
 ```js
 const History = (props) => {
@@ -450,48 +450,46 @@ const App = () => {
 }
 ```
 
-### 旧React
+### 旧版 React
 
-在本课程中，我们使用[状态Hook](https://react.dev/learn/state-a-components-memory)来向我们的React组件添加状态，这是较新版本React的一部分，从[16.8.0](https://www.npmjs.com/package/react/v/16.8.0)起才可以使用。在增加Hook之前，无法向函数式组件添加状态。需要状态的组件必须被定义为[类式](https://react.dev/reference/react/Component)组件，使用JavaScript类的语法。
+本课程使用 [state hook](https://react.dev/learn/state-a-components-memory) 给 React 组件添加状态。它属于较新版本的 React，从 [16.8.0](https://www.npmjs.com/package/react/v/16.8.0) 版本起可用。在 hook 加入之前，没有办法给函数式组件添加状态。需要状态的组件必须用 JavaScript 类语法定义为[类（class）](https://react.dev/reference/react/Component)组件。
 
-在这个课程中，我们做了一个略显激进的决定，从第一天开始就只使用Hook，以确保我们学习React的当前和未来形式。即使函数式组件是React的未来，学习类的语法仍然很重要，因为有数十亿行的React遗留代码，你有一天可能会维护它们。这同样适用于你在互联网上意外发现的React的文档和例子。
+本课程做了一个稍显激进的决定：从第一天起就只用 hook，以确保我们学的是 React 当下和未来的写法。虽然函数式组件是 React 的未来，学习类语法仍然很重要，因为世上有数十亿行遗留的 React 代码，说不定哪天就轮到你维护。你在互联网上偶然碰到的 React 文档和示例也一样。
 
-我们将在后面的课程进一步学习关于React的类式组件。
+课程后面我们会进一步学习 React 类组件。
 
-### 调试React应用
+### 调试 React 应用
 
-典型开发者的大部分时间都花在调试和阅读现有的代码上。我们确实时不时会写一两行新代码，但我们的大部分时间都花在试图弄清楚为什么某段代码运行不了，或者某段代码是如何运行的。因此，良好的调试实践和工具是非常重要的。
+普通开发者的很大一部分时间花在调试和阅读现有代码上。时不时我们确实能写上一两行新代码，但大部分时间都在试图弄清某个东西为什么坏了、或者它是怎么工作的。因此，良好的调试习惯和工具极其重要。
 
-幸运的是，在调试方面，React是一个对开发者极其友好的库。
+幸运的是，在调试方面，React 是一个对开发者极其友好的库。
 
-在我们继续之前，让我们提醒自己网络开发中最重要的规矩之一。
+继续之前，让我们重温一下 Web 开发最重要的法则之一。
 
-<h4>web开发的第一规矩</h4>
+<h4>Web 开发第一法则</h4>
 
-> **始终保持浏览器的开发者控制台是打开的**。
-
+> **浏览器的开发者控制台要一直开着。**
 >
+> 尤其是 <i>Console</i> 标签页应该始终打开，除非有特别的理由查看其他标签页。
 
-> 特别是<i>控制台</i>标签页应该一直打开，除非有特别的原因要查看其他标签页。
+代码和网页要**同时、一直**开着。
 
-**始终、同时**打开你的代码和网页。
+如果（其实是当）你的代码编译失败，浏览器像圣诞树一样亮起一片：
 
-如果当你的代码无法编译，你的浏览器像圣诞树一样亮起来的时候：
+![错误截图，指向产生错误的代码行](/learn/fullstackopen/img/i-1-6x.webp)
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/6x.png)
+不要再写更多代码，而是**立即**找到并修复问题。在编程史上，还从没有哪段编译不过的代码，在又写了大量代码之后奇迹般地开始工作。我也非常怀疑这种事会在本课程期间发生。
 
-不要写更多的代码，而是要**立即**找到并解决这个问题。在编程的历史上，还没有出现过在编写了大量的额外代码之后，无法编译的代码会奇迹般地开始运行的事情。我非常怀疑在这个课程中是否会发生这样的事情。
-
-传统的、基于打印的调试总是一个好主意。如果组件
+老派的、靠打印来调试的办法永远是个好主意。如果组件
 
 ```js
 const Button = ({ onClick, text }) => <button onClick={onClick}>{text}</button>
 ```
 
-不能按预期运行，开始将其变量打印到控制台是很有用的。为了有效地做到这一点，我们必须将我们的函数转化为不太紧凑的形式，并接收整个props对象，而不是立即解构：
+没有按预期工作，开始把它的变量打印到控制台会很有用。要有效地做到这一点，必须把函数改成不那么紧凑的形式，接收整个 props 对象而不立即解构：
 
 ```js
-const Button = (props) => {
+const Button = (props) => { 
   console.log(props) // highlight-line
   const { onClick, text } = props
   return (
@@ -502,51 +500,51 @@ const Button = (props) => {
 }
 ```
 
-这将立即显示出，例如，在使用该组件时，其中一个属性被拼错了。
+这样立刻就能看出问题，比如使用组件时某个属性名拼错了。
 
-**注意** 当你使用_console.log_进行调试时，不要像Java那样用加号运算符组合_objects_：
+**注意** 用 _console.log_ 调试时，不要像 Java 那样用加号运算符拼接<i>对象</i>：
 
 ```js
 console.log('props value is ' + props)
 ```
 
-如果这样做的话，你最终会得到一个信息量很小日志信息：
+这么做的话，你会得到一条没什么信息量的日志：
 
 ```js
-props value is [Object object]
+props value is [object Object]
 ```
 
-而是用逗号把你想记录到控制台的东西分开：
+应该用逗号把想打印到控制台的内容分开：
 
 ```js
 console.log('props value is', props)
 ```
 
-这样，用逗号分隔的项目将在浏览器控制台中全部可用，以供进一步检查。
+这样，分开的各项都能在浏览器控制台里进一步查看。
 
-将输出记录到控制台决不是调试我们应用的唯一方法。你可以在Chrome开发者控制台的<i>调试器</i>中暂停执行应用代码，方法是在代码的任何地方写下[debugger](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger)命令。
+向控制台打印日志绝不是调试应用的唯一方法。在代码任意位置写上 [debugger](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/debugger) 命令，就可以在 Chrome 开发者控制台的<i>调试器</i>里暂停应用代码的执行。
 
-一旦执行到_debugger_命令，就会暂停执行。
+一旦执行到 _debugger_ 命令处，程序就会暂停：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/7a.png)
+![开发者工具中调试器处于暂停状态](/learn/fullstackopen/img/i-1-7a.webp)
 
-通过进入<i>Console</i>标签页，很容易检查变量当前的状态。
+切到 <i>Console</i> 标签页，很容易查看变量的当前状态：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/8a.png)
+![在控制台查看变量的截图](/learn/fullstackopen/img/i-1-8a.webp)
 
-一旦发现问题的原因，你就可以删除_debugger_命令并刷新页面。
+找到 bug 的原因后，可以删掉 _debugger_ 命令并刷新页面。
 
-调试器也使我们能够通过<i>Sources</i>标签页右侧的控件来逐行执行我们的代码。
+调试器还能让我们用 <i>Sources</i> 标签页右侧的控制按钮逐行执行代码。
 
-你也可以不用_debugger_命令，而通过在<i>Sources</i>标签页中添加断点来访问调试器。检查组件的变量值可以在_Scope_部分完成：
+不写 _debugger_ 命令也可以使用调试器：在 <i>Sources</i> 标签页里添加断点。组件变量的值可以在 _Scope_ 部分查看：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/9a.png)
+![开发者工具中的断点示例](/learn/fullstackopen/img/i-1-9a.webp)
 
-强烈建议在Chrome浏览器中添加[React开发者工具](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi)扩展。它在开发者工具中增加了一个新的_Components_标签页，可以用来检查应用中不同的React元素，以及它们的状态和props。
+强烈推荐给 Chrome 安装 [React developer tools](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi) 扩展。它会给开发者工具添加一个新的 _Components_ 标签页。这个新标签页可以用来查看应用中的各个 React 元素，以及它们的状态和 props：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/10ea.png)
+![react developer tools 扩展的截图](/learn/fullstackopen/img/i-1-10ea.webp)
 
-_App_组件的状态是这样定义的：
+_App_ 组件的状态是这样定义的：
 
 ```js
 const [left, setLeft] = useState(0)
@@ -554,21 +552,21 @@ const [right, setRight] = useState(0)
 const [allClicks, setAll] = useState([])
 ```
 
-Dev tools按照定义的顺序显示Hook的状态。
+开发者工具按定义顺序显示各个 hook 的状态：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/11ea.png)
+![react 开发者工具中 hook 的状态](/learn/fullstackopen/img/i-1-11ea.webp)
 
-第一个<i>State</i>包含<i>left</i>状态的值，第二个包含<i>right</i>状态的值，最后一个包含<i>allClicks</i>状态的值。
+第一个 <i>State</i> 是 <i>left</i> 状态的值，下一个是 <i>right</i> 状态的值，最后一个是 <i>allClicks</i> 状态的值。
 
-你还可以在Chrome中学习调试JavaScript，比如通过[Chrome开发者工具指导视频](https://developer.chrome.com/docs/devtools/javascript)。
+你还可以学习如何在 Chrome 里调试 JavaScript，比如看看 [Chrome DevTools 指南视频](https://developer.chrome.com/docs/devtools/javascript)。
 
-### Hook的规则
+### Hook 的规则
 
-为了确保我们的应用正确使用基于Hook的状态函数，必须遵循一些限制和[规则](https://react.dev/warnings/invalid-hook-call-warning#breaking-rules-of-hooks)。
+要保证应用正确使用基于 hook 的状态函数，有几项限制和[规则](https://react.dev/warnings/invalid-hook-call-warning#breaking-rules-of-hooks)必须遵守。
 
-<i>不能</i>在循环、条件表达式或任何不是定义组件的函数的地方<i>调用</i>_useState_函数（以及课程后面介绍的_useEffect_函数）。这样做是为了确保Hook总是以相同的顺序被调用，如果不这样做的话，应用将表现得不稳定。
+_useState_ 函数（以及课程后面介绍的 _useEffect_ 函数）<i>不得</i>在循环、条件表达式或任何不是组件定义函数的地方调用。这是为了保证各个 hook 总是按相同的顺序调用，否则应用的行为会错乱。
 
-简而言之，只能在定义React组件的函数体内调用Hook：
+总结一下，hook 只能在定义 React 组件的函数体内部调用：
 
 ```js
 const App = () => {
@@ -597,13 +595,13 @@ const App = () => {
 }
 ```
 
-### 重提事件处理函数
+### 再谈事件处理
 
-前几期的课程显示事件处理是一个难点。
+在本课程往期的教学中，事件处理已经证明是个难点。
 
-因此，我们将重提这个话题。
+因此，我们再回头讲一遍这个话题。
 
-让我们假设我们在使用如下组件<i>App</i>开发这个简单的应用：
+假设我们在开发这样一个简单应用，它有下面这个组件 <i>App</i>：
 
 ```js
 const App = () => {
@@ -618,19 +616,19 @@ const App = () => {
 }
 ```
 
-我们希望点击按钮能重置存储在_value_变量中的状态。
+我们希望点击按钮能重置存放在 _value_ 变量里的状态。
 
-为了使按钮对点击事件作出反应，我们必须给它添加一个<i>事件处理函数</i>。
+要让按钮对点击事件作出反应，必须给它添加一个<i>事件处理函数</i>。
 
-事件处理函数必须始终是一个函数或对一个函数的引用。如果事件处理函数被设置为任何其他类型的变量，按钮将无法运行。
+事件处理函数必须始终是函数或函数引用。如果事件处理函数设成其他任何类型的变量，按钮就不会工作。
 
-如果我们将事件处理函数定义为一个字符串：
+如果把事件处理函数定义成字符串：
 
 ```js
 <button onClick="crap...">button</button>
 ```
 
-React会在控制台警告我们：
+React 会在控制台里警告我们：
 
 ```js
 index.js:2178 Warning: Expected `onClick` listener to be a function, instead got a value of `string` type.
@@ -639,27 +637,27 @@ index.js:2178 Warning: Expected `onClick` listener to be a function, instead got
     in App (at index.js:27)
 ```
 
-下面的尝试也不会成功：
+下面的尝试同样行不通：
 
 ```js
 <button onClick={value + 1}>button</button>
 ```
 
-我们试图将事件处理函数设置为_value + 1_，也就是返回操作的结果。React会在控制台中善意地警告我们：
+我们试图把事件处理函数设为 _value + 1_，它只是返回运算结果。React 会好心地在控制台里警告我们：
 
 ```js
 index.js:2178 Warning: Expected `onClick` listener to be a function, instead got a value of `number` type.
 ```
 
-这种尝试也不会成功：
+这个尝试也行不通：
 
 ```js
 <button onClick={value = 0}>button</button>
 ```
 
-事件处理函数不是一个函数，而是一个变量赋值语句，React将再次向控制台发出警告。这种尝试也是错的，因为我们决不能在React中直接改变状态。
+这里的事件处理函数不是函数，而是一个变量赋值，React 又会向控制台发出警告。这个尝试还有一个毛病：在 React 里绝不能直接修改状态。
 
-那这样呢：
+那下面这种呢：
 
 ```js
 <button onClick={console.log('clicked the button')}>
@@ -667,21 +665,21 @@ index.js:2178 Warning: Expected `onClick` listener to be a function, instead got
 </button>
 ```
 
-当组件被渲染时，信息被打印到控制台一次，但当我们点击按钮时，什么也没有发生。为什么即使当我们的事件处理函数包含一个函数_console.log_时，也不能运行呢？
+组件渲染时消息会向控制台打印一次，但点击按钮什么也不发生。事件处理函数里明明有函数 _console.log_，为什么不起作用？
 
-这里的问题是我们的事件处理函数被定义为一个<i>函数调用</i>，这意味着事件处理函数实际上是函数的返回值，_console.log_的返回值是<i>undefined</i>。
+问题在于，事件处理函数定义成了<i>函数调用</i>，也就是说赋给事件处理函数的是该函数的返回值，而 _console.log_ 的返回值是 <i>undefined</i>。
 
-当组件被渲染时，_console.log_函数调用被执行，也因此会打印一次信息到控制台。
+_console.log_ 函数调用在组件渲染时执行，所以控制台只打印了一次。
 
-下面的尝试也是错的:
+下面的尝试同样有问题：
 
 ```js
 <button onClick={setValue(0)}>button</button>
 ```
 
-我们再次尝试将一个函数调用设置为事件处理函数。这并不奏效。这个尝试也导致了另一个问题。当组件被渲染时，函数_setValue(0)_被执行，这反过来导致组件被重新渲染。重新渲染又会再次调用_setValue(0)_，从而导致无限的递归。
+我们又一次试图把函数调用设为事件处理函数。这行不通。这次尝试还引出另一个问题：组件渲染时执行 _setValue(0)_，它又使组件重新渲染。重新渲染又再次调用 _setValue(0)_，结果就是无限递归。
 
-当按钮被点击时，执行一个特定的函数调用可以这样完成：
+想在点击按钮时执行某个特定的函数调用，可以这样做：
 
 ```js
 <button onClick={() => console.log('clicked the button')}>
@@ -689,19 +687,19 @@ index.js:2178 Warning: Expected `onClick` listener to be a function, instead got
 </button>
 ```
 
-现在事件处理函数是一个用箭头函数语法_() => console.log('clicked the button')_定义的函数。当组件被渲染时，没有函数被调用，只有箭头函数的引用被设为事件处理函数。只有当按钮被点击时才会调用该函数。
+现在事件处理函数是一个用箭头函数语法定义的函数 _() => console.log('clicked the button')_。组件渲染时不会调用任何函数，只把箭头函数的引用设给事件处理函数。只有点击按钮时才会调用它。
 
-我们可以用同样的方法在我们的应用中实现重置状态：
+在应用里重置状态也可以用同样的技巧实现：
 
 ```js
 <button onClick={() => setValue(0)}>button</button>
 ```
 
-现在事件处理函数是_() => setValue(0)_。
+现在事件处理函数是函数 _() => setValue(0)_。
 
-直接在按钮的属性中定义事件处理函数，并不是最好的做法。
+直接在按钮属性里定义事件处理函数不一定是最好的做法。
 
-你经常会看到事件处理函数被定义在一个单独的地方。在我们应用的以下版本中，我们定义了一个函数，然后将其赋值给组件函数主体中的_handleClick_变量：
+你经常会看到事件处理函数定义在单独的地方。在应用的下面这个版本里，我们在组件函数体中定义一个函数，并把它赋给 _handleClick_ 变量：
 
 ```js
 const App = () => {
@@ -719,13 +717,13 @@ const App = () => {
 }
 ```
 
-_handleClick_变量现在是一个函数定义的引用。我们将这个引用传递给按钮的<i>onClick</i>属性：
+指向该函数定义的 _handleClick_ 变量，作为 <i>onClick</i> 属性传给按钮：
 
 ```js
 <button onClick={handleClick}>button</button>
 ```
 
-当然，我们的事件处理函数可以由多个命令组成。在这种情况下，我们对箭头函数使用较长的大括号语法：
+当然，事件处理函数可以由多条命令组成。这种情况下我们使用箭头函数较长的花括号语法：
 
 ```js
 const App = () => {
@@ -749,11 +747,11 @@ const App = () => {
 
 ### 返回函数的函数
 
-另一种定义事件处理函数的方法是使用<i>返回函数的函数</i>。
+定义事件处理函数的另一种方式，是使用<i>返回函数的函数</i>。
 
-在本课程的任何练习中，你可能都不需要使用返回函数的函数。  如果这个话题看起来特别令人困惑，你可以暂时跳过这一节，以后再来讨论。
+本课程的任何练习里，你大概都用不到返回函数的函数。如果觉得这个话题特别绕，可以暂时跳过本节，以后再回来看。
 
-让我们将我们的代码修改如下：
+把代码做如下修改：
 
 ```js
 const App = () => {
@@ -776,17 +774,17 @@ const App = () => {
 }
 ```
 
-尽管代码看起来很复杂，但它能正确运行。
+代码虽然看起来复杂，但能正确工作。
 
-事件处理函数现在被设置为一个函数调用：
+现在事件处理函数设成了一个函数调用：
 
 ```js
 <button onClick={hello()}>button</button>
 ```
 
-先前我们说过，一个事件处理函数不能是对一个函数的调用，它必须是一个函数或对一个函数的引用。那为什么在这种情况下，函数调用就能正确运行了呢？
+前面我们说过，事件处理函数不能是函数调用，而必须是函数定义或对函数的引用。那为什么这里用函数调用却行得通？
 
-当组件被渲染时，下面的函数被执行：
+组件渲染时，执行下面这个函数：
 
 ```js
 const hello = () => {
@@ -796,15 +794,15 @@ const hello = () => {
 }
 ```
 
-该函数的<i>返回值</i>是另一个函数，这另一个函数被赋值给_handler_变量。
+这个函数的<i>返回值</i>是另一个函数，它赋给了 _handler_ 变量。
 
-当React渲染这一行时：
+当 React 渲染这一行时：
 
 ```js
 <button onClick={hello()}>button</button>
 ```
 
-它把_hello()_的返回值赋值给onClick属性。本质上，这一行被转化为：
+它把 _hello()_ 的返回值赋给 onClick 属性。这一行实质上变成了：
 
 ```js
 <button onClick={() => console.log('hello world')}>
@@ -812,11 +810,11 @@ const hello = () => {
 </button>
 ```
 
-由于_hello_函数返回一个函数，事件处理函数现在是一个函数。
+由于 _hello_ 函数返回一个函数，现在事件处理函数就是一个函数。
 
-这个概念的意义在哪儿？
+这个概念有什么用？
 
-让我们稍微改变一下代码：
+我们把代码稍微改一下：
 
 ```js
 const App = () => {
@@ -830,30 +828,30 @@ const App = () => {
 
     return handler
   }
-  // highlight-end
+  // highlight-end  
 
   return (
     <div>
       {value}
-  // highlight-start
+  // highlight-start      
       <button onClick={hello('world')}>button</button>
       <button onClick={hello('react')}>button</button>
       <button onClick={hello('function')}>button</button>
-  // highlight-end
+  // highlight-end      
     </div>
   )
 }
 ```
 
-现在这个应用有三个按钮，其事件处理函数由接受一个参数的_hello_函数定义。
+现在应用有三个按钮，它们的事件处理函数由接收一个参数的 _hello_ 函数定义。
 
-第一个按钮的定义是
+第一个按钮定义为
 
 ```js
 <button onClick={hello('world')}>button</button>
 ```
 
-事件处理函数是通过<i>执行</i>函数调用_hello('world')_创建的。该函数调用返回函数：
+事件处理函数是通过<i>执行</i>函数调用 _hello('world')_ 创建的。这个函数调用返回函数：
 
 ```js
 () => {
@@ -861,13 +859,13 @@ const App = () => {
 }
 ```
 
-第二个按钮的定义是：
+第二个按钮定义为：
 
 ```js
 <button onClick={hello('react')}>button</button>
 ```
 
-创建事件处理函数的函数调用_hello('react')_返回：
+创建事件处理函数的调用 _hello('react')_ 返回：
 
 ```js
 () => {
@@ -875,11 +873,11 @@ const App = () => {
 }
 ```
 
-两个按钮都得到了自己的个性化的事件处理函数。
+两个按钮各自得到专属的事件处理函数。
 
-返回的函数的函数可以用在定义通过参数个性化的通用功能。创建事件处理函数的_hello_函数可以被想象成一个产生向用户问好的个性化的事件处理函数的工厂。
+返回函数的函数可以用来定义能用参数定制的通用功能。创建事件处理函数的 _hello_ 函数，可以看作一个工厂，生产用来问候用户的定制事件处理函数。
 
-我们目前的定义略显冗长：
+当前的定义稍显啰嗦：
 
 ```js
 const hello = (who) => {
@@ -891,7 +889,7 @@ const hello = (who) => {
 }
 ```
 
-让我们去掉辅助变量，直接返回创建的函数：
+去掉辅助变量，直接返回创建的函数：
 
 ```js
 const hello = (who) => {
@@ -901,7 +899,7 @@ const hello = (who) => {
 }
 ```
 
-由于我们的_hello_函数由单个返回命令组成，我们可以省略大括号，并使用箭头函数的更紧凑的语法：
+由于 _hello_ 函数只由一条 return 命令组成，可以省略花括号，使用更紧凑的箭头函数语法：
 
 ```js
 const hello = (who) =>
@@ -910,7 +908,7 @@ const hello = (who) =>
   }
 ```
 
-最后，让我们把所有的箭头写在同一行：
+最后，把所有箭头写在同一行：
 
 ```js
 const hello = (who) => () => {
@@ -918,19 +916,19 @@ const hello = (who) => () => {
 }
 ```
 
-我们可以使用同样的技巧来定义事件处理函数，将组件的状态设置为一个给定的值。让我们对我们的代码做如下修改：
+用同样的技巧，可以定义把组件状态设为给定值的事件处理函数。把代码做如下修改：
 
 ```js
 const App = () => {
   const [value, setValue] = useState(10)
-
+  
   // highlight-start
   const setToValue = (newValue) => () => {
     console.log('value now', newValue)  // print the new value to console
     setValue(newValue)
   }
   // highlight-end
-
+  
   return (
     <div>
       {value}
@@ -944,13 +942,13 @@ const App = () => {
 }
 ```
 
-当组件被渲染时，<i>thousand</i>按钮被创建：
+组件渲染时，创建 <i>thousand</i> 按钮：
 
 ```js
 <button onClick={setToValue(1000)}>thousand</button>
 ```
 
-事件处理函数被设置为_setToValue(1000)_的返回值，也就是这个函数：
+事件处理函数设为 _setToValue(1000)_ 的返回值，也就是下面这个函数：
 
 ```js
 () => {
@@ -959,13 +957,13 @@ const App = () => {
 }
 ```
 
-“加1”按钮的声明如下：
+加一按钮声明如下：
 
 ```js
 <button onClick={setToValue(value + 1)}>increment</button>
 ```
 
-事件处理函数由函数调用_setToValue(value + 1)_创建，该函数接收状态变量_value_的当前值加一作为其参数。如果_value_的值是10，那么创建的事件处理函数将是这个函数：
+事件处理函数由函数调用 _setToValue(value + 1)_ 创建，它接收的参数是状态变量 _value_ 的当前值加一。如果 _value_ 的值是 10，那么创建出的事件处理函数就是：
 
 ```js
 () => {
@@ -974,7 +972,7 @@ const App = () => {
 }
 ```
 
-实现这个功能不需要使用返回函数的函数。让我们把负责更新状态的_setToValue_函数，改回普通的函数：
+实现这个功能并不一定要用返回函数的函数。我们把负责更新状态的 _setToValue_ 函数改回普通函数：
 
 ```js
 const App = () => {
@@ -1002,17 +1000,17 @@ const App = () => {
 }
 ```
 
-我们现在可以把事件处理函数定义为一个函数，该函数用一个适当的参数调用_setToValue_函数。重置应用状态的事件处理函数将是：
+现在可以把事件处理函数定义成一个用合适参数调用 _setToValue_ 的函数。重置应用状态的事件处理函数就是：
 
 ```js
 <button onClick={() => setToValue(0)}>reset</button>
 ```
 
-在所介绍的两种定义事件处理函数的方式中，选择哪一种主要取决于自己的品味。
+上面两种定义事件处理函数的方式选哪种，主要看个人喜好。
 
-### 向子组件传递事件处理函数
+### 把事件处理函数传给子组件
 
-让我们把按钮提取到它自己的组件中：
+我们把按钮提取成单独的组件：
 
 ```js
 const Button = (props) => (
@@ -1022,7 +1020,7 @@ const Button = (props) => (
 )
 ```
 
-这个组件从_onClick_ prop中获得事件处理函数，从_text_ prop中获得按钮的文本。让我们使用这个新组件：
+组件从 _onClick_ prop 得到事件处理函数，从 _text_ prop 得到按钮文字。我们来使用这个新组件：
 
 ```js
 const App = (props) => {
@@ -1038,15 +1036,15 @@ const App = (props) => {
 }
 ```
 
-使用<i>Button</i>组件很简单，尽管我们必须确保在向组件传递prop时使用正确的属性名称。
+使用 <i>Button</i> 组件很简单，但向组件传 props 时必须确保用了正确的属性名。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/12f.png)
+![使用正确属性名的代码截图](/learn/fullstackopen/img/i-1-12f.webp)
 
-### 不要在组件中定义组件
+### 不要在组件内部定义组件
 
-让我们开始把显示应用值的功能放到它自己的<i>Display</i>组件中。
+我们开始用应用的 <i>Display</i> 组件来显示它的值。
 
-我们将通过在<i>App</i>组件内定义一个新的组件来改变应用。
+我们修改应用，在 <i>App</i> 组件内部定义一个新组件。
 
 ```js
 // This is the right place to define a component
@@ -1078,9 +1076,9 @@ const App = () => {
 }
 ```
 
-应用似乎仍在运行，但**不要这样实现组件！**永远不要在其他组件中定义组件。这种方法没有任何好处，而且会导致许多不愉快的问题。最大的问题是由于React在每次渲染时都将定义在另一个组件内的组件视为一个新的组件。这使得React无法优化该组件。
+应用看起来仍然能工作，但**不要这样实现组件！**永远不要在组件内部定义其他组件。这种做法毫无好处，只会带来问题。其中一个问题是，React 会把定义在另一个组件内部的组件，在每次渲染时都当成一个「新组件」，这使 React 无法对它进行优化。
 
-让我们把<i>Display</i>组件函数移到它的正确位置，也就是<i>App</i>组件函数之外：
+我们把 <i>Display</i> 组件函数移到它正确的位置，也就是 <i>App</i> 组件函数之外：
 
 ```js
 const Display = props => <div>{props.value}</div>
@@ -1110,116 +1108,109 @@ const App = () => {
 }
 ```
 
-### 阅读资料
+### 实用阅读材料
 
-互联网上有很多React相关的资料。然而，因为我们使用的是React的新风格，所以对于我们来说，网上发现的大部分材料已经过时。
+互联网上到处是 React 相关资料。不过我们使用的是新风格的 React，网上找到的绝大部分资料对它来说已经过时。
 
-你可能会发现下面的链接很有用：
+下面这些链接可能对你有用：
 
-- [React官方文档](https://react.dev/learn)值得在某些时候查看，尽管它的大部分内容在课程的后期才会变得相关。另外，基于类的组件有关的一切都与我们无关；
+- [React 官方文档](https://react.dev/learn)值得找个时候看看，不过其中大部分内容要到课程后面才用得上。另外，一切与基于类的组件相关的内容都与我们无关；
+- [Egghead.io](https://egghead.io) 上的一些课程质量很高，比如 [Start learning React](https://egghead.io/courses/start-learning-react)；最近更新的 [Beginner's Guide to React](https://egghead.io/courses/the-beginner-s-guide-to-react) 也相当不错。两门课介绍的概念在本课程后面也会讲到。**注意** 第一门用的是类组件，后一门用的是新的函数式组件。
 
-- [Egghead.io](https://egghead.io)上的一些课程，比如[Start learning React](https://egghead.io/courses/start-learning-react)的质量很高，最近更新的[Beginner's Guide to React](https://egghead.io/courses/the-beginner-s-guide-to-reactjs)也比较好；两个课程介绍的概念也将在本课程的后面介绍。**注意**前者使用类式组件，后者使用新的函数式组件。
+### Web 程序员誓言
 
-### web开发者誓言
+编程很难。正因如此，作为开发者，我要用一切可能的手段让它变得容易些。
 
-编程不易，因此我们要通过一切方法让它变得容易
+- 我要让浏览器的开发者控制台一直开着。
+- 我要小步前进，确保每一步代码都能工作。
+- 我要写很多 _console.log_ 语句，确保自己理解代码的行为，并帮助定位问题。
+- 如果代码不工作，我不再写更多代码。我要么开始删代码直到它能工作，要么退回到程序还能工作的状态。
+- 在课程的 Discord 频道或其他地方求助时，我要把问题提得像样。如何求助见[这一节](http://fullstackopen.com/en/part0/general_info#how-to-get-help-in-discord)。
 
-- 我会始终打开我的浏览器开发者控制台
+### 使用大语言模型
 
-- 我小步前进
+[ChatGPT](https://chat.openai.com/auth/login)、[Claude](https://claude.ai/) 和 [GitHub Copilot](https://github.com/features/copilot) 等大语言模型已经证明在软件开发中非常有用。
 
-- 我会写大量的_console.log_语句来确保我理解代码是怎么运行的，并借此准确找到问题
+我个人主要用 GitHub Copilot，它现在已经[原生集成到 Visual Studio Code 中](https://code.visualstudio.com/docs/copilot/overview)
+提醒一下，如果你是大学生，可以通过 [GitHub Student Developer Pack](https://education.github.com/pack) 免费使用 Copilot Pro。
 
-- 如果我的代码出问题了，我不会写更多的代码。而是删除代码直到它能运行，或者直接回到之前代码能运行的状态
+Copilot 在多种场景下都很有用。比如，可以用文字描述想要的功能，让 Copilot 为打开的文件生成代码：
 
-- 当我在课程的Discord群或者其他地方寻求帮助时，我会准确表达我的问题，点[此](http://fullstackopen.com/en/part0/general_info#how-to-get-help-in-discord)了解如何寻求帮助。
+![vscode 中的 copilot 输入框](/learn/fullstackopen/img/i-1-gpt1.webp)
 
-### 利用大语言模型
+如果代码看起来不错，Copilot 就把它添加到文件里：
 
-大语言模型，比如[ChatGPT](https://chat.openai.com/auth/login)、[Claude](https://claude.ai/)和[GitHub Copilot](https://github.com/features/copilot)非常有助于软件开发。
+![copilot 添加的代码](/learn/fullstackopen/img/i-1-gpt2.webp)
 
-我个人常用的是GitHub Copilot，它现在[原生集成进Visual Studio Code中](https://code.visualstudio.com/docs/copilot/overview)
+在我们的例子里，Copilot 只创建了一个按钮，事件处理函数 _handleResetClick_ 没有定义。
 
-提醒一下，如果你是在校大学生的话，你可以通过[GitHub Student Developer Pack](https://education.github.com/pack)来免费试用Copilot pro。
+事件处理函数也可以生成。写出函数的第一行，Copilot 就会给出要生成的功能：
 
-Copilot在许多场合下都有用。你可以在打开的文件里用文本描述你想要的功能，然后让Copilot编写代码：
+![copilot 的代码建议](/learn/fullstackopen/img/i-1-gpt3.webp)
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/gpt1.png)
+在 Copilot 的聊天窗口里，可以要求它解释选中代码区域的功能：
 
-如果代码看起来是对的，Copilot会将它加到文件里：
+![copilot 在聊天窗口中解释选中代码的工作方式](/learn/fullstackopen/img/i-1-gpt4.webp)
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/gpt2.png)
+Copilot 对调试也有帮助。把错误信息复制到 Copilot 的聊天窗口里，你会得到问题的解释和修复建议：
 
-在我们的例子中，Copilot只是创建了一个按钮，事件处理函数_handleResetClick_没有定义。
+![copilot 解释错误并给出修复建议](/learn/fullstackopen/img/i-1-gpt5.webp)
 
-事件处理函数也可以由Copilot生成。写完函数的第一行后，Copilot会提供生成的功能：
+Copilot 的聊天功能还可以创建更大块的功能。比如下图展示了 Copilot 用 _useState_ hook 创建一个登录组件。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/gpt3.png)
+![copilot 按要求创建登录组件](/learn/fullstackopen/img/i-1-gpt6.webp)
 
-在Copilot的聊天窗口，还可以让Copilot解释选中的代码区域。
+Copilot 和其他语言模型在编程中的用处因情况而异。语言模型最大的问题是[幻觉（hallucination）](https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence))。大语言模型有时生成看似正确、实则完全错误的回答。在编程中，幻觉代码里的错误往往很快就能发现，因为代码跑不起来。不过，语言模型生成的有些代码起初能运行，却仍藏着问题，比如逻辑错误或安全漏洞。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/gpt4.png)
+把语言模型用于软件开发的另一个问题是，它们很难「理解」较大的项目。语言模型的一大局限是无法跨多个文件实施改动。语言模型目前也无法对代码做概括复用。比如，程序员要求的新功能本可以用现有的函数或组件实现（哪怕稍作调整），语言模型却可能用不上它们。这会让代码库质量恶化，因为语言模型生成了重复的函数和组件。更多信息见[这篇文章](https://visualstudiomagazine.com/articles/2024/01/25/copilot-research.aspx)。
 
-Copilot在处理错误上也很有用，将错误信息复制到Copilot的聊天窗口，你就能得到对问题的解释还有建议的修复方式：
+如果你选择在编程时使用语言模型，请记住：它的产出由你负责。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/gpt5.png)
+语言模型的快速发展把学编程的学生置于一个两难的境地。既然几乎什么都能从语言模型那里拿到现成的，还值不值得、甚至有没有必要把编程学得很细？
 
-Copilot的聊天窗口还能为我们创建更多功能
+这时值得记起 *The C Programming Language* 合著者 [Brian Kerningham](https://en.wikipedia.org/wiki/Brian_Kernighan) 的那句老话：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/gpt6.png)
+![人人都知道，调试程序比当初编写它难一倍。所以，如果你写程序时已经使出了全部聪明才智，你又怎么调试它呢？―― Brian Kernighan](/learn/fullstackopen/img/i-1-kerningham.webp)
 
-Copilot以及其他大语言模型提供的提示的有用程度各不相同。但也许大语言模型最大的问题是[幻觉](https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence))，它们有时会生成看起来完全有说服力的答案，但这些答案完全是错的。当然在编程中，幻觉代码只要运行不了就能查出来。更麻烦的是大语言模型生成的代码有时看起来能运行，但是隐藏了更难以发现的问题，或者诸如缺乏安全性的问题。
+换句话说，既然调试比编程难一倍，就不值得写出自己都勉强看懂的代码。如果软件开发者把编程外包给了语言模型，连被调试的代码都看不懂，调试又从何谈起？
 
-在软件开发中使用大语言模型还有另一个问题，语言模型很难“理解”大型项目，也难以生成比如需要修改多个文件的功能。目前大语言模型也无法很好地泛化代码，比如如果要实现的新功能只需要稍微修改项目中已有的函数或组件，语言模型不会利用这些已有的内容。这可能导致代码库变得越来越冗余，因为语言模型会生成大量重复代码，详见[这里](https://visualstudiomagazine.com/articles/2024/01/25/copilot-research.aspx)。
+到目前为止，语言模型和人工智能的发展仍处于还不能自给自足的阶段，最难的问题还是留给人来解决。正因如此，即使是新手软件开发者，为防万一也必须把编程学得很扎实。也许尽管语言模型在发展，需要的反而是更深入的知识。人工智能做容易的事，而要收拾 AI 捅出的最复杂的烂摊子，需要人。GitHub Copilot 这个产品名起得很好，因为它是副驾驶（copilot），在飞机上协助主驾驶的第二名飞行员。程序员仍然是主驾驶、是机长，是最终承担责任的人。
 
-使用语言模型时，责任始终在程序员自己。
-
-语言模型的快速发展让编程学习者面临挑战：既然几乎所有内容都能从语言模型中获得现成的，是否还值得，以及是否还有必要深入学习编程呢？
-
-此时，值得回忆一下[Brian Kernighan](https://en.wikipedia.org/wiki/Brian_Kernighan)，《C程序设计语言》作者之一的古老智慧：
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/kerningham.png)
-> 每个人都知道，调试代码比从头写代码难两倍。所以如果你在编写时就足够聪明，那你将来又怎么调试呢？
-
-换句话说，既然调试比编程难两倍，就不应该写那些自己都勉强能看懂的代码。如果编程都外包给了大语言模型，要调试的代码开发者自己都不理解，那又怎么可能调试呢？
-
-目前为止，大语言模型和AI的发展还没有达到自给自足的阶段，最难的问题还是要靠人类来解决。因此，即使是初学者，也必须学好编程，以备不时之需。也许语言模型的发展，反而需要我们学得更深。人工智能可以处理简单的事情，但AI造成的最复杂的烂摊子还是要人类来收拾。GitHub Copilot这个名字非常贴切，它是副驾驶，只是在飞机上帮助主驾驶的驾驶员。程序员仍然是主驾驶，是机长，是扛起最终责任的人。
-
-也许，在这门课程中默认关闭Copilot，只有在真正紧急情况时才依赖它，会对你更有利。
+在整个课程期间，默认关掉 Copilot、只在真正紧急时才依靠它，可能对你自己有好处。
 
 <div class="tasks">
 
-<h3>练习1.6.~1.14.</h3>
+<h3>练习 1.6.-1.14.</h3>
 
-要上交练习的解答，先将你的代码推送到GitHub，然后在[上交应用](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)的“my submissions”标签页将练习标记为已完成。
+提交练习答案时，先把代码推送到 GitHub，然后在[提交应用](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)的「my submissions」标签页中标记已完成的练习。
 
-记住，**一次性上交**一个章节的**所有**练习。一旦你上交了一个章节的解答，**你就不能再上交该章节的练习了**。
+记住，一个部分的**全部**练习要**一次性提交**。某个部分的答案一旦提交，**就不能再为该部分提交更多练习**。
 
-<i>有些练习开发的是同一个应用。对于这些练习，只要上交应用的最终版本就够了。你也可以每完成一道练习就在git中提交一次，但并不强制。</i>
+<i>有些练习做的是同一个应用。这种情况下只提交应用的最终版本就够了。如果愿意，可以每做完一道练习提交一次 commit，但不是必须的。</i>
 
-在某些情况下，你可能还得从项目的根目录运行以下命令：
+某些情况下，你可能还需要在项目根目录运行下面的命令：
 
 ```bash
 rm -rf node_modules/ && npm i
 ```
 
-如果你遇到了以下报错信息
+如果（其实是<i>当</i>）你遇到错误信息
 
 > <i>Objects are not valid as a React child</i>
 
-记住[这里](https://fullstackopen.com/zh/part1/react简介#不要渲染对象)讲过的内容。
+记住[这里](https://fullstackopen.com/en/part1/introduction_to_react#do-not-render-objects)讲过的内容。
 
-<h4> 1.6：unicafe 第1步</h4>
+<h4> 1.6: unicafe 第 1 步</h4>
 
-和大多数公司一样，赫尔辛基大学的学生餐厅[Unicafe](https://www.unicafe.fi)从客户那里收集反馈。你的任务是实现一个收集客户反馈的web应用。反馈只有三个选项：<i>好</i>、<i>中</i>，和<i>差</i>。
+和大多数公司一样，赫尔辛基大学的学生餐厅 [Unicafe](https://www.unicafe.fi) 会收集顾客反馈。你的任务是实现一个收集顾客反馈的 Web 应用。反馈只有三个选项：<i>good</i>、<i>neutral</i> 和 <i>bad</i>。
 
-应用必须显示每个类别收集到的反馈的总数。你的最终应用可以是这样的：
+应用必须显示每个类别收到的反馈总数。最终应用可以是这样的：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/13e.png)
+![反馈选项的截图](/learn/fullstackopen/img/i-1-13e.webp)
 
-注意你的应用只需要在一个浏览器会话中运行。一旦你刷新页面，所收集的反馈消失也不要紧。
+注意，应用只需要在单次浏览器会话中工作。刷新页面后，收集到的反馈可以消失。
 
-建议使用和教材与之前练习中相同的结构。文件<i>main.jsx</i>如下：
+建议沿用教材和上一道练习使用的结构。文件 <i>main.jsx</i> 如下：
 
 ```js
 import ReactDOM from 'react-dom/client'
@@ -1229,7 +1220,7 @@ import App from './App'
 ReactDOM.createRoot(document.getElementById('root')).render(<App />)
 ```
 
-你可以用下面的代码作为<i>App.jsx</i>文件的起点：
+可以用下面的代码作为 <i>App.jsx</i> 文件的起点：
 
 ```js
 import { useState } from 'react'
@@ -1250,17 +1241,17 @@ const App = () => {
 export default App
 ```
 
-<h4>1.7：unicafe 第2步</h4>
+<h4>1.7: unicafe 第 2 步</h4>
 
-扩展你的应用，使其显示更多关于收集到的反馈的统计数据：收集到的反馈总数、平均分（“好”1分，“中”0分，“差”-1分）和反馈“好”的百分比。
+扩展应用，让它显示关于所收集反馈的更多统计数据：反馈总数、平均分（反馈的分值为：good 1，neutral 0，bad -1）和正面反馈百分比。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/14e.png)
+![显示平均分和正面百分比的反馈截图](/learn/fullstackopen/img/i-1-14e.webp)
 
-<h4>1.8：unicafe 第3步</h4>
+<h4>1.8: unicafe 第 3 步</h4>
 
-重构你的应用，将显示统计数据的功能提取到它自己的<i>Statistics</i>组件。应用的状态应该保留在<i>App</i>根组件中。
+重构应用，把统计数据的显示提取到单独的 <i>Statistics</i> 组件里。应用状态仍应保留在根组件 <i>App</i> 中。
 
-记住组件不应该被定义在其他组件里面：
+记住，组件不应该定义在其他组件内部：
 
 ```js
 // a proper place to define a component
@@ -1284,21 +1275,20 @@ const App = () => {
 }
 ```
 
-<h4>1.9：unicafe 第4步</h4>
+<h4>1.9: unicafe 第 4 步</h4>
 
-改变你的应用，只有在收集到反馈后才显示统计信息。
+修改应用，只有在收集到反馈之后才显示统计数据。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/15e.png)
+![提示尚无反馈的文字截图](/learn/fullstackopen/img/i-1-15e.webp)
 
-<h4>1.10：unicafe 第5步</h4>
+<h4>1.10: unicafe 第 5 步</h4>
 
-让我们继续重构应用。提取以下两个组件：
+继续重构应用。提取下面两个组件：
 
-- <i>Button</i>处理提交每个反馈按钮的功能。
+- <i>Button</i> 处理每个反馈提交按钮的功能。
+- <i>StatisticLine</i> 用来显示单项统计数据，比如平均分。
 
-- <i>StatisticLine</i>用于显示单个统计数据，例如平均分。
-
-明确一下：<i>StatisticLine</i>组件总是显示单个统计数字，这意味着应用使用多个组件来渲染所有的统计数字：
+明确一下：<i>StatisticLine</i> 组件总是只显示一项统计数据，也就是说应用要用多个该组件来渲染全部统计数据：
 
 ```js
 const Statistics = (props) => {
@@ -1315,29 +1305,29 @@ const Statistics = (props) => {
 
 ```
 
-应用的状态仍应保存在根<i>App</i>组件中。
+应用状态仍应保留在根组件 <i>App</i> 中。
 
-<h4>1.11*：unicafe 第6步</h4>
+<h4>1.11*: unicafe 第 6 步</h4>
 
-在一个HTML[表格](https://developer.mozilla.org/en-US/docs/Learn/HTML/Tables/Basics)中显示统计数据，这样你的应用看起来大致是这样的：
+用 HTML [表格（table）](https://developer.mozilla.org/en-US/docs/Learn/HTML/Tables/Basics)显示统计数据，让应用大致像这样：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/16e.png)
+![统计表格的截图](/learn/fullstackopen/img/i-1-16e.webp)
 
-记住要一直保持你的控制台开启。如果你在你的控制台看到这个警告：
+记住让控制台一直开着。如果在控制台里看到这条警告：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/17a.png)
+![控制台警告](/learn/fullstackopen/img/i-1-17a.webp)
 
-然后执行必要的操作以使警告消失。如果你被卡住了，试着把错误信息粘贴到搜索引擎上。
+那就采取必要措施让警告消失。卡住的话，可以试着把错误信息粘贴到搜索引擎里。
 
-<i>错误_Unchecked runtime.lastError: Could not establish connection. Receiving end does not exist._的源头一般是某个Chrome扩展。尝试去_chrome://extensions/_试着一个一个关掉它们，然后刷新React应用页面；错误最终应该会消失的。</i>
+<i>错误 _Unchecked runtime.lastError: Could not establish connection. Receiving end does not exist._ 的常见来源是某个 Chrome 扩展。试着打开 _chrome://extensions/_，逐个停用扩展并刷新 React 应用页面，错误最终应该会消失。</i>
 
-**确保从现在开始，你在控制台中不会看到任何警告！**
+**从现在起，确保控制台里看不到任何警告！**
 
-<h4>1.12*：名言警句 第1步</h4>
+<h4>1.12*: 名言轶事（anecdotes）第 1 步</h4>
 
-软件工程的世界充满了将我们领域中永恒的真理提炼成短短一句话的[名言警句](http://www.comp.nus.edu.sg/~damithch/pages/SE-quotes.htm)。
+软件工程的世界里充满了各种[名言轶事](http://www.comp.nus.edu.sg/~damithch/pages/SE-quotes.htm)，把本领域历久弥新的真理浓缩成一句句短语。
 
-扩展下面的应用，添加一个可以点击来<i>随机</i>显示一条软件工程领域的名言警句的按钮：
+扩展下面的应用，添加一个按钮，点击后显示一条<i>随机的</i>软件工程名言：
 
 ```js
 import { useState } from 'react'
@@ -1353,7 +1343,7 @@ const App = () => {
     'Programming without an extremely heavy use of console.log is same as if a doctor would refuse to use x-rays or blood tests when diagnosing patients.',
     'The only way to go fast, is to go well.'
   ]
-
+   
   const [selected, setSelected] = useState(0)
 
   return (
@@ -1366,52 +1356,52 @@ const App = () => {
 export default App
 ```
 
-文件<i>main.jsx</i>的内容与之前的练习相同。
+文件 <i>main.jsx</i> 的内容与前面的练习相同。
 
-查找如何在JavaScript中生成随机数，例如通过搜索引擎或去[Mozilla Developer Network](https://developer.mozilla.org)。记住，你可以直接在浏览器的控制台测试生成随机数等。
+查一查如何在 JavaScript 里生成随机数，比如用搜索引擎或在 [Mozilla Developer Network](https://developer.mozilla.org) 上查。记住，可以直接在浏览器控制台里试验生成随机数等操作。
 
-你完成的应用可能如下所示：
+完成后的应用大致可以是这样：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/18a.png)
+![随机名言和下一条按钮](/learn/fullstackopen/img/i-1-18a.webp)
 
-<h4>1.13*: 名言警句 第2步</h4>
+<h4>1.13*: 名言轶事第 2 步</h4>
 
-扩展你的应用，让你可以为显示的名言警句投票。
+扩展应用，让用户可以给当前显示的名言投票。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/19a.png)
+![添加了投票按钮的名言应用](/learn/fullstackopen/img/i-1-19a.webp)
 
-**注意**将每个名言警句的投票存入组件状态中的一个数组或对象。记住，更新存储在对象和数组等复杂数据结构中的状态的正确方法是制作状态的副本。
+**注意** 把每条名言的票数存在组件状态的数组或对象里。记住，更新存放在对象、数组等复杂数据结构中的状态，正确做法是复制一份状态。
 
-你可以像这样复制一个对象：
+可以这样复制一个对象：
 
 ```js
 const votes = { 0: 1, 1: 3, 2: 4, 3: 2 }
 
 const copy = { ...votes }
 // increment the property 2 value by one
-copy[2] += 1
+copy[2] += 1     
 ```
 
-或者像这样复制一个数组：
+或者这样复制一个数组：
 
 ```js
 const votes = [1, 4, 6, 3]
 
 const copy = [...votes]
 // increment the value in position 2 by one
-copy[2] += 1
+copy[2] += 1     
 ```
 
-在这种情况下，使用一个数组可能是更简单的选择。互联网上可以搜索到很多关于如何[创建一个所需长度的零填充数组](https://stackoverflow.com/questions/20222501/how-to-create-a-zero-filled-javascript-array-of-arbitrary-length/22209781)的提示。
+在这里用数组可能是更简单的选择。在网上搜索能找到很多关于如何[创建指定长度、全部填零的数组](https://stackoverflow.com/questions/20222501/how-to-create-a-zero-filled-javascript-array-of-arbitrary-length/22209781)的提示。
 
-<h4>1.14*: 名言警句 第3步</h4>
+<h4>1.14*: 名言轶事第 3 步</h4>
 
-现在实现应用的最终版本，显示拥有最多票的名言警句：
+现在实现应用的最终版本，显示得票最多的名言：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/20a.png)
+![得票最多的名言](/learn/fullstackopen/img/i-1-20a.webp)
 
-如果多个名言警句并列第一，只显示其中一个就足够了。
+如果有多条名言并列第一，只显示其中一条就够了。
 
-这是本章节课程的最后一道练习，是时候将你的代码推送到GitHub，然后在[上交应用](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)的“my submissions”标签页中标记所有完成的练习了。
+这是本课程这一部分的最后一道练习，现在该把代码推送到 GitHub，并在[提交应用](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)的「my submissions」标签页中标记所有已完成的练习了。
 
 </div>

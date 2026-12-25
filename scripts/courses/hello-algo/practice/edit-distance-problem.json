@@ -1,0 +1,43 @@
+[
+ {
+  "id": "q-edit-small",
+  "type": "text",
+  "origin": "review",
+  "title": "编辑距离",
+  "prompt": "允许插入、删除、替换单个字符，`cat` 到 `cute` 的编辑距离是多少？（填整数）",
+  "answer": [
+   "2"
+  ],
+  "explain": "把 `a` 换成 `u`，末尾插入 `e`，共 2 步。长度差 1 说明至少 1 步，而仅插入无法得到结果。"
+ },
+ {
+  "id": "q-edit-same",
+  "type": "choice",
+  "origin": "review",
+  "title": "尾字符相同",
+  "prompt": "计算 `dp[i][j]` 时发现 `s[i-1] == t[j-1]`，应取什么？",
+  "options": [
+   "`dp[i-1][j-1]`",
+   "`dp[i-1][j-1] + 1`",
+   "`min(dp[i-1][j], dp[i][j-1]) + 1`",
+   "`dp[i][j-1]`"
+  ],
+  "answer": 0,
+  "explain": "末尾字符已经匹配，不需要任何操作，问题缩小为两个前缀。"
+ },
+ {
+  "id": "q-edit-border",
+  "type": "choice",
+  "origin": "review",
+  "title": "边界值",
+  "prompt": "`s` 为空、`t` 长度为 4 时，编辑距离是多少？",
+  "options": [
+   "4，逐个插入",
+   "0，空串无需操作",
+   "1，整体替换一次",
+   "无穷大，无法完成"
+  ],
+  "answer": 0,
+  "explain": "首行 `dp[0][j] = j`。每次操作只能处理一个字符。"
+ }
+]

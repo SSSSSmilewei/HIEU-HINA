@@ -607,24 +607,14 @@ class ApiClient {
 
   /* ---------- 新生任务 ---------- */
 
-  /// 我交过的证书
-  Future<List<Certificate>> myCertificates() async {
-    final d = await _send('GET', '/api/start');
-    return (d['certificates'] as List? ?? const [])
-        .map((e) => Certificate.fromJson(e as Map<String, dynamic>))
-        .toList();
+  /// CS50x 是否已完成；self 表示是不是本人点的「我已完成」
+  Future<({bool done, bool self})> cs50Done() async {
+    final c = (await _send('GET', '/api/start'))['cs50x'];
+    if (c is! Map) return (done: false, self: false);
+    return (done: c['done'] == true, self: c['self'] == true);
   }
 
-  /// 提交（或退回后重新提交）课程证书链接
-  Future<Certificate?> submitCertificate(String course, String url) async {
-    final d = await _send(
-      'PUT',
-      '/api/start/certificates/$course',
-      body: {'url': url},
-    );
-    final c = d['certificate'];
-    return c == null ? null : Certificate.fromJson(c as Map<String, dynamic>);
-  }
+  Future<void> setCs50Done(bool done) => _send(done ? 'PUT' : 'DELETE', '/api/start/done/cs50x');
 
   /* ---------- 热力图 ---------- */
 

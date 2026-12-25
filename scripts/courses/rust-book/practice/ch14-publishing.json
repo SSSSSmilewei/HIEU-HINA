@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-doc-comment",
+  "type": "choice",
+  "origin": "review",
+  "title": "文档注释",
+  "prompt": "哪种注释会生成到 `cargo doc` 的文档里，并描述它下面的项？",
+  "options": [
+   "`///`",
+   "`//`",
+   "`/* */`"
+  ],
+  "answer": 0,
+  "explain": "`///` 描述后面的项；`//!` 描述包含它的项（常用于 crate 或模块）。"
+ },
+ {
+  "id": "q-yank",
+  "type": "choice",
+  "origin": "review",
+  "title": "撤回版本",
+  "prompt": "`cargo yank` 一个版本之后会怎样？",
+  "options": [
+   "新项目不能再依赖它，已锁定它的项目仍可用",
+   "它的代码从 Crates.io 上彻底删除",
+   "所有依赖它的项目立即编译失败"
+  ],
+  "answer": 0,
+  "explain": "发布是永久的；yank 不能用来删除误传的密钥，密钥要立即作废。"
+ }
+]

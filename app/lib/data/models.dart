@@ -246,15 +246,22 @@ class CourseLink {
 
 /// 条目里的一页正文。body 只有发布的课程包里才有，仓库自带的课正文在 `/learn/<slug>/<id>.md`。
 class LessonRef {
-  const LessonRef(this.id, this.title, {this.body});
+  const LessonRef(this.id, this.title, {this.body, this.bodyEn, bool hasEn = false}) : _hasEn = hasEn;
   final String id;
   final String title;
   final String? body;
+  final String? bodyEn;
+  final bool _hasEn;
+
+  /// 有没有英文原文（构建时发布成 `<页>.en.md`，导入的课程包放在 bodyEn 里）
+  bool get hasEn => _hasEn || bodyEn != null;
 
   factory LessonRef.fromJson(Map<String, dynamic> j) => LessonRef(
     j['id'] as String,
     j['title'] as String,
     body: j['body'] as String?,
+    bodyEn: j['bodyEn'] as String?,
+    hasEn: j['hasEn'] == true,
   );
 }
 
@@ -947,44 +954,4 @@ class Association {
           (j['schoolAwards'] as Map<String, dynamic>?)?['text'] as String?,
     );
   }
-}
-
-/* ---------- 新生任务 ---------- */
-
-/// 新生任务里提交的课程证书（现在只有 CS50x）。
-/// status：pending 等待管理员确认，approved 已通过，rejected 退回（[note] 是原因）
-class Certificate {
-  const Certificate({
-    required this.course,
-    required this.url,
-    required this.status,
-    this.note,
-    required this.submittedAt,
-    this.reviewedAt,
-  });
-  final String course;
-  final String url;
-  final String status;
-  final String? note;
-  final int submittedAt;
-  final int? reviewedAt;
-
-  bool get approved => status == 'approved';
-  bool get rejected => status == 'rejected';
-  bool get pending => status == 'pending';
-
-  String get statusLabel => switch (status) {
-    'approved' => '已通过确认',
-    'rejected' => '未通过确认',
-    _ => '已提交，等待管理员确认',
-  };
-
-  factory Certificate.fromJson(Map<String, dynamic> j) => Certificate(
-    course: j['course'] as String,
-    url: j['url'] as String? ?? '',
-    status: j['status'] as String? ?? 'pending',
-    note: j['note'] as String?,
-    submittedAt: _int(j['submittedAt']) ?? 0,
-    reviewedAt: _int(j['reviewedAt']),
-  );
 }

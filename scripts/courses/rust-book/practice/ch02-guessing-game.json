@@ -1,0 +1,44 @@
+[
+ {
+  "id": "q-shadow",
+  "type": "choice",
+  "origin": "review",
+  "title": "同名变量",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let guess = String::from(\"42\\n\");\n    let guess: u32 = guess.trim().parse().expect(\"not a number\");\n    println!(\"{}\", guess + 1);\n}\n```",
+  "options": [
+   "43",
+   "\"42\"",
+   "编译错误：`guess` 重复声明"
+  ],
+  "answer": 0,
+  "explain": "第二个 `let guess` 遮蔽了前一个：新变量是 `u32` 类型的 42。`trim()` 去掉换行后再 `parse`。"
+ },
+ {
+  "id": "q-mut-read",
+  "type": "choice",
+  "origin": "review",
+  "title": "读入一行",
+  "prompt": "`io::stdin().read_line(&mut guess)` 中为什么写 `&mut`？",
+  "options": [
+   "`read_line` 要往这个字符串里追加内容，需要可变引用",
+   "为了让 `guess` 在 `main` 返回之后仍然保存着输入内容",
+   "因为 `String` 只能通过可变引用读取"
+  ],
+  "answer": 0,
+  "explain": "引用默认不可变；要让函数修改原值，必须传 `&mut`。只读时用 `&` 即可。"
+ },
+ {
+  "id": "q-lock",
+  "type": "choice",
+  "origin": "review",
+  "title": "版本锁定",
+  "prompt": "项目第一次构建后生成了 `Cargo.lock`。之后依赖发布了新版本，直接 `cargo build` 会怎样？",
+  "options": [
+   "继续使用锁定的版本",
+   "自动换成最新版本",
+   "报错，要求删除 `Cargo.lock`"
+  ],
+  "answer": 0,
+  "explain": "`Cargo.lock` 保证可重复构建；要升级需要运行 `cargo update`。"
+ }
+]

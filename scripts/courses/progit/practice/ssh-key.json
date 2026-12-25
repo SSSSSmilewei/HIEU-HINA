@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-pub",
+  "type": "choice",
+  "origin": "review",
+  "title": "发哪一个",
+  "prompt": "用 `ssh-keygen` 生成密钥后，应该把哪个文件交给 Git 服务器或管理员？",
+  "options": [
+   "带 `.pub` 扩展名的公钥",
+   "不带扩展名的私钥",
+   "两个文件一起打包发送"
+  ],
+  "answer": 0,
+  "explain": "公钥可以公开；私钥只留在自己机器上，任何人拿到它都能冒充你。",
+  "keepOrder": true
+ }
+]

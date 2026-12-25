@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "origin": "review",
+  "title": "类别数",
+  "prompt": "CIFAR-10 有几个类别？",
+  "answer": [
+   "10"
+  ],
+  "explain": "名称里的 10 就是类别数。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "验证集",
+  "prompt": "比赛中从训练数据里分出验证集，用途是什么？",
+  "options": [
+   "选择超参数和比较模型",
+   "直接当作最终排名依据",
+   "增加可用于训练的样本",
+   "代替 Kaggle 的测试标签"
+  ],
+  "answer": 0,
+  "explain": "测试标签拿不到，需要自己留一份数据评估。"
+ }
+]

@@ -14,7 +14,7 @@
 
 >
 
-In this section we discuss how to implement the **controller**, i.e., the control logic block. Here is fig-five-step-single-cycle-control from [our chapter introduction](/courses/cs61c/learn/lec03#learning-outcomes) to jog your memory.
+In this section we discuss how to implement the **controller**, i.e., the control logic block. Here is the figure from [our chapter introduction](/courses/cs61c/learn/lec03#learning-outcomes) to jog your memory.
 
 > The official notes here embed content from another section (#fig-five-step-single-cycle-control); it is not duplicated on this site. See the original course notes:<https://notes.cs61c.org/content/datapath/>
 
@@ -26,7 +26,7 @@ Before continuing, review the following video, which practices identifying and s
 >
 > 🎥 Official lecture video (YouTube): “[CS61C FA20] Lecture 20.2 - Single-Cycle CPU Control: Datapath Control”<https://www.youtube.com/embed/wM85LGWD54U>
 
-Then, confirm the control signals for the subset of instructions shown in tab-control-truth-table.
+Then, confirm the control signals for the subset of instructions shown in the table below.
 
 | Instruction | PCSel | ImmSel | BrUn | ASel | BSel | ALUSel | MemRW | RegWEn | WBSel |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -35,15 +35,15 @@ Then, confirm the control signals for the subset of instructions shown in tab-co
 | `addi` | +4 | I | * | Reg | Imm | Add | Read | 1 | ALU |
 | `lw` | +4 | I | * | Reg | Imm | Add | Read | 1 | Mem |
 | `sw` | +4 | S | * | Reg | Imm | Add | Write | 0 | * |
-| `beq` | (tab-branch-truth-table) | B | * | PC | Imm | Add | Read | 0 | * |
-| `bne` | (tab-branch-truth-table) | B | * | PC | Imm | Add | Read | 0 | * |
-| `blt` | (tab-branch-truth-table) | B | 0 | PC | Imm | Add | Read | 0 | * |
-| `bltu` | (tab-branch-truth-table) | B | 1 | PC | Imm | Add | Read | 0 | * |
+| `beq` | (see below) | B | * | PC | Imm | Add | Read | 0 | * |
+| `bne` | (see below) | B | * | PC | Imm | Add | Read | 0 | * |
+| `blt` | (see below) | B | 0 | PC | Imm | Add | Read | 0 | * |
+| `bltu` | (see below) | B | 1 | PC | Imm | Add | Read | 0 | * |
 | `jalr` | ALU | I | * | Reg | Imm | Add | Read | 1 | PC+4 |
 | `jal` | ALU | J | * | PC | Imm | Add | Read | 1 | PC+4 |
 | `auipc` | +4 | U | * | PC | Imm | Add | Read | 1 | ALU |
 
-Remember that branches conditionally update PC based on the output of the [branch comparator block](/courses/cs61c/learn/lec21#branch-comparator-block). The block's output signals `BrEq` and `BrLT` are fed into the control logic, which then sets `PCSel` selector that wires into the `PCSel` mux. See the partial truth table below (tab-branch-truth-table).
+Remember that branches conditionally update PC based on the output of the [branch comparator block](/courses/cs61c/learn/lec21#branch-comparator-block). The block's output signals `BrEq` and `BrLT` are fed into the control logic, which then sets `PCSel` selector that wires into the `PCSel` mux. See the partial truth table below (see the table below).
 
 | Instruction | Branch? | BrEq | BrLT | PCSel |
 | :--- | :--: | :--: | :--: | :--: |
@@ -56,17 +56,17 @@ Remember that branches conditionally update PC based on the output of the [branc
 
 ### Control Logic / Controller
 
-The **control logic subcircuit** (i.e., the **controller**) takes the instruction bits (and `BrEq`, `BrLT`) and outputs all the control signals needed to execute that instruction. The control signals are listed in tab-controller-signals.
+The **control logic subcircuit** (i.e., the **controller**) takes the instruction bits (and `BrEq`, `BrLT`) and outputs all the control signals needed to execute that instruction. The control signals are listed in the table below.
 
 | Name | Bit Width | Purpose |
 | :--- | :--- | :--- |
 | `PCSel` | 1 | Selects the ALU input for all B-type instructions where the branch is taken (according to the branch comparator output) and all jumps. Selects the PC+4 input for all other instructions. |
-| `ImmSel` | 3 | Selects the instruction format so the immediate generator can extract the immediate correctly. See tab-immgen-operations in the [Immediate Generator section](/courses/cs61c/learn/lec20#immediate-generator-block) |
+| `ImmSel` | 3 | Selects the instruction format so the immediate generator can extract the immediate correctly. See the table in the [Immediate Generator section](/courses/cs61c/learn/lec20#immediate-generator-block) |
 | `RegWEn` | 1 | 1 if the instruction writes to a register, and 0 otherwise. |
 | `BrUn` | 1 | 1 if the branch instruction is unsigned, and 0 if the branch instruction is signed. Don't care for all other instructions. |
 | `ASel` | 1 | Selects whether to send the data in `rdata1` (`RegReadData1`) or the PC to the ALU. |
 | `BSel` | 1 | Selects whether to send the data in `rdata2` (`RegReadData2`) or the immediate to the ALU. |
-| `ALUSel` | 4 | Selects the correct operation for the ALU. See tab-alu-operations in the [ALU section](/courses/cs61c/learn/lec20#arithmetic-logic-unit-alu). |
+| `ALUSel` | 4 | Selects the correct operation for the ALU. See the table in the [ALU section](/courses/cs61c/learn/lec20#arithmetic-logic-unit-alu). |
 | `MemRW` | 1 | 1 if the instruction writes to memory, and 0 otherwise. |
 | `WBSel` | 2 | Selects whether to write the memory read from DMEM, the ALU output, or PC+4 to `rd`. |
 
@@ -80,7 +80,7 @@ In general, there are two approaches to implementing control logic:
 
 ### ROM Approach
 
-In this course, we implement the controller design in fig-control-design, which has two subcircuits:
+In this course, we implement the controller design in the figure below, which has two subcircuits:
 
 1. **Read-Only Memory (ROM)**: The ROM takes in a 9-bit address constructed from the instruction bits, then outputs a 14-bit "word" that can be decoded into the needed control signals.
 
@@ -116,7 +116,7 @@ In this course, we implement the controller design in fig-control-design, which 
 
 > **Note:** Show Answer
 >
-> The decoder takes the 14-bit output word from the ROM and splits it into the control signals in tab-controller-signals, *with the exception* of `PCSel`.
+> The decoder takes the 14-bit output word from the ROM and splits it into the control signals in the table above, *with the exception* of `PCSel`.
 
 > **Tip:** The `PCSel` control signal
 >
@@ -194,28 +194,19 @@ How should we time our single-cycle datapath? How should we set the clock freque
 
 ### Timing Diagram for `add`
 
-First, let's consider the delays in our beloved `add` instruction. Review the `add` datapath in anim-datapath-add-full.
-
-<!-- ::::{figure}
-:label: anim-datapath-add-full
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-add-full.pptx
-:width: 100%
-:title: "Slides tracing through the `add` Datapath (Full)."
-:::
-The `add` datapath, updated from an [earlier section](/courses/cs61c/learn/lec20#learning-outcomes-2)'s simple `add`-only datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
+First, let's consider the delays in our beloved `add` instruction. Review the `add` datapath in the animation below.
 
 > 🎥 Official Lecture Video (YouTube): "Slides tracing through the `add` Datapath (Full)." <https://docs.google.com/presentation/d/e/2PACX-1vTNTZZVVOA6hREQLorL6y7AEwzfidYgLpsBBc9YEAda0Dxih_yFBL3ykPOPSysa7w/pubembed?start=false&loop=false>
 
 *The `add` datapath, updated from an [earlier section](/courses/cs61c/learn/lec20#learning-outcomes-2)'s simple `add`-only datapath. Use the menu bar to trace through the animation or access the [original Google slides](https://docs.google.com/presentation/d/10ORU8oWu4rSY7J6uSWl_6OxrJLVLt9EQ/edit?usp=sharing).*
 
-fig-timing-add shows the waveforms for executing an `add x1 x2 x3` instruction at address `0x100`, followed by `add x6 x7 x9` at address `0x104`.
+The figure below shows the waveforms for executing an `add x1 x2 x3` instruction at address `0x100`, followed by `add x6 x7 x9` at address `0x104`.
 
 ![Timing waveforms for two consecutive add instructions, showing PC, instruction, register read, ALU, and writeback stabilization within a clock period.](/learn/cs61c/assets/datapath-timing-add.webp)
 
 *Timing diagram for `add`. Only relevant signal waveforms are shown.*
 
-> **Note:** Explanation of fig-timing-add
+> **Note:** Explanation of the figure above
 >
 > 1. **Instruction Fetch** (`IF`).
 >
@@ -238,9 +229,9 @@ fig-timing-add shows the waveforms for executing an `add x1 x2 x3` instruction a
 >
 >     Additionally, account for setup time needed to hold the `wb` signal stable before the rising clock edge.
 >
-> [^concurrent]: These processes take a comparable amount of time, though which is longer depends on the specific technology. In fig-timing-add, the adder happens to complete faster than the `IMEM` memory fetch.
+> [^concurrent]: These processes take a comparable amount of time, though which is longer depends on the specific technology. In the figure above, the adder happens to complete faster than the `IMEM` memory fetch.
 >
-> [^concurrent-2]: In fig-timing-add, the control logic decoding of the instruction happens to complete faster than the `RegFile` register read. We will assume this precedence in later analysis.
+> [^concurrent-2]: In the figure above, the control logic decoding of the instruction happens to complete faster than the `RegFile` register read. We will assume this precedence in later analysis.
 >
 > [^bundle-delay]:  Note that the waveform represent bundles of wires with a hexadecimal value (contrast this with the clock's binary high-low signal). The PC output `pc` bundle of wires update at the same time, because [flip-flops](/courses/cs61c/learn/lec18#whats-inside-a-register-flip-flops) are wired in parallel. By contrast, the `pc+4` output does not stabilize simultaneously. Because the [adder](/courses/cs61c/learn/lec19#learning-outcomes-1) cascades single-bit adders in series, the least significant bits stabilize sooner than the more significant bits. In timing diagrams, we always show the transition to the correct value. For `pc+4`, this occurs after the propagation delay of the most significant bit.
 >
@@ -298,15 +289,6 @@ $$
 >
 > The critical path uses the longer loop through the ALU.
 
-<!-- ::::{figure}
-:label: anim-datapath-beq-full
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-beq-full.pptx
-:width: 100%
-:title: "Slides tracing through the `beq` Datapath (Full)."
-:::
-The `beq` datapath, updated from an [earlier section](/courses/cs61c/learn/lec21#learning-outcomes-1)'s simpler datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
-
 > 🎥 Official lecture video (YouTube): “Slides tracing through the `beq` Datapath (Full).”<https://docs.google.com/presentation/d/e/2PACX-1vRFDNojlD-1rvzMR9dQTJ8JZ2CllIZwaS6yYCdE1CumfoKjRXqeOekErcrTywda-w/pubembed?start=false&loop=false>
 
 *The `beq` datapath, updated from an [earlier section](/courses/cs61c/learn/lec21#learning-outcomes-1)'s simpler datapath. Use the menu bar to trace through the animation or access the [original Google slides](https://docs.google.com/presentation/d/1iI-seGm2A7lSpHoGKM81b67utfyINT1H/edit?usp=sharing).*
@@ -316,16 +298,6 @@ The `beq` datapath, updated from an [earlier section](/courses/cs61c/learn/lec21
 > **E**. Something else.
 >
 > We leave this derivation to you. Note you may need to make new placeholder delays for control logic...!
-
-<!-- ::::{figure}
-:label: anim-datapath-lw-full
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-lw-full.pptx
-:width: 100%
-:alt: "Full lw datapath trace slide including IMEM fetch, ALU address generation, DMEM read, and writeback mux path to RegFile."
-:title: "Slides tracing through the `lw` Datapath (Full)."
-:::
-The `lw` datapath, updated from an [earlier section](/courses/cs61c/learn/lec21#learning-outcomes)'s simpler datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 Official lecture video (YouTube): “Slides tracing through the `lw` Datapath (Full).”<https://docs.google.com/presentation/d/e/2PACX-1vQqpuC67HJ6YsCXhnQ5YA1zqtUPBy-KRSnwjJzHgYdry8wwPkA6fm5pvToseVpxhQ/pubembed?start=false&loop=false>
 
@@ -361,7 +333,7 @@ $$
 
 To determine the **clock frequency** for the single-cycle datapath, we compute delays of each instruction's critical path, then set the clock period as the **worst-case** delay incurred over all instructions.
 
-To put some numbers to our earlier analysis, we will _simplify_ our time estimates with tab-timing-steps, which assumes that the timing of each of the [five steps to a RISC-V instruction](/courses/cs61c/learn/lec03#introduction) are dominated by the major functional hardware units.
+To put some numbers to our earlier analysis, we will _simplify_ our time estimates with the table below, which assumes that the timing of each of the [five steps to a RISC-V instruction](/courses/cs61c/learn/lec03#introduction) are dominated by the major functional hardware units.
 
 | Step | Operation time | Major hardware unit |
 | :--- | :--- | :--- |
@@ -371,9 +343,9 @@ To put some numbers to our earlier analysis, we will _simplify_ our time estimat
 | Memory Access (`MEM`) | 200 ps | Read or write data from DMEM. |
 | Write Back (`WB`) | 100 ps | Write back to the RegFile. For single-cycle, we assume this is the delay of the WBSel mux and setup time. |
 
-We can then produce the simplified timing diagram in fig-timing-phases for an instruction that uses all phases—like our `lw` instruction from earlier. 
+We can then produce the simplified timing diagram in the figure below for an instruction that uses all phases—like our `lw` instruction from earlier. 
 We can additionally construct
-tab-timing-instructions, which shows the time required for various instruction formats.
+The table below, which shows the time required for various instruction formats.
 
 ![Phase-based timing diagram labeling IF, ID, EX, MEM, and WB intervals used to approximate single-cycle instruction delay.](/learn/cs61c/assets/datapath-timing-phases.webp)
 
@@ -387,7 +359,7 @@ tab-timing-instructions, which shows the time required for various instruction f
 | `lw` | X | X | X | X | X | 800ps |
 | `sw` | X | X | X | X | | 700ps |
 
-While tab-timing-instructions above shows the shortest time to complete each instruction, we note that the single-cycle datapath, like all synchronous digital systems, shares a single clock.
+While the table above shows the shortest time to complete each instruction, we note that the single-cycle datapath, like all synchronous digital systems, shares a single clock.
 
 > **Note:** The single-cycle datapath is timed to the slowest instruction
 >
@@ -421,7 +393,7 @@ Read more about CSRs in the [RISC-V Privileged ISA Specification, Volume II  Cha
 
 CSR instructions are separate from the base ISA in their own standard extension module. The CSR instruction format are similar to [I-Type](/courses/cs61c/learn/lec13#learning-outcomes-2), except the upper 12-bit field is reserved for the CSR address `csr` (instead of immediate `imm`).
 
-tab-csr-types shows the two instruction format types for CSR instructions:
+The table below shows the two instruction format types for CSR instructions:
 
 <table style="border: 1px solid black; border-collapse: collapse; font-family: monospace; width: 100%;">
   <thead>
@@ -463,7 +435,7 @@ All CSR instructions have `opcode` field `1110011` (SYSTEM).
 >
 > Read more about CSR Instructions in the Zicsr extension in the [RISC-V Unprivileged Specification, Volume I Chapter 6](https://docs.riscv.org/reference/isa/unpriv/zicsr.html).
 
-The instructions in tab-csr-instructions-reg generally work by swapping values between CSRs and general-purpose registers. 
+The instructions in the table below generally work by swapping values between CSRs and general-purpose registers. 
 
 | Instruction | `rd` is `x0` | `rs1` is `x0` | Reads CSR | Writes CSR |
 | :--- | :--- | :--- | :--- | :--- |
@@ -479,7 +451,7 @@ The instructions in tab-csr-instructions-reg generally work by swapping values b
 
 [^atomic]: These pairs of concurrent operations are called **atomic**; we discuss this idea later.
 
-The immediate operand instructions in tab-csr-instructions-imm work similarly to their register operand counterparts. These instructions update the CSR based on a 5-bit unsigned immediate `uimm` field that is zero-extended to 32 bits.
+The immediate operand instructions in the table below work similarly to their register operand counterparts. These instructions update the CSR based on a 5-bit unsigned immediate `uimm` field that is zero-extended to 32 bits.
 
 | Instruction | `rd` is `x0` | `uimm` is `0` | Reads CSR | Writes CSR |
 | :--- | :--- | :--- | :--- | :--- |

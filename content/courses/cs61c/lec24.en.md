@@ -57,7 +57,7 @@ From P&H 4.6:
 
 In other words, in our current five-stage processor, **structural hazards are not an issue** unless changes are made to the pipeline. The structural hazards that _could_ exist are prevented by RV32I's hardware requirements.
 
-Suppose we had the following five instructions simultaneously executing in our five-stage pipeline as in fig-structural-pipeline.
+Suppose we had the following five instructions simultaneously executing in our five-stage pipeline as in the figure below.
 
 ![Pipeline occupancy diagram with symbols for each of the five pipeline stages. Labels under the stages show five distinct instructions simultaneously in each of the IF, ID, EX, MEM, and WB stages. Instruction 1 is in the write-back stage, at the same time that instruction 2 is in the MEM stage, instruction 3 is in the EX stage, instruction 4 is in the ID stage, and instruction 5 is in the IF stage.](/learn/cs61c/assets/pipeline-hazards-structural-pipeline.webp)
 
@@ -77,11 +77,9 @@ The [register file](/courses/cs61c/learn/lec20#register-file-regfile) (RegFile) 
 
 *Alternate RegFile design*
 
-<!-- grid -->
+In the figure above, the register file is accessed simultaneously by `inst4` in the `ID` stage (to read two registers), and `inst1` in the `WB` stage (to write to a register). The RV32I RegFile design in the figure above means that `inst1` and `inst4` can simultaneously perform write and read, respectively, to the RegFile without causing a structural hazard.
 
-In fig-structural-pipeline, the register file is accessed simultaneously by `inst4` in the `ID` stage (to read two registers), and `inst1` in the `WB` stage (to write to a register). The RV32I RegFile design in fig-regfile-no-hazard means that `inst1` and `inst4` can simultaneously perform write and read, respectively, to the RegFile without causing a structural hazard.
-
-By contrast, the alternate RegFile design in fig-regfile-hazard can cause structural hazards. `RegWEn` specifies if the RegFile will be used for reading or writing in this cycle, and the port `rs` specifies the 5-bit-wide register value to use for either reading or writing. However, this RegFile design does not support simultaneous read/write, and therefore trying to execute `inst1` and `inst4` in the same cycle will cause a structural hazard.
+By contrast, the alternate RegFile design in the figure above can cause structural hazards. `RegWEn` specifies if the RegFile will be used for reading or writing in this cycle, and the port `rs` specifies the 5-bit-wide register value to use for either reading or writing. However, this RegFile design does not support simultaneous read/write, and therefore trying to execute `inst1` and `inst4` in the same cycle will cause a structural hazard.
 
 #### Memory
 
@@ -91,11 +89,11 @@ The [instruction memory](/courses/cs61c/learn/lec20#imem-instruction-memory) (IM
 
 *RV32I IMEM and DMEM are two separate hardware units.*
 
-In fig-structural-pipeline, memory is accessed by `inst5` in the `IF` stage (to read an instruction from IMEM) and `inst2` in the `MEM` stage (to read data from DMEM). The separate IMEM and DMEM in fig-separate-mem do not cause a structural hazard, because `inst5` and `inst2` can simultaneously access memory.
+In the figure above, memory is accessed by `inst5` in the `IF` stage (to read an instruction from IMEM) and `inst2` in the `MEM` stage (to read data from DMEM). The separate IMEM and DMEM in the figure above do not cause a structural hazard, because `inst5` and `inst2` can simultaneously access memory.
 
 By contrast, if we used a single memory block (e.g., simply called "MEM") that could only support one read/write at a time (to any part of memory—instruction or data), then `inst5` and `inst2` attempting to access memory in the same cycle would cause a structural hazard.
 
-We will discuss this later, but under the hood, IMEM and DMEM are actually caches of main memory, as shown in fig-separate-onchip-mem. This design allows them to be much closer to the processor to keep memory access fast.
+We will discuss this later, but under the hood, IMEM and DMEM are actually caches of main memory, as shown in the figure below. This design allows them to be much closer to the processor to keep memory access fast.
 
 ![Processor-memory diagram showing distinct on-chip instruction and data memories connected separately to the processor datapath.](/learn/cs61c/assets/pipeline-hazards-separate-onchip-mem.webp)
 
@@ -143,7 +141,7 @@ The `sub` instruction must read the updated value of `s0` after the `add` instru
 
 To resolve the data hazard in [Example 1](#example-1), we can **stall** the pipeline until resources are "ready," i.e., `add` has written the correct value to register `s0`. Pipeline stalls, or **bubbles**, are effectively "no-ops" (nops) where affected pipelines do nothing.
 
-The below diagram illustrates a three-stall solution. In tab-data-hazard-1-stall, `sub` will most certainly read the correctly updated value of register `s0` by the end of cycle 6.
+The below diagram illustrates a three-stall solution. In the corresponding waterfall diagram (see the official notes), `sub` will most certainly read the correctly updated value of register `s0` by the end of cycle 6.
 
 Because performance suffers with stalling, we will discuss ways to avoid stalling where possible (though it is always a good last resort).
 
@@ -156,7 +154,7 @@ Implementing stalls in hardware requires control and extra pipeline state to pre
 
 One approach described in P&H 4.8 is a hazard detection unit. For data hazards, this detection unit can be implemented in the `ID` stage to determine if the source registers of this instruction depend on the destination register of register(s) still in the pipeline.[^stall-pipeline-regs] To stall an instruction, we could deassert all control signals (by setting them to 0[^control-note]) so that when the instruction passes through later stages, the stages effectively do nothing.[^stall-instruction]
 
-We illustrate this in tab-data-hazard-1-stall, where in cycle 2, the hazard detection unit detects that the instruction in the `ID` stage, `sub`, has a source register that depends on the `add` instruction. The hazard detection unit then bubbles nops through the pipeline and preserves the `sub` instruction until it can be safely completed.[^stall-stages]
+We illustrate this in the corresponding waterfall diagram (see the official notes), where in cycle 2, the hazard detection unit detects that the instruction in the `ID` stage, `sub`, has a source register that depends on the `add` instruction. The hazard detection unit then bubbles nops through the pipeline and preserves the `sub` instruction until it can be safely completed.[^stall-stages]
 
 [^stall-pipeline-regs]: How do we check destination registers? The hazard detection unit checks the pipeline registers. For example, if register `rd` specified in the `ID/EX` pipeline registers is one of the source registers for the instruction in the `ID` stage, then stall the instruction in the `ID` stage.
 
@@ -164,13 +162,13 @@ We illustrate this in tab-data-hazard-1-stall, where in cycle 2, the hazard dete
 
 [^stall-instruction]: If the instruction in the `ID` stage is stalled, then the instruction in the `IF` stage must also be stalled, etc. We can accomplish this by (1) preventing the PC register from incrementing, and (2) preventing the `IF/ID` pipeline register from changing. From P&H 4.8: "It's as if you restart the washer with the same clothes, and let the dryer continue tumbling empty. Of course, like the dryer, the back half of the pipeline starting with the EX stage must be doing something; what it is doing is executing instructions that have no effect: nops."
 
-[^stall-stages]: We note that in tab-data-hazard-1-stall, the `sub` instruction is really fetched and decoded in cycles 2 and 3, but its `EX` stage is delayed until cycle 7. Likewise, the `or` instruction is fetched in clock cycle 3 but its `ID` stage is delayed until cycle 7.
+[^stall-stages]: We note that in the corresponding waterfall diagram (see the official notes), the `sub` instruction is really fetched and decoded in cycles 2 and 3, but its `EX` stage is delayed until cycle 7. Likewise, the `or` instruction is fetched in clock cycle 3 but its `ID` stage is delayed until cycle 7.
 
 ### RegFile: Write-Then-Read
 
 #### Example 2
 
-Consider another example, illustrated by the waterfall diagram in tab-data-hazard-2. Does the dependency between `add` and `sw` incur a data hazard?
+Consider another example, illustrated by the corresponding waterfall diagram (see the official notes). Does the dependency between `add` and `sw` incur a data hazard?
 
 What is happening in cycle 5? If we are assuming our [original RegFile design](/courses/cs61c/learn/lec20#register-file-regfile), then the `add` instruction in the `WB` stage only sets up the MUX, so that the write to `t0` occurs at the _next_ rising clock, edge, or cycle 6. This would mean that in the same cycle 5, the `sw` instruction in the `ID` stage would indeed read a stale value, causing a data hazard.[^not-structural]
 
@@ -208,7 +206,7 @@ If we assume our RegFile supports write-then-read, then in cycle 5, the read of 
 >
 
 > **Note:** Show Answer
-> We can just stall _two_ cycles, as shown in tab-data-hazard-1-stall-fast. In the first half of cycle 5, the `add` instruction writes to register `s0`; in the second half, the `sub` instruction reads `s0`.
+> We can just stall _two_ cycles, as shown in the corresponding waterfall diagram (see the official notes). In the first half of cycle 5, the `add` instruction writes to register `s0`; in the second half, the `sub` instruction reads `s0`.
 >
 
 ### Forwarding
@@ -219,7 +217,7 @@ However, we observe that with data hazards, we don't need to wait for the instru
 
 #### Example 3
 
-Consider the example in tab-data-hazard-3, which has two data hazards because the `sub` and `or` instructions depend on the result of the `add` instruction writing to register `s0`. 
+Consider the example in the table below, which has two data hazards because the `sub` and `or` instructions depend on the result of the `add` instruction writing to register `s0`. 
 
 *Example 3.*
 
@@ -238,7 +236,7 @@ Wiring more connections in the datapath to use results when computed is a proces
 
 [^forwarding-bypassing]: From P&H 4.6: "The name _forwarding_ comes from the idea that the result is passed forward from an earlier instruction to a later instruction. _Bypassing_ comes from passing the result around the register file to the desired unit."
 
-We use fig-forwarding-hl to describe at a high-level what data is forwarded.
+We use the figure below to describe at a high-level what data is forwarded.
 
 ![High-level five-stage pipeline visual with three instructions in flight: ADD writing s0, SUB consuming s0, and OR also consuming s0. Colored bypass arrows show the ADD’s ALU result forwarded from the EX/MEM boundary straight into the SUB’s EX-stage operand mux, and a second bypass from MEM/WB into the OR’s EX-stage mux so neither dependent instruction waits for register file write-back. Stage labels IF through WB bracket each instruction row so viewers can see cycle alignment.](/learn/cs61c/assets/pipeline-hazards-forwarding-hl.webp)
 
@@ -255,7 +253,7 @@ Notes:
 
 > **Tip:** Forward data from pipeline registers
 >
-> In this course, we discuss **two** types of forwarding paths (i.e., bypasses) from pipeline registers to **each** of the two ALU inputs, as described in fig-forwarding-all-hl.
+> In this course, we discuss **two** types of forwarding paths (i.e., bypasses) from pipeline registers to **each** of the two ALU inputs, as described in the figure below.
 >
 > 1. **`MEM` to `EX` forwarding**. Forward data from the `EX/MEM` pipeline registers to ALU input (e.g., in [Example 3](#example-3), to resolve the `add`/`sub` data hazard).
 > 1. **`WB` to `EX` forwarding**. Forward data from the `MEM/WB` pipeline registers to ALU input (e.g., in [Example 3](#example-3), to resolve the `add`/`or` data hazard).  
@@ -265,7 +263,7 @@ Notes:
 
 *Forwarding bypasses for the ALU's B input signal. For simplicity, we do not draw the bypasses for the A input signal, though they are certainly needed. With the exception of the PC, registers between stages are pipeline registers. Adapted from Spring 2026 CS 152.[^cs152-diagram]*
 
-[^cs152-diagram]: [Original diagram](https://inst.eecs.berkeley.edu/~cs152/exams/pdfs/mt1/sp26-mt1-sols.pdf) by Wen Cao, Spring 2026 CS 152/252 TA. The CS 152/252 diagram is for a different pipelined datapath with different forwarding paths (e.g., see the MUX into the ID/EX pipeline register). Please use fig-forwarding-all-hl for this course.
+[^cs152-diagram]: [Original diagram](https://inst.eecs.berkeley.edu/~cs152/exams/pdfs/mt1/sp26-mt1-sols.pdf) by Wen Cao, Spring 2026 CS 152/252 TA. The CS 152/252 diagram is for a different pipelined datapath with different forwarding paths (e.g., see the MUX into the ID/EX pipeline register). Please use the figure above for this course.
 
 > **Tip:** Quick Check
 > Let's visit our earlier [Example 1](#example-1).
@@ -285,13 +283,13 @@ Notes:
 
 Forwarding is implemented by adding bypass wires between pipeline registers and other components, inserting muxes, and including additional control logic.
 
-fig-forwarding-ex-mem shows an implementation of the `MEM` to `EX` forwarding path. The forwarding path (e.g., **bypass**) connects the output of the ALU from the `EX/MEM` pipeline register to the ALU input muxes. These two muxes are now wider to account for the additional bypass option. The control signals `ASel` and `BSel` now must also use the instruction bits to determine if the bypass should be used for either input to the ALU.
+The figure below shows an implementation of the `MEM` to `EX` forwarding path. The forwarding path (e.g., **bypass**) connects the output of the ALU from the `EX/MEM` pipeline register to the ALU input muxes. These two muxes are now wider to account for the additional bypass option. The control signals `ASel` and `BSel` now must also use the instruction bits to determine if the bypass should be used for either input to the ALU.
 
 ![Full five-stage pipeline diagram with labeled stages showing the highlighted EX-MEM forwarding case. The yellow path indicates the forwarding path taken by values output from the EX stage pipeline registers, back into the muxes within the Execute stage for the following instruction to use during its EX stage to resolve a read-after-write dependency.](/learn/cs61c/assets/pipeline-hazards-forwarding-ex-mem.webp)
 
 *Implementation: `MEM` to `EX` forwarding path.*
 
-fig-forwarding-ex-mem implements one of the two forwarding paths described in fig-forwarding-all-hl. We omit the full forwarding circuitry for the `WB` to `EX` path, leaving this for you to work out.
+The figure above implements one of the two forwarding paths described in the overview figure earlier. We omit the full forwarding circuitry for the `WB` to `EX` path, leaving this for you to work out.
 
 > **Tip:** Quick Check: Example 4
 >
@@ -378,38 +376,6 @@ sw  t2 12(a0)
 add t4 t0 t3
 sw  t4 16(a0)
 ```
-
-<!-- :::{figure} images/read-write-data-hazard.png
-:label: fig-data-hazard
-:width: 100%
-:alt: "Pipeline waterfall diagram table with 5 instructions in the first column. The sequence of instructions illustrates a read-after-write data hazard between dependent instructions 1 and 4."
-
-Waterfall diagram for read-write data hazard.
-:::
-
-:::{figure} images/alu-hazard-result.png
-:label: fig-alu-hazard
-:width: 100%
-:alt: "ALU-result hazard waterfall diagram table showing three sequential instructions that rely on the ALU output of dependent combinations of registers. The second and third instructions need the updated value of register s0, which is the destination register of the add operation in instruction 1, before the normal write-back stage of instruction 1 is complete."
-
-Waterfall diagram for ALU problem: WB in `inst1` must happen before EX in `inst2`.
-:::
-
-:::{figure} images/stalling.png
-:label: fig-stalling
-:width: 100%
-:alt: "Waterfall diagram table illustrating stalling. This solution inserts two nop instructions between two dependent instructions to delay the second instruction until data from the first is ready."
-
-Solution 1: Stalling pipeline with `nop`.
-:::
-
-:::{figure} images/forwarding-pipeline-table.png
-:label: fig-forwarding-table
-:width: 100%
-:alt: "Forwarding pipeline table showing hazard resolution by bypassing values instead of stalling. The EX stages of both instructions in the table are highlighted, and the output of the EX stage of instruction 1 is connected to the input of the EX stage of instruction 2 via a vertical arrow."
-
-Waterfall diagram for forwarding with EX hazard.
-::: -->
 
 ### Summary: Detecting Data Hazards and Implementing Forwarding
 

@@ -81,7 +81,7 @@ Half the function signatures in xv6 pass pointers. Locking passes the address of
 
 Kernels prefer pointers for a performance reason too: a structure can be hundreds of bytes; copying it by value is slow and breaks sharing, while a pointer is 8 bytes. Read-only intent is expressed with `const` (rare in xv6, everywhere in Linux), telling the reader "I will not modify it; aliasing is safe".
 
-### Multi-level pointers: char **argv in exec
+### Multi-level pointers: `char **argv` in exec
 
 A pointer is itself a variable, so there can be "pointers to pointers". The most straightforward xv6 example is `exec` (`kernel/exec.c`): the user program's argument table is declared in C as `char *argv[]`, which is really `char **` — an array whose every element is a pointer to a string. To fetch argument string i, the kernel must first read pointer i out of the `argv` array, then hand that pointer to `copyinstr` to copy the string byte by byte. Two dereferences; neither can be skipped.
 

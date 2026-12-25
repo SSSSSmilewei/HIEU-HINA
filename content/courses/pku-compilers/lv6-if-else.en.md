@@ -62,7 +62,7 @@ The above problem about parsing `if/else` can be said to be quite classic; it ev
 
 But you might say: this problem even makes the parser unable to "work normally"; the compiler cannot reach the semantic analysis stage at all and fails directly at the parsing stage, so how can we deal with it? Actually, this problem can be solved directly at the grammar level; you only need to slightly modify the grammar of `if/else` (Tip: split it), and you can completely avoid this problem.
 
-?> In later Lv. stages, you may encounter more similar parsing conflict problems; at this point, **you need to think about how to solve them yourself**.
+> **Note:** In later Lv. stages, you may encounter more similar parsing conflict problems; at this point, **you need to think about how to solve them yourself**.
 
 ## Semantic Analysis
 
@@ -111,9 +111,9 @@ fun @main(): i32 {
 
 Note that the end of a basic block must be one of the `br`, `jump`, or `ret` instructions (and these instructions can only appear at the end of a basic block). That is, even if two basic blocks are adjacent, such as basic block `%else` and basic block `%end` in the above program, if you want to express the semantics of executing the latter after the former, you must also add a `jump` instruction targeting the latter at the end of the former basic block. This differs from the concept of labels in assembly language.
 
-?> In the above textual Koopa IR program, the four basic blocks all appear to be adjacent, but after actually converting to the in-memory form, these basic blocks do not have any so-called “adjacent” relationship. Through control transfer instructions, they establish a graph-like topological relationship, that is, these basic blocks form a control-flow graph ([control-flow graph](https://en.wikipedia.org/wiki/Control-flow_graph)).
-<br><br>
-Most of the time, the compiler is dealing with graph structures such as control-flow graphs, but once target code is generated, the compiler has to flatten the graph structure into a linear structure—because in the process of the processor loading a program from memory and executing it, the concept of a “graph” does not exist at all. This compression process inevitably loses a lot of information, and this is also the gap that exists between compiler optimization and architecture.
+> **Note:** In the above textual Koopa IR program, the four basic blocks all appear to be adjacent, but after actually converting to the in-memory form, these basic blocks do not have any so-called “adjacent” relationship. Through control transfer instructions, they establish a graph-like topological relationship, that is, these basic blocks form a control-flow graph ([control-flow graph](https://en.wikipedia.org/wiki/Control-flow_graph)).
+>
+> Most of the time, the compiler is dealing with graph structures such as control-flow graphs, but once target code is generated, the compiler has to flatten the graph structure into a linear structure—because in the process of the processor loading a program from memory and executing it, the concept of a “graph” does not exist at all. This compression process inevitably loses a lot of information, and this is also the gap that exists between compiler optimization and architecture.
 
 ## Target Code Generation
 

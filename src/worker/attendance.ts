@@ -160,7 +160,7 @@ export async function signIn(
   const done = await db.prepare("SELECT 1 AS x FROM attendance WHERE user_id = ? AND day = ? AND kind = 'evening'").bind(input.userId, day).first();
   if (done) throw new AttendanceError("already_in", "今晚已经签到过了");
   if (input.rule.requireCode && (input.code ?? "").trim() !== (await dailyCode(input.secret, day))) {
-    throw new AttendanceError("code", "口令不对，看一下屏幕上今天的 4 位数");
+    throw new AttendanceError("code", "口令不对，请查看屏幕上今天的 4 位数字");
   }
   if (!input.photoKey) throw new AttendanceError("photo", "签到要拍一张现场照片");
   const row: AttendanceRow = {

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-authkeys",
+  "type": "choice",
+  "origin": "review",
+  "title": "授权文件",
+  "prompt": "用系统账号 `git` 为多人提供 SSH 访问时，各人的公钥应追加到哪里？",
+  "options": [
+   "各开发者本机的 `.ssh/known_hosts`",
+   "服务器裸仓库目录里的 `config` 配置文件",
+   "`git` 用户的 `.ssh/authorized_keys`"
+  ],
+  "answer": 2,
+  "explain": "`authorized_keys` 列出允许登录该账号的公钥。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-shell",
+  "type": "choice",
+  "origin": "review",
+  "title": "限制登录",
+  "prompt": "想让 `git` 账号只能做拉取和推送、不能拿到普通终端，应把它的登录 shell 设为？",
+  "options": [
+   "`git-shell`",
+   "`git-daemon`",
+   "`git-gui`"
+  ],
+  "answer": 0,
+  "explain": "`git-shell` 是只允许 Git 相关操作的受限 shell。",
+  "keepOrder": true
+ }
+]

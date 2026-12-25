@@ -1,0 +1,3449 @@
+{
+ "format": "hiana-course@1",
+ "slug": "happy-llm",
+ "title": "Happy-LLM：从零开始的大语言模型原理与实践教程",
+ "titleEn": "Happy-LLM",
+ "category": "人工智能",
+ "provider": "Datawhale",
+ "instructors": [
+  "宋志学",
+  "邹雨衡",
+  "Datawhale 开源社区"
+ ],
+ "language": "Python",
+ "prerequisites": "会用 Python 编程；了解深度学习和 PyTorch 的基本概念会轻松很多",
+ "difficulty": 4,
+ "hours": "约 50 小时",
+ "summary": "Datawhale 开源的中文大语言模型教程：从 NLP 基础、注意力机制和 Transformer 讲到预训练语言模型与大模型训练流程，再动手实现 LLaMA2、训练分词器、做微调、RAG、智能体和强化学习。",
+ "tags": [
+  "大模型",
+  "深度学习",
+  "Python"
+ ],
+ "license": "正文、插图与代码 © Happy-LLM 作者与 Datawhale 社区，CC BY-NC-SA 4.0；站内排版转换、学习指南与自编练手题 海纳协会，按同一协议共享",
+ "intro": {
+  "community": "《Happy-LLM》是 Datawhale 社区开源的大语言模型教程，中文原著。前四章讲原理：NLP 基础、Transformer 架构、预训练语言模型、大语言模型的训练流程；后四章讲实践：手写 LLaMA2、使用主流训练框架、RAG 与智能体、大模型强化学习。\n\n**适合谁**\n\n- 会写 Python，想弄明白大语言模型内部怎样工作的同学；\n- 准备自己动手训练或微调小模型的人。\n\n第 5、6 章的训练部分需要显卡，第 7 章的应用和第 8 章需要接口密钥或付费额度，这些页面在本站设为选学。站内只收中文版。",
+  "communitySource": {
+   "kind": "repo",
+   "label": "datawhalechina/happy-llm",
+   "url": "https://github.com/datawhalechina/happy-llm"
+  }
+ },
+ "links": [
+  {
+   "kind": "website",
+   "label": "官方在线阅读",
+   "url": "https://datawhalechina.github.io/happy-llm/"
+  },
+  {
+   "kind": "repo",
+   "label": "源码仓库（含各章配套代码）",
+   "url": "https://github.com/datawhalechina/happy-llm"
+  }
+ ],
+ "modules": [
+  {
+   "id": "start",
+   "title": "开始之前",
+   "items": [
+    {
+     "id": "guide",
+     "kind": "reading",
+     "title": "学习指南：怎样走完这门课",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "guide",
+       "title": "学习指南：怎样走完这门课"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "preface",
+     "kind": "reading",
+     "title": "原书前言",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "preface",
+       "title": "原书前言"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    },
+    {
+     "id": "environment",
+     "kind": "reading",
+     "title": "原书的学习与环境准备",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "environment",
+       "title": "原书的学习与环境准备"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "ch01",
+   "title": "第 1 章：NLP 基础概念",
+   "group": "第一部分：基础知识",
+   "items": [
+    {
+     "id": "ch01-nlp",
+     "kind": "lecture",
+     "title": "NLP 是什么与发展历程",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-nlp",
+       "title": "NLP 是什么与发展历程"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-turing",
+       "type": "choice",
+       "origin": "review",
+       "title": "图灵测试考什么",
+       "prompt": "按本页的叙述，图灵在 1950 年提出的测试用来判断什么？",
+       "options": [
+        "一段程序是否符合乔姆斯基的生成语法",
+        "神经网络的参数量是否足以理解语言",
+        "机器能否表现出与人类无法区分的智能行为",
+        "机器翻译系统查字典的速度是否够快"
+       ],
+       "answer": 2,
+       "explain": "图灵测试看的是对话中的行为能否与人区分开，不涉及内部用什么方法，也不是翻译速度或语法检查。"
+      },
+      {
+       "id": "q-order",
+       "type": "choice",
+       "origin": "review",
+       "title": "三个事件的先后",
+       "prompt": "下面三件事按时间从早到晚排列，哪一项正确？\n\n① BERT 问世　② Word2Vec 提出　③ 图灵测试提出",
+       "options": [
+        "③ → ② → ①",
+        "③ → ① → ②",
+        "② → ③ → ①",
+        "② → ① → ③"
+       ],
+       "answer": 0,
+       "explain": "图灵测试 1950 年，Word2Vec 2013 年，BERT 2018 年。BERT 晚于 Word2Vec。"
+      }
+     ]
+    },
+    {
+     "id": "ch01-tasks",
+     "kind": "lecture",
+     "title": "常见的 NLP 任务",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-tasks",
+       "title": "常见的 NLP 任务"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-cws",
+       "type": "choice",
+       "origin": "review",
+       "title": "分词切错了什么",
+       "prompt": "把「雍和宫的荷花」切成 `雍 | 和 | 宫的 | 荷花`，主要问题是什么？",
+       "options": [
+        "切出的单元越多越好，这样切并没有问题",
+        "这是子词切分的标准做法，应当保留",
+        "地名「雍和宫」被拆散，后续任务很难再认出这个实体",
+        "中文本来不需要分词，直接按空格切开即可"
+       ],
+       "answer": 2,
+       "explain": "中文词与词之间没有空格，分词错误会一路传给词性标注、实体识别等后续步骤。"
+      },
+      {
+       "id": "q-task",
+       "type": "choice",
+       "origin": "review",
+       "title": "认出任务类型",
+       "prompt": "输入「比尔·盖茨是微软公司的创始人。」，输出 `[(\"比尔·盖茨\", \"创始人\", \"微软公司\")]`。这是哪个任务？",
+       "options": [
+        "文本分类",
+        "词性标注",
+        "关系抽取",
+        "实体识别"
+       ],
+       "answer": 2,
+       "explain": "输出是两个实体加它们之间的关系。实体识别只给出每个实体及其类别，不给出实体之间的关系。"
+      },
+      {
+       "id": "q-summary",
+       "type": "choice",
+       "origin": "review",
+       "title": "抽取式还是生成式",
+       "prompt": "某摘要系统的输出中，每一句话都能在原文里一字不差地找到。下列说法哪个正确？",
+       "options": [
+        "它属于抽取式摘要，必须先理解深层含义再改写",
+        "它属于生成式摘要，准确性一定高于抽取式",
+        "它属于生成式摘要，因为摘要是程序生成出来的",
+        "它属于抽取式摘要，忠于原文，但句子衔接可能生硬"
+       ],
+       "answer": 3,
+       "explain": "区别在于是否改写：直接选原句是抽取式；重新组织、写出新句子才是生成式。"
+      }
+     ]
+    },
+    {
+     "id": "ch01-representation",
+     "kind": "lecture",
+     "title": "文本表示：从词向量到 ELMo",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch01-representation",
+       "title": "文本表示：从词向量到 ELMo"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-sparse",
+       "type": "text",
+       "origin": "review",
+       "title": "算一算稀疏程度",
+       "prompt": "词汇表大小为 10000，一个句子的向量里只有 4 个位置非零。为零的元素占百分之多少？（只填数字，保留两位小数）",
+       "answer": [
+        "99.96",
+        "99.96%"
+       ],
+       "explain": "(10000 − 4) / 10000 = 0.9996，即 99.96%。向量空间模型的数据稀疏问题就体现在这里。"
+      },
+      {
+       "id": "q-bigram",
+       "type": "choice",
+       "origin": "review",
+       "title": "bigram 的依赖范围",
+       "prompt": "用 bigram 模型估计一个句子的概率时，预测当前词要看前面几个词？",
+       "options": [
+        "1 个",
+        "2 个",
+        "前面所有的词",
+        "不看任何词"
+       ],
+       "answer": 0,
+       "explain": "N-gram 只依赖前面 N−1 个词，bigram 的 N 是 2，所以只看前 1 个词。trigram 才看前 2 个。"
+      },
+      {
+       "id": "q-elmo",
+       "type": "choice",
+       "origin": "review",
+       "title": "静态与动态词向量",
+       "prompt": "「苹果很甜」和「苹果发布了新手机」里的「苹果」，哪种表示能按上下文给出不同的向量？",
+       "options": [
+        "one-hot：词表里每个词占一个固定位置",
+        "ELMo：由双向 LSTM 语言模型结合整句计算",
+        "词频统计：按出现次数给每个词一个权重",
+        "Word2Vec：训练完后每个词查同一张向量表"
+       ],
+       "answer": 1,
+       "explain": "ELMo 的词向量随上下文变化，能处理一词多义。其余几种对同一个词总是给出同样的表示。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch02",
+   "title": "第 2 章：Transformer 架构",
+   "group": "第一部分：基础知识",
+   "items": [
+    {
+     "id": "ch02-attention",
+     "kind": "lecture",
+     "title": "注意力机制",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch02-attention",
+       "title": "注意力机制"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-rnn",
+       "type": "choice",
+       "origin": "review",
+       "title": "RNN 慢在哪里",
+       "prompt": "本页认为 RNN 难以充分利用 GPU，根本原因是什么？",
+       "options": [
+        "RNN 的每一层都必须做卷积运算",
+        "RNN 只能处理长度固定的图像输入",
+        "每一步依赖上一步的结果，序列只能依次计算",
+        "RNN 的参数量远大于同期的其他网络"
+       ],
+       "answer": 2,
+       "explain": "RNN 参数量其实不算大，慢在序列依序计算、无法并行。"
+      },
+      {
+       "id": "q-fruit",
+       "type": "choice",
+       "origin": "review",
+       "title": "换一组权重",
+       "prompt": "沿用本页的水果字典 `{\"apple\": 10, \"banana\": 5, \"chair\": 2}`。如果 Query 给三个键的权重依次是 0.2、0.3、0.5，查到的值是多少？",
+       "options": [
+        "17",
+        "5.67",
+        "4.5",
+        "8"
+       ],
+       "answer": 2,
+       "explain": "0.2×10 + 0.3×5 + 0.5×2 = 2 + 1.5 + 1 = 4.5。注意力输出是 Value 按权重加权求和，不是直接相加，也不是简单平均。"
+      },
+      {
+       "id": "q-scale",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么除以根号 d_k",
+       "prompt": "缩放点积注意力在 Softmax 之前把 $QK^T$ 除以 $\\sqrt{d_k}$，目的是什么？",
+       "options": [
+        "把 Key 的维度压缩到和 Value 相同",
+        "让权重可以取负值从而抑制无关词",
+        "避免维度大时点积差异过大，使梯度不稳定",
+        "让同一行的注意力分数在 Softmax 前就相加为 1"
+       ],
+       "answer": 2,
+       "explain": "维度越大点积的幅度越大，Softmax 会变得很「尖」，梯度不稳定。和为 1 是 Softmax 本身完成的。"
+      },
+      {
+       "id": "q-code-attn",
+       "type": "code",
+       "origin": "review",
+       "title": "手写一次注意力查询",
+       "prompt": "给定 1 个查询向量、$n$ 个键向量和每个键对应的数值，按缩放点积注意力算出查询结果：分数是 `q·k / sqrt(d_k)`，对分数做 Softmax，再对数值加权求和。\n\n输入：第一行是查询向量（$d_k$ 个数），第二行是整数 $n$，接着 $n$ 行，每行先是 $d_k$ 个数（键向量），最后一个数是对应的值。输出结果，保留 4 位小数。\n\n样例输入：\n\n```text\n1 0\n2\n1 0 10\n0 1 0\n```\n\n样例输出：\n\n```text\n6.6976\n```",
+       "lang": "python",
+       "starter": "import math\n\nq = list(map(float, input().split()))\nn = int(input())\nkeys, values = [], []\nfor _ in range(n):\n    *k, v = map(float, input().split())\n    keys.append(k)\n    values.append(v)\n\n# 计算缩放点积分数、Softmax 权重，再加权求和\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "1 0\n2\n1 0 10\n0 1 0\n",
+         "stdout": "6.6976\n"
+        },
+        {
+         "name": "三个键",
+         "stdin": "1 1 1 1\n3\n1 0 0 0 4\n1 1 0 0 8\n0 0 0 0 2\n",
+         "stdout": "5.6533\n"
+        },
+        {
+         "name": "只有一个键",
+         "stdin": "3 -2\n1\n0.5 4 7\n",
+         "stdout": "7.0000\n"
+        },
+        {
+         "name": "分数相同",
+         "stdin": "0 0 0\n2\n1 2 3 1\n4 5 6 2\n",
+         "stdout": "1.5000\n"
+        }
+       ],
+       "hint": "先算每个键的分数 `sum(a*b for a, b in zip(q, k)) / math.sqrt(len(q))`，再用 `math.exp` 做归一化。",
+       "explain": "分数除以 `sqrt(d_k)` 后做 Softmax 得到权重，权重之和为 1，输出是值的加权平均。忘记缩放时样例会得到不同的数。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-self-attention",
+     "kind": "lecture",
+     "title": "自注意力与掩码自注意力",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch02-self-attention",
+       "title": "自注意力与掩码自注意力"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-qkv",
+       "type": "choice",
+       "origin": "review",
+       "title": "Q、K、V 从哪来",
+       "prompt": "在 Encoder 的自注意力中，Q、K、V 是怎样得到的？",
+       "options": [
+        "Q 来自当前输入，K 和 V 来自另一个序列",
+        "同一个输入分别乘三个不同的参数矩阵",
+        "K 和 V 由人工指定，只有 Q 需要学习",
+        "三者就是同一个输入本身，不做任何变换"
+       ],
+       "answer": 1,
+       "explain": "自注意力的三者同源，但经过各自的线性层。Q 与 K、V 来自不同序列的是 Decoder 里连接编码器的那一层。"
+      },
+      {
+       "id": "q-shape",
+       "type": "text",
+       "origin": "review",
+       "title": "权重矩阵多大",
+       "prompt": "`x` 的形状是 `(1, 5, 8)`（批大小、序列长度、向量维度），做自注意力后，注意力权重 `weights` 的最后两维是几乘几？（按「行x列」填，如 2x3）",
+       "answer": [
+        "5x5",
+        "5×5",
+        "5 x 5",
+        "(5, 5)",
+        "5,5"
+       ],
+       "explain": "权重表示每个 token 对每个 token 的关注程度，大小是序列长度乘序列长度，与向量维度 8 无关。"
+      },
+      {
+       "id": "q-code-mask",
+       "type": "code",
+       "origin": "review",
+       "title": "带掩码的注意力权重",
+       "prompt": "读入一个 $n\\times n$ 的分数矩阵，按掩码自注意力处理：第 $i$ 行只能看第 $0$ 到第 $i$ 个位置（上三角看不到，相当于加上负无穷），然后逐行做 Softmax。\n\n输入：第一行 $n$，接着 $n$ 行分数。输出 $n$ 行权重，每个保留 3 位小数，空格分隔。\n\n样例输入：\n\n```text\n2\n5 9\n1 1\n```\n\n样例输出：\n\n```text\n1.000 0.000\n0.500 0.500\n```",
+       "lang": "python",
+       "starter": "import math\n\nn = int(input())\nscores = [list(map(float, input().split())) for _ in range(n)]\n\n# 逐行处理：被遮住的位置权重为 0，其余做 Softmax\nfor row in scores:\n    exps = [math.exp(s) for s in row]\n    print(\" \".join(f\"{e / sum(exps):.3f}\" for e in exps))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "2\n5 9\n1 1\n",
+         "stdout": "1.000 0.000\n0.500 0.500\n"
+        },
+        {
+         "name": "三阶全零",
+         "stdin": "3\n0 0 0\n0 0 0\n0 0 0\n",
+         "stdout": "1.000 0.000 0.000\n0.500 0.500 0.000\n0.333 0.333 0.333\n"
+        },
+        {
+         "name": "单个元素",
+         "stdin": "1\n-4\n",
+         "stdout": "1.000\n"
+        },
+        {
+         "name": "四阶",
+         "stdin": "4\n1 2 3 4\n2 1 0 9\n0 1 2 3\n1 1 1 1\n",
+         "stdout": "1.000 0.000 0.000 0.000\n0.731 0.269 0.000 0.000\n0.090 0.245 0.665 0.000\n0.250 0.250 0.250 0.250\n"
+        }
+       ],
+       "hint": "第 `i` 行只取前 `i+1` 个分数做归一化，后面补 0。",
+       "explain": "起始代码对整行做 Softmax，会让前面的位置看到未来。遮蔽必须发生在 Softmax 之前，这样剩下的权重之和仍为 1。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-multi-head",
+     "kind": "lecture",
+     "title": "多头注意力",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch02-multi-head",
+       "title": "多头注意力"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-why-multi",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么要多个头",
+       "prompt": "使用多头注意力的主要理由是什么？",
+       "options": [
+        "不同的头可以各自拟合不同类型的相关关系",
+        "头越多，注意力权重就越接近均匀分布",
+        "多个头轮流计算，可以省掉 Softmax",
+        "每个头处理句子里不同的一段文字"
+       ],
+       "answer": 0,
+       "explain": "每个头看的是整个序列，只是投影矩阵不同，因此能关注不同的关系。头之间不是分段处理文本。"
+      },
+      {
+       "id": "q-headdim",
+       "type": "choice",
+       "origin": "review",
+       "title": "每个头的维度",
+       "prompt": "模型维度 `dim = 512`，头数 `n_heads = 8`。按本页代码，每个头的维度 `head_dim` 是多少？",
+       "options": [
+        "4096",
+        "8",
+        "64",
+        "512"
+       ],
+       "answer": 2,
+       "explain": "代码要求 `dim % n_heads == 0`，每个头的维度是 `dim // n_heads = 64`，拼接回来仍是 512。"
+      },
+      {
+       "id": "q-oneproj",
+       "type": "choice",
+       "origin": "review",
+       "title": "一次线性层代替多次",
+       "prompt": "代码不为每个头单独建线性层，而是用一个大线性层再 `reshape`。这样做成立的依据是什么？",
+       "options": [
+        "reshape 会重新计算一遍每个头的注意力分数",
+        "大线性层会自动学出和单头完全相同的结果",
+        "所有的头其实共享同一组投影权重，因此只需计算一次再复制成多份就可以",
+        "各头权重横向拼接后做一次矩阵乘法，结果等于各头结果的拼接"
+       ],
+       "answer": 3,
+       "explain": "由分块矩阵乘法：$[xW_1,\\dots,xW_h] = x[W_1|\\dots|W_h]$。各头权重仍然不同。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-components",
+     "kind": "lecture",
+     "title": "前馈网络、层归一化与残差连接",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch02-components",
+       "title": "前馈网络、层归一化与残差连接"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-ln",
+       "type": "choice",
+       "origin": "review",
+       "title": "Layer Norm 沿哪一维",
+       "prompt": "输入形状是 `[batch_size, seq_len, hidden_size]`。Layer Norm 在哪个范围内计算一次均值和方差？",
+       "options": [
+        "每个样本里同一特征在所有位置上",
+        "整个张量的全部元素一起",
+        "每个样本的每个 token，沿 `hidden_size` 这一维",
+        "整个批次里所有样本的同一个特征通道，跨样本一起计算均值和方差"
+       ],
+       "answer": 2,
+       "explain": "Layer Norm 对每个 token 单独归一化，不依赖批内其他样本；按特征通道跨批次统计的是 Batch Norm。"
+      },
+      {
+       "id": "q-residual",
+       "type": "choice",
+       "origin": "review",
+       "title": "残差连接写法",
+       "prompt": "Pre-Norm 结构中，「先归一化，再做子层，再加回输入」应写成哪一个？",
+       "options": [
+        "`h = norm(x + attn(x))`",
+        "`h = x + attn(norm(x))`",
+        "`h = attn(norm(x))`",
+        "`h = norm(x) + attn(norm(x))`"
+       ],
+       "answer": 1,
+       "explain": "残差加回的是归一化之前的 `x`。`norm(x + attn(x))` 是 Post-Norm。"
+      },
+      {
+       "id": "q-ffn",
+       "type": "choice",
+       "origin": "review",
+       "title": "前馈网络的组成",
+       "prompt": "本页 `MLP` 的计算顺序是什么？",
+       "options": [
+        "ReLU → 线性层 → ReLU → LayerNorm",
+        "卷积层 → ReLU → 池化层",
+        "线性层 → ReLU → 线性层 → Dropout",
+        "线性层 → Softmax → 线性层"
+       ],
+       "answer": 2,
+       "explain": "代码是 `dropout(w2(relu(w1(x))))`。Dropout 只在训练时开启。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-encoder-decoder",
+     "kind": "lecture",
+     "title": "Encoder 与 Decoder",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch02-encoder-decoder",
+       "title": "Encoder 与 Decoder"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-cross",
+       "type": "choice",
+       "origin": "review",
+       "title": "交叉注意力的来源",
+       "prompt": "Decoder Layer 第二个注意力层中，query、key、value 分别来自哪里？",
+       "options": [
+        "query 来自 Encoder 输出，而 key 和 value 来自 Decoder 本层的掩码自注意力结果",
+        "query 来自 Decoder 隐状态，key 和 value 来自 Encoder 输出",
+        "三者都来自 Decoder 上一层的输出",
+        "三者都来自 Encoder 的输出"
+       ],
+       "answer": 1,
+       "explain": "用目标侧的状态去「查询」源句子的编码结果。"
+      },
+      {
+       "id": "q-crossshape",
+       "type": "text",
+       "origin": "review",
+       "title": "注意力矩阵几行几列",
+       "prompt": "源序列长度 $S=7$，Decoder 输入长度 $T=4$。交叉注意力中每个头的权重矩阵是几行几列？（按「行x列」填）",
+       "answer": [
+        "4x7",
+        "4×7",
+        "4 x 7",
+        "(4, 7)",
+        "4,7"
+       ],
+       "explain": "每一行对应一个目标位置，在全部 7 个源位置上分配权重，所以是 $T$ 行 $S$ 列。"
+      },
+      {
+       "id": "q-mask",
+       "type": "choice",
+       "origin": "review",
+       "title": "哪一层要掩码",
+       "prompt": "下面哪个注意力层需要 `is_causal=True`？",
+       "options": [
+        "三个注意力层都需要",
+        "Decoder 的交叉注意力层",
+        "Encoder 的自注意力层",
+        "Decoder 的第一个自注意力层"
+       ],
+       "answer": 3,
+       "explain": "只有生成侧的自注意力需要挡住未来；源句子本来就是完整给定的。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-embedding",
+     "kind": "lecture",
+     "title": "Embedding 层与位置编码",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch02-embedding",
+       "title": "Embedding 层与位置编码"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-emb",
+       "type": "choice",
+       "origin": "review",
+       "title": "Embedding 层的权重",
+       "prompt": "词表大小 5000，嵌入维度 256。`nn.Embedding` 里可训练的权重矩阵形状是什么？输入形状 `(2, 10)` 的索引张量时输出什么形状？",
+       "options": [
+        "权重 `(256, 5000)`，输出 `(2, 10, 5000)`",
+        "权重 `(5000, 256)`，输出 `(2, 10, 256)`",
+        "权重 `(5000, 256)`，输出 `(2, 256)`",
+        "权重 `(10, 256)`，输出 `(2, 10, 256)`"
+       ],
+       "answer": 1,
+       "explain": "它是一张查找表：每个词一行，按索引取出对应行。"
+      },
+      {
+       "id": "q-pos-why",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么要位置编码",
+       "prompt": "不加位置信息时，自注意力会出现什么问题？",
+       "options": [
+        "注意力权重之和不再等于 1",
+        "超过训练长度的句子会直接报错",
+        "无法区分词序，「我喜欢你」和「你喜欢我」的信息相同",
+        "无法并行计算，序列里的词只能像 RNN 那样按照先后顺序逐个处理"
+       ],
+       "answer": 2,
+       "explain": "注意力对各位置一视同仁，顺序信息要靠位置编码补上。"
+      },
+      {
+       "id": "q-code-pe",
+       "type": "code",
+       "origin": "review",
+       "title": "计算正弦位置编码",
+       "prompt": "按 Transformer 的公式生成位置编码：$PE(pos,2i)=\\sin(pos/10000^{2i/d})$，$PE(pos,2i+1)=\\cos(pos/10000^{2i/d})$。\n\n输入一行两个整数 `seq_len d_model`（`d_model` 为偶数）。输出 `seq_len` 行，每行 `d_model` 个数，保留 4 位小数。\n\n样例输入：\n\n```text\n2 4\n```\n\n样例输出：\n\n```text\n0.0000 1.0000 0.0000 1.0000\n0.8415 0.5403 0.0100 1.0000\n```",
+       "lang": "python",
+       "starter": "import math\n\nseq_len, d = map(int, input().split())\n\nfor pos in range(seq_len):\n    row = [0.0] * d\n    # 填入偶数维的 sin 和奇数维的 cos\n    print(\" \".join(f\"{x:.4f}\" for x in row))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "2 4\n",
+         "stdout": "0.0000 1.0000 0.0000 1.0000\n0.8415 0.5403 0.0100 1.0000\n"
+        },
+        {
+         "name": "单个位置",
+         "stdin": "1 6\n",
+         "stdout": "0.0000 1.0000 0.0000 1.0000 0.0000 1.0000\n"
+        },
+        {
+         "name": "更长的序列",
+         "stdin": "5 4\n",
+         "stdout": "0.0000 1.0000 0.0000 1.0000\n0.8415 0.5403 0.0100 1.0000\n0.9093 -0.4161 0.0200 0.9998\n0.1411 -0.9900 0.0300 0.9996\n-0.7568 -0.6536 0.0400 0.9992\n"
+        },
+        {
+         "name": "八维",
+         "stdin": "3 8\n",
+         "stdout": "0.0000 1.0000 0.0000 1.0000 0.0000 1.0000 0.0000 1.0000\n0.8415 0.5403 0.0998 0.9950 0.0100 1.0000 0.0010 1.0000\n0.9093 -0.4161 0.1987 0.9801 0.0200 0.9998 0.0020 1.0000\n"
+        }
+       ],
+       "hint": "对 `i` 从 0 到 `d//2 - 1`，角度是 `pos / 10000 ** (2*i/d)`，分别放到下标 `2*i` 和 `2*i+1`。",
+       "explain": "指数是 `2i/d`，不是 `i/d`，也不是直接用维度下标。正弦和余弦成对使用同一个角度。"
+      }
+     ]
+    },
+    {
+     "id": "ch02-model",
+     "kind": "lecture",
+     "title": "一个完整的 Transformer",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch02-model",
+       "title": "一个完整的 Transformer"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-shift",
+       "type": "choice",
+       "origin": "review",
+       "title": "右移一位",
+       "prompt": "目标序列是 `非常 感谢 你 <eos>`。训练时 Decoder 的输入应当是什么？",
+       "options": [
+        "`非常 感谢 你 <eos>`",
+        "`<bos> 非常 感谢 你`",
+        "`感谢 你 <eos> <bos>`",
+        "`<bos> 非常 感谢 你 <eos>`"
+       ],
+       "answer": 1,
+       "explain": "输入是把目标右移一位、前面补起始符，这样每个位置预测下一个词。"
+      },
+      {
+       "id": "q-logits",
+       "type": "text",
+       "origin": "review",
+       "title": "训练时的 logits 形状",
+       "prompt": "批大小 1，源序列 5 个 token，Decoder 输入 4 个 token，词表大小 9。训练时 logits 的形状是什么？（按 `(a, b, c)` 填）",
+       "answer": [
+        "(1, 4, 9)",
+        "(1,4,9)",
+        "1,4,9",
+        "1x4x9"
+       ],
+       "explain": "每个 Decoder 位置对整个词表打分，与源序列长度无关。"
+      },
+      {
+       "id": "q-infer",
+       "type": "choice",
+       "origin": "review",
+       "title": "推理时返回什么",
+       "prompt": "本页的 `Transformer` 在推理阶段（没有给 `targets`）返回什么？",
+       "options": [
+        "返回所有位置的 logits，并用输入序列自身作为标签计算交叉熵损失",
+        "只返回最后一个位置的 logits，损失为 `None`",
+        "只返回 Encoder 的输出向量",
+        "直接返回解码好的中文字符串"
+       ],
+       "answer": 1,
+       "explain": "生成时只需要最后一个位置来预测下一个词。"
+      },
+      {
+       "id": "q-prenorm",
+       "type": "choice",
+       "origin": "review",
+       "title": "Pre 与 Post",
+       "prompt": "关于 Pre-Norm 和 Post-Norm，哪一项与本页一致？",
+       "options": [
+        "Pre-Norm 把 LayerNorm 放在注意力和前馈层之前，目前 LLM 多采用它",
+        "Post-Norm 把 LayerNorm 放在子层之前，训练时 loss 更稳定",
+        "两者只是画图方式不同，计算完全一样",
+        "Pre-Norm 去掉了残差连接，因此更省显存"
+       ],
+       "answer": 0,
+       "explain": "原论文配图是 Post-Norm；本书实现采用 Pre-Norm。两者都保留残差连接。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch03",
+   "title": "第 3 章：预训练语言模型",
+   "group": "第一部分：基础知识",
+   "items": [
+    {
+     "id": "ch03-bert",
+     "kind": "lecture",
+     "title": "Encoder-only 模型：BERT",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch03-bert",
+       "title": "Encoder-only 模型：BERT"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-mlm15",
+       "type": "choice",
+       "origin": "review",
+       "title": "遮蔽的比例",
+       "prompt": "BERT 从语料中选出 15% 的 token 做 MLM。按 80% / 10% / 10% 的划分，1000 个 token 里大约有多少个会被换成 `<MASK>`？",
+       "options": [
+        "120",
+        "150",
+        "800",
+        "15"
+       ],
+       "answer": 0,
+       "explain": "先取 15% 得 150 个，其中 80% 换成 `<MASK>`，即 120 个；另外各约 15 个被随机替换和保持原样。"
+      },
+      {
+       "id": "q-nsp",
+       "type": "choice",
+       "origin": "review",
+       "title": "NSP 判断什么",
+       "prompt": "NSP 预训练任务让模型判断什么？",
+       "options": [
+        "句子里被遮住的词是哪一个",
+        "给定的两个句子在原文中是否前后相连",
+        "下一个 token 在词表中的编号",
+        "句子表达的情感是积极还是消极"
+       ],
+       "answer": 1,
+       "explain": "NSP 是句级任务，输出「是 / 不是连续上下文」。猜遮住的词是 MLM。"
+      },
+      {
+       "id": "q-cls",
+       "type": "choice",
+       "origin": "review",
+       "title": "做文本分类取哪个向量",
+       "prompt": "用 BERT 做句子级分类时，通常把哪个位置的输出送进分类头？",
+       "options": [
+        "每个 token 各自单独输出一个类别",
+        "词表中编号最小的那个词向量",
+        "序列开头的 `<CLS>` 对应的向量",
+        "最后一个被 `<MASK>` 的位置"
+       ],
+       "answer": 2,
+       "explain": "`<CLS>` 代表整句的语义表征，NSP 预训练时也用它做分类。"
+      },
+      {
+       "id": "q-posemb",
+       "type": "choice",
+       "origin": "review",
+       "title": "BERT 的位置信息",
+       "prompt": "原始 BERT 怎样给模型位置信息？",
+       "options": [
+        "为每个位置学习一个向量，与词嵌入、句段嵌入相加",
+        "用固定的正弦余弦函数计算，不参与训练",
+        "在计算点积前旋转 Query 和 Key 向量",
+        "完全依靠双向 LSTM 的递归顺序"
+       ],
+       "answer": 0,
+       "explain": "BERT 用可学习的位置嵌入。正弦余弦是第二章的示例，旋转 Query 和 Key 是 RoPE。"
+      }
+     ]
+    },
+    {
+     "id": "ch03-roberta-albert",
+     "kind": "lecture",
+     "title": "RoBERTa 与 ALBERT",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch03-roberta-albert",
+       "title": "RoBERTa 与 ALBERT"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-rob",
+       "type": "choice",
+       "origin": "review",
+       "title": "RoBERTa 改了什么",
+       "prompt": "下列哪一项是 RoBERTa 相对 BERT 的改动？",
+       "options": [
+        "把 Embedding 矩阵分解成两个小矩阵",
+        "改用只看上文的因果语言模型任务",
+        "去掉 NSP 任务，并把遮蔽放到训练时动态进行",
+        "让 24 个 Encoder 层共享同一套参数"
+       ],
+       "answer": 2,
+       "explain": "共享参数和分解 Embedding 是 ALBERT 的做法。"
+      },
+      {
+       "id": "q-albert",
+       "type": "text",
+       "origin": "review",
+       "title": "分解后省多少参数",
+       "prompt": "词表 $V=30000$，隐藏层 $H=1024$。ALBERT 把 Embedding 分解为 $V\\times E$ 和 $E\\times H$，取 $E=128$。分解后这部分参数一共是多少个？（只填数字）",
+       "answer": [
+        "3971072",
+        "3,971,072"
+       ],
+       "explain": "30000×128 + 128×1024 = 3840000 + 131072 = 3971072，约为原来 30000×1024 = 30720000 的八分之一。"
+      },
+      {
+       "id": "q-share",
+       "type": "choice",
+       "origin": "review",
+       "title": "共享参数能提速吗",
+       "prompt": "ALBERT 让各 Encoder 层共享参数后，哪一项说法正确？",
+       "options": [
+        "参数量不变，只是推理时少算 23 层",
+        "层数实际变成 1，所以无法加宽隐藏层",
+        "参数量大幅减少，但仍要做 24 次层计算，速度并没有变快",
+        "参数量和前向计算量都同步降到原来的二十四分之一，训练速度大幅提高"
+       ],
+       "answer": 2,
+       "explain": "参数少不等于计算少，这是 ALBERT 没能取代 BERT 的重要原因。"
+      },
+      {
+       "id": "q-sop",
+       "type": "choice",
+       "origin": "review",
+       "title": "SOP 的负样本",
+       "prompt": "SOP 任务怎样构造负样本？",
+       "options": [
+        "从两篇无关文档中各抽一句",
+        "把原本相连的两个句子调换顺序",
+        "把第二句整个换成 `<MASK>`",
+        "随机删掉第二句中的几个词"
+       ],
+       "answer": 1,
+       "explain": "SOP 要求模型分辨先后顺序，比 NSP 的「无关句对」难得多。"
+      }
+     ]
+    },
+    {
+     "id": "ch03-t5",
+     "kind": "lecture",
+     "title": "Encoder-Decoder 模型：T5",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch03-t5",
+       "title": "Encoder-Decoder 模型：T5"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-t2t",
+       "type": "choice",
+       "origin": "review",
+       "title": "大一统思想",
+       "prompt": "T5 怎样让同一个模型处理分类、翻译、摘要等不同任务？",
+       "options": [
+        "输入前加任务前缀，输入和输出都统一成纯文本",
+        "为每个任务单独接一个不同结构的分类头",
+        "每个任务使用各自独立的一套编码器参数",
+        "把所有任务都改成判断两个句子是否相连"
+       ],
+       "answer": 0,
+       "explain": "例如 `translate English to German: …`、`summarize: …`，输出本身也是一段文本。"
+      },
+      {
+       "id": "q-t5pos",
+       "type": "choice",
+       "origin": "review",
+       "title": "T5 怎样用相对位置",
+       "prompt": "按本页描述，T5 把相对位置信息加在哪里？",
+       "options": [
+        "用双向 LSTM 先处理一遍输入",
+        "把正弦位置编码直接拼接在输出层",
+        "在 Softmax 归一化之后，再把每个词的绝对位置编号直接乘到注意力权重上",
+        "按相对位置查出可学习偏置，加到注意力分数上再做 Softmax"
+       ],
+       "answer": 3,
+       "explain": "偏置在 Softmax 之前加入，因此最终权重之和仍为 1。"
+      },
+      {
+       "id": "q-t5arch",
+       "type": "choice",
+       "origin": "review",
+       "title": "T5 的结构",
+       "prompt": "T5 Decoder 中的 Encoder-Decoder Attention，其 Key 和 Value 来自哪里？",
+       "options": [
+        "任务前缀单独生成的向量",
+        "词表的嵌入矩阵",
+        "Decoder 自己的输入",
+        "Encoder 的输出"
+       ],
+       "answer": 3,
+       "explain": "Query 来自 Decoder，Key 和 Value 来自 Encoder，这和原始 Transformer 一致。"
+      }
+     ]
+    },
+    {
+     "id": "ch03-gpt",
+     "kind": "lecture",
+     "title": "Decoder-Only 模型：GPT",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch03-gpt",
+       "title": "Decoder-Only 模型：GPT"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-clm",
+       "type": "choice",
+       "origin": "review",
+       "title": "CLM 怎样出题",
+       "prompt": "按因果语言模型（CLM）任务，当输入是「今天天气」时，训练目标是什么？",
+       "options": [
+        "判断下一句是否与本句连续",
+        "把整句翻译成英文",
+        "接着预测下一个字，得到「今天天气很」",
+        "预测其中被随机遮住的「天」"
+       ],
+       "answer": 2,
+       "explain": "CLM 只根据前文预测下一个 token，与生成时的用法完全一致。"
+      },
+      {
+       "id": "q-gptdec",
+       "type": "choice",
+       "origin": "review",
+       "title": "少了哪个注意力层",
+       "prompt": "GPT 的 Decoder 层和原始 Transformer 的 Decoder 层相比，最主要的不同是什么？",
+       "options": [
+        "只保留读取 Encoder 输出的交叉注意力层，去掉了带掩码的自注意力层",
+        "只保留带掩码的自注意力层，没有读取 Encoder 输出的那一层",
+        "去掉了前馈网络，只剩注意力",
+        "去掉了掩码，可以看到后面的词"
+       ],
+       "answer": 1,
+       "explain": "Decoder-Only 模型没有 Encoder，自然不需要交叉注意力。"
+      },
+      {
+       "id": "q-steps",
+       "type": "text",
+       "origin": "review",
+       "title": "要算多少次",
+       "prompt": "一个模型根据长 256 的输入逐个生成 256 个 token。按本页描述，一共要做多少次「预测下一个 token」的计算？（只填数字）",
+       "answer": [
+        "256"
+       ],
+       "explain": "每次前向只新增一个 token，生成 256 个就需要 256 次，序列最终长 512。"
+      },
+      {
+       "id": "q-fewshot",
+       "type": "choice",
+       "origin": "review",
+       "title": "哪个是 few-shot",
+       "prompt": "下面哪种做法属于 few-shot（上下文学习）？",
+       "options": [
+        "只描述任务，一个示例也不给",
+        "把模型层数加倍后重新预训练",
+        "在提示里写几条带答案的示例，不更新模型参数",
+        "收集几千条人工标注数据，在下游任务上对模型参数做一次微调"
+       ],
+       "answer": 2,
+       "explain": "few-shot 的示例放在输入里，模型权重不变。只给任务描述是 zero-shot。"
+      }
+     ]
+    },
+    {
+     "id": "ch03-llama",
+     "kind": "lecture",
+     "title": "LLaMA 系列",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch03-llama",
+       "title": "LLaMA 系列"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-ctx",
+       "type": "choice",
+       "origin": "review",
+       "title": "LLaMA-2 的变化",
+       "prompt": "按本页，下列哪项是 LLaMA-2 相对 LLaMA-1 的变化？",
+       "options": [
+        "参数量版本缩减为单一的 7B",
+        "词表扩大到 128K，语料超过 15T token",
+        "改为带交叉注意力的 Encoder-Decoder 架构，以便更好地支持翻译任务",
+        "上下文长度由 2048 增至 4096，并引入分组查询注意力"
+       ],
+       "answer": 3,
+       "explain": "128K 词表和 15T 语料是 LLaMA-3 的特点。"
+      },
+      {
+       "id": "q-llamaarch",
+       "type": "choice",
+       "origin": "review",
+       "title": "属于哪类架构",
+       "prompt": "LLaMA 系列属于哪一类架构？",
+       "options": [
+        "纯卷积网络",
+        "Encoder-Decoder",
+        "Encoder-Only",
+        "Decoder-Only"
+       ],
+       "answer": 3,
+       "explain": "和 GPT 一样，只堆叠带掩码自注意力的解码层。"
+      }
+     ]
+    },
+    {
+     "id": "ch03-glm",
+     "kind": "lecture",
+     "title": "GLM 系列",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch03-glm",
+       "title": "GLM 系列"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-glmtask",
+       "type": "choice",
+       "origin": "review",
+       "title": "GLM 的遮蔽方式",
+       "prompt": "GLM 预训练任务与 BERT 的 MLM 相比，关键区别是什么？",
+       "options": [
+        "一次遮住连续的一段，并在段内按顺序逐个生成",
+        "一次只遮住一个 token，且不利用下文",
+        "完全不遮蔽，只判断句子顺序",
+        "遮住整篇文档后要求模型翻译"
+       ],
+       "answer": 0,
+       "explain": "它把完形填空（利用上下文）与自回归（按顺序生成）结合起来。"
+      },
+      {
+       "id": "q-postnorm",
+       "type": "choice",
+       "origin": "review",
+       "title": "GLM 用哪种归一化位置",
+       "prompt": "本页列出的 GLM 与 GPT 的差异中，归一化方面是哪一条？",
+       "options": [
+        "GLM 把 LayerNorm 换成 Batch Norm",
+        "GLM 完全去掉了归一化层",
+        "GLM 使用 Pre Norm，即先做 LayerNorm 再进子层",
+        "GLM 使用 Post Norm，即先做残差相加再做 LayerNorm"
+       ],
+       "answer": 3,
+       "explain": "GPT、LLaMA 采用 Pre Norm，GLM 论文选择 Post Norm。"
+      },
+      {
+       "id": "q-glm2",
+       "type": "choice",
+       "origin": "review",
+       "title": "ChatGLM2 的选择",
+       "prompt": "从 ChatGLM2 起，预训练任务有什么变化？",
+       "options": [
+        "不再做预训练，直接微调",
+        "只用 MLM，放弃自回归",
+        "全面改用下一句预测（NSP）任务，让模型判断两段文本是否相连",
+        "回到传统的因果语言模型（CLM）任务"
+       ],
+       "answer": 3,
+       "explain": "超大规模预训练下 CLM 优势明显，GLM 任务只在第一代使用。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch04",
+   "title": "第 4 章：大语言模型",
+   "group": "第一部分：基础知识",
+   "items": [
+    {
+     "id": "ch04-llm",
+     "kind": "lecture",
+     "title": "什么是 LLM",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch04-llm",
+       "title": "什么是 LLM"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-icl",
+       "type": "choice",
+       "origin": "review",
+       "title": "认出上下文学习",
+       "prompt": "在提示词里给模型 3 个「中文 → 文言文」的例子，再让它翻译第 4 句，全程不更新任何参数。这体现的是哪种能力？",
+       "options": [
+        "有监督微调",
+        "上下文学习",
+        "数据并行",
+        "预训练"
+       ],
+       "answer": 1,
+       "explain": "上下文学习靠输入里的指令或示例完成任务，不需要额外训练。"
+      },
+      {
+       "id": "q-hallu",
+       "type": "choice",
+       "origin": "review",
+       "title": "认出幻觉",
+       "prompt": "让模型列出某课题的参考文献，它给出了几篇标题像样、实际并不存在的论文。关于这一现象，哪项与本页一致？",
+       "options": [
+        "加上指令微调之后就一定不会再出现",
+        "这只在参数量小于十亿的模型上出现",
+        "这是一种涌现能力，说明模型在规模增大之后自行掌握了训练数据以外的新知识",
+        "这是幻觉，RAG 等方法能减弱它，但还不能彻底消除"
+       ],
+       "answer": 3,
+       "explain": "幻觉是 LLM 的固有缺陷，Prompt 限制、检索增强都只能缓解。"
+      },
+      {
+       "id": "q-ctxlen",
+       "type": "choice",
+       "origin": "review",
+       "title": "传统模型的长度",
+       "prompt": "本页提到，BERT、T5 这类传统预训练模型常见的最大上下文长度是多少？",
+       "options": [
+        "512",
+        "4096",
+        "32768",
+        "200000"
+       ],
+       "answer": 0,
+       "explain": "512 是传统 PLM 的惯例，LLM 通常支持几千到几万。"
+      },
+      {
+       "id": "q-emergent",
+       "type": "choice",
+       "origin": "review",
+       "title": "什么是涌现能力",
+       "prompt": "下列哪个描述符合「涌现能力」？",
+       "options": [
+        "模型训练时间越长，回答越长",
+        "只有 Encoder 结构才能获得的能力",
+        "小模型上不明显的能力，在规模增大后突然变得突出",
+        "任何能力都随参数量严格按比例提升"
+       ],
+       "answer": 2,
+       "explain": "涌现能力强调随规模出现的类似相变的跃升，不是线性增长。"
+      }
+     ]
+    },
+    {
+     "id": "ch04-pretrain",
+     "kind": "lecture",
+     "title": "预训练（Pretrain）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch04-pretrain",
+       "title": "预训练（Pretrain）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-compute",
+       "type": "text",
+       "origin": "review",
+       "title": "估算训练计算量",
+       "prompt": "用本页的粗略公式 $C\\approx 6ND$，$N=7\\times 10^9$（参数量），$D=1\\times 10^{12}$（训练 token 数）。$C$ 约等于 $x\\times 10^{22}$ 次浮点运算，$x$ 是多少？",
+       "answer": [
+        "4.2"
+       ],
+       "explain": "6 × 7e9 × 1e12 = 4.2e22。"
+      },
+      {
+       "id": "q-zero1",
+       "type": "choice",
+       "origin": "review",
+       "title": "ZeRO-1 省了多少",
+       "prompt": "本页的例子：模型参数量 1M，混合精度下模型状态每卡占 16M，其中 Adam 状态 12M，参数和梯度合计 4M。用 4 张卡做 ZeRO-1，每张卡的模型状态是多少？",
+       "options": [
+        "5.5M",
+        "16M",
+        "7M",
+        "4M"
+       ],
+       "answer": 2,
+       "explain": "ZeRO-1 只分片 Adam 状态：12M / 4 = 3M，加上不分片的参数和梯度 4M，共 7M。4M 是连参数和梯度也分片（ZeRO-3）的结果。"
+      },
+      {
+       "id": "q-parallel",
+       "type": "choice",
+       "origin": "review",
+       "title": "该用哪种并行",
+       "prompt": "模型单张卡放得下，但希望用多张卡把总批次变大、缩短训练时间。首先应考虑什么？",
+       "options": [
+        "只用一张卡，把序列长度加倍",
+        "改用 Encoder-Decoder 结构",
+        "数据并行：每张卡有完整模型，处理不同批次，汇总梯度",
+        "模型并行：把不同的层放到不同的卡上"
+       ],
+       "answer": 2,
+       "explain": "放不下完整模型时才需要模型并行。"
+      },
+      {
+       "id": "q-clean",
+       "type": "choice",
+       "origin": "review",
+       "title": "语料处理步骤",
+       "prompt": "爬到的网页语料里有大量几乎一样的转载文章。对应本页哪一个处理步骤？",
+       "options": [
+        "URL 过滤",
+        "指令微调",
+        "语料去重",
+        "语言选择"
+       ],
+       "answer": 2,
+       "explain": "去重常用哈希计算相似度，重复文本会影响模型泛化能力。"
+      }
+     ]
+    },
+    {
+     "id": "ch04-sft",
+     "kind": "lecture",
+     "title": "指令微调（SFT）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch04-sft",
+       "title": "指令微调（SFT）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-why-sft",
+       "type": "choice",
+       "origin": "review",
+       "title": "预训练之后缺什么",
+       "prompt": "只做过预训练的模型为什么还需要 SFT？",
+       "options": [
+        "它还没有学到任何语言知识",
+        "它只会续写下文，不知道该按指令的含义作答",
+        "它无法处理超过 512 个 token 的输入",
+        "它的参数量需要在 SFT 中扩大"
+       ],
+       "answer": 1,
+       "explain": "知识主要来自预训练；SFT 教模型遵循指令，把能力用出来。"
+      },
+      {
+       "id": "q-format",
+       "type": "choice",
+       "origin": "review",
+       "title": "拼出 LLaMA 格式",
+       "prompt": "LLaMA 的 SFT 格式是 `### Instruction:\\n{{content}}\\n\\n### Response:\\n`。一条样本的 `instruction` 是「将下列文本翻译成英文：」，`input` 是「今天天气真好」，`content` 应当填什么？",
+       "options": [
+        "只填 `input`，`instruction` 丢弃",
+        "把 `output` 的译文也一起填进去",
+        "`instruction` 和 `input` 拼接起来的完整指令",
+        "只把 `instruction` 填进去作为用户提问，而 `input` 部分直接丢弃不用"
+       ],
+       "answer": 2,
+       "explain": "模型看到的是一条能直接执行的完整指令；`output` 是要拟合的回复，不在指令部分。"
+      },
+      {
+       "id": "q-multiturn",
+       "type": "choice",
+       "origin": "review",
+       "title": "多轮样本怎么构造",
+       "prompt": "三轮对话记为 `<p1><c1><p2><c2><p3><c3>`。本页认为最合理的构造方式是哪一种？",
+       "options": [
+        "三轮拆成三个互不相干的单轮样本",
+        "切成三个样本，每个样本重复包含前面的历史",
+        "一个样本，只有最后一轮回复参与损失",
+        "一个样本，只遮住各个提问部分，三轮回复都参与损失"
+       ],
+       "answer": 3,
+       "explain": "只算最后一轮会浪费信息，切成多个样本会重复计算。因果模型从左到右预测，前轮输出不影响后轮。"
+      },
+      {
+       "id": "q-source",
+       "type": "choice",
+       "origin": "review",
+       "title": "多轮能力从哪来",
+       "prompt": "模型支持多轮对话的能力主要在哪个阶段获得？",
+       "options": [
+        "SFT 阶段，用多轮对话格式的数据训练",
+        "预训练阶段，与数据格式无关",
+        "推理时加大采样温度",
+        "训练分词器的阶段"
+       ],
+       "answer": 0,
+       "explain": "需要在 SFT 数据里构造多轮对话，让模型学会利用历史。"
+      }
+     ]
+    },
+    {
+     "id": "ch04-rlhf",
+     "kind": "lecture",
+     "title": "人类反馈强化学习（RLHF）",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch04-rlhf",
+       "title": "人类反馈强化学习（RLHF）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-rank",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么用排序",
+       "prompt": "训练奖励模型时，为什么通常让标注者给回答排序，而不是直接打分数？",
+       "options": [
+        "不同标注者的打分尺度差异大，排序更一致",
+        "排序数据不需要人工参与",
+        "奖励模型无法输出小数",
+        "分数会超出损失函数能处理的范围"
+       ],
+       "answer": 0,
+       "explain": "数值打分容易放大标注者之间的价值观差异，同样水平的回答得分不一。"
+      },
+      {
+       "id": "q-four",
+       "type": "choice",
+       "origin": "review",
+       "title": "四个模型里谁在更新",
+       "prompt": "PPO 训练中的四个模型，哪两个的参数会更新？",
+       "options": [
+        "Ref Model 和 Reward Model",
+        "Reward Model 和 Critic Model",
+        "Actor Model 和 Critic Model",
+        "Actor Model 和 Ref Model"
+       ],
+       "answer": 2,
+       "explain": "Ref Model 和 Reward Model 保持不变，用来限制更新别偏离原模型太远。"
+      },
+      {
+       "id": "q-mem",
+       "type": "text",
+       "origin": "review",
+       "title": "算一算显存",
+       "prompt": "本页例子中 PPO 阶段用 4 张卡加载模型，每张卡占用 60G 显存。一共约占用多少 G？（只填数字）",
+       "answer": [
+        "240",
+        "240G"
+       ],
+       "explain": "4 × 60 = 240，远高于只做 SFT。"
+      },
+      {
+       "id": "q-dpo",
+       "type": "choice",
+       "origin": "review",
+       "title": "DPO 省掉了什么",
+       "prompt": "与基于 PPO 的 RLHF 相比，DPO 的主要简化是什么？",
+       "options": [
+        "不再需要任何人类偏好数据，模型只凭预训练语料就能判断回答的好坏",
+        "用监督学习直接学偏好，不必另训奖励模型和做强化学习",
+        "把四个模型增加到六个以提高稳定性",
+        "不需要预训练好的语言模型"
+       ],
+       "answer": 1,
+       "explain": "DPO 仍然需要偏好数据（chosen / rejected），但训练只需两个 LLM。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch05",
+   "title": "第 5 章：动手搭建大模型",
+   "group": "第二部分：实战应用",
+   "items": [
+    {
+     "id": "ch05-rmsnorm",
+     "kind": "lecture",
+     "title": "超参数与 RMSNorm",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch05-rmsnorm",
+       "title": "超参数与 RMSNorm"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-diff",
+       "type": "choice",
+       "origin": "review",
+       "title": "和 LayerNorm 差在哪",
+       "prompt": "对照本页公式，RMSNorm 在归一化时做了什么？",
+       "options": [
+        "除以各元素绝对值中的最大值",
+        "对整个批次按特征通道求均值和方差",
+        "除以各元素平方均值的平方根，再乘可学习缩放",
+        "先减去均值，再除以标准差，最后加偏置"
+       ],
+       "answer": 2,
+       "explain": "RMSNorm 不减均值，只有一个缩放参数 `weight`。减均值再除标准差是 LayerNorm。"
+      },
+      {
+       "id": "q-code-rms",
+       "type": "code",
+       "origin": "review",
+       "title": "实现 RMSNorm",
+       "prompt": "读入一个向量，按 RMSNorm 归一化（缩放参数全为 1）：每个元素除以 `sqrt(平方的均值 + eps)`，其中 `eps = 1e-5`。\n\n输入一行若干个数；输出归一化后的数，保留 4 位小数，空格分隔。\n\n样例输入：\n\n```text\n3 4\n```\n\n样例输出：\n\n```text\n0.8485 1.1314\n```",
+       "lang": "python",
+       "starter": "import math\n\nx = list(map(float, input().split()))\neps = 1e-5\n\n# 现在的写法是 LayerNorm（减去均值再除以标准差），改成 RMSNorm\nmean = sum(x) / len(x)\nvar = sum((v - mean) ** 2 for v in x) / len(x)\nprint(\" \".join(f\"{(v - mean) / math.sqrt(var + eps):.4f}\" for v in x))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "3 4\n",
+         "stdout": "0.8485 1.1314\n"
+        },
+        {
+         "name": "含负数",
+         "stdin": "1 -1 2 -2\n",
+         "stdout": "0.6325 -0.6325 1.2649 -1.2649\n"
+        },
+        {
+         "name": "全零",
+         "stdin": "0 0 0\n",
+         "stdout": "0.0000 0.0000 0.0000\n"
+        },
+        {
+         "name": "单个元素",
+         "stdin": "-5\n",
+         "stdout": "-1.0000\n"
+        }
+       ],
+       "hint": "分母是 `sqrt(sum(v*v for v in x) / len(x) + eps)`，分子就是原来的元素。",
+       "explain": "RMSNorm 不减均值。全零向量靠 `eps` 避免除以零，结果仍是 0。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-attention",
+     "kind": "lecture",
+     "title": "实现 LLaMA2 Attention",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch05-attention",
+       "title": "实现 LLaMA2 Attention"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-nrep",
+       "type": "text",
+       "origin": "review",
+       "title": "键值要重复几次",
+       "prompt": "本页默认配置 `n_heads = 16`、`n_kv_heads = 8`。`repeat_kv` 中的 `n_rep` 是多少？（只填数字）",
+       "answer": [
+        "2"
+       ],
+       "explain": "`n_rep = n_heads // n_kv_heads = 2`：每组 K、V 被两个查询头共用。"
+      },
+      {
+       "id": "q-wk",
+       "type": "choice",
+       "origin": "review",
+       "title": "K 的投影输出多宽",
+       "prompt": "`dim = 768`、`n_heads = 16`、`n_kv_heads = 8`。线性层 `wk` 的输出维度是多少？",
+       "options": [
+        "96",
+        "48",
+        "768",
+        "384"
+       ],
+       "answer": 3,
+       "explain": "`head_dim = 768 // 16 = 48`，`wk` 输出 `n_kv_heads * head_dim = 384`。分组查询注意力正是靠减少 K、V 头数省显存。"
+      },
+      {
+       "id": "q-rope",
+       "type": "choice",
+       "origin": "review",
+       "title": "RoPE 作用在哪",
+       "prompt": "本页的旋转嵌入 `apply_rotary_emb` 处理的是哪些张量？",
+       "options": [
+        "值 `xv` 和输出投影 `wo`",
+        "查询 `xq` 和键 `xk`",
+        "只处理最终的 logits",
+        "只处理输入的词嵌入"
+       ],
+       "answer": 1,
+       "explain": "旋转位置编码在计算 $QK^T$ 之前旋转 Query 和 Key，Value 不变。"
+      },
+      {
+       "id": "q-freqs",
+       "type": "choice",
+       "origin": "review",
+       "title": "freqs_cos 的形状",
+       "prompt": "`precompute_freqs_cis(48, 50)` 返回的 `freqs_cos` 是什么形状？",
+       "options": [
+        "(48, 50)",
+        "(24, 24)",
+        "(50, 24)",
+        "(50, 48)"
+       ],
+       "answer": 2,
+       "explain": "每个位置一行，每两个维度共用一个频率，所以列数是 48 的一半。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-llama2",
+     "kind": "lecture",
+     "title": "组装 LLaMA2 模型",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "ch05-llama2",
+       "title": "组装 LLaMA2 模型"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-hidden",
+       "type": "text",
+       "origin": "review",
+       "title": "MLP 隐藏层多宽",
+       "prompt": "`dim = 768`，`hidden_dim` 未指定，`multiple_of = 64`。按 `MLP` 的代码（先乘 4，再取 2/3，再向上凑成 64 的倍数），`hidden_dim` 是多少？（只填数字）",
+       "answer": [
+        "2048"
+       ],
+       "explain": "768×4 = 3072，3072×2/3 = 2048，已经是 64 的倍数。"
+      },
+      {
+       "id": "q-swiglu",
+       "type": "choice",
+       "origin": "review",
+       "title": "MLP 的前向公式",
+       "prompt": "本页 LLaMA2 `MLP` 的 `forward` 对应哪个式子？",
+       "options": [
+        "`w2(relu(w1(x))) + w3(x)`",
+        "`w2(silu(w1(x)) * w3(x))`",
+        "`silu(w1(x) + w2(x) + w3(x))`",
+        "`w3(w2(w1(x)))`"
+       ],
+       "answer": 1,
+       "explain": "`w1` 的输出经过 SiLU 后与 `w3` 的输出逐元素相乘，起门控作用，再由 `w2` 映射回 `dim`。"
+      },
+      {
+       "id": "q-layerorder",
+       "type": "choice",
+       "origin": "review",
+       "title": "解码层的顺序",
+       "prompt": "`DecoderLayer.forward` 中，数据依次经过什么？",
+       "options": [
+        "注意力与 MLP 并行计算后相加，再归一化",
+        "归一化 → MLP → 残差相加 → 归一化 → 注意力 → 残差相加",
+        "注意力 → 归一化 → MLP → 归一化，没有残差连接",
+        "归一化 → 注意力 → 残差相加 → 归一化 → MLP → 残差相加"
+       ],
+       "answer": 3,
+       "explain": "是 Pre-Norm 结构：每个子层先归一化，输出与输入相加。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-tokenizer",
+     "kind": "lecture",
+     "title": "三类 Tokenizer 与子词算法",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch05-tokenizer",
+       "title": "三类 Tokenizer 与子词算法"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-oov",
+       "type": "choice",
+       "origin": "review",
+       "title": "哪种分词怕生词",
+       "prompt": "遇到词表里没有的新词时，哪种分词器最束手无策？",
+       "options": [
+        "BPE 子词切分",
+        "Unigram 子词切分",
+        "按词切分（Word-based）",
+        "按字符切分（Character-based）"
+       ],
+       "answer": 2,
+       "explain": "按词切分遇到未登录词只能当作未知；字符和子词可以用更小的单位拼出来。"
+      },
+      {
+       "id": "q-charcost",
+       "type": "choice",
+       "origin": "review",
+       "title": "按字符切分的代价",
+       "prompt": "与按词切分相比，按字符切分的主要代价是什么？",
+       "options": [
+        "词表规模会变得极其庞大，嵌入矩阵占用的内存很容易超出单张显卡的容量",
+        "token 序列变得很长，计算量和训练时间增加",
+        "只能用于英文，不能处理中文",
+        "完全无法处理拼写错误"
+       ],
+       "answer": 1,
+       "explain": "字符词表很小，但同一段文本要用更多 token 表示。"
+      },
+      {
+       "id": "q-code-bpe",
+       "type": "code",
+       "origin": "review",
+       "title": "模拟 BPE 合并",
+       "prompt": "给定若干单词及出现次数，模拟 BPE 训练：开始时每个字母是一个符号；每一轮统计所有相邻符号对的加权出现次数，把次数最多的一对合并（次数相同时取字典序最小的一对，即先比第一个符号再比第二个）。\n\n输入：第一行两个整数 `n k`，接着 `n` 行「单词 次数」。做 `k` 轮合并，每轮输出一行 `a b 次数`（合并的两个符号和它的次数）。没有可合并的符号对时提前结束。\n\n样例输入：\n\n```text\n3 2\nlow 5\nlower 2\nnewest 6\n```\n\n样例输出：\n\n```text\nw e 8\nl o 7\n```",
+       "lang": "python",
+       "starter": "n, k = map(int, input().split())\nwords = []\nfor _ in range(n):\n    w, c = input().split()\n    words.append((list(w), int(c)))\n\nfor _ in range(k):\n    pairs = {}\n    for syms, c in words:\n        for a, b in zip(syms, syms[1:]):\n            pairs[(a, b)] = pairs.get((a, b), 0) + c\n    if not pairs:\n        break\n    a, b = max(pairs, key=pairs.get)\n    print(a, b, pairs[(a, b)])\n    # 这里还缺：把每个单词里的 a b 合并成一个符号；并处理次数相同的情况\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "3 2\nlow 5\nlower 2\nnewest 6\n",
+         "stdout": "w e 8\nl o 7\n"
+        },
+        {
+         "name": "平局取字典序",
+         "stdin": "2 3\nab 2\ncd 2\n",
+         "stdout": "a b 2\nc d 2\n"
+        },
+        {
+         "name": "重复字母",
+         "stdin": "1 3\naaaa 1\n",
+         "stdout": "a a 3\naa aa 1\n"
+        },
+        {
+         "name": "提前结束",
+         "stdin": "1 5\nhi 3\n",
+         "stdout": "h i 3\n"
+        },
+        {
+         "name": "合并后的长符号",
+         "stdin": "3 4\nlow 3\nlowest 4\nslow 2\n",
+         "stdout": "l o 9\nlo w 9\ne s 4\nes t 4\n"
+        }
+       ],
+       "hint": "用 `min(pairs, key=lambda p: (-pairs[p], p))` 处理平局；合并时从左到右扫描每个单词，匹配到 `a b` 就拼成 `a+b` 并跳过两个位置。",
+       "explain": "每合并一次都要重新统计，因为新符号会形成新的相邻对。`aaaa` 合并 `a a` 时从左到右得到 `aa aa`，不能重叠使用同一个字符。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-train-tokenizer",
+     "kind": "lecture",
+     "title": "训练一个 BPE Tokenizer",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch05-train-tokenizer",
+       "title": "训练一个 BPE Tokenizer"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-padeos",
+       "type": "choice",
+       "origin": "review",
+       "title": "填充符用的是谁",
+       "prompt": "本页的 `tokenizer_config.json` 中，`pad_token` 设成了哪个 token？",
+       "options": [
+        "单独新增的 `<pad>`",
+        "`<|im_start|>`",
+        "单独向词表中新增的 `<pad>` 特殊 token",
+        "`<|im_end|>`，与 `eos_token` 相同"
+       ],
+       "answer": 3,
+       "explain": "`eos_token` 和 `pad_token` 都是 `<|im_end|>`。这一点在后面的 SFT 损失掩码里需要特别处理。"
+      },
+      {
+       "id": "q-imid",
+       "type": "text",
+       "origin": "review",
+       "title": "特殊 token 的编号",
+       "prompt": "训练时 `special_tokens` 依次为 `<unk>`、`<s>`、`</s>`、`<|im_start|>`、`<|im_end|>`，编号从 0 开始。`<|im_end|>` 的 ID 是多少？",
+       "answer": [
+        "4"
+       ],
+       "explain": "按列表顺序编号：0、1、2、3、4。"
+      },
+      {
+       "id": "q-roundtrip",
+       "type": "choice",
+       "origin": "review",
+       "title": "解码和原文不一样",
+       "prompt": "本页测试输出中，`<|im_start|>user\\nHello<|im_end|>` 解码后变成了什么样的差异？",
+       "options": [
+        "中文变成了字节编号",
+        "换行符变成了两个特殊 token",
+        "`<|im_start|>` 和 `user` 之间多了一个空格",
+        "所有特殊 token 在解码时都被丢掉了，只剩下纯文本内容"
+       ],
+       "answer": 2,
+       "explain": "输出为 `<|im_start|> user`，因此「特殊 token 是否原样保留」的检查结果是 `False`。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-data",
+     "kind": "lecture",
+     "title": "预训练数据与 Tokenizer 代码",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch05-data",
+       "title": "预训练数据与 Tokenizer 代码"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-chunks",
+       "type": "text",
+       "origin": "review",
+       "title": "切成几块",
+       "prompt": "`split_text(text, chunk_size=512)` 处理一段 1300 个字符的文本，得到几块？（只填数字）",
+       "answer": [
+        "3"
+       ],
+       "explain": "512 + 512 + 276，最后一块不足 512 也保留。这里按字符数切分，不是按 token。"
+      },
+      {
+       "id": "q-sources",
+       "type": "choice",
+       "origin": "review",
+       "title": "两份数据各做什么",
+       "prompt": "本页下载的两份数据分别用于什么？",
+       "options": [
+        "序列猴子用于评测，BelleGroup 用于测试",
+        "两份都只用于训练分词器",
+        "序列猴子语料用于 SFT 对话微调，BelleGroup 对话数据用于从零预训练",
+        "序列猴子语料用于预训练，BelleGroup 对话数据用于 SFT"
+       ],
+       "answer": 3,
+       "explain": "预训练用大量通用文本，SFT 用对话形式的数据。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-dataset",
+     "kind": "lecture",
+     "title": "PretrainDataset 与 SFTDataset",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch05-dataset",
+       "title": "PretrainDataset 与 SFTDataset"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-xy",
+       "type": "choice",
+       "origin": "review",
+       "title": "错开一位",
+       "prompt": "分词并补齐后得到 `[BOS, T1, T2, T3]`。`PretrainDataset` 返回的 `X` 和 `Y` 分别是什么？",
+       "options": [
+        "`X=[T1,T2,T3]`，`Y=[BOS,T1,T2]`",
+        "`X=[BOS]`，`Y=[T1,T2,T3]`",
+        "`X=[BOS,T1,T2]`，`Y=[T1,T2,T3]`",
+        "`X=[BOS,T1,T2,T3]`，`Y=[BOS,T1,T2,T3]`"
+       ],
+       "answer": 2,
+       "explain": "`X = input_id[:-1]`，`Y = input_id[1:]`，每个位置预测下一个 token。"
+      },
+      {
+       "id": "q-ignore",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么标签改成 -100",
+       "prompt": "`SFTDataset` 把不需要监督的标签改成 `-100`，而不是让损失函数忽略填充符 ID，原因是什么？",
+       "options": [
+        "`-100` 是这个分词器词表里专门用来表示填充位置的正式特殊 token，模型能够直接识别",
+        "填充符和回复结束符同为 ID 4，忽略该 ID 会连结束符的损失也丢掉",
+        "这样可以让输入序列也缩短",
+        "模型输出层无法处理 ID 4"
+       ],
+       "answer": 1,
+       "explain": "结束符的损失必须保留，模型才能学会什么时候停下。"
+      },
+      {
+       "id": "q-code-sftmask",
+       "type": "code",
+       "origin": "review",
+       "title": "只监督助手的回复",
+       "prompt": "把一段对话的 token 写成字符串序列。规则与 `SFTDataset` 相同：从每个 `<as>`（表示助手回复开头）之后的第一个 token 起，直到并包括紧随其后的 `<end>`，掩码记为 1；其余记 0。如果某段回复后面没有 `<end>`（被截断），整段记 0。\n\n输入一行，token 用空格分隔。输出同样长度的 0 / 1，用空格分隔。（这里不需要做错位。）\n\n样例输入：\n\n```text\n<us> hi <end> <as> hello there <end>\n```\n\n样例输出：\n\n```text\n0 0 0 0 1 1 1\n```",
+       "lang": "python",
+       "starter": "tokens = input().split()\nmask = [0] * len(tokens)\n\non = False\nfor i, t in enumerate(tokens):\n    if t == \"<as>\":\n        on = True\n    elif on:\n        mask[i] = 1\n        if t == \"<end>\":\n            on = False\n\nprint(*mask)\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "<us> hi <end> <as> hello there <end>\n",
+         "stdout": "0 0 0 0 1 1 1\n"
+        },
+        {
+         "name": "两轮对话",
+         "stdin": "<us> a <end> <as> b <end> <us> c <end> <as> d e <end>\n",
+         "stdout": "0 0 0 0 1 1 0 0 0 0 1 1 1\n"
+        },
+        {
+         "name": "被截断",
+         "stdin": "<us> a <end> <as> b <end> <us> c <end> <as> d e\n",
+         "stdout": "0 0 0 0 1 1 0 0 0 0 0 0\n"
+        },
+        {
+         "name": "没有助手回复",
+         "stdin": "<us> hi <end>\n",
+         "stdout": "0 0 0\n"
+        },
+        {
+         "name": "只有截断回复",
+         "stdin": "<as> a b c\n",
+         "stdout": "0 0 0 0\n"
+        }
+       ],
+       "hint": "先记下 `<as>` 的位置，等真正遇到 `<end>` 时再把这一整段标为 1。",
+       "explain": "起始代码边扫描边标记，遇到被截断的回复也会标 1。页面中的实现在缺少结束符时让这一轮掩码保持 0。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-pretrain",
+     "kind": "lecture",
+     "title": "预训练一个小模型",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch05-pretrain",
+       "title": "预训练一个小模型"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-warmup",
+       "type": "text",
+       "origin": "review",
+       "title": "预热阶段的学习率",
+       "prompt": "按本页 `get_lr`：目标学习率 0.0002，`warmup_iters = 1000`。第 250 步的学习率是多少？（只填小数）",
+       "answer": [
+        "0.00005",
+        "5e-05",
+        "5e-5",
+        "0.000050"
+       ],
+       "explain": "预热阶段学习率线性增长：0.0002 × 250 / 1000 = 0.00005。"
+      },
+      {
+       "id": "q-minlr",
+       "type": "choice",
+       "origin": "review",
+       "title": "超过总步数之后",
+       "prompt": "按本页 `get_lr`，当步数超过总迭代步数时，学习率是多少？",
+       "options": [
+        "目标学习率的十分之一，并保持不变",
+        "0，训练随即停止更新",
+        "回到目标学习率重新开始预热",
+        "继续按余弦函数上升"
+       ],
+       "answer": 0,
+       "explain": "`min_lr = learning_rate / 10`，超出后直接返回它。"
+      },
+      {
+       "id": "q-masked",
+       "type": "text",
+       "origin": "review",
+       "title": "按掩码求平均",
+       "prompt": "4 个位置的损失是 `[2.0, 4.0, 6.0, 8.0]`，`loss_mask` 是 `[1, 1, 0, 0]`。`masked_loss` 返回多少？（只填数字）",
+       "answer": [
+        "3",
+        "3.0"
+       ],
+       "explain": "只累加掩码为 1 的损失 2 + 4 = 6，再除以有效 token 数 2，得 3。直接对 4 个位置求平均会得到 5。"
+      },
+      {
+       "id": "q-scaler",
+       "type": "choice",
+       "origin": "review",
+       "title": "什么时候要 GradScaler",
+       "prompt": "按本页说明，什么情况下需要启用 `GradScaler`？",
+       "options": [
+        "只要使用多张 GPU 就必须启用",
+        "推理生成文本时",
+        "用 `float16` 训练时，避免过小的梯度下溢为 0",
+        "用 `bfloat16` 训练时，因为它的指数位比 `float32` 少"
+       ],
+       "answer": 2,
+       "explain": "`bfloat16` 的指数位宽与 `float32` 相同，一般不需要缩放。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-sft",
+     "kind": "lecture",
+     "title": "SFT 训练",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch05-sft",
+       "title": "SFT 训练"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-skip",
+       "type": "choice",
+       "origin": "review",
+       "title": "哪些位置进损失",
+       "prompt": "SFT 训练时，下面哪种 token 会参与损失计算？",
+       "options": [
+        "系统提示、用户提问以及它们前后的 `<|im_start|>` 角色标记",
+        "助手回复正文和紧随其后的 `<|im_end|>`",
+        "补齐长度用的填充位置",
+        "系统提示的内容"
+       ],
+       "answer": 1,
+       "explain": "其余位置标签为 `-100`，交叉熵会跳过，`masked_loss` 也只按监督 token 数平均。"
+      },
+      {
+       "id": "q-empty",
+       "type": "choice",
+       "origin": "review",
+       "title": "整批都没有回复",
+       "prompt": "如果一个批次里没有任何完整的助手回复，`masked_loss` 会怎样？",
+       "options": [
+        "改为对所有位置求平均",
+        "抛出异常并终止训练",
+        "返回无穷大，提示数据有问题",
+        "返回保留计算图的零损失，避免除以零"
+       ],
+       "answer": 3,
+       "explain": "返回 `loss.sum() * 0.0`，梯度累积在多卡上仍能保持同步。"
+      }
+     ]
+    },
+    {
+     "id": "ch05-generate",
+     "kind": "lecture",
+     "title": "使用模型生成文本",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch05-generate",
+       "title": "使用模型生成文本"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-temp",
+       "type": "choice",
+       "origin": "review",
+       "title": "温度调高会怎样",
+       "prompt": "其他条件不变，把 `temperature` 从 0.2 调到 1.5，生成结果通常会怎样？",
+       "options": [
+        "长度固定增加到原来的几倍",
+        "模型参数随之改变，下次仍保持",
+        "更随机多样，也更容易跑偏",
+        "更确定，几乎每次输出相同"
+       ],
+       "answer": 2,
+       "explain": "`logits / temperature`：温度越大分布越平。温度只影响采样，不改模型。"
+      },
+      {
+       "id": "q-topk",
+       "type": "choice",
+       "origin": "review",
+       "title": "top_k 做了什么",
+       "prompt": "`generate` 中设置 `top_k = 300` 的作用是什么？",
+       "options": [
+        "只保留分数最高的 300 个 token，再在其中按概率采样",
+        "一次生成 300 个 token",
+        "从 300 个模型中选最好的一个",
+        "把概率最高的前 300 个 token 全部接到序列后面"
+       ],
+       "answer": 0,
+       "explain": "其余位置的 logits 被置为负无穷，Softmax 后概率为 0。"
+      },
+      {
+       "id": "q-greedy",
+       "type": "choice",
+       "origin": "review",
+       "title": "temperature 等于 0",
+       "prompt": "按本页的 `generate` 实现，`temperature = 0.0` 时如何选下一个 token？",
+       "options": [
+        "直接取分数最高的那个 token",
+        "均匀随机挑一个 token",
+        "报除以零的错误",
+        "停止生成"
+       ],
+       "answer": 0,
+       "explain": "代码单独处理了 0：用 `topk(k=1)` 取最大值，不做除法。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch06",
+   "title": "第 6 章：大模型训练流程实践",
+   "group": "第二部分：实战应用",
+   "items": [
+    {
+     "id": "ch06-framework",
+     "kind": "lecture",
+     "title": "Transformers 框架与模型初始化",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-framework",
+       "title": "Transformers 框架与模型初始化"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-fromcfg",
+       "type": "choice",
+       "origin": "review",
+       "title": "两种初始化的区别",
+       "prompt": "`AutoModelForCausalLM.from_config(config)` 和 `from_pretrained(path)` 的区别是什么？",
+       "options": [
+        "前者按结构配置从零初始化权重，后者加载训练好的权重",
+        "前者加载训练好的权重，后者只读取结构配置",
+        "两者完全等价，只是写法不同",
+        "前者只能用于分类任务，后者只能用于生成任务"
+       ],
+       "answer": 0,
+       "explain": "从零预训练用 `from_config`；在已有模型上继续训练用 `from_pretrained`。"
+      },
+      {
+       "id": "q-autocls",
+       "type": "choice",
+       "origin": "review",
+       "title": "换成分类任务",
+       "prompt": "同样用 Transformers，想做文本分类训练，应改用哪个类加载模型？",
+       "options": [
+        "`AutoModelForMultipleChoiceQuestionAnswering`",
+        "`AutoModelForSequenceClassification`",
+        "`AutoConfig`",
+        "`AutoTokenizer`"
+       ],
+       "answer": 1,
+       "explain": "CausalLM 用于逐 token 生成；分类任务需要带分类头的模型类。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-data",
+     "kind": "lecture",
+     "title": "预训练数据处理与 Trainer",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-data",
+       "title": "预训练数据处理与 Trainer"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-blocks",
+       "type": "text",
+       "origin": "review",
+       "title": "能切出几块",
+       "prompt": "`block_size = 2048`。一批文本拼接后总长 5000 个 token，按本页 `group_texts` 能得到几个长度为 2048 的块？（只填数字）",
+       "answer": [
+        "2"
+       ],
+       "explain": "`5000 // 2048 = 2`，先把总长截到 4096，余下的 904 个 token 被丢弃。"
+      },
+      {
+       "id": "q-effbs",
+       "type": "text",
+       "origin": "review",
+       "title": "实际批大小",
+       "prompt": "`per_device_train_batch_size=4`，`gradient_accumulation_steps=4`，单卡训练。每次更新参数相当于用了多少条样本？（只填数字）",
+       "answer": [
+        "16"
+       ],
+       "explain": "梯度累积 4 次再更新，等效批大小 4 × 4 = 16。"
+      },
+      {
+       "id": "q-labels",
+       "type": "choice",
+       "origin": "review",
+       "title": "CLM 的标签",
+       "prompt": "`group_texts` 中 `result[\"labels\"]` 是怎样得到的？",
+       "options": [
+        "复制 `attention_mask`",
+        "直接复制 `input_ids`",
+        "全部填成 `-100`",
+        "把 `input_ids` 随机遮蔽 15%"
+       ],
+       "answer": 1,
+       "explain": "代码注释写明 CLM 任务标签和输入相同，预测下一个 token 所需的错位由模型内部完成。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-deepspeed",
+     "kind": "lecture",
+     "title": "用 DeepSpeed 做分布式训练",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch06-deepspeed",
+       "title": "用 DeepSpeed 做分布式训练"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-resume",
+       "type": "choice",
+       "origin": "review",
+       "title": "训练中断之后",
+       "prompt": "输出目录里已经有之前保存的 checkpoint，重新运行本页脚本会怎样？",
+       "options": [
+        "删除旧 checkpoint 后从头训练",
+        "随机选一个 checkpoint 做评测",
+        "检测到最近的 checkpoint，从它那里恢复训练",
+        "发现输出路径里已经有文件，于是报错提示「路径非空」并直接退出"
+       ],
+       "answer": 2,
+       "explain": "只有目录非空却找不到 checkpoint 时才报错。"
+      },
+      {
+       "id": "q-zero2",
+       "type": "choice",
+       "origin": "review",
+       "title": "用的是哪种分片",
+       "prompt": "本页脚本用 ZeRO-2 训练。按第四章的定义，ZeRO-2 分片的是什么？",
+       "options": [
+        "只有 Adam 状态参数",
+        "Adam 状态参数和梯度，模型参数每卡一份",
+        "只分片训练数据，不分片任何状态",
+        "模型参数、梯度和 Adam 状态参数"
+       ],
+       "answer": 1,
+       "explain": "ZeRO-1 只分 Adam 状态，ZeRO-3 连参数也分。"
+      },
+      {
+       "id": "q-initbranch",
+       "type": "choice",
+       "origin": "review",
+       "title": "什么都不给会怎样",
+       "prompt": "如果脚本里 `config_name` 和 `model_name_or_path` 都没有提供，会发生什么？",
+       "options": [
+        "自动从模型仓库下载一个默认的预训练模型，然后继续进行训练",
+        "记录错误日志并抛出 `ValueError`",
+        "跳过训练直接保存空模型",
+        "用随机配置从零初始化"
+       ],
+       "answer": 1,
+       "explain": "代码要求二者至少给一个：前者用于从零预训练，后者用于加载已有权重。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-sft",
+     "kind": "lecture",
+     "title": "有监督微调",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch06-sft",
+       "title": "有监督微调"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-diff",
+       "type": "choice",
+       "origin": "review",
+       "title": "Pretrain 和 SFT 差在哪",
+       "prompt": "就训练实现而言，本页认为 SFT 相对 Pretrain 主要改了什么？",
+       "options": [
+        "数据处理：构造指令对话样本，只对回复部分计算损失",
+        "模型结构：换成 Encoder-Decoder",
+        "训练任务：从 CLM 换成 MLM",
+        "训练框架：必须放弃 Trainer"
+       ],
+       "answer": 0,
+       "explain": "两者都是 CLM，其余训练逻辑基本一致。"
+      },
+      {
+       "id": "q-template",
+       "type": "choice",
+       "origin": "review",
+       "title": "推理时的对话模板",
+       "prompt": "使用别人做过 SFT 的模型继续微调时，为什么要查看并适配它的 Chat Template？",
+       "options": [
+        "模板只影响日志的显示样式",
+        "不适配就无法加载权重文件",
+        "对话模板会改变模型的参数量，不适配时权重文件的张量形状对不上",
+        "格式不一致会损害它在 SFT 中学到的指令遵循能力"
+       ],
+       "answer": 3,
+       "explain": "模型学到的是特定格式下的对话，换格式相当于换了一种它没见过的写法。"
+      },
+      {
+       "id": "q-ignoreval",
+       "type": "choice",
+       "origin": "review",
+       "title": "忽略标签的常用值",
+       "prompt": "本页指出，目前主流 LLM 一般把不计算损失的标签设为多少？",
+       "options": [
+        "-100",
+        "0",
+        "-1",
+        "词表大小"
+       ],
+       "answer": 0,
+       "explain": "`-100` 是交叉熵默认忽略的值。如果误用填充符 ID 之类的值，这些位置仍会计入损失。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-lora",
+     "kind": "lecture",
+     "title": "高效微调与 LoRA 原理",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-lora",
+       "title": "高效微调与 LoRA 原理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-lorainit",
+       "type": "choice",
+       "origin": "review",
+       "title": "初始化之后的输出",
+       "prompt": "LoRA 中 $A$ 随机高斯初始化、$B$ 初始化为全零。刚开始训练时，模型的输出和原预训练模型相比如何？",
+       "options": [
+        "是原输出的两倍",
+        "无法计算，$B$ 为零时梯度恒为零",
+        "完全一致，因为 $BA$ 是零矩阵",
+        "完全随机，因为 $A$ 是随机的"
+       ],
+       "answer": 2,
+       "explain": "$\\Delta W = BA = 0$，训练从原模型的行为出发。"
+      },
+      {
+       "id": "q-loracount",
+       "type": "text",
+       "origin": "review",
+       "title": "可训练参数个数",
+       "prompt": "按 $\\Theta = 2 \\times L_{LoRA} \\times d_{model} \\times r$，$L_{LoRA}=64$、$d_{model}=4096$、$r=8$，$\\Theta$ 是多少？（只填数字）",
+       "answer": [
+        "4194304",
+        "4,194,304"
+       ],
+       "explain": "2 × 64 × 4096 × 8 = 4194304。"
+      },
+      {
+       "id": "q-prefix",
+       "type": "choice",
+       "origin": "review",
+       "title": "Prefix Tuning 的代价",
+       "prompt": "本页指出 Prefix Tuning 的一个固有缺陷是什么？",
+       "options": [
+        "virtual token 占掉了一部分可用序列长度",
+        "必须解冻并更新预训练模型的全部参数，显存开销和全量微调相同",
+        "只能用于图像任务",
+        "推理时需要两个大模型同时运行"
+       ],
+       "answer": 0,
+       "explain": "前缀越长，留给真实输入的长度越少。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-lora-code",
+     "kind": "lecture",
+     "title": "LoRA 的代码实现与 peft",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch06-lora-code",
+       "title": "LoRA 的代码实现与 peft"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-code-lora",
+       "type": "code",
+       "origin": "review",
+       "title": "LoRA 层的前向计算",
+       "prompt": "实现一个没有偏置的 LoRA 线性层：$h = W_0x + B(Ax)\\times \\frac{\\alpha}{r}$。\n\n输入：第一行 `d k r alpha`（输入维度 `d`、输出维度 `k`、秩 `r`）；接着 `k` 行是 $W_0$（每行 `d` 个数）；`r` 行是 $A$（每行 `d` 个数）；`k` 行是 $B$（每行 `r` 个数）；最后一行是 $x$。输出 `k` 个数，保留 2 位小数，空格分隔。\n\n样例输入：\n\n```text\n2 2 1 2\n1 0\n0 1\n1 1\n1\n0\n3 4\n```\n\n样例输出：\n\n```text\n17.00 4.00\n```",
+       "lang": "python",
+       "starter": "d, k, r, alpha = map(int, input().split())\nW = [list(map(float, input().split())) for _ in range(k)]\nA = [list(map(float, input().split())) for _ in range(r)]\nB = [list(map(float, input().split())) for _ in range(k)]\nx = list(map(float, input().split()))\n\ndef matvec(M, v):\n    return [sum(a * b for a, b in zip(row, v)) for row in M]\n\nh = matvec(W, x)\n# 还缺 LoRA 旁路\nprint(\" \".join(f\"{v:.2f}\" for v in h))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "2 2 1 2\n1 0\n0 1\n1 1\n1\n0\n3 4\n",
+         "stdout": "17.00 4.00\n"
+        },
+        {
+         "name": "B 为零",
+         "stdin": "3 2 2 16\n1 2 3\n0 1 0\n1 0 0\n0 0 1\n0 0\n0 0\n1 1 1\n",
+         "stdout": "6.00 1.00\n"
+        },
+        {
+         "name": "秩为 2",
+         "stdin": "3 3 2 1\n1 0 0\n0 1 0\n0 0 1\n1 1 0\n0 1 1\n1 0\n0 1\n1 1\n2 3 5\n",
+         "stdout": "4.50 7.00 11.50\n"
+        },
+        {
+         "name": "缩放小于 1",
+         "stdin": "2 1 4 2\n2 2\n1 0\n0 1\n1 1\n1 -1\n1 2 3 4\n1 3\n",
+         "stdout": "13.50\n"
+        }
+       ],
+       "hint": "先算 `matvec(A, x)`（长度 `r`），再算 `matvec(B, ...)`（长度 `k`），乘以 `alpha / r` 后加到 `h` 上。",
+       "explain": "缩放系数是 `lora_alpha / r`。先乘 `A` 再乘 `B`，不必真的构造 $BA$ 这个大矩阵。"
+      },
+      {
+       "id": "q-peftfreeze",
+       "type": "choice",
+       "origin": "review",
+       "title": "哪些参数在更新",
+       "prompt": "按本页的实现，LoRA 微调时参数更新情况是什么？",
+       "options": [
+        "只更新原权重，`lora_A`、`lora_B` 固定",
+        "只更新分词器的词表",
+        "原权重 `weight` 冻结，只更新 `lora_A` 和 `lora_B`",
+        "原权重与 `lora_A`、`lora_B` 全部一起参与梯度更新"
+       ],
+       "answer": 2,
+       "explain": "代码中设置 `self.weight.requires_grad = False`。"
+      },
+      {
+       "id": "q-scaling",
+       "type": "text",
+       "origin": "review",
+       "title": "缩放系数",
+       "prompt": "`LoraConfig(r=8, lora_alpha=32)` 对应的 `scaling` 是多少？（只填数字）",
+       "answer": [
+        "4",
+        "4.0"
+       ],
+       "explain": "`scaling = lora_alpha / r = 32 / 8 = 4`。"
+      }
+     ]
+    },
+    {
+     "id": "ch06-preference",
+     "kind": "lecture",
+     "title": "偏好对齐",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch06-preference",
+       "title": "偏好对齐"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-dpo-kto",
+       "type": "choice",
+       "origin": "review",
+       "title": "哪个需要奖励模型",
+       "prompt": "下列偏好对齐方法中，需要显式训练奖励模型的是哪一个？",
+       "options": [
+        "三者都不需要偏好数据",
+        "KTO",
+        "DPO",
+        "RLHF"
+       ],
+       "answer": 3,
+       "explain": "DPO 和 KTO 直接用偏好数据优化策略模型。"
+      },
+      {
+       "id": "q-base",
+       "type": "choice",
+       "origin": "review",
+       "title": "偏好对齐从哪起步",
+       "prompt": "按本页，偏好对齐通常以什么模型作为起点？",
+       "options": [
+        "只训练过分词器的模型",
+        "Encoder-only 的 BERT",
+        "完成 SFT 的模型",
+        "随机初始化的模型"
+       ],
+       "answer": 2,
+       "explain": "流程是 Pretrain → SFT → 偏好对齐。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch07",
+   "title": "第 7 章：大模型应用",
+   "group": "第二部分：实战应用",
+   "items": [
+    {
+     "id": "ch07-eval",
+     "kind": "lecture",
+     "title": "LLM 的评测",
+     "periods": 1,
+     "pages": [
+      {
+       "id": "ch07-eval",
+       "title": "LLM 的评测"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-gsm",
+       "type": "choice",
+       "origin": "review",
+       "title": "挑对评测集",
+       "prompt": "想知道模型解小学应用题的数学推理能力，最直接的评测集是哪个？",
+       "options": [
+        "HellaSwag",
+        "BFCL",
+        "GSM8K",
+        "MMLU"
+       ],
+       "answer": 2,
+       "explain": "GSM8K 是小学数学题；MMLU 是多学科知识，HellaSwag 考语境续写，BFCL 考工具调用。"
+      },
+      {
+       "id": "q-arena",
+       "type": "choice",
+       "origin": "review",
+       "title": "靠真人对话打分的榜单",
+       "prompt": "哪个榜单采用真实用户与模型交互的方式评测对话质量？",
+       "options": [
+        "Lmsys Chatbot Arena Leaderboard",
+        "Hugging Face 的 Open LLM Leaderboard 榜单",
+        "OpenCompass",
+        "金融领域的 CFBenchmark"
+       ],
+       "answer": 0,
+       "explain": "Chatbot Arena 依靠用户实际对话中的评价。"
+      },
+      {
+       "id": "q-multi",
+       "type": "choice",
+       "origin": "review",
+       "title": "考多语言数学",
+       "prompt": "要考察模型用不同语言解数学题的能力，应选哪个评测集？",
+       "options": [
+        "ARC Challenge",
+        "GPQA",
+        "MGSM",
+        "MATH"
+       ],
+       "answer": 2,
+       "explain": "MGSM 是多语言版本的数学题评测；MATH 侧重更难的代数和几何题。"
+      }
+     ]
+    },
+    {
+     "id": "ch07-rag",
+     "kind": "lecture",
+     "title": "检索增强生成（RAG）",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch07-rag",
+       "title": "检索增强生成（RAG）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-order",
+       "type": "choice",
+       "origin": "review",
+       "title": "RAG 的三步",
+       "prompt": "下面哪一项是 RAG 回答一个问题时的正确顺序？（文档库的索引已经建好）",
+       "options": [
+        "让模型先生成答案 → 用答案检索 → 返回检索到的原文",
+        "把问题向量化 → 检索相似片段 → 把片段和问题一起交给模型生成",
+        "把整个文档库放进提示词 → 直接生成",
+        "用检索到的片段重新微调模型 → 再回答问题"
+       ],
+       "answer": 1,
+       "explain": "RAG 不更新模型参数，只是在生成前补充检索到的上下文。"
+      },
+      {
+       "id": "q-overlap",
+       "type": "text",
+       "origin": "review",
+       "title": "能装多少新内容",
+       "prompt": "`max_token_len=600`、`cover_content=150`。除第一段外，每个片段大约还能容纳多少个新 token？（只填数字）",
+       "answer": [
+        "450"
+       ],
+       "explain": "重叠部分占 150，剩下 600 − 150 = 450。重叠是为了避免信息正好被切断在两段之间。"
+      },
+      {
+       "id": "q-base",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么要有基类",
+       "prompt": "把 `cosine_similarity` 写在 `BaseEmbeddings` 里，子类 `OpenAIEmbedding` 需要怎么做？",
+       "options": [
+        "只需实现 `get_embedding`，相似度方法直接继承",
+        "`get_embedding` 和 `cosine_similarity` 两个方法都要在子类里重新实现一遍",
+        "只需实现 `cosine_similarity`",
+        "不能继承，必须复制代码"
+       ],
+       "answer": 0,
+       "explain": "不同的向量模型只是「怎样得到向量」不同，比较向量的方法可以共用。"
+      },
+      {
+       "id": "q-code-retrieve",
+       "type": "code",
+       "origin": "review",
+       "title": "按余弦相似度检索",
+       "prompt": "给定查询向量和若干文档片段的向量，返回余弦相似度最高的前 `k` 个片段名称（相似度高的在前；若相同，保持输入顺序）。某个向量全为 0 时相似度记为 0。\n\n输入：第一行 `n k`；第二行查询向量；接着 `n` 行，每行先是片段名称（不含空格），后面是向量。每行输出一个名称。\n\n样例输入：\n\n```text\n3 2\n1 0\ndoc-a 0 1\ndoc-b 2 0\ndoc-c 1 1\n```\n\n样例输出：\n\n```text\ndoc-b\ndoc-c\n```",
+       "lang": "python",
+       "starter": "import math\n\nn, k = map(int, input().split())\nq = list(map(float, input().split()))\ndocs = []\nfor _ in range(n):\n    name, *vec = input().split()\n    docs.append((name, list(map(float, vec))))\n\ndef score(v):\n    # 现在只算了点积，需要改成余弦相似度\n    return sum(a * b for a, b in zip(q, v))\n\nfor name, _ in sorted(docs, key=lambda d: -score(d[1]))[:k]:\n    print(name)\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "3 2\n1 0\ndoc-a 0 1\ndoc-b 2 0\ndoc-c 1 1\n",
+         "stdout": "doc-b\ndoc-c\n"
+        },
+        {
+         "name": "长向量不占便宜",
+         "stdin": "2 1\n1 1\nbig 10 0\nsmall 1 1\n",
+         "stdout": "small\n"
+        },
+        {
+         "name": "零向量",
+         "stdin": "3 3\n1 2\nzero 0 0\nneg -1 -2\npos 2 4\n",
+         "stdout": "pos\nzero\nneg\n"
+        },
+        {
+         "name": "k 为 0",
+         "stdin": "1 0\n1\nx 1\n",
+         "stdout": ""
+        },
+        {
+         "name": "并列",
+         "stdin": "3 2\n0 1\nfirst 0 2\nsecond 0 5\nthird 1 0\n",
+         "stdout": "first\nsecond\n"
+        }
+       ],
+       "hint": "余弦相似度是点积除以两个向量长度的乘积；乘积为 0 时返回 0。",
+       "explain": "点积会偏向长度大的向量，余弦相似度只看方向。Python 的 `sorted` 是稳定排序，相同分数保持原顺序。"
+      }
+     ]
+    },
+    {
+     "id": "ch07-agent",
+     "kind": "lecture",
+     "title": "智能体（Agent）",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch07-agent",
+       "title": "智能体（Agent）"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-abilities",
+       "type": "choice",
+       "origin": "review",
+       "title": "Agent 多了什么",
+       "prompt": "与只回应提示词的 LLM 相比，本页强调 Agent 增加了哪类能力？",
+       "options": [
+        "可以不依赖大语言模型运行",
+        "自动修改自己的模型权重",
+        "自主规划、记忆和使用工具",
+        "更大的词表和更长的训练时间"
+       ],
+       "answer": 2,
+       "explain": "Agent 以 LLM 为「大脑」，围绕目标分解步骤并调用外部工具。"
+      },
+      {
+       "id": "q-toolflow",
+       "type": "choice",
+       "origin": "review",
+       "title": "谁执行工具函数",
+       "prompt": "在 Tiny-Agent 中，模型决定调用 `count_letter_in_string` 后，接下来发生什么？",
+       "options": [
+        "用户需要手动运行函数并输入结果",
+        "结果不经过模型，直接结束对话",
+        "Agent 程序执行该函数，把结果交回模型生成最终回复",
+        "模型在服务器内部直接运行这段 Python 代码"
+       ],
+       "answer": 2,
+       "explain": "模型只给出要调用哪个函数和参数，执行发生在本地程序里。"
+      },
+      {
+       "id": "q-docstring",
+       "type": "choice",
+       "origin": "review",
+       "title": "docstring 的用处",
+       "prompt": "为什么工具函数要写清楚文档字符串？",
+       "options": [
+        "Python 解释器要求没有文档字符串的函数不能被其他程序当作工具调用",
+        "它会进入工具的 JSON Schema，模型据此判断何时调用、怎样传参",
+        "它会被自动当作函数的返回值",
+        "它决定函数的执行速度"
+       ],
+       "answer": 1,
+       "explain": "`function_to_json` 用 `inspect.getdoc(func)` 作为工具描述。"
+      },
+      {
+       "id": "q-react",
+       "type": "choice",
+       "origin": "review",
+       "title": "认出 ReAct",
+       "prompt": "「先分析当前情况，再调用工具，根据返回结果进行下一轮思考」描述的是哪种做法？",
+       "options": [
+        "LoRA",
+        "ReAct",
+        "ZeRO",
+        "BPE"
+       ],
+       "answer": 1,
+       "explain": "ReAct 即 Reason + Act，思考与行动交替。"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ch08",
+   "title": "第 8 章：大模型强化学习",
+   "group": "第二部分：实战应用",
+   "items": [
+    {
+     "id": "ch08-overview",
+     "kind": "lecture",
+     "title": "本章导读",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch08-overview",
+       "title": "本章导读"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-why-rl",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么引入强化学习",
+       "prompt": "Agent 进入搜索、代码执行等环境后，本章认为只靠监督微调不够的主要原因是什么？",
+       "options": [
+        "可能的交互轨迹太多，模型需要自己尝试并从结果中学习",
+        "监督微调每增加一条样本，模型的参数量就会跟着增大，最终超出显存上限",
+        "监督数据不能包含任何代码",
+        "环境交互不需要任何反馈信号"
+       ],
+       "answer": 0,
+       "explain": "固定的监督样本覆盖不了所有轨迹；强化学习让模型在自己走出的轨迹上得到反馈。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-grpo",
+     "kind": "lecture",
+     "title": "GRPO 的原理",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch08-grpo",
+       "title": "GRPO 的原理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-vs-ppo",
+       "type": "choice",
+       "origin": "review",
+       "title": "GRPO 省掉了什么",
+       "prompt": "与通常的 PPO 做法相比，GRPO 用组内相对比较省去了哪个部件？",
+       "options": [
+        "旧策略的 logprob",
+        "判题器和奖励信号",
+        "策略模型本身",
+        "单独训练的 Value Model"
+       ],
+       "answer": 3,
+       "explain": "GRPO 用同一道题多次采样的奖励当基线，不需要价值网络；旧策略 logprob 仍然要记录。"
+      },
+      {
+       "id": "q-code-adv",
+       "type": "code",
+       "origin": "review",
+       "title": "算组内 advantage",
+       "prompt": "读入同一道题若干次采样的奖励，输出均值中心化的 advantage $A_i=r_i-\\bar r$。如果所有 advantage 都是 0（退化组），只输出 `skip`。\n\n输入一行若干个奖励；输出一行 advantage，保留 2 位小数，空格分隔。\n\n样例输入：\n\n```text\n1 0 0 1\n```\n\n样例输出：\n\n```text\n0.50 -0.50 -0.50 0.50\n```",
+       "lang": "python",
+       "starter": "rewards = list(map(float, input().split()))\n\nbest = max(rewards)\nadv = [r - best for r in rewards]\nprint(\" \".join(f\"{a:.2f}\" for a in adv))\n",
+       "tests": [
+        {
+         "name": "样例",
+         "stdin": "1 0 0 1\n",
+         "stdout": "0.50 -0.50 -0.50 0.50\n"
+        },
+        {
+         "name": "全部正确",
+         "stdin": "1 1 1 1\n",
+         "stdout": "skip\n"
+        },
+        {
+         "name": "全部错误",
+         "stdin": "0 0 0\n",
+         "stdout": "skip\n"
+        },
+        {
+         "name": "三对一",
+         "stdin": "1 1 1 0\n",
+         "stdout": "0.25 0.25 0.25 -0.75\n"
+        },
+        {
+         "name": "带负分",
+         "stdin": "1 0 -0.5 0.5\n",
+         "stdout": "0.75 -0.25 -0.75 0.25\n"
+        }
+       ],
+       "hint": "基线是组内平均值；先判断是不是所有奖励都相等。",
+       "explain": "基线用组内均值。全对或全错时每条 advantage 都是 0，没有可用的策略梯度，页面中的脚本会跳过这种组。"
+      },
+      {
+       "id": "q-ratio",
+       "type": "choice",
+       "origin": "review",
+       "title": "概率比大于 1",
+       "prompt": "某个 token 的 $\\rho = 1.5$ 表示什么？",
+       "options": [
+        "当前策略把它的概率提高了 1.5 个百分点",
+        "它的奖励是组内平均的 1.5 倍",
+        "旧策略给它的概率是当前策略的 1.5 倍",
+        "当前策略给它的概率是旧策略的 1.5 倍"
+       ],
+       "answer": 3,
+       "explain": "$\\rho = \\pi_\\theta / \\pi_{\\theta_{old}}$。PPO 用截断限制它偏离 1 太远。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-grpo-code",
+     "kind": "lecture",
+     "title": "实现同步版 GRPO",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch08-grpo-code",
+       "title": "实现同步版 GRPO"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-datumlen",
+       "type": "text",
+       "origin": "review",
+       "title": "Datum 有多长",
+       "prompt": "prompt 长度 $m=30$，completion 长度 $T=12$。`build_grpo_datum` 构造的 `input_tokens` 长度是多少？（只填数字）",
+       "answer": [
+        "41"
+       ],
+       "explain": "长度为 $m+T-1=41$：prompt 全部加上 completion 去掉最后一个 token。"
+      },
+      {
+       "id": "q-oldlp",
+       "type": "choice",
+       "origin": "review",
+       "title": "旧 logprob 从哪来",
+       "prompt": "训练时用的 `logprobs` 应当来自哪里？",
+       "options": [
+        "参数更新之后，用新的策略对同一条回答重新计算得到的值",
+        "rollout 采样时策略给出的值",
+        "固定填 1.0",
+        "判题器返回的奖励"
+       ],
+       "answer": 1,
+       "explain": "更新后重算得到的是新策略概率，不能代替旧策略概率。"
+      },
+      {
+       "id": "q-refresh",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么每步刷新采样器",
+       "prompt": "同步版每一步开始都从当前训练权重创建新的 sampler，原因是什么？",
+       "options": [
+        "为了更换分词器",
+        "刷新后学习率会自动减半",
+        "旧 sampler 只能使用一次，接口不允许复用",
+        "on-policy 要求轨迹由最新策略生成"
+       ],
+       "answer": 3,
+       "explain": "第 $k$ 步更新完，第 $k+1$ 步要用新权重重新采样。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-opd",
+     "kind": "lecture",
+     "title": "On-Policy Distillation 的原理",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch08-opd",
+       "title": "On-Policy Distillation 的原理"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-whose",
+       "type": "choice",
+       "origin": "review",
+       "title": "蒸馏谁生成的回答",
+       "prompt": "OPD 中，Teacher 打分的回答由谁生成？",
+       "options": [
+        "由判题器根据标准答案拼接",
+        "由人工标注员撰写",
+        "由 Teacher 在训练开始之前预先生成全部回答，并作为固定数据集保存下来",
+        "由当前的 Student 生成，Teacher 只在同一轨迹上给出概率"
+       ],
+       "answer": 3,
+       "explain": "这正是「on-policy」的含义：监督落在 Student 实际会到达的状态上。"
+      },
+      {
+       "id": "q-adv",
+       "type": "text",
+       "origin": "review",
+       "title": "算一个 token 的 advantage",
+       "prompt": "某 token 上 Student 旧 logprob 为 $-0.5$，Teacher logprob 为 $-2.0$，$\\beta = 2$。按 $d_t$ 和 $A_t=-\\beta d_t$，$A_t$ 是多少？（只填数字）",
+       "answer": [
+        "-3",
+        "-3.0",
+        "−3"
+       ],
+       "explain": "$d_t = -0.5 - (-2.0) = 1.5$，$A_t = -2 × 1.5 = -3$。Student 比 Teacher 更偏爱这个 token，应当压低它。"
+      },
+      {
+       "id": "q-template",
+       "type": "choice",
+       "origin": "review",
+       "title": "对话模板用几次",
+       "prompt": "Teacher 和 Student 的 chat template 不同时，本页建议怎样做？",
+       "options": [
+        "去掉 Teacher，改用规则判题",
+        "改用字符串长度对齐两份 token",
+        "Teacher 和 Student 各自套用自己的对话模板渲染提示，然后分别打分再相减",
+        "只用 Student 的分词器渲染一次，Teacher 直接评价同一组 token"
+       ],
+       "answer": 3,
+       "explain": "分别套模板会使两边看到的上下文不一致，概率差就失去意义。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-opd-code",
+     "kind": "lecture",
+     "title": "实现同步版 OPD",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch08-opd-code",
+       "title": "实现同步版 OPD"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-vsgrpo",
+       "type": "choice",
+       "origin": "review",
+       "title": "OPD 的 advantage 粒度",
+       "prompt": "OPD 与 GRPO 的 Datum 结构相同，差别主要在哪里？",
+       "options": [
+        "OPD 的输入不包含 prompt",
+        "OPD 改用交叉熵对标准答案打分",
+        "OPD 给每个 completion token 独立的 advantage，GRPO 整条回答共用一个",
+        "OPD 的 Datum 里不需要记录旧策略的 logprob，只需要记录 Teacher 一侧的 logprob 就可以完成更新"
+       ],
+       "answer": 2,
+       "explain": "OPD 的信号来自逐 token 的概率差，也不做组内中心化。"
+      },
+      {
+       "id": "q-teacherfix",
+       "type": "choice",
+       "origin": "review",
+       "title": "Teacher 的参数",
+       "prompt": "训练过程中 Teacher 的权重会怎样？",
+       "options": [
+        "保持固定，只做前向计算",
+        "每一步跟随 Student 更新",
+        "每个 epoch 结束后复制 Student 的权重",
+        "与 Student 共享同一套 LoRA"
+       ],
+       "answer": 0,
+       "explain": "Teacher 使用 sampling client，不调用 `forward_backward()` 和 `optim_step()`。"
+      },
+      {
+       "id": "q-kl",
+       "type": "choice",
+       "origin": "review",
+       "title": "reverse KL 下降说明什么",
+       "prompt": "训练日志里 `opd/reverse_kl_mean` 持续下降，可以得出什么结论？",
+       "options": [
+        "Teacher 的能力变弱了",
+        "训练已经出现梯度消失",
+        "Student 的分布在接近 Teacher，任务能力仍需独立评测确认",
+        "任务正确率一定会以相同的幅度同步提高，因此不需要再单独做任何评测"
+       ],
+       "answer": 2,
+       "explain": "分布接近不等于做题更准，要用固定的 held-out 数据评测。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-search",
+     "kind": "lecture",
+     "title": "Search-R1：任务与搜索环境",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch08-search",
+       "title": "Search-R1：任务与搜索环境"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-fixedrag",
+       "type": "choice",
+       "origin": "review",
+       "title": "和固定 RAG 的区别",
+       "prompt": "Search-R1 与固定流程的 RAG 相比，关键区别是什么？",
+       "options": [
+        "检索词由人工在训练集中逐条写好",
+        "回答时不需要语言模型",
+        "由模型自己决定是否搜索、搜什么、搜几次",
+        "不使用任何外部搜索结果"
+       ],
+       "answer": 2,
+       "explain": "搜索决策成为策略的一部分，靠最终结果奖励来学习。"
+      },
+      {
+       "id": "q-trainable",
+       "type": "choice",
+       "origin": "review",
+       "title": "训练哪些部分",
+       "prompt": "一条搜索轨迹中，哪部分是要训练的内容？",
+       "options": [
+        "模型生成的 Assistant token",
+        "搜索后端返回给模型的网页标题和正文摘要",
+        "用户提出的原始问题",
+        "检索服务内部的排序算法"
+       ],
+       "answer": 0,
+       "explain": "搜索结果属于环境 observation，不是模型的动作。"
+      },
+      {
+       "id": "q-parse",
+       "type": "choice",
+       "origin": "review",
+       "title": "解析结果是哪一类",
+       "prompt": "按 `parse_assistant`，模型一轮输出了两个完整的 `search` 调用，会被判为什么？",
+       "options": [
+        "最终回答",
+        "合法搜索，两个都执行",
+        "合法搜索，只执行第一个",
+        "非法输出（`invalid`）"
+       ],
+       "answer": 3,
+       "explain": "一轮只允许一次完整调用，且调用之后不能再夹带文字。"
+      },
+      {
+       "id": "q-fail",
+       "type": "choice",
+       "origin": "review",
+       "title": "搜索失败怎么办",
+       "prompt": "重试后搜索仍然失败时，系统会怎样？",
+       "options": [
+        "伪造一条搜索结果",
+        "把这道题的奖励直接记为满分",
+        "返回带错误信息的结果，作为 observation 交给模型",
+        "直接抛出异常并终止整个训练进程，等人工修复搜索服务后再重新启动"
+       ],
+       "answer": 2,
+       "explain": "模型看到错误信息后可以继续回答或改写查询。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-search-rollout",
+     "kind": "lecture",
+     "title": "Search-R1：多轮 rollout",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch08-search-rollout",
+       "title": "Search-R1：多轮 rollout"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-branch",
+       "type": "choice",
+       "origin": "review",
+       "title": "同一根节点的分支",
+       "prompt": "Search-R1 一组轨迹的采样方式是什么？",
+       "options": [
+        "先把一条轨迹跑完，再复制 group_size 份",
+        "每道题只采一条轨迹，与别的题比较",
+        "首轮对同一 prompt 一次采样 group_size 条，之后各分支单独续写",
+        "每一轮搜索都让全部分支共享同一个提示，只采样一次再复制给 group_size 条轨迹"
+       ],
+       "answer": 2,
+       "explain": "首轮输入完全相同；执行搜索后各分支的 observation 不同，只能逐条继续。"
+      },
+      {
+       "id": "q-tokens",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么不重新编码",
+       "prompt": "续写下一轮时，Assistant 部分为什么要保留 sampler 返回的原始 token，而不是把文本重新编码？",
+       "options": [
+        "重新编码可能改变 token 边界，使旧 logprob 对不上",
+        "重新编码时分词器会自动把文本翻译成另一种语言，导致内容改变",
+        "原始 token 可以让搜索引擎返回更多结果",
+        "分词器只能调用一次"
+       ],
+       "answer": 0,
+       "explain": "模板和分词器可能清理空格或补结束符，训练时需要逐位置对齐。"
+      },
+      {
+       "id": "q-budget",
+       "type": "choice",
+       "origin": "review",
+       "title": "预算与评测",
+       "prompt": "比较两个模型时，为什么要固定 `max_search_calls` 等预算？",
+       "options": [
+        "预算不同会改变模型的参数量",
+        "更大的搜索预算本身就可能提高正确率",
+        "固定预算可以让搜索结果永不变化",
+        "预算只影响日志格式"
+       ],
+       "answer": 1,
+       "explain": "否则分不清提升来自模型还是来自更多的检索机会。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-search-train",
+     "kind": "lecture",
+     "title": "Search-R1：奖励与训练",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch08-search-train",
+       "title": "Search-R1：奖励与训练"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-reward",
+       "type": "text",
+       "origin": "review",
+       "title": "组内优势",
+       "prompt": "同一道题 4 条轨迹的奖励依次为 1、0、0、-0.1（最后一条格式无效）。第一条轨迹的 advantage 是多少？（保留三位小数）",
+       "answer": [
+        "0.775"
+       ],
+       "explain": "均值为 $(1+0+0-0.1)/4 = 0.225$，第一条为 $1-0.225=0.775$。"
+      },
+      {
+       "id": "q-obsmask",
+       "type": "choice",
+       "origin": "review",
+       "title": "observation 的处理",
+       "prompt": "搜索结果的 token 在训练数据里怎样处理？",
+       "options": [
+        "从上下文中整段删除",
+        "保留在上下文中，但 advantage 为 0，不要求模型去预测好它",
+        "单独用交叉熵训练模型复述搜索结果",
+        "与 Assistant token 使用相同的 advantage"
+       ],
+       "answer": 1,
+       "explain": "observation 是状态而非动作。"
+      },
+      {
+       "id": "q-micro",
+       "type": "choice",
+       "origin": "review",
+       "title": "为什么乘 n/N",
+       "prompt": "把一个 batch 拆成多个 micro-batch 时，代码把每批 advantage 乘以 $n_k/N$，目的是什么？",
+       "options": [
+        "把 advantage 限制在截断区间内",
+        "减少需要采样的轨迹数",
+        "让奖励高的轨迹占更大比重",
+        "使累计结果与整批一起取平均一致"
+       ],
+       "answer": 3,
+       "explain": "框架按每次 `forward_backward()` 内部取平均，需要按样本数重新加权。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-retool",
+     "kind": "lecture",
+     "title": "ReTool：协议、数据与奖励",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch08-retool",
+       "title": "ReTool：协议、数据与奖励"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-isaction",
+       "type": "choice",
+       "origin": "review",
+       "title": "动作还是观察",
+       "prompt": "ReTool 轨迹中，下面哪一项属于环境的 observation，而不是模型的动作？",
+       "options": [
+        "模型在调用工具前的推理文字",
+        "模型给出的最终答案",
+        "模型写出的 Python 代码",
+        "代码运行后返回的 stdout"
+       ],
+       "answer": 3,
+       "explain": "解释器是环境，它返回的输出或报错是观察结果；其余都由模型生成。"
+      },
+      {
+       "id": "q-fresh",
+       "type": "choice",
+       "origin": "review",
+       "title": "两次调用之间",
+       "prompt": "第一次调用里定义了 `values`，第二次调用直接 `print(sum(values))` 会怎样？",
+       "options": [
+        "系统自动把第一次的代码拼到前面",
+        "输出 0",
+        "正常输出第一次调用里那个列表的元素之和，因为变量会一直保留",
+        "报 `NameError`，因为每次执行都是全新的进程"
+       ],
+       "answer": 3,
+       "explain": "工具说明写明每次执行从头开始，需要的数据要重新定义。"
+      },
+      {
+       "id": "q-mask",
+       "type": "choice",
+       "origin": "review",
+       "title": "反馈掩码",
+       "prompt": "interpreter feedback mask 对执行结果做了什么？",
+       "options": [
+        "把执行结果从上下文中整段删掉，模型续写时只能看到自己写过的代码",
+        "保留在上下文中，old logprob 与 advantage 置 0",
+        "用它替换最终答案参与奖励计算",
+        "给它与最终答案相同的 advantage"
+       ],
+       "answer": 1,
+       "explain": "模型需要看见结果，但不为环境文字计算策略损失。"
+      },
+      {
+       "id": "q-adv",
+       "type": "text",
+       "origin": "review",
+       "title": "算中心化优势",
+       "prompt": "4 条同题轨迹的奖励为 +1、+1、+1、−1。最后一条的 advantage 是多少？（只填数字）",
+       "answer": [
+        "-1.5",
+        "−1.5"
+       ],
+       "explain": "均值 0.5，$-1-0.5=-1.5$。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-retool-run",
+     "kind": "lecture",
+     "title": "ReTool：代码执行与训练",
+     "periods": 2,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch08-retool-run",
+       "title": "ReTool：代码执行与训练"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": [
+      {
+       "id": "q-sandbox",
+       "type": "choice",
+       "origin": "review",
+       "title": "本地子进程够安全吗",
+       "prompt": "下面对本页 `sandbox.py` 的说法，哪一项正确？",
+       "options": [
+        "它会自动删除环境变量中的全部密钥",
+        "它禁止模型代码导入任何标准库",
+        "它能限制超时和输出量，但不能阻止读取文件或访问网络",
+        "它是完整的安全隔离，可以在生产主机上直接使用"
+       ],
+       "answer": 2,
+       "explain": "子进程继承环境变量和账号权限，应放进一次性容器或专用沙箱。"
+      },
+      {
+       "id": "q-pass",
+       "type": "choice",
+       "origin": "review",
+       "title": "Pass@N 的含义",
+       "prompt": "评测指标 `Pass@N` 表示什么？",
+       "options": [
+        "N 条候选中至少一条答对的题目比例",
+        "全部 N 条候选的平均正确率",
+        "前 N 道题的通过率",
+        "每道题平均生成的 N 个 token"
+       ],
+       "answer": 0,
+       "explain": "平均正确率是另一个指标 `Average@N`。"
+      }
+     ]
+    },
+    {
+     "id": "ch08-summary",
+     "kind": "lecture",
+     "title": "本章小结",
+     "periods": 1,
+     "optional": true,
+     "pages": [
+      {
+       "id": "ch08-summary",
+       "title": "本章小结"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "title": "结课考核",
+   "items": [
+    {
+     "id": "exam-final",
+     "kind": "exam",
+     "title": "结课限时考核",
+     "periods": 2,
+     "pages": [
+      {
+       "id": "exam-final",
+       "title": "结课限时考核"
+      }
+     ],
+     "videos": [],
+     "links": [],
+     "practice": []
+    }
+   ]
+  }
+ ]
+}

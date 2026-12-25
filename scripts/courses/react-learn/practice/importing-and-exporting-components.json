@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-named-import",
+  "type": "choice",
+  "origin": "review",
+  "title": "导入语句",
+  "prompt": "`Gallery.js` 里写的是：\n\n```js\nexport function Profile() { /* ... */ }\nexport default function Gallery() { /* ... */ }\n```\n\n哪条导入语句能同时拿到两者？",
+  "options": [
+   "`import Gallery, { Profile } from './Gallery.js';`",
+   "`import { Gallery, Profile } from './Gallery.js';`",
+   "`import Gallery, Profile from './Gallery.js';`",
+   "`import { default, Profile } from './Gallery.js';`"
+  ],
+  "answer": 0,
+  "explain": "默认导出在花括号外，具名导出在花括号内。`Gallery` 是默认导出，放进花括号会找不到。"
+ },
+ {
+  "id": "q-default-count",
+  "type": "choice",
+  "origin": "review",
+  "title": "默认导出数量",
+  "prompt": "关于一个文件的导出，哪种说法正确？",
+  "options": [
+   "最多一个默认导出，具名导出可以有任意多个",
+   "默认导出和具名导出都最多一个",
+   "可以写多个默认导出，导入时按它们在文件里出现的顺序依次取",
+   "有默认导出后就不能再有具名导出"
+  ],
+  "answer": 0,
+  "explain": "默认导出每个文件至多一个，具名导出不限。"
+ }
+]

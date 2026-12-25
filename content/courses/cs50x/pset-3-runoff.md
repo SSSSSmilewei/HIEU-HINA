@@ -88,7 +88,7 @@ ls
 
 </details>
 
-<details markdown="1"><summary>理解 `runoff.c` 中的代码</summary>
+<details markdown="1"><summary>理解 <code>runoff.c</code> 中的代码</summary>
 
 每当你要扩展已有代码的功能时，最好先确保自己理解它现在的样子。
 
@@ -149,7 +149,7 @@ int candidate_count;
 
 点击下面的折叠项，阅读一些建议！
 
-<details markdown="1"><summary>完成 `vote` 函数</summary>
+<details markdown="1"><summary>完成 <code>vote</code> 函数</summary>
 
 完成 `vote` 函数。
 
@@ -165,7 +165,7 @@ int candidate_count;
 
 </details>
 
-<details markdown="1"><summary>完成 `tabulate` 函数</summary>
+<details markdown="1"><summary>完成 <code>tabulate</code> 函数</summary>
 
 完成 `tabulate` 函数。
 
@@ -182,7 +182,7 @@ int candidate_count;
 
 </details>
 
-<details markdown="1"><summary>完成 `print_winner` 函数</summary>
+<details markdown="1"><summary>完成 <code>print_winner</code> 函数</summary>
 
 完成 `print_winner` 函数。
 
@@ -195,7 +195,7 @@ int candidate_count;
 
 </details>
 
-<details markdown="1"><summary>完成 `find_min` 函数</summary>
+<details markdown="1"><summary>完成 <code>find_min</code> 函数</summary>
 
 完成 `find_min` 函数。
 
@@ -207,7 +207,7 @@ int candidate_count;
 
 </details>
 
-<details markdown="1"><summary>完成 `is_tie` 函数</summary>
+<details markdown="1"><summary>完成 <code>is_tie</code> 函数</summary>
 
 完成 `is_tie` 函数。
 
@@ -220,7 +220,7 @@ int candidate_count;
 
 </details>
 
-<details markdown="1"><summary>完成 `eliminate` 函数</summary>
+<details markdown="1"><summary>完成 <code>eliminate</code> 函数</summary>
 
 完成 `eliminate` 函数。
 

@@ -84,7 +84,7 @@ The below diagram shows the hit/miss pattern of various caches when run on a [Ma
 1. 2SA 4 blocks (Set Associative)
 1. DM 4 blocks (Direct Mapped)
 
-fig-cache-pedantic-misses illustrates each memory access as columns going from left to right. Each column is a hit or a miss in each of the four caches.
+The figure below illustrates each memory access as columns going from left to right. Each column is a hit or a miss in each of the four caches.
 
 ![Cache-access sequence graphic marking misses in red and hits in white to contrast miss categories for fully associative cache with 1M blocks, fully associative cache with 4 blocks, 2-way-set-associative cache with 4 blocks, and direct mapped cache with 4 blocks.](/learn/cs61c/assets/caches-iii-cache-pedantic-misses.webp)
 
@@ -141,7 +141,7 @@ We can organize basic cache optimizations into how it impacts each of the three 
 * Reducing the miss penalty
 * Reducing the hit time
 
-The cache optimization techniques in this chapter improve performance in one of the above categories, but often come at the cost of hurting other categories. tab-cache-optimizations summaries the complexity and performance benefits.
+The cache optimization techniques in this chapter improve performance in one of the above categories, but often come at the cost of hurting other categories. The table below summaries the complexity and performance benefits.
 
 | Technique | Hit Time | Miss Penalty | Miss rate |
 | :-- | :-- | :-- | :-- |
@@ -157,7 +157,7 @@ We first note that of the [cache design policies](/courses/cs61c/learn/lec27#fou
 
 ### Larger Block Size
 
-Larger blocks take advantage of spatial locality and so will reduce compulsory misses. At the same time, larger blocks may be costly for a few reasons, as shown in fig-figurative-block-size:
+Larger blocks take advantage of spatial locality and so will reduce compulsory misses. At the same time, larger blocks may be costly for a few reasons, as shown in the figure below:
 
 * **Miss penalty**: With larger blocks, there is more to read from memory on a compulsory miss (and write to memory upon replacement). Larger blocks will increase the miss penalty.
 * **Miss rate**: Initially, larger blocks will reduce miss rate because they improve **spatial locality**. Larger blocks reduce the number of blocks in the cache, so larger blocks may increase conflict misses and even capacity misses if the cache is small. Put another way, having fewer blocks can compromise **temporal locality** and (at some inflection point) increase the miss rate.
@@ -167,7 +167,7 @@ Larger blocks take advantage of spatial locality and so will reduce compulsory m
 
 *While larger blocks can initially reduce miss rate because they improve spatial locality, they also reduce the number of blocks in the cache and can compromise temporal locality. Past a certain point, average memory access time will increase with larger block size.*
 
-fig-data-block-size shows the miss rate tradeoff in more detail, as measured on an early 2000s benchmark.
+The figure below shows the miss rate tradeoff in more detail, as measured on an early 2000s benchmark.
 
 ![Empirical miss-rate versus block-size plot for multiple cache sizes. The plot compares 1KB, 8KB, 16KB, 64KB, and 256KB caches. Each trend line decreases as block size increases from 16 bytes to 64 bytes, but then increases as the block size increases further from 64 bytes to 256 bytes.](/learn/cs61c/assets/caches-iii-data-block-size.webp)
 
@@ -177,9 +177,9 @@ fig-data-block-size shows the miss rate tradeoff in more detail, as measured on 
 
 From _Computer Organization: A Quantitative Approach_, Appendix B.3:
 
-> The obvious way to reduce capacity misses [in fig-data-associativity] is to increase capacity of the cache. The obvious drawback is potentially longer hit time and higher cost and power. This technique has been especially popular in off-chip caches.
+> The obvious way to reduce capacity misses (see the figure below) is to increase capacity of the cache. The obvious drawback is potentially longer hit time and higher cost and power. This technique has been especially popular in off-chip caches.
 
-In fig-data-associativity, we see that as cache size increases, miss rate decreases for all cache associativities.
+In the figure below, we see that as cache size increases, miss rate decreases for all cache associativities.
 
 As a modern example, the M1 chip has an L2 cache sized to 12 MiB—significantly larger than its L1 cache with 128 KiB.[^apple-m1]
 
@@ -187,7 +187,7 @@ As a modern example, the M1 chip has an L2 cache sized to 12 MiB—significantly
 
 As discussed [earlier](#learning-outcomes), higher associativity reduces the miss rate by reducing compulsory misses.
 
-_Computer Organization: A Quantitative Approach_ measures miss rate on caches of different sizes and different associativities, as shown in fig-data-associativity. The direct-mapped cache (1-way set associative) has the highest miss rate across cache sizes.
+_Computer Organization: A Quantitative Approach_ measures miss rate on caches of different sizes and different associativities, as shown in the figure below. The direct-mapped cache (1-way set associative) has the highest miss rate across cache sizes.
 
 ![Total miss-rate versus cache size plot for varying cache associativities. All trend lines decrease in miss rate as cache size increases in KB.](/learn/cs61c/assets/caches-iii-data-associativity.webp)
 

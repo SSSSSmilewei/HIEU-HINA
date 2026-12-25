@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "简洁写法",
+  "prompt": "书中用哪个类让网络在多块 GPU 上做数据并行？",
+  "options": [
+   "`nn.DataParallel`",
+   "`nn.Sequential`",
+   "`nn.BatchNorm2d`",
+   "`nn.Embedding`"
+  ],
+  "answer": 0,
+  "explain": "它拆分输入、复制模型、汇总结果。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "学习率",
+  "prompt": "多 GPU 下增大总批量时，学习率通常怎样调整？",
+  "options": [
+   "适当增大",
+   "固定设为零",
+   "缩小到万分之一",
+   "与批量无关，禁止改动"
+  ],
+  "answer": 0,
+  "explain": "每个周期的更新次数变少，需要稍大的步长。"
+ }
+]

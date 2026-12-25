@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q-if-let",
+  "type": "text",
+  "origin": "review",
+  "title": "if let",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let x: Option<u8> = None;\n    if let Some(n) = x {\n        println!(\"{n}\");\n    } else {\n        println!(\"none\");\n    }\n}\n```",
+  "answer": [
+   "none"
+  ],
+  "explain": "`x` 是 `None`，模式 `Some(n)` 不匹配，执行 `else`。"
+ },
+ {
+  "id": "q-let-else",
+  "type": "choice",
+  "origin": "review",
+  "title": "let else",
+  "prompt": "`let Some(v) = x else { ... };` 中，`else` 代码块必须怎样？",
+  "options": [
+   "跳出当前流程，例如 `return` 或 `panic!`",
+   "给 `v` 提供一个默认值",
+   "可以是任意表达式"
+  ],
+  "answer": 0,
+  "explain": "匹配失败时 `v` 没有值，所以 `else` 块不能正常往下走。"
+ }
+]

@@ -227,7 +227,7 @@ $$
 
 为了解决这个问题，我们现在最大化判别器出错的似然，而不是最小化其正确的似然：
 
-\( \displaystyle \max{\theta_g} \Big\{\mathbb{E}_{z \sim p(z)}\big[\log D_{\theta_d}\big(G_{\theta_g}(z)\big)\big]\Big\} \)
+\( \displaystyle \max_{\theta_g} \Big\{\mathbb{E}_{z \sim p(z)}\big[\log D_{\theta_d}\big(G_{\theta_g}(z)\big)\big]\Big\} \)
 
 目标函数保持不变，但对于不真实的样本（在判别器看来），生成器会获得更高的梯度信号，从而提升训练性能。 
 

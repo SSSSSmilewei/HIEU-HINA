@@ -8,12 +8,23 @@ export { VERDICTS, VERDICT_TEXT, type Verdict };
 export const MAX_SUBMIT_FILES = 20;
 export const MAX_SUBMIT_BYTES = 256 * 1024;
 
+/** 文件路径：相对路径，用 / 分隔，不能有 ..、空的一级、开头的 /、前导 - 或 shell 元字符 */
+const UNSAFE_PATH_CHARS = /[;&|`$<>\\'"\n\r\t\0]/;
+const RelPath = z
+  .string()
+  .min(1)
+  .max(200)
+  .refine(
+    (p) => !p.startsWith("/") && !UNSAFE_PATH_CHARS.test(p) && p.split("/").every((s) => s !== "" && s !== "." && s !== ".." && !s.startsWith("-")),
+    "文件路径不对",
+  );
+
 export const JudgeRequest = z.object({
   /** 课程作业里的题：<course>/<assignment>/<problem>；刷题区的题：<problem> */
   problem: z.string().regex(/^[a-z0-9_-]+(\/[a-z0-9_-]+\/[a-z0-9_-]+)?$/),
   language: z.enum(LANGUAGES),
   /** 学员改过的文件，只认题目里标了可改的那些 */
-  files: z.record(z.string().max(200), z.string()).refine((f) => Object.keys(f).length <= MAX_SUBMIT_FILES, "文件太多"),
+  files: z.record(RelPath, z.string()).refine((f) => Object.keys(f).length <= MAX_SUBMIT_FILES, "文件太多"),
   /** 预测输出题：按顺序填的每个空（每个加密行一个，每道选择题一个，选择题填选项原文） */
   answers: z.array(z.string().max(4000)).max(400).optional(),
   /** 「运行」时可以自带输入（只对输入输出题有效） */
@@ -61,17 +72,6 @@ export const EXEC_LANGUAGES = ["python", "c", "cpp", "java", "rust", "go", "type
 export type ExecLanguage = (typeof EXEC_LANGUAGES)[number];
 export const EXEC_TIME_MS = 5_000;
 export const EXEC_MEMORY_MB = 256;
-
-/** 文件路径：相对路径，用 / 分隔，不能有 ..、空的一级、开头的 /、前导 - 或 shell 元字符 */
-const UNSAFE_PATH_CHARS = /[;&|`$<>\\'"\n\r\t\0]/;
-const RelPath = z
-  .string()
-  .min(1)
-  .max(200)
-  .refine(
-    (p) => !p.startsWith("/") && !UNSAFE_PATH_CHARS.test(p) && p.split("/").every((s) => s !== "" && s !== "." && s !== ".." && !s.startsWith("-")),
-    "文件路径不对",
-  );
 
 export const ExecRequest = z
   .object({

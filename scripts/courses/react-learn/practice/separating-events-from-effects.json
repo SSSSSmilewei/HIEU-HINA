@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-effect-event",
+  "type": "choice",
+  "origin": "official",
+  "title": "主题切换不重连",
+  "prompt": "聊天 Effect 在连接成功时用当前 `theme` 弹通知，切换主题时不应重连。按本课做法应该？",
+  "options": [
+   "把弹通知的部分放进 `useEffectEvent`，在 Effect 里调用",
+   "把 `theme` 从依赖数组里直接删掉，再用注释让 lint 忽略这条提示",
+   "把 `theme` 改成组件外的全局变量",
+   "把整个 Effect 换成事件处理函数"
+  ],
+  "answer": 0,
+  "explain": "Effect Event 中的逻辑不是响应式的，能读到最新值。删依赖会让代码读到过期值。"
+ },
+ {
+  "id": "q-ee-rule",
+  "type": "choice",
+  "origin": "official",
+  "title": "Effect Event 的限制",
+  "prompt": "关于用 `useEffectEvent` 声明的函数，哪种说法正确？",
+  "options": [
+   "只应在 Effect 内部调用，不要传给其他组件",
+   "可以当作普通事件处理函数绑到按钮上",
+   "应当写进调用它的 Effect 的依赖数组",
+   "可以在组件渲染期间直接调用"
+  ],
+  "answer": 0,
+  "explain": "它是 Effect 的非响应式部分，不能在别处调用，也不作为依赖。"
+ }
+]

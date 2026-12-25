@@ -37,13 +37,13 @@
   --fs-2xl: 28px;
 
   /* 动效：进场快、退场更快；弹簧只用在面板和成功动画上 */
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease: var(--m-dec);
+  --ease-in: var(--m-acc);
   /* 液态玻璃的弹性：只轻轻越过终点约 1.5% 再落回，不要明显回弹 */
-  --spring: linear(0, 0.12 3%, 0.38 9%, 0.64 16%, 0.82 23%, 0.93 31%, 0.985 40%, 1.012 52%, 1.006 66%, 1);
-  --t-fast: 140ms;
-  --t-mid: 220ms;
-  --t-slow: 360ms;
+  --spring: var(--m-spring);
+  --t-fast: var(--m-short);
+  --t-mid: var(--m-medium);
+  --t-slow: var(--m-page);
 
   /* 液态玻璃 · 浅色（默认） */
   --bg: #f6f5f3;

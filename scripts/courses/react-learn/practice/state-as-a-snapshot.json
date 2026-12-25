@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-three-set",
+  "type": "choice",
+  "origin": "official",
+  "title": "连续设置三次",
+  "prompt": "`number` 初始为 0。点击一次按钮后，界面显示几？\n\n```js\nonClick={() => {\n  setNumber(number + 1);\n  setNumber(number + 1);\n  setNumber(number + 1);\n}}\n```",
+  "options": [
+   "1",
+   "3",
+   "0",
+   "2"
+  ],
+  "answer": 0,
+  "explain": "这次渲染里 `number` 恒为 0，三次调用都是 `setNumber(1)`。"
+ },
+ {
+  "id": "q-timeout",
+  "type": "choice",
+  "origin": "official",
+  "title": "延时读取",
+  "prompt": "`number` 初始为 0，点击按钮执行下面代码。3 秒后弹窗显示几？\n\n```js\nsetNumber(number + 5);\nsetTimeout(() => alert(number), 3000);\n```",
+  "options": [
+   "0",
+   "5",
+   "`undefined`",
+   "10"
+  ],
+  "answer": 0,
+  "explain": "定时器回调拿到的是发起点击那次渲染的快照，当时 `number` 是 0。界面此时已经显示 5。"
+ }
+]

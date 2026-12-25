@@ -1,4 +1,4 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), October 2026 edition. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
 This section has been written using React 19, and some of the React features introduced in this chapter do not work with older versions of React. The earlier parts of the course were written using React version 18, so make sure that your project now has React version 19 installed.
 
@@ -22,11 +22,11 @@ Also run the command _npm install_, which installs the dependencies according to
 
 Let's modify the application so that the login form is not displayed by default:
 
-![browser showing log in button by default](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/10e.png)
+![browser showing log in button by default](/learn/fullstackopen/img/i-5-10e.webp)
 
 The login form appears when the user presses the <i>login</i> button:
 
-![user at login screen about to press cancel](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/11e.png)
+![user at login screen about to press cancel](/learn/fullstackopen/img/i-5-11e.webp)
 
 The user can close the login form by clicking the <i>cancel</i> button.
 
@@ -490,7 +490,7 @@ And use it like this:
 
 We create <i>three separate instances of the component</i> that all have their separate state:
 
-![browser of three togglable components](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/12e.png)
+![browser of three togglable components](/learn/fullstackopen/img/i-5-12e.webp)
 
 The <i>ref</i> attribute is used for assigning a reference to each of the components in the variables <i>togglable1</i>, <i>togglable2</i> and <i>togglable3</i>.
 
@@ -524,11 +524,11 @@ Change the form for creating blog posts so that it is only displayed when approp
 
 By default the form is not visible
 
-![browser showing new note button with no form](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/13ae.png)
+![browser showing new note button with no form](/learn/fullstackopen/img/i-5-13ae.webp)
 
 It expands when button <i>create new blog</i> is clicked
 
-![browser showing form with create new](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/13be.png)
+![browser showing form with create new](/learn/fullstackopen/img/i-5-13be.webp)
 
 The form hides again after a new blog is created or the <i>cancel</i> button is pressed.
 
@@ -544,7 +544,7 @@ Let's add a button to each blog, which controls whether all of the details about
 
 Full details of the blog open when the button is clicked.
 
-![browser showing full details of a blog with others just having view buttons](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/13ea.png)
+![browser showing full details of a blog with others just having view buttons](/learn/fullstackopen/img/i-5-13ea.webp)
 
 And the details are hidden when the button is clicked again.
 
@@ -615,7 +615,7 @@ The backend has to be updated too to handle the user reference.
 
 We notice that something is wrong. When a blog is liked in the app, the name of the user that added the blog is not shown in its details:
 
-![browser showing missing name underneath like button](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/59put.png)
+![browser showing missing name underneath like button](/learn/fullstackopen/img/i-5-59put.webp)
 
 When the browser is reloaded, the information of the person is displayed. This is not acceptable, find out where the problem is and make the necessary correction.
 
@@ -631,7 +631,7 @@ Add a new button for deleting blog posts. Also, implement the logic for deleting
 
 Your application could look something like this:
 
-![browser of confirmation of blog removal](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/14ea.png)
+![browser of confirmation of blog removal](/learn/fullstackopen/img/i-5-14ea.webp)
 
 The confirmation dialog for deleting a blog post is easy to implement with the [window.confirm](https://developer.mozilla.org/en-US/docs/Web/API/Window/confirm) function.
 

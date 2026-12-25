@@ -1,0 +1,70 @@
+[
+ {
+  "id": "q-bst-insert",
+  "type": "choice",
+  "origin": "review",
+  "title": "插入后的形状",
+  "prompt": "向空的二叉搜索树依次插入 `8、3、10、1、6`。节点 `6` 的位置是？",
+  "options": [
+   "节点 3 的右孩子",
+   "节点 8 的右孩子",
+   "节点 10 的左孩子",
+   "节点 1 的右孩子"
+  ],
+  "answer": 0,
+  "explain": "6 < 8 向左到 3，6 > 3 向右，位置为空就插在这里。"
+ },
+ {
+  "id": "q-bst-delete",
+  "type": "choice",
+  "origin": "review",
+  "title": "删除双子节点",
+  "prompt": "删除一个有两个子节点的节点时，书中用什么来顶替它？",
+  "options": [
+   "右子树中的最小节点（或左子树中的最大节点）",
+   "左子节点本身，右子树整个丢弃不再保留",
+   "树中层数最深、最靠右的那个叶节点",
+   "根节点的值，再把根节点删除掉"
+  ],
+  "answer": 0,
+  "explain": "顶替者必须比左子树所有值大、比右子树所有值小，只有中序前驱或后继满足。随便拿一个叶节点会破坏大小关系。"
+ },
+ {
+  "id": "q-bst-search-path",
+  "type": "code",
+  "origin": "review",
+  "title": "记录查找路径",
+  "prompt": "第一行是若干互不相同的整数，按顺序插入一棵空二叉搜索树；第二行是要查找的数。输出查找时依次经过的节点值（空格分隔），最后再换行输出 `found` 或 `not found`。\n\n样例输入：\n\n```\n4 2 6 1 3\n3\n```\n\n样例输出：\n\n```\n4 2 3\nfound\n```",
+  "lang": "python",
+  "starter": "class Node:\n    def __init__(self, v):\n        self.val, self.left, self.right = v, None, None\n\ndef insert(root, v):\n    if root is None:\n        return Node(v)\n    if v < root.val:\n        root.left = insert(root.left, v)\n    else:\n        root.right = insert(root.right, v)\n    return root\n\nroot = None\nfor v in map(int, input().split()):\n    root = insert(root, v)\ntarget = int(input())\n\npath = []\ncur = root\n# 从根出发，按大小关系向左或向右走，把经过的值记入 path\nprint(*path)\nprint(\"not found\")\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "4 2 6 1 3\n3\n",
+    "stdout": "4 2 3\nfound\n"
+   },
+   {
+    "name": "查根节点",
+    "stdin": "5 3 7\n5\n",
+    "stdout": "5\nfound\n"
+   },
+   {
+    "name": "退化成链表",
+    "stdin": "1 2 3 4 5\n5\n",
+    "stdout": "1 2 3 4 5\nfound\n"
+   },
+   {
+    "name": "找不到",
+    "stdin": "50 30 70 20 40\n35\n",
+    "stdout": "50 30 40\nnot found\n"
+   },
+   {
+    "name": "负数",
+    "stdin": "0 -5 5 -8\n-8\n",
+    "stdout": "0 -5 -8\nfound\n"
+   }
+  ],
+  "hint": "`while cur:` 中先 `path.append(cur.val)`，相等就停，否则按大小选 `cur.left` 或 `cur.right`。",
+  "explain": "每次比较排除一整棵子树，经过的节点数不超过树高加 1。按递增顺序插入会退化成链表，查找变成 $O(n)$。"
+ }
+]

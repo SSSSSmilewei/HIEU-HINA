@@ -2,9 +2,9 @@
 
 # SysY Language Specification
 
-?> The official language definition of SysY can be found [here](https://gitlab.eduxiji.net/csc1/nscscc/compiler2021/-/blob/main/SysY%E8%AF%AD%E8%A8%80%E5%AE%9A%E4%B9%89.pdf).
-<br><br>
-The SysY language used in the compiler practice course differs slightly from the official definition: the SysY of the practice course is backward compatible with the official definition.
+> **Note:** The official language definition of SysY can be found [here](https://gitlab.eduxiji.net/csc1/nscscc/compiler2021/-/blob/main/SysY%E8%AF%AD%E8%A8%80%E5%AE%9A%E4%B9%89.pdf).
+>
+> The SysY language used in the compiler practice course differs slightly from the official definition: the SysY of the practice course is backward compatible with the official definition.
 
 ## Grammar Definition
 
@@ -177,9 +177,9 @@ const int d[4][2] = {1, 2, {3}, {5}, 7 , 8};
 const int e[4][2] = {{1, 2}, {3, 4}, {5, 6}, {7, 8}};
 ```
 
-!> The definition of "constant" in SysY differs somewhat from that in C: in SysY, all constants must be computable at compile time; whereas a constant in C only means that this value cannot be modified.
-<br><br>
-Constants in SysY are conceptually closer to `constexpr` in C++ or compile-time constants defined in Rust using `const`.
+> **Warning:** The definition of "constant" in SysY differs somewhat from that in C: in SysY, all constants must be computable at compile time; whereas a constant in C only means that this value cannot be modified.
+>
+> Constants in SysY are conceptually closer to `constexpr` in C++ or compile-time constants defined in Rust using `const`.
 
 ### Variable definition
 

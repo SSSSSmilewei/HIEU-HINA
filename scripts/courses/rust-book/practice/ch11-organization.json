@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-integration",
+  "type": "choice",
+  "origin": "review",
+  "title": "集成测试位置",
+  "prompt": "集成测试一般放在哪里？",
+  "options": [
+   "项目根目录下的 `tests/` 目录",
+   "`src/tests.rs`",
+   "`target/tests/`"
+  ],
+  "answer": 0,
+  "explain": "`tests/` 里每个文件是一个单独的 crate，只能用库的公开接口。"
+ },
+ {
+  "id": "q-private-test",
+  "type": "choice",
+  "origin": "review",
+  "title": "测试私有函数",
+  "prompt": "能不能在单元测试里测试私有函数？",
+  "options": [
+   "能：`tests` 子模块可以访问祖先模块的项",
+   "不能：私有函数只能通过公开函数间接测试",
+   "只有先把它改成 `pub` 才行"
+  ],
+  "answer": 0,
+  "explain": "单元测试和被测代码在同一文件，子模块能看到父模块的私有项。"
+ }
+]

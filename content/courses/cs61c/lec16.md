@@ -70,7 +70,7 @@
 
 *低电压为 `0`；高电压为 `1`。*
 
-对于数字电路，我们让信号保持**简单**（即仅使用二进制值），并把复杂性推迟到如何组合信号上。导线的**束**表示多位变量（fig-bin-rep-signals）。
+对于数字电路，我们让信号保持**简单**（即仅使用二进制值），并把复杂性推迟到如何组合信号上。导线的**束**表示多位变量（下图）。
 
 ![八根并行导线标记为 x7 到 x0，被展示为等价于一根标有 X 并带斜杠的粗导线，表示一条 8 位总线作为八根单比特导线的简写。](/learn/cs61c/assets/sds-intro-binary-rep-signals.webp)
 
@@ -114,7 +114,7 @@ Intel 联合创始人戈登·摩尔[^go-bears]：
 
 *NAND 门。我们将主要使用右侧的表示形式。*
 
-fig-equivalence-nand 中展示了五种 NAND 表示形式。在本课程中，我们重点关注最右侧的四种表示形式。
+上图中展示了五种 NAND 表示形式。在本课程中，我们重点关注最右侧的四种表示形式。
 
 * （最左侧）：NAND 门的晶体管电路图，输入为 `a` 和 `b`，输出为 `c`
 * （箭头左侧紧邻）：NAND 的框图，同样输入为 `a` 和 `b`，输出为 `c`
@@ -199,73 +199,13 @@ fig-equivalence-nand 中展示了五种 NAND 表示形式。在本课程中，�
 
 > 🎥 官方讲座视频（YouTube）：《逐步讲解本节视频中所示开关和晶体管背景与细节的动画。访问[原始 Google Slides](https://docs.google.com/presentation/d/1qe4xrtkAFFO6dUE7RPB5main2ESWy51Q-_-6_RjboqQ/edit?usp=sharing)》<https://docs.google.com/presentation/d/e/2PACX-1vRnOm001_KVT3IhaHdSJ_6GxXhB5wQAtLrV0c60tdlgD35vtewNsprWXJ9sX-TurxiyCmlE-QHuF7Aj/pubembed?start=false&loop=false>
 
-<!--
-:::{figure} images/n-channel-mos.png
-:label: fig-n-mos
-:width: 100%
-:alt: "n-channel MOSFET schematic with terminals labeled drain, gate, and source and the channel type indicated for NMOS."
-
-Diagram of drain, gate, source for n-channel CMOS.
-:::
-
-:::{figure} images/p-channel-mos.png
-:label: fig-p-mos
-:width: 100%
-:alt: "p-channel MOSFET schematic with terminals labeled drain, gate, and source and the channel type indicated for PMOS."
-
-Diagram of drain, gate, source for p-channel CMOS.
-:::
-
-:::{figure} images/mos-network.png
-:label: fig-mos-network
-:width: 100%
-:alt: "Flowchart-style diagram relating MOS transistor networks to logic gates and higher-level digital building blocks."
-
-Flow chart of MOS Network and gates.
-:::
-
-:::{figure} images/switch-open.png
-:label: fig-switch-open
-:width: 100%
-:alt: "Simple circuit with a voltage source, load, and an open switch so the path is broken and current does not flow."
-
-Diagram of circuit with open switch.
-:::
-
-:::{figure} images/switch-closed.png
-:label: fig-switch-closed
-:width: 100%
-:alt: "Same style of circuit with the switch closed so the conducting path completes and current can flow."
-
-Diagram of circuit with closed switch.
-:::
-
-:::{figure} images/switch-series.png
-:label: fig-switch-series
-:width: 100%
-:alt: "Two switches wired in series between source and output so the output is energized only when both switches are on."
-
-Diagram of circuit with two switches in series.
-:::
-
-:::{figure} images/switch-parallel.png
-:label: fig-switch-parallel
-:width: 100%
-:alt: "Two switches wired in parallel so the output is energized when either switch provides a conducting path."
-
-Diagram of circuit with two switches in parallel.
-:::
--->
-
 ## 总结
 
 ### 结论$\dots$
-
-<!-- ## Textbook Readings -->
 
 ### 补充参考资料
 
 如果没有 John Wawrzynek 教授的 CS 61C 讲义，就不会有这些笔记：
 
-* [SDS 讲义](https://github.com/61c-teach/course-notes/blob/main/content/resources/sds.pdf)
-* [布尔讲义](https://github.com/61c-teach/course-notes/blob/main/content/resources/boolean.pdf)
+* SDS 讲义
+* 布尔讲义

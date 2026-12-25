@@ -1,0 +1,70 @@
+[
+ {
+  "id": "q-xy",
+  "type": "choice",
+  "origin": "review",
+  "title": "错开一位",
+  "prompt": "分词并补齐后得到 `[BOS, T1, T2, T3]`。`PretrainDataset` 返回的 `X` 和 `Y` 分别是什么？",
+  "options": [
+   "`X=[BOS,T1,T2]`，`Y=[T1,T2,T3]`",
+   "`X=[BOS,T1,T2,T3]`，`Y=[BOS,T1,T2,T3]`",
+   "`X=[T1,T2,T3]`，`Y=[BOS,T1,T2]`",
+   "`X=[BOS]`，`Y=[T1,T2,T3]`"
+  ],
+  "answer": 0,
+  "explain": "`X = input_id[:-1]`，`Y = input_id[1:]`，每个位置预测下一个 token。"
+ },
+ {
+  "id": "q-ignore",
+  "type": "choice",
+  "origin": "review",
+  "title": "为什么标签改成 -100",
+  "prompt": "`SFTDataset` 把不需要监督的标签改成 `-100`，而不是让损失函数忽略填充符 ID，原因是什么？",
+  "options": [
+   "填充符和回复结束符同为 ID 4，忽略该 ID 会连结束符的损失也丢掉",
+   "`-100` 是这个分词器词表里专门用来表示填充位置的正式特殊 token，模型能够直接识别",
+   "模型输出层无法处理 ID 4",
+   "这样可以让输入序列也缩短"
+  ],
+  "answer": 0,
+  "explain": "结束符的损失必须保留，模型才能学会什么时候停下。"
+ },
+ {
+  "id": "q-code-sftmask",
+  "type": "code",
+  "origin": "review",
+  "title": "只监督助手的回复",
+  "prompt": "把一段对话的 token 写成字符串序列。规则与 `SFTDataset` 相同：从每个 `<as>`（表示助手回复开头）之后的第一个 token 起，直到并包括紧随其后的 `<end>`，掩码记为 1；其余记 0。如果某段回复后面没有 `<end>`（被截断），整段记 0。\n\n输入一行，token 用空格分隔。输出同样长度的 0 / 1，用空格分隔。（这里不需要做错位。）\n\n样例输入：\n\n```text\n<us> hi <end> <as> hello there <end>\n```\n\n样例输出：\n\n```text\n0 0 0 0 1 1 1\n```",
+  "lang": "python",
+  "starter": "tokens = input().split()\nmask = [0] * len(tokens)\n\non = False\nfor i, t in enumerate(tokens):\n    if t == \"<as>\":\n        on = True\n    elif on:\n        mask[i] = 1\n        if t == \"<end>\":\n            on = False\n\nprint(*mask)\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "<us> hi <end> <as> hello there <end>\n",
+    "stdout": "0 0 0 0 1 1 1\n"
+   },
+   {
+    "name": "两轮对话",
+    "stdin": "<us> a <end> <as> b <end> <us> c <end> <as> d e <end>\n",
+    "stdout": "0 0 0 0 1 1 0 0 0 0 1 1 1\n"
+   },
+   {
+    "name": "被截断",
+    "stdin": "<us> a <end> <as> b <end> <us> c <end> <as> d e\n",
+    "stdout": "0 0 0 0 1 1 0 0 0 0 0 0\n"
+   },
+   {
+    "name": "没有助手回复",
+    "stdin": "<us> hi <end>\n",
+    "stdout": "0 0 0\n"
+   },
+   {
+    "name": "只有截断回复",
+    "stdin": "<as> a b c\n",
+    "stdout": "0 0 0 0\n"
+   }
+  ],
+  "hint": "先记下 `<as>` 的位置，等真正遇到 `<end>` 时再把这一整段标为 1。",
+  "explain": "起始代码边扫描边标记，遇到被截断的回复也会标 1。页面中的实现在缺少结束符时让这一轮掩码保持 0。"
+ }
+]

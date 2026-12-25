@@ -2,7 +2,7 @@
 
 # RISC-V 指令速查
 
-?> 本节只提供编译实践中你可能会用到的 RISC-V 指令的简略定义. 如果你需要详细了解 RISC-V ISA 的各类细节, 请参考 [RISC-V 规范](https://github.com/riscv/riscv-isa-manual/releases/download/Ratified-IMAFDQC/riscv-spec-20191213.pdf).
+> **提示：**本节只提供编译实践中你可能会用到的 RISC-V 指令的简略定义. 如果你需要详细了解 RISC-V ISA 的各类细节, 请参考 [RISC-V 规范](https://github.com/riscv/riscv-isa-manual/releases/download/Ratified-IMAFDQC/riscv-spec-20191213.pdf).
 
 ## 寄存器一览
 

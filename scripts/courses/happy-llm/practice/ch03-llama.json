@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-ctx",
+  "type": "choice",
+  "origin": "review",
+  "title": "LLaMA-2 的变化",
+  "prompt": "按本页，下列哪项是 LLaMA-2 相对 LLaMA-1 的变化？",
+  "options": [
+   "上下文长度由 2048 增至 4096，并引入分组查询注意力",
+   "改为带交叉注意力的 Encoder-Decoder 架构，以便更好地支持翻译任务",
+   "词表扩大到 128K，语料超过 15T token",
+   "参数量版本缩减为单一的 7B"
+  ],
+  "answer": 0,
+  "explain": "128K 词表和 15T 语料是 LLaMA-3 的特点。"
+ },
+ {
+  "id": "q-llamaarch",
+  "type": "choice",
+  "origin": "review",
+  "title": "属于哪类架构",
+  "prompt": "LLaMA 系列属于哪一类架构？",
+  "options": [
+   "Decoder-Only",
+   "Encoder-Only",
+   "Encoder-Decoder",
+   "纯卷积网络"
+  ],
+  "answer": 0,
+  "explain": "和 GPT 一样，只堆叠带掩码自注意力的解码层。"
+ }
+]

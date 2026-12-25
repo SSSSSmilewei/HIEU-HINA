@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-right-edge",
+  "type": "choice",
+  "origin": "review",
+  "title": "复用左边界",
+  "prompt": "想找有序整数数组中最右一个 `target`，可以先求 `target + 1` 的最左插入点 `i`。最右 `target` 的下标（存在时）是？",
+  "options": [
+   "`i - 1`",
+   "`i`",
+   "`i + 1`",
+   "`n - i`"
+  ],
+  "answer": 0,
+  "explain": "`i` 是第一个不小于 `target + 1` 的位置，前一个就是最后一个 `target`。"
+ },
+ {
+  "id": "q-left-edge-check",
+  "type": "choice",
+  "origin": "review",
+  "title": "什么时候返回 −1",
+  "prompt": "用插入点函数求左边界得到 `i` 后，哪种情况应返回 −1？",
+  "options": [
+   "`i` 等于数组长度，或 `nums[i] != target`",
+   "`i` 等于 0，或 `nums[i]` 小于 `target`",
+   "只要 `i` 不在数组的正中间位置",
+   "`nums[i]` 和 `nums[i+1]` 相等时"
+  ],
+  "answer": 0,
+  "explain": "插入点可能越界，或落在一个更大的元素上，两者都说明没有 `target`。`i == 0` 完全可能是正常答案。"
+ }
+]

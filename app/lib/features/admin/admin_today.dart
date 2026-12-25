@@ -2,7 +2,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_miuix/miuix.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../app/hiana_page.dart';
 import '../../app/page_transition.dart';
@@ -18,14 +17,11 @@ import 'admin_home.dart';
 final adminTodayProvider = FutureProvider.autoDispose<TodayAttendance>(
   (ref) => ref.watch(adminApiProvider).today(),
 );
-final adminCertsProvider = FutureProvider.autoDispose<List<AdminCertificate>>(
-  (ref) => ref.watch(adminApiProvider).certificates(),
-);
 final adminIdleProvider = FutureProvider.autoDispose<List<AdminMember>>(
   (ref) => ref.watch(adminApiProvider).idle(days: 14),
 );
 
-/// 今日签到（对照网页 /admin）：晚自习人数、场地在场、现场口令、待确认的 CS50x 证书、
+/// 今日签到（对照网页 /admin）：晚自习人数、现场口令、
 /// 今天的签到记录（点缩略图看照片）、两周没动静的成员、导出给学校的签到表。
 class AdminTodayPage extends ConsumerStatefulWidget {
   const AdminTodayPage({super.key});
@@ -36,18 +32,9 @@ class AdminTodayPage extends ConsumerStatefulWidget {
 
 class _AdminTodayPageState extends ConsumerState<AdminTodayPage> {
   (String, String)? _photo; // (文件, 标题)
-  AdminCertificate? _rejecting;
-  final _note = TextEditingController();
   bool _export = false;
 
-  @override
-  void dispose() {
-    _note.dispose();
-    super.dispose();
-  }
-
   Future<void> _refresh() async {
-    ref.invalidate(adminCertsProvider);
     ref.invalidate(adminIdleProvider);
     await ref.refresh(adminTodayProvider.future).then((_) {}, onError: (_) {});
   }
@@ -72,30 +59,10 @@ class _AdminTodayPageState extends ConsumerState<AdminTodayPage> {
     }
   }
 
-  Future<void> _review(AdminCertificate c, bool approve, [String? note]) async {
-    try {
-      await ref
-          .read(adminApiProvider)
-          .reviewCertificate(
-            c.cert.course,
-            c.userId,
-            approve: approve,
-            note: note,
-          );
-      ref.invalidate(adminCertsProvider);
-      if (mounted) {
-        showHxToast(context, approve ? '已确认${c.name}的证书' : '已退回${c.name}的证书');
-      }
-    } on ApiException catch (e) {
-      if (mounted) showHxToast(context, e.message, error: true);
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final h = Hx.of(context);
     final today = ref.watch(adminTodayProvider);
-    final certs = ref.watch(adminCertsProvider);
     final idle = ref.watch(adminIdleProvider);
     final d = today.valueOrNull;
 
@@ -114,23 +81,6 @@ class _AdminTodayPageState extends ConsumerState<AdminTodayPage> {
                   padding: const EdgeInsets.only(top: 8),
                   child: AuthImage(_photo!.$1, fit: BoxFit.contain, radius: 16),
                 ),
-        ),
-        ConfirmDialog(
-          show: _rejecting != null,
-          title: '退回${_rejecting?.name ?? ''}的证书？',
-          summary: '学员会看到退回原因，修改后可以重新提交。',
-          okText: '退回',
-          onCancel: () => setState(() => _rejecting = null),
-          onOk: () {
-            final c = _rejecting!;
-            setState(() => _rejecting = null);
-            _review(c, false, _note.text.trim());
-          },
-          child: MiuixTextField(
-            controller: _note,
-            label: '退回原因（选填）',
-            singleLine: true,
-          ),
         ),
         _ExportSheet(
           show: _export,
@@ -207,136 +157,6 @@ class _AdminTodayPageState extends ConsumerState<AdminTodayPage> {
             ),
           ),
         ],
-        SectionHead(
-          '待确认的 CS50x 证书',
-          trailing: Text(
-            '${certs.valueOrNull?.where((c) => c.cert.pending).length ?? 0} 份',
-            style: TextStyle(fontSize: 13, color: h.sub),
-          ),
-        ),
-        ...certs.when(
-          loading: () => [
-            const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 12),
-              child: Skeleton(height: 80, radius: 22),
-            ),
-          ],
-          error: (e, _) => [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: ErrorCard(
-                error: e,
-                onRetry: () => ref.invalidate(adminCertsProvider),
-              ),
-            ),
-          ],
-          data: (list) {
-            final pending = list.where((c) => c.cert.pending).toList();
-            final reviewed = list
-                .where((c) => !c.cert.pending)
-                .take(10)
-                .toList();
-            return [
-              if (pending.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 12),
-                  child: EmptyCard(title: '没有待确认的证书'),
-                )
-              else
-                for (final c in pending)
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
-                    child: HxCard(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            [
-                              c.name,
-                              if (c.studentNo != null) c.studentNo!,
-                            ].join(' · '),
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
-                              color: h.ink,
-                            ),
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            '提交于 ${dayTime(c.cert.submittedAt)}',
-                            style: TextStyle(fontSize: 12, color: h.sub),
-                          ),
-                          const SizedBox(height: 6),
-                          Pressable(
-                            onTap: () => launchUrl(
-                              Uri.parse(c.cert.url),
-                              mode: LaunchMode.externalApplication,
-                            ),
-                            child: Text(
-                              c.cert.url,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: h.accentText,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: HxButton(
-                                  '退回',
-                                  kind: HxButtonKind.ghost,
-                                  height: 40,
-                                  onTap: () {
-                                    _note.clear();
-                                    setState(() => _rejecting = c);
-                                  },
-                                ),
-                              ),
-                              const SizedBox(width: 10),
-                              Expanded(
-                                child: HxButton(
-                                  '通过',
-                                  height: 40,
-                                  onTap: () => _review(c, true),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-              if (reviewed.isNotEmpty) ...[
-                const SizedBox(height: 4),
-                RowGroup(
-                  children: [
-                    for (final c in reviewed)
-                      ListRow(
-                        title: c.name,
-                        subtitle: [
-                          c.cert.statusLabel,
-                          if (c.cert.note != null && c.cert.note!.isNotEmpty)
-                            '原因：${c.cert.note}',
-                        ].join(' · '),
-                        trailing: StateTag(
-                          c.cert.approved ? '已通过' : '已退回',
-                          tone: c.cert.approved ? 'ok' : 'bad',
-                        ),
-                        onTap: () => launchUrl(
-                          Uri.parse(c.cert.url),
-                          mode: LaunchMode.externalApplication,
-                        ),
-                      ),
-                  ],
-                ),
-              ],
-            ];
-          },
-        ),
         SectionHead(
           '签到记录',
           trailing: Pressable(
@@ -420,9 +240,6 @@ class _Stats extends StatelessWidget {
   Widget build(BuildContext context) {
     final h = Hx.of(context);
     final evening = d.records.where((r) => r.kind == 'evening').length;
-    final venue = d.records
-        .where((r) => r.kind == 'venue' && r.status == 'open')
-        .length;
     Widget box(String label, String big, String unit, Widget? extra) =>
         Expanded(
           child: HxCard(
@@ -470,13 +287,6 @@ class _Stats extends StatelessWidget {
                     ? 0
                     : (evening / d.members).clamp(0, 1).toDouble(),
               ),
-            ),
-            const SizedBox(width: 10),
-            box(
-              '大创场地在场',
-              '$venue',
-              '人',
-              Text('23:59 自动结束', style: TextStyle(fontSize: 12, color: h.sub)),
             ),
           ],
         ),

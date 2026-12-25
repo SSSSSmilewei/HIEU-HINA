@@ -1,0 +1,66 @@
+[
+ {
+  "id": "q-dc-stack-ops",
+  "type": "choice",
+  "origin": "official",
+  "title": "能否独立处理两半",
+  "prompt": "「按顺序执行一串 `push`、`pop` 并输出每次弹出的值」能否直接从中间分成两半独立计算？",
+  "options": [
+   "不能，后半段的结果依赖前半段留下的栈内容",
+   "能，两半互不影响，最后把输出接起来即可",
+   "能，但需要先把操作按值从小到大排序",
+   "不能，因为栈操作无法用递归来表达"
+  ],
+  "answer": 0,
+  "explain": "后半段一开始栈里有什么，由前半段决定，子问题不独立。"
+ },
+ {
+  "id": "q-fastpow-calls",
+  "type": "text",
+  "origin": "official",
+  "title": "快速幂调用几次",
+  "prompt": "递归快速幂 `fastPow(x, n)` 每次递归 `fastPow(x, n / 2)` 一次，`n == 0` 返回。计算 `fastPow(3, 13)` 一共调用了几次 `fastPow`（含第一次）？（填整数）",
+  "answer": [
+   "5"
+  ],
+  "explain": "参数依次为 13、6、3、1、0，共 5 次。指数每次减半，调用次数是对数级。"
+ },
+ {
+  "id": "q-fast-pow",
+  "type": "code",
+  "origin": "official",
+  "title": "快速幂",
+  "prompt": "输入整数 `x` 和非负整数 `n`，计算 $x^n$ 对 `1000000007` 取模的结果（`x^0 = 1`）。要求用递归分治：每次指数减半并复用结果，不要用 `**` 或 `pow`。\n\n样例输入：\n\n```\n2 10\n```\n\n样例输出：\n\n```\n1024\n```",
+  "lang": "python",
+  "starter": "MOD = 1000000007\n\ndef fast_pow(x, n):\n    if n == 0:\n        return 1\n    # 递归求 half = x 的 n//2 次方，只调用一次\n    return x % MOD\n\nx, n = map(int, input().split())\nprint(fast_pow(x, n))\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "2 10\n",
+    "stdout": "1024\n"
+   },
+   {
+    "name": "指数为 0",
+    "stdin": "7 0\n",
+    "stdout": "1\n"
+   },
+   {
+    "name": "指数为 1",
+    "stdin": "5 1\n",
+    "stdout": "5\n"
+   },
+   {
+    "name": "超大指数",
+    "stdin": "3 1000000000000\n",
+    "stdout": "570188345\n"
+   },
+   {
+    "name": "负底数",
+    "stdin": "-2 3\n",
+    "stdout": "999999999\n"
+   }
+  ],
+  "hint": "`n % 2` 判断奇偶；Python 的 `%` 对负数也返回非负结果。",
+  "explain": "`half = fast_pow(x, n // 2)`，偶数返回 `half*half`，奇数再乘 `x`，每步取模。递归两次或循环 `n` 次在超大指数时会超时。"
+ }
+]

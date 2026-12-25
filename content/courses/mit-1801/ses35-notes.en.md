@@ -26,7 +26,8 @@ $$
 
 If $b$ is near $a$ then we can write $b - a = \Delta x$ and rewrite the theorem as:
 
-$$\n\frac{\Delta f}{\Delta x} = f'(c) \qquad (\text{for some } c,\ a < c < b).
+$$
+\frac{\Delta f}{\Delta x} = f'(c) \qquad (\text{for some } c,\ a < c < b).
 $$
 
 The mean value theorem tells us that $\dfrac{\Delta f}{\Delta x}$ is **exactly equal to** $f'(c)$ for some $c$ between $a$ and $b$. We don't know precisely where $c$ is; it depends on $f$, $a$, and $b$.

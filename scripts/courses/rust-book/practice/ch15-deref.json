@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q-deref",
+  "type": "text",
+  "origin": "review",
+  "title": "解引用",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let x = 5;\n    let y = Box::new(x);\n    println!(\"{}\", *y == 5);\n}\n```",
+  "answer": [
+   "true"
+  ],
+  "explain": "`Box<T>` 实现了 `Deref`，`*y` 得到里面的值。"
+ },
+ {
+  "id": "q-coercion",
+  "type": "choice",
+  "origin": "review",
+  "title": "解引用强制转换",
+  "prompt": "函数参数是 `&str`，传入 `&String` 类型的实参会怎样？",
+  "options": [
+   "编译器自动通过 `Deref` 转换",
+   "编译错误，必须手写切片",
+   "运行时复制出一个新的 `str` 传进去"
+  ],
+  "answer": 0,
+  "explain": "这发生在编译期，没有运行时开销。"
+ }
+]

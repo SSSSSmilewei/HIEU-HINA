@@ -8,11 +8,11 @@
 
 设 $q_1, q_2, q_3$ 是 $\mathbb{R}^3$ 中的标准正交向量。求下列 3 × 3 行列式的**所有可能值**，每题用一句话说明你的思路。
 
-(a) $\det\begin{bmatrix} q_1 & q_2 & q_3 \end{bmatrix} = $
+(a) $\det\begin{bmatrix} q_1 & q_2 & q_3 \end{bmatrix} =$
 
-(b) $\det\begin{bmatrix} q_1 + q_2 & q_2 + q_3 & q_3 + q_1 \end{bmatrix} = $
+(b) $\det\begin{bmatrix} q_1 + q_2 & q_2 + q_3 & q_3 + q_1 \end{bmatrix} =$
 
-(c) $\det\begin{bmatrix} q_1 & q_2 & q_3 \end{bmatrix}$ 乘以 $\det\begin{bmatrix} q_2 & q_3 & q_1 \end{bmatrix} = $
+(c) $\det\begin{bmatrix} q_1 & q_2 & q_3 \end{bmatrix}$ 乘以 $\det\begin{bmatrix} q_2 & q_3 & q_1 \end{bmatrix} =$
 
 <details>
 <summary>解答</summary>
@@ -137,7 +137,7 @@ $$
 <details>
 <summary>解答</summary>
 
-(a) 行列式的大公式中的每一项，都从每一行、每一列各取一个元素，所以最多只能取到两个 $\times$（一个来自第一行，一个来自第一列；左上角那个同时属于两者），行列式的次数是 2。
+(a) $\det(A)$ 的大公式中的每一项，都从每一行、每一列各取一个元素，所以最多只能取到两个 $\times$（一个来自第一行，一个来自第一列；左上角那个同时属于两者），行列式的次数是 2。
 
 (b) 可以用余子式展开求出；下面是另一种做法。先从第一列提出因子 $\times$，再用第一列减去后三列：
 

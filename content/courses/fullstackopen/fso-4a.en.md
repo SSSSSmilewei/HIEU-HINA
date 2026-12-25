@@ -1,4 +1,4 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), October 2026 edition. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
 Let's continue our work on the backend of the notes application we started in [part 3](https://fullstackopen.com/en/part3).
 
@@ -556,7 +556,7 @@ First, we execute the code to be tested, meaning that we generate a reverse for 
 
 As expected, all of the tests pass:
 
-![terminal output from npm test with all tests passing](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/1new.png)
+![terminal output from npm test with all tests passing](/learn/fullstackopen/img/i-4-1new.webp)
 
 In the course, we follow the convention where test file names end with <i>.test.js</i>, as the <i>node:test</i> testing library automatically executes test files named this way.
 
@@ -572,7 +572,7 @@ test('reverse of react', () => {
 
 Running this test results in the following error message:
 
-![terminal output shows failure from npm test](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/2new.png)
+![terminal output shows failure from npm test](/learn/fullstackopen/img/i-4-2new.webp)
 
 Let's add a few tests for the average function as well. Let's create a new file <i>tests/average.test.js</i> and add the following content to it:
 
@@ -599,7 +599,7 @@ describe('average', () => {
 
 The test reveals that the function does not work correctly with an empty array (this is because in JavaScript dividing by zero results in <i>NaN</i>):
 
-![terminal output showing empty array fails](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/3new.png)
+![terminal output showing empty array fails](/learn/fullstackopen/img/i-4-3new.webp)
 
 Fixing the function is quite easy:
 
@@ -627,7 +627,7 @@ describe('average', () => {
 
 Describe blocks can be used for grouping tests into logical collections. The test output also uses the name of the describe block:
 
-![screenshot of npm test showing describe blocks](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/4new.png)
+![screenshot of npm test showing describe blocks](/learn/fullstackopen/img/i-4-4new.webp)
 
 As we will see later on <i>describe</i> blocks are necessary when we want to run some shared setup or teardown operations for a group of tests.
 
@@ -680,7 +680,7 @@ Define a new _totalLikes_ function that receives a list of blog posts as a param
 
 Write appropriate tests for the function. It's recommended to put the tests inside of a <i>describe</i> block so that the test report output gets grouped nicely:
 
-![npm test passing for list_helper_test](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/4/5.png)
+![npm test passing for list_helper_test](/learn/fullstackopen/img/i-4-5.webp)
 
 Defining test inputs for the function can be done like this:
 

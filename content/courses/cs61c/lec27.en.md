@@ -234,7 +234,7 @@ There is a lot in this paragraph.[^block-description] We first explore the relat
 
 #### Tag and Offset
 
-We would like to connect the blocks in to the cache shown in fig-fa-intro, which is a 16B fully associative cache with 4B blocks, to the 12-bit memory address in fig-fa-address. We do so by splitting the address into two portions: **tag** and **offset**.
+We would like to connect the blocks in to the cache shown in the figure below, which is a 16B fully associative cache with 4B blocks, to the 12-bit memory address in the figure below. We do so by splitting the address into two portions: **tag** and **offset**.
 
 ![Cache table showing tag and data for a 16-byte fully associative cache. Each of the four cache lines has a unique tag. Byte 3 of the first cache line is highlighted, showing the result of accessing that tag with an offset of 3.](/learn/cs61c/assets/caches-ii-fa-intro.webp)
 
@@ -242,15 +242,15 @@ We would like to connect the blocks in to the cache shown in fig-fa-intro, which
 
 ![Memory address-field split for fully associative cache into only tag and block offset fields. The tag occupies bits 11 through 2, and the offset occupies bits 1 through 0.](/learn/cs61c/assets/caches-ii-fa-address.webp)
 
-*For a fully associative cache, the memory address is split into two fields: the tag and the offset. For the blocks in fig-fa-intro, a 12-bit memory address is split into a 10-bit tag and a 2-bit offset.*
+*For a fully associative cache, the memory address is split into two fields: the tag and the offset. For the blocks in the figure above, a 12-bit memory address is split into a 10-bit tag and a 2-bit offset.*
 
-What then, is a **tag**? Recall that all of the bytes in each block of data are from the same area of memory. Their address will share a common set of upper bits. In **fully associative caches** like in fig-fa-intro, all of these upper bits are placed into the **tag** associated with each block.
+What then, is a **tag**? Recall that all of the bytes in each block of data are from the same area of memory. Their address will share a common set of upper bits. In **fully associative caches** like in the figure above, all of these upper bits are placed into the **tag** associated with each block.
 
 What about the **offset**? Memory is byte addressable, so each of the bytes in a given block will have different memory addresses. The memory addresses of bytes in a given block will not vary in the upper bits (the tag) but rather in the lowest bits. The **offset** is the portion of the address needed to describe this variation.
 
 > **Tip:** Quick check
 >
-> Revisit the relationship between the address portions in fig-fa-address and the 16B fully associative cache (with 4B blocks) in fig-fa-intro.
+> Revisit the relationship between the address portions in the figure above and the 16B fully associative cache (with 4B blocks) in the figure above.
 >
 > 1. What is the block size, in bytes?
 > 1. What is the total data capacity across all blocks, in bytes?
@@ -259,19 +259,19 @@ What about the **offset**? Memory is byte addressable, so each of the bytes in a
 
 > **Note:** Solution
 >
-> 1. **4 bytes**. Block size (aka line size) is the number of bytes per block. In fig-fa-intro, each cache entry has a 4-byte "row" of data in its block.
-> 1. **16 bytes.** Data capacity is the number of bytes across all blocks. fig-fa-intro shows 4 blocks, each of size 4 bytes.
+> 1. **4 bytes**. Block size (aka line size) is the number of bytes per block. In the figure above, each cache entry has a 4-byte "row" of data in its block.
+> 1. **16 bytes.** Data capacity is the number of bytes across all blocks. The figure above shows 4 blocks, each of size 4 bytes.
 > 1. The offset identifies the byte offset to access data from a given block. To "index" into each of the 4 bytes in a given block, we need $\log_2{(\text{block size})}$ = **2 bits**.
 > 1. Each cache entry's tag associates the data in that block with a particular (set of) addresses. These set of addresses may vary in offsets (lower 2 bits) but will share the same tag. Because we use a 12-bit memory address in our toy example, for this fully associative cache our tags are (\# address bits) - (\# offset bits) = **10 bits**.
 
-> **Note:** More explanation of fig-fa-intro
+> **Note:** More explanation of the figure above
 >
 > Consider the addresses of each of the four bytes of the first cache block (with tag `0x10F`):
 >
-> * Least significant byte (rightmost in first block of fig-fa-intro cache) has byte offset `0b00`. We reconstrruct the memory address by prepending the 10-bit tag `0x10F` to the offset to get `0b01 0000 1111 00`, or `0x43C`.
+> * Least significant byte (rightmost in first block of the figure above cache) has byte offset `0b00`. We reconstrruct the memory address by prepending the 10-bit tag `0x10F` to the offset to get `0b01 0000 1111 00`, or `0x43C`.
 > * Second least significant byte has offset `0b01`. Prepend the same 10-bit tag `0x10F` to get `0b01 0000 1111 01`, or `0x43D`.
 > * Second most significant byte has offset `0b10`. Binary address `0b01 0000 1111 10`, or `0x43E`.
-> * Most significant byte (leftmost and highlighted in first block of fig-fa-intro cache) has offset `0b11`. Binary address `0b01 0000 1111 11`, or `0x43F`.
+> * Most significant byte (leftmost and highlighted in first block of the figure above cache) has offset `0b11`. Binary address `0b01 0000 1111 11`, or `0x43F`.
 >
 
 #### Valid bit
@@ -282,13 +282,13 @@ The **valid bit** indicates if the tag for the block is valid. If the valid bit 
 
 ![Cold fully associative cache table with all valid bits unset and all 16 bytes of data empty.](/learn/cs61c/assets/caches-ii-fa-valid.webp)
 
-*A [cold](#cache-temperatures) snapshot of the fully associative cache in fig-fa-intro, where valid bits for all blocks are unset (i.e., set to `0`). We illustrate the valid bit in our tabular visualization as an additional column of metadata.[^valid-hardware]*
+*A [cold](#cache-temperatures) snapshot of the fully associative cache in the figure above, where valid bits for all blocks are unset (i.e., set to `0`). We illustrate the valid bit in our tabular visualization as an additional column of metadata.[^valid-hardware]*
 
 [^valid-hardware]: From _Computer Organization: A Quantitative Approach_, Appendix B.1: "...add a _valid bit_ to the tag to say whether or not this entry contains a valid address."
 
 ### Walkthrough: Warming up the Fully Associative Cache
 
-The following animation traces through five memory accesses to a 12-bit address space on our 16B fully associative cache with 4B blocks. Assume the cache starts out [cold](#cache-temperatures), like in fig-fa-valid.
+The following animation traces through five memory accesses to a 12-bit address space on our 16B fully associative cache with 4B blocks. Assume the cache starts out [cold](#cache-temperatures), like in the figure above.
 
 > 🎥 Official Lecture Video (YouTube): "Slides walking through a warm up of a fully associative cache from this section. Access [original Google Slides](https://docs.google.com/presentation/d/1NxTminubfgSHzH2S_N7SxTyquI5B4QidA8b6W4mnRlU/edit?usp=sharing)" <https://docs.google.com/presentation/d/e/2PACX-1vQU9l8AzNd5IkR1OUoqNtUygI4anobQJsrXgAXObfGH_eoSDy3iCIVqHMtZE8p-TvSI06dUoLIb8Y-z/pubembed?start=false&loop=false>
 
@@ -365,7 +365,7 @@ Of these **five memory accesses**:
 
 ### Replacement Policy
 
-After the previous five memory accesses, our fully associative cache is at capacity (i.e., "full", because all cache entries are valid), as shown in fig-fa-full.
+After the previous five memory accesses, our fully associative cache is at capacity (i.e., "full", because all cache entries are valid), as shown in the figure below.
 
 ![Fully associative cache state after a sequence of accesses showing all entries occupied. All four rows have their valid bit on and a unique tag.](/learn/cs61c/assets/caches-ii-fa-full.webp)
 
@@ -379,7 +379,7 @@ A natural replacement policy is called **least recently used**, or **LRU** for s
 
 > **Tip:** Quick Check
 >
-> Based on the the five memory access described [above](#walkthrough-warming-up-the-fully-associative-cache), which block is the least recently used in fig-fa-full?
+> Based on the the five memory access described [above](#walkthrough-warming-up-the-fully-associative-cache), which block is the least recently used in the figure above?
 >
 
 > **Note:** Solution: Possible LRU implementation
@@ -455,7 +455,7 @@ To implement write-back, we note further that we can only need to write back _mo
 * If the dirty bit is set (`1`), the block has been modified while in the cache. When this block is replaced, on a miss, write back this block to main memory.
 * If the dirty bit is not set (`0`), the block has not been modified ("clean"). When this block is replaced on a miss, no write-back is needed, since information identical to the cache is found in the lower-level main memory.
 
-fig-fa-wb animates our fully associative cache with a write-back policy, using the dirty bit
+The figure below animates our fully associative cache with a write-back policy, using the dirty bit
 
 > 🎥 Official Lecture Video (YouTube): "Slides detailing the write policy for a fully associative cache in this section. Access [original Google Slides](https://docs.google.com/presentation/d/15Nz0bRbUMH1EW45UmeayDK5D_D8eLSKCBL-CvlEjvls/edit?usp=sharing)" <https://docs.google.com/presentation/d/e/2PACX-1vSBzBoel_J30XSTEfEQJDsk1OjVQ-Jnii6At7ZyqDKed1wADBar24FT5vhoT92bKNfIsKh5XVwz5rqc/pubembed?start=false&loop=false>
 
@@ -522,7 +522,7 @@ Fully associative caches employ the most flexible placement policy, which is als
 
 > To make the search [of a block in a fully associative cache] practical, it is done in parallel with a comparator associated with each entry. These comparators significantly increase the hardware cost, effectively making fully associative placement practical only for caches with small numbers of blocks.
 
-As shown in fig-fa-hardware, the hardware is somewhat straightforward: Obtain the tag from the address (i.e., build a wire bundle for the upper bits), then use one comparator per cache entry to compare the cache entry's tag to the provided tag. OR these comparator results together to determine a cache hit.
+As shown in the figure below, the hardware is somewhat straightforward: Obtain the tag from the address (i.e., build a wire bundle for the upper bits), then use one comparator per cache entry to compare the cache entry's tag to the provided tag. OR these comparator results together to determine a cache hit.
 
 ![Hardware view emphasizing extra parallel tag comparisons required by fully associative placement. Rectangles depict the cache tag, valid bit, and data.](/learn/cs61c/assets/caches-ii-fa-hardware.webp)
 
@@ -531,39 +531,6 @@ As shown in fig-fa-hardware, the hardware is somewhat straightforward: Obtain th
 Fully associative caches are not common in modern processors. Because of the additional hardware needed, higher associativity increases not only hardware but also power.[^power] We will see placement policies with lower associativity in the next section that reduce the number of comparators needed _and_ reduce the complexity of each comparator by reducing the width of the cache tag.
 
 [^power]: Read more in _Computer Organization: A Quantitative Appproach_, 5th edition, Section 2.1.
-
-<!--
-
-### Visuals
-
-:::{figure} images/fully-associative-cache-lru.png
-:label: fig-fully-associative-cache-lru
-:width: 60%
-:alt: "Fully associative cache table with least-recently-used replacement metadata."
-A fully associative cache with LRU replacement policy.
-:::
-
-:::{figure} images/warmed-up-cache-can-still-miss.png
-:label: fig-warmed-up-cache-can-still-miss
-:width: 60%
-:alt: "Example showing that a warmed-up cache can still miss due to replacement and access pattern."
-Even a fully warmed-up cache can still produce a miss.
-:::
-
-:::{figure} images/fully-associative-lru-write-back.png
-:label: fig-fully-associative-lru-write-back
-:width: 60%
-:alt: "Fully associative cache state using LRU replacement and write-back dirty tracking."
-A fully associative cache using LRU replacement and a write-back policy.
-:::
-
-:::{figure} images/placement-policies.png
-:label: fig-placement-policies
-:width: 75%
-:alt: "Placement-policy spectrum from fully associative through set-associative to direct-mapped."
-The spectrum of cache placement policies from fully associative to direct mapped.
-:::
-1-->
 
 ## Direct Mapped Cache
 
@@ -598,15 +565,13 @@ In an [earlier section](#learning-outcomes-1), we explained why hardware costs m
 
 ### Identification
 
-Consider our visualization for a 16B, direct-mapped cache with 4B blocks in fig-dm-valid.
+Consider our visualization for a 16B, direct-mapped cache with 4B blocks in the figure below.
 
 ![Cold direct-mapped cache table with valid and dirty bits and empty data contents.](/learn/cs61c/assets/caches-ii-dm-valid.webp)
 
 *A [cold](#cache-temperatures) snapshot of a 16B direct-mapped cache with 4B blocks and a dirty bit for write-back.*
 
 On the surface, the direct mapped cache looks very similar to that of our [fully associative cache](#valid-bit). We discuss how the direct mapped placement policy shortens the tag width and impacts the identification procedure to determine a cache hit.
-
-<!-- ## TODO: gotta put in the crazy coloring with indices, etc.-->
 
 #### Tag, Index, and Offset
 
@@ -624,11 +589,11 @@ Like before direct-mapped caches copy in data from memory at the granularity of 
 >
 > We discuss this more in a [later section](#associativity-a-discussion) after we have covered [set associative caches](#learning-outcomes-3).
 
-As an example, we can connect the direct-mapped cache in fig-dm-valid to the 12-bit memory address in fig-dm-address.
+As an example, we can connect the direct-mapped cache in the figure above to the 12-bit memory address in the figure below.
 
 ![Direct-mapped address decomposition into fields: tag at bits 11 through 4, index at bits 3 through 2, and block-offset at bits 1 through 0.](/learn/cs61c/assets/caches-ii-dm-address.webp)
 
-*For a direct-mapped cache, the memory address is split into **three** fields: the tag, the index, and the offset. For the cache in fig-dm-valid, a 12-bit memory address is split into an 8-bit tag, a 2-bit index, and a 2-bit offset.*
+*For a direct-mapped cache, the memory address is split into **three** fields: the tag, the index, and the offset. For the cache in the figure above, a 12-bit memory address is split into an 8-bit tag, a 2-bit index, and a 2-bit offset.*
 
 * In a direct-mapped cache, the **index** is used to select the block.
 * In direct-mapped caches, the **tag** is the upper bits of the address, excluding the bits for the index and the offset. The tag is used to check the cache block.
@@ -637,7 +602,7 @@ As an example, we can connect the direct-mapped cache in fig-dm-valid to the 12-
 
 > **Tip:** Quick Check
 >
-> Revisit the relationship between the address portions in fig-dm-address and the 16B direct-mapped cache (with 4B blocks) in fig-dm-valid.
+> Revisit the relationship between the address portions in the figure above and the 16B direct-mapped cache (with 4B blocks) in the figure above.
 >
 > 1. What is the block size, in bytes?
 > 1. What is the total data capacity across all blocks, in bytes?
@@ -650,7 +615,7 @@ As an example, we can connect the direct-mapped cache in fig-dm-valid to the 12-
 > 1. **4 bytes**.
 > 1. **16 bytes.** Remember, data capacity.
 > 1. The offset is still with respect to the block size. $\log_2{(\text{block size})}$ = **2 bits**.
-> 1. The index selects the entry of the cache. To index into each of the 4 entries of this cache, we need $\log_2{(\text{number of blocks})} = **2 bits**.
+> 1. The index selects the entry of the cache. To index into each of the 4 entries of this cache, we need $\log_2{(\text{number of blocks})}$ = **2 bits**.
 > 1. The tag, like before, is the upper bits of the address—but now, it is the upper bits that are _not_ captured by the index and the offset. Because we use a 12-bit memory address in our toy example, for this direct-mapped cache our tags are (\# address bits) - (\# index bits) - (\# offset bits) = **8 bits**.
 
 > **Note:** Direct Mapped: Tag, Index, Offset
@@ -694,7 +659,7 @@ As an example, we can connect the direct-mapped cache in fig-dm-valid to the 12-
 
 ### Walkthrough
 
-The following animation traces through four memory accesses to a 12-bit address space on our 16B direct-mapped cache with 4B blocks. Assume a write-back policy. Assume the cache starts out [cold](#cache-temperatures), like in fig-dm-valid.
+The following animation traces through four memory accesses to a 12-bit address space on our 16B direct-mapped cache with 4B blocks. Assume a write-back policy. Assume the cache starts out [cold](#cache-temperatures), like in the figure above.
 
 > 🎥 Official Lecture Video (YouTube): "Slides walking through the write policy of a direct-mapped cache from this section. Access [original Google Slides](https://docs.google.com/presentation/d/1SIM8fNAVuRooMmNGsFzuiB2MwlKYi_ZPWQrQYEh0dmE/edit?usp=sharing)" <https://docs.google.com/presentation/d/e/2PACX-1vSfQ89lj8_qzjh6yX5lGIOVEzC3909wUDUGC5FRbyT060KMbeTBKLFvUIlPyHIkna968TML6yoBnGbe/pubembed?start=false&loop=false>
 
@@ -799,7 +764,7 @@ Implementing a direct-mapped cache in hardware is much simpler than the fully as
 
 A **set** is a group of blocks in the cache. A block is first mapped onto a set, and then the block can be placed anywhere within that set.
 
-A cache is **N-Way Set Associative** if sets of N cache blocks are assigned a unique index. The **associativity** of a cache is therefore the number of slots (i.e., **ways**) assigned to each indexed set. fig-sa-2way-small is a 16-byte, 2-way set-associative cache with 4B blocks.
+A cache is **N-Way Set Associative** if sets of N cache blocks are assigned a unique index. The **associativity** of a cache is therefore the number of slots (i.e., **ways**) assigned to each indexed set. The figure below is a 16-byte, 2-way set-associative cache with 4B blocks.
 
 ![Small 2-way set-associative cache table showing set 0 as the first two cache lines and set 1 as the second two cache lines.](/learn/cs61c/assets/caches-ii-sa-2way-small.webp)
 
@@ -807,7 +772,7 @@ A cache is **N-Way Set Associative** if sets of N cache blocks are assigned a un
 
 > **Tip:** Quick check
 >
-> In fig-sa-2way-choice, which mapping represents a 32B **2-way** SA Cache with 4B blocks?
+> In the figure below, which mapping represents a 32B **2-way** SA Cache with 4B blocks?
 >
 
 ![Set-associative cache table with 8 cache lines and 2 sets (labeled A). The example highlights two candidate ways within one indexed set for placement choice (labeled B).](/learn/cs61c/assets/caches-ii-sa-2way-choice.webp)
@@ -838,11 +803,11 @@ A cache is **N-Way Set Associative** if sets of N cache blocks are assigned a un
 
 Determining a cache hit in a set-associative cache works similarly to the process in direct-mapped caches, because the data can only be stored at one **index**. However, now the index has multiple slots (i.e., **ways**).
 
-As an example, we can connect the 12-bit memory address in fig-sa-2way-address to the set-associative cache in fig-sa-2way-valid (below).
+As an example, we can connect the 12-bit memory address in the figure below to the set-associative cache in the figure below (below).
 
 ![Memory address split for 2-way set-associative cache into fields: tag at bits 11 through 4, index at bits 3 through 2, and block offset at bits 1 through 0.](/learn/cs61c/assets/caches-ii-sa-2way-address.webp)
 
-*For a set-associative cache, the memory address is split into **three** fields: the tag, the index, and the offset. For the cache in fig-sa-2way-valid, a 12-bit memory address is split into an 8-bit tag, a 2-bit index, and a 2-bit offset.*
+*For a set-associative cache, the memory address is split into **three** fields: the tag, the index, and the offset. For the cache in the figure below, a 12-bit memory address is split into an 8-bit tag, a 2-bit index, and a 2-bit offset.*
 
 Notes:
 
@@ -850,7 +815,7 @@ Notes:
 * In a set-associative cache, the **tag** is the upper bits of the address, excluding the bits for the index and the offset. The tag is used to check the cache block.
 * As with all caches, the **offset** is the portion of the address needed to describe the byte offset within a block. These are always the lowest bits of the memory byte address.
 * The **block address** is the tag concatenated with the index.
-* While this memory address may seem identical to the [address figure](#tag-index-and-offset) discussed in our [direct-mapped cache section](#learning-outcomes-2), we note that the cache in fig-sa-2way-valid is **twice** as large as the [direct-mapped cache figure](#identification-1).
+* While this memory address may seem identical to the [address figure](#tag-index-and-offset) discussed in our [direct-mapped cache section](#learning-outcomes-2), we note that the cache in the figure below is **twice** as large as the [direct-mapped cache figure](#identification-1).
 
 ### Replacement Policy
 
@@ -891,7 +856,7 @@ Notes:
 
 ### Walkthrough
 
-The following animation traces through four memory accesses to a 12-bit address space on our 32B, 2-way set-associative cache with 4B blocks. Assume a write-back policy. Assume the cache starts out [cold](#cache-temperatures), like in fig-sa-2way-valid.
+The following animation traces through four memory accesses to a 12-bit address space on our 32B, 2-way set-associative cache with 4B blocks. Assume a write-back policy. Assume the cache starts out [cold](#cache-temperatures), like in the figure below.
 
 ![Table showing cold 2-way set-associative cache with 4 sets. Each cache line has a valid and dirty bit.](/learn/cs61c/assets/caches-ii-sa-2way-valid.webp)
 
@@ -958,7 +923,7 @@ Contrast this set-associative cache walkthrough with the one for [direct-mapped 
 
 ### Associativity: A Discussion
 
-We illustrate in fig-tio-address the relationship between block address, tag, index, and offset.
+We illustrate in the figure below the relationship between block address, tag, index, and offset.
 
 ![Address decomposition table showing memory address in bytes. The block address is split into tag and index, and the remaining part of the address is the block offset. Tag is used to connect cache to memory, index is used to select the cache block for placement in cache, and the byte offset specifies the byte within the cache block.](/learn/cs61c/assets/caches-ii-tio-address.webp)
 
@@ -1020,66 +985,6 @@ We are finally ready to revisit the tradeoffs of design choices. Below, placemen
 **Write policies**:
 
 > The official notes here embed content from another section (#tab-cache-write); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/caches-ii/>
-
-<!--
-
-### And in Conclusion$\dots$
-
-We use caches to make our access to data faster. When working with main memory (RAM), the
-main problem faced is the fact that access to the main memory is very slow. In fact, modern
-processors take about 100 instruction cycles or more to access the main memory, meaning
-memory accesses become the bottleneck of our programs. Caches help fix this problem for us–
-they hold a portion of the data in main memory that we might access again later on. They are
-closer to the processor in the memory hierarchy, and thus accessing a cache is much faster than
-accessing the main memory.
-
-:::{embed} #fig-von-neumann-cache
-:::
-
-As seen above, the access to cache is the middle step between the CPU asking for a memory bit,
-and the actual main memory access - if the data is not found in the cache, only then is main
-memory accessed. This way unnecessary trips to main memory are avoided. One important detail
-is that caches are much smaller in size than main memory - this is why we have to be efficient in
-what we hold in caches.
-
-When we are saving data in caches, we need to be as efficient as possible. In order to do this, we
-make use of locality. We have two different kinds of locality to consider.
-
-* **Temporal Locality**: If we have accessed a piece of information recently, it is possible that we
-will access it again. So, we hold this data in the cache.
-* **Spatial Locality**: If we have accessed a memory location recently, it is probable that we will
-access the neighboring addresses as well. So, we also keep the neighboring addresses within
-the cache. An example is array accesses - if we access the 0th element of an array, it is probable
-we will also access the 1st one.
-
-#### Understanding T/I/O
-
-Note that caches hold the data in blocks that have a size equal to the block size of the cache. When
-working with caches, we have to be able to break down the memory addresses we work with to
-understand where they fit into our caches. There are three fields:
-
-* **Tag**: Used to distinguish different blocks that use the same index.
-
-Number of Tag Bits = (# bits in memory address) - Index Bits - Offset Bits
-
-* **Index**: The set that this piece of memory will be placed in.
-Number of Index Bits = log2
-(# of Indices)
-* **Offset**: The location of the byte in the block.
-Number of Offset Bits = log2
-(Block Size)
-
-Given these definitions, the following is true:
-log2
-(memory size) = # memory address bits = # tag bits + # index bits + # offset bits
-Another useful equality to remember is:
-cache size = block size ∗ num b
-
-#TAG INDEX OFFSET LAYOUT
-
-As seen above, the tag bits are to the left (most significant), the index bits are in the middle, and
-the offset bits are to the right (least significant).
--->
 
 ### Textbook Readings
 

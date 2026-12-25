@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-arc",
+  "type": "choice",
+  "origin": "review",
+  "title": "跨线程共享",
+  "prompt": "多个线程要修改同一个计数器，常用哪个组合？",
+  "options": [
+   "`Arc<Mutex<T>>`",
+   "`Rc<RefCell<T>>`",
+   "`Box<Mutex<T>>`"
+  ],
+  "answer": 0,
+  "explain": "`Rc` 的计数不是原子操作，不能跨线程；`Box` 只有一个所有者。"
+ },
+ {
+  "id": "q-unlock",
+  "type": "choice",
+  "origin": "review",
+  "title": "释放锁",
+  "prompt": "`Mutex` 的锁在什么时候释放？",
+  "options": [
+   "`lock` 返回的守卫离开作用域时",
+   "必须手动调用 `unlock` 方法来释放",
+   "线程结束时才释放"
+  ],
+  "answer": 0,
+  "explain": "守卫实现了 `Drop`。在临界区之后还要做耗时工作时，让守卫提前离开作用域。"
+ }
+]

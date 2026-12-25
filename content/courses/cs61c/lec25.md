@@ -30,7 +30,7 @@
 > 这个快速检查已在前面一节中讲过：[流水线控制](/courses/cs61c/learn/lec23#流水线控制)。此外，请复习[五个阶段部分](/courses/cs61c/learn/lec23#risc-v-流水线处理器的五个阶段)中的`MEM`。
 >
 
-我们在 tab-waterfall-branch 中用 B 型指令演示控制冒险。我们在 `MEM` 阶段采取分支，_在_我们知道来自 `EX` 阶段的 `ALU` 和分支比较器的结果_之后_。否则，如果我们不采取分支，就继续选择下一条指令为 `PC + 4`。
+我们在相应的流水线瀑布图（见官方笔记）中用 B 型指令演示控制冒险。我们在 `MEM` 阶段采取分支，_在_我们知道来自 `EX` 阶段的 `ALU` 和分支比较器的结果_之后_。否则，如果我们不采取分支，就继续选择下一条指令为 `PC + 4`。
 
 对于 `beq` 指令，我们必须等到第 4 个时间周期（`beq` 的 `MEM` 阶段）才能确定分支是否被采取。到那时，接下来的三条指令已经开始执行，而分支结果尚不可知。
 
@@ -40,7 +40,7 @@
 
 一种可能是，每当我们检测到分支（或跳转）指令时，一旦检测到分支就停顿流水线，直到正确的 PC 已知。这种实现会涉及额外的连线，使得一旦在 `ID` 阶段译码出分支，其他指令就会停顿，直到在 `MEM` 阶段确定分支结果。
 
-在 tab-waterfall-branch-simple 中，**每条分支指令都会造成三条指令的停顿**，无论分支是否跳转。
+在相应的流水线瀑布图（见官方笔记）中，**每条分支指令都会造成三条指令的停顿**，无论分支是否跳转。
 
 这种方法简单但缓慢。如果我们的程序有许多分支，代价就相当高。毕竟，如果我们_不_走该分支，我们终究还是应该继续执行 `sub` 指令。
 
@@ -48,9 +48,9 @@
 
 另一种方法可以是_仅在需要时停顿_。换句话说，按顺序继续执行指令，一旦确定应该采用分支，就立即**冲刷流水线**。比较下面两种情况。
 
-如果分支成立，我们会停顿**三个周期**。在 tab-waterfall-branch-taken 中，一旦在第 4 个周期确定分支成立，就冲刷流水线。这包括将 `IF`、`ID`、`EX` 阶段的指令转换为空操作。然后，在第 5 个周期，执行正确的指令（即分支跳转到的 `sw` 指令）。
+如果分支成立，我们会停顿**三个周期**。在相应的流水线瀑布图（见官方笔记）中，一旦在第 4 个周期确定分支成立，就冲刷流水线。这包括将 `IF`、`ID`、`EX` 阶段的指令转换为空操作。然后，在第 5 个周期，执行正确的指令（即分支跳转到的 `sw` 指令）。
 
-如果分支不跳转，我们停顿 **零个周期**。在 tab-waterfall-branch-not-taken 中，如果在周期 4 确定分支 _不_ 跳转，则不需要做任何特殊处理。因为指令 `sub`、`or` 和 `xor` 已经在流水线中，所以我们不会因停顿浪费任何周期。
+如果分支不跳转，我们停顿 **零个周期**。在相应的流水线瀑布图（见官方笔记）中，如果在周期 4 确定分支 _不_ 跳转，则不需要做任何特殊处理。因为指令 `sub`、`or` 和 `xor` 已经在流水线中，所以我们不会因停顿浪费任何周期。
 
 > **提示**：五级流水线通过假定分支不发生来解决控制冒险。
 >
@@ -69,43 +69,6 @@
 更复杂的分支预测版本是动态的，并且发生在硬件中，它们根据每一个条件分支的行为进行猜测。这些动态硬件预测器可能会在程序的生命周期内改变对某个条件分支的预测。
 
 有关分支预测和控制冒险的更多方法，请参见 P&H 4.9。
-
-<!--
-
-### Visuals
-
-:::{figure} images/control-hazard.png
-:label: fig-control-hazard
-:width: 100%
-:alt: "Pipeline waterfall diagram table with five instructions in the first column, and then subsequent columns for 9 cycles. Each instruction steps through IF, ID, EX, M, and WB, staggered from the instruction before it, illustrating a control hazard where branch outcome uncertainty affects following instructions."
-
-Waterfall diagram for control hazard with conditional branches.
-:::
-
-:::{figure} images/branch-pipeline-diagram.png
-:label: fig-branch-pipeline
-:width: 100%
-:alt: "Branch pipeline diagram showing the full five-stage datapath with labeled stages. The branch comparator in the EX stage is highlighted, along with the PCSel control signal, showing when branch decision information becomes available in the pipeline."
-
-Pipeline diagram showing branch results are ready during MEM.
-:::
-
-:::{figure} images/control-hazard-branch.png
-:label: fig-control-hazard-branch
-:width: 100%
-:alt: "Control-hazard waterfall diagram table for the branch-taken case showing flushed or redirected subsequent instructions."
-
-Waterfall diagram if conditional branch taken.
-:::
-
-:::{figure} images/control-hazard-no-branch.png
-:label: fig-control-hazard-no-branch
-:width: 100%
-:alt: "Control-hazard waterfall diagram table for the branch-not-taken case showing normal fall-through instruction flow."
-
-Waterfall diagram if conditional branch **not** taken.
-:::
--->
 
 ## 总结
 

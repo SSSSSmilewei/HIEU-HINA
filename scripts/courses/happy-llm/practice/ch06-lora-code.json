@@ -1,0 +1,62 @@
+[
+ {
+  "id": "q-code-lora",
+  "type": "code",
+  "origin": "review",
+  "title": "LoRA 层的前向计算",
+  "prompt": "实现一个没有偏置的 LoRA 线性层：$h = W_0x + B(Ax)\\times \\frac{\\alpha}{r}$。\n\n输入：第一行 `d k r alpha`（输入维度 `d`、输出维度 `k`、秩 `r`）；接着 `k` 行是 $W_0$（每行 `d` 个数）；`r` 行是 $A$（每行 `d` 个数）；`k` 行是 $B$（每行 `r` 个数）；最后一行是 $x$。输出 `k` 个数，保留 2 位小数，空格分隔。\n\n样例输入：\n\n```text\n2 2 1 2\n1 0\n0 1\n1 1\n1\n0\n3 4\n```\n\n样例输出：\n\n```text\n17.00 4.00\n```",
+  "lang": "python",
+  "starter": "d, k, r, alpha = map(int, input().split())\nW = [list(map(float, input().split())) for _ in range(k)]\nA = [list(map(float, input().split())) for _ in range(r)]\nB = [list(map(float, input().split())) for _ in range(k)]\nx = list(map(float, input().split()))\n\ndef matvec(M, v):\n    return [sum(a * b for a, b in zip(row, v)) for row in M]\n\nh = matvec(W, x)\n# 还缺 LoRA 旁路\nprint(\" \".join(f\"{v:.2f}\" for v in h))\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "2 2 1 2\n1 0\n0 1\n1 1\n1\n0\n3 4\n",
+    "stdout": "17.00 4.00\n"
+   },
+   {
+    "name": "B 为零",
+    "stdin": "3 2 2 16\n1 2 3\n0 1 0\n1 0 0\n0 0 1\n0 0\n0 0\n1 1 1\n",
+    "stdout": "6.00 1.00\n"
+   },
+   {
+    "name": "秩为 2",
+    "stdin": "3 3 2 1\n1 0 0\n0 1 0\n0 0 1\n1 1 0\n0 1 1\n1 0\n0 1\n1 1\n2 3 5\n",
+    "stdout": "4.50 7.00 11.50\n"
+   },
+   {
+    "name": "缩放小于 1",
+    "stdin": "2 1 4 2\n2 2\n1 0\n0 1\n1 1\n1 -1\n1 2 3 4\n1 3\n",
+    "stdout": "13.50\n"
+   }
+  ],
+  "hint": "先算 `matvec(A, x)`（长度 `r`），再算 `matvec(B, ...)`（长度 `k`），乘以 `alpha / r` 后加到 `h` 上。",
+  "explain": "缩放系数是 `lora_alpha / r`。先乘 `A` 再乘 `B`，不必真的构造 $BA$ 这个大矩阵。"
+ },
+ {
+  "id": "q-peftfreeze",
+  "type": "choice",
+  "origin": "review",
+  "title": "哪些参数在更新",
+  "prompt": "按本页的实现，LoRA 微调时参数更新情况是什么？",
+  "options": [
+   "原权重 `weight` 冻结，只更新 `lora_A` 和 `lora_B`",
+   "原权重与 `lora_A`、`lora_B` 全部一起参与梯度更新",
+   "只更新原权重，`lora_A`、`lora_B` 固定",
+   "只更新分词器的词表"
+  ],
+  "answer": 0,
+  "explain": "代码中设置 `self.weight.requires_grad = False`。"
+ },
+ {
+  "id": "q-scaling",
+  "type": "text",
+  "origin": "review",
+  "title": "缩放系数",
+  "prompt": "`LoraConfig(r=8, lora_alpha=32)` 对应的 `scaling` 是多少？（只填数字）",
+  "answer": [
+   "4",
+   "4.0"
+  ],
+  "explain": "`scaling = lora_alpha / r = 32 / 8 = 4`。"
+ }
+]

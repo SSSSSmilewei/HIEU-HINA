@@ -23,7 +23,6 @@ Check your knowledge!
 <details>
 <summary>Solution (official)</summary>
 
-
 **False.** You have a copy. I do a write (through, to memory). How do you get updated when you do a read?
 
 </details>
@@ -35,7 +34,6 @@ Check your knowledge!
 <details>
 <summary>Solution (official)</summary>
 
-
 **False.** That's the point of these protocols, to know if others have copies and whether I need to just do a store or do other work.
 
 </details>
@@ -46,7 +44,6 @@ Check your knowledge!
 
 <details>
 <summary>Solution (official)</summary>
-
 
 **False.** What if they're all doing reads? That would be inefficient.
 

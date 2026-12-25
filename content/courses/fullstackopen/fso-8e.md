@@ -1,10 +1,10 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-我们已经接近这部分的尾声了。让我们最后再看看GraphQL的一些细节。
+本部分接近尾声了。最后我们再看几个 GraphQL 的细节。
 
-### Fragments
+### 片段（Fragments）
 
-在GraphQL中，多个查询返回类似的结果是很常见的。例如，对一个人的详细资料的查询
+在 GraphQL 中，多个查询返回相似结果是很常见的。例如，查询某个人详细信息的语句
 
 ```js
 query {
@@ -12,14 +12,14 @@ query {
     name
     phone
     address{
-      street
+      street 
       city
     }
   }
 }
 ```
 
-和所有的人的查询
+和查询所有人的语句
 
 ```js
 query {
@@ -27,29 +27,29 @@ query {
     name
     phone
     address{
-      street
+      street 
       city
     }
   }
 }
 ```
 
-都会返回人。当选择要返回的字段时，两个查询必须定义完全相同的字段。
+返回的都是人。在选择要返回的字段时，两个查询必须定义完全相同的字段。
 
-这种情况可以通过使用[fragments](https://graphql.org/learn/queries/#fragments)来简化。让我们声明一个片段来选择一个人的所有字段。
+这类情况可以用[片段（fragment）](https://graphql.org/learn/queries/#fragments)来简化。选取一个人全部详细信息的片段如下：
 
 ```js
 fragment PersonDetails on Person {
   name
-  phone
+  phone 
   address {
-    street
+    street 
     city
   }
 }
 ```
 
-有了这个片段，我们可以用紧凑的形式进行查询。
+有了片段，查询就可以写得很简洁：
 
 ```js
 query {
@@ -65,9 +65,9 @@ query {
 }
 ```
 
-片段<i><strong>不是</strong></i>定义在GraphQL模式中，而是在客户端中。当客户端使用这些片段进行查询时，这些片段必须被声明。
+片段<i><strong>不是</strong></i>在 GraphQL 模式中定义的，而是在客户端定义的。客户端在查询中使用片段时，必须先声明它。
 
-原则上，我们可以像这样在每个查询中声明片段。
+原则上，我们可以在每个查询里都声明一遍片段，像这样：
 
 ```js
 export const FIND_PERSON = gql`
@@ -78,33 +78,34 @@ export const FIND_PERSON = gql`
   }
 
   fragment PersonDetails on Person {
+    id
     name
     phone
     address {
-      street
+      street 
       city
     }
   }
 `
 ```
 
-然而，最好是一次性声明片段并将其保存在一个变量中。
+不过，把片段定义一次、存进变量里要合理得多。我们把片段定义加到 <i>queries.js</i> 文件开头：
 
 ```js
 const PERSON_DETAILS = gql`
   fragment PersonDetails on Person {
     id
     name
-    phone
+    phone 
     address {
-      street
+      street 
       city
     }
   }
 `
 ```
 
-这样声明后，该片段可以用[美元符号和大括号](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)放置到任何查询或改变中。
+现在可以用[美元花括号](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals)操作，把片段嵌入所有需要它的查询和变更中：
 
 ```js
 export const FIND_PERSON = gql`
@@ -113,398 +114,273 @@ export const FIND_PERSON = gql`
       ...PersonDetails
     }
   }
+
   ${PERSON_DETAILS}
 `
 ```
 
-### Subscriptions
+这样，*PERSON_DETAILS* 变量中的模板字面量就插入成为 *FIND_PERSON* 模板字面量的一部分。实际效果与前面那个把片段直接定义在查询旁边的例子完全相同。
 
-除了查询和改变类型之外，GraphQL还提供了第三种操作类型。[subscriptions](https://www.apollographql.com/docs/react/data/subscriptions/)。通过订阅，客户可以<i>订阅</i>关于服务器中变化的更新。
+### 订阅（Subscriptions）
 
-订阅与我们到目前为止在本课程中看到的任何东西都有根本的不同。到目前为止，浏览器和服务器之间的所有交互都是由于浏览器中的React应用向服务器发出HTTP请求。GraphQL查询和改变也是这样做的。
+除了查询和变更类型，GraphQL 还提供第三种操作类型：[订阅（subscription）](https://www.apollographql.com/docs/react/data/subscriptions/)。通过订阅，客户端可以<i>订阅</i>服务器上发生变化的更新通知。
 
-有了订阅，情况就相反了。在一个应用进行了订阅后，它开始监听服务器。
+订阅与本课程到目前为止见过的任何东西都截然不同。此前，浏览器和服务器之间的所有交互都是由浏览器中的 React 应用向服务器发送 HTTP 请求引起的。GraphQL 的查询和变更也是这样完成的。订阅的情况则正好相反：应用发起订阅后，就开始监听服务器。当服务器上发生变化时，它向所有<i>订阅者</i>发送通知。
 
-当服务器上发生变化时，它会向所有的<i>订阅者</i>发送一个通知。
+从技术上说，HTTP 协议并不适合服务器向浏览器通信。所以 Apollo 在底层使用 [WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) 来完成服务器与订阅者之间的通信。
 
-从技术上讲，HTTP协议并不适合于从服务器到浏览器的通信。因此，Apollo使用[WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)进行服务器用户的通信。
+### expressMiddleware
 
-### Refactoring the backend
+从 3.0 版本起，Apollo Server 不再直接支持订阅。因此要让订阅工作起来，需要对后端代码做不少改动。
 
-自从3.0版本以来，Apollo服务器没有提供对订阅的支持，所以我们需要做一些改变来设置它。让我们也清理一下应用的结构。
-
-让我们从提取模式定义到文件开始
-<i>schema.js</i>
+到目前为止，我们一直用易用的 [startStandaloneServer](https://www.apollographql.com/docs/apollo-server/api/standalone/#startstandaloneserver) 函数启动应用，得益于它，应用几乎不需要什么配置：
 
 ```js
-const { gql } = require('apollo-server')
+const { startStandaloneServer } = require('@apollo/server/standalone')
 
-const typeDefs = gql`
-  type User {
-    username: String!
-    friends: [Person!]!
-    id: ID!
-  }
+// ...
 
-  type Token {
-    value: String!
-  }
+const startServer = (port) => {
+  const server = new ApolloServer({
+    typeDefs,
+    resolvers,
+  })
 
-  type Address {
-    street: String!
-    city: String!
-  }
-
-  type Person {
-    name: String!
-    phone: String
-    address: Address!
-    id: ID!
-  }
-
-  enum YesNo {
-    YES
-    NO
-  }
-
-  type Query {
-    personCount: Int!
-    allPersons(phone: YesNo): [Person!]!
-    findPerson(name: String!): Person
-    me: User
-  }
-
-  type Mutation {
-    addPerson(
-      name: String!
-      phone: String
-      street: String!
-      city: String!
-    ): Person
-    editNumber(name: String!, phone: String!): Person
-    createUser(username: String!): User
-    login(username: String!, password: String!): Token
-    addAsFriend(name: String!): User
-  }
-`
-module.exports = typeDefs
+  startStandaloneServer(server, {
+    listen: { port },
+    context: async ({ req }) => {
+      // ...
+    },
+  }).then(({ url }) => {
+    console.log(`Server ready at ${url}`)
+  })
+}
 ```
 
-解析器的定义被移到文件<i>resolvers.js</i>中。
+可惜，startStandaloneServer 不允许给应用添加订阅，所以我们改用更强大的 [expressMiddleware](https://www.apollographql.com/docs/apollo-server/api/express-middleware/) 函数。从名字就能看出，它是一个 Express 中间件，这意味着还必须为应用配置 Express，让 GraphQL 服务器充当中间件。
+
+安装 Express 和 Apollo Server 的集成包：
+
+```bash
+npm install express cors @as-integrations/express5
+```
+
+并把 <i>server.js</i> 文件改成下面这样：
 
 ```js
-const { UserInputError, AuthenticationError } = require('apollo-server')
+const { ApolloServer } = require('@apollo/server')
+// highlight-start
+const {
+  ApolloServerPluginDrainHttpServer,
+} = require('@apollo/server/plugin/drainHttpServer')
+const { expressMiddleware } = require('@as-integrations/express5')
+const cors = require('cors')
+const express = require('express')
+const { makeExecutableSchema } = require('@graphql-tools/schema')
+const http = require('http')
+// highlight-end
 const jwt = require('jsonwebtoken')
-const Person = require('./models/person')
+
+const resolvers = require('./resolvers')
+const typeDefs = require('./schema')
 const User = require('./models/user')
 
-const JWT_SECRET = 'NEED_HERE_A_SECRET_KEY'
+const getUserFromAuthHeader = async (auth) => {
+  if (!auth || !auth.startsWith('Bearer ')) {
+    return null
+  }
 
-const resolvers = {
-  Query: {
-    personCount: async () => Person.collection.countDocuments(),
-    allPersons: async (root, args) => {
-      if (!args.phone) {
-        return Person.find({})
-      }
-
-      return Person.find({ phone: { $exists: args.phone === 'YES' } })
-    },
-    findPerson: async (root, args) => Person.findOne({ name: args.name }),
-    me: (root, args, context) => {
-      return context.currentUser
-    },
-  },
-  Person: {
-    address: (root) => {
-      return {
-        street: root.street,
-        city: root.city,
-      }
-    },
-  },
-  Mutation: {
-    addPerson: async (root, args, context) => {
-      const currentUser = context.currentUser
-
-      if (!currentUser) {
-        throw new AuthenticationError('not authenticated')
-      }
-
-      const person = new Person({ ...args })
-      try {
-        await person.save()
-        currentUser.friends = currentUser.friends.concat(person)
-        await currentUser.save()
-      } catch (error) {
-        throw new UserInputError(error.message, {
-          invalidArgs: args,
-        })
-      }
-
-      return person
-    },
-    editNumber: async (root, args) => {
-      const person = await Person.findOne({ name: args.name })
-      person.phone = args.phone
-
-      try {
-        await person.save()
-      } catch (error) {
-        throw new UserInputError(error.message, {
-          invalidArgs: args,
-        })
-      }
-      return person.save()
-    },
-    createUser: async (root, args) => {
-      const user = new User({ username: args.username })
-
-      return user.save().catch((error) => {
-        throw new UserInputError(error.message, {
-          invalidArgs: args,
-        })
-      })
-    },
-    login: async (root, args) => {
-      const user = await User.findOne({ username: args.username })
-
-      if (!user || args.password !== 'secret') {
-        throw new UserInputError('wrong credentials')
-      }
-
-      const userForToken = {
-        username: user.username,
-        id: user._id,
-      }
-
-      return { value: jwt.sign(userForToken, JWT_SECRET) }
-    },
-    addAsFriend: async (root, args, { currentUser }) => {
-      const nonFriendAlready = (person) =>
-        !currentUser.friends.map(f => f._id.toString()).includes(person._id.toString())
-
-      if (!currentUser) {
-        throw new AuthenticationError('not authenticated')
-      }
-
-      const person = await Person.findOne({ name: args.name })
-      if (nonFriendAlready(person)) {
-        currentUser.friends = currentUser.friends.concat(person)
-      }
-
-      await currentUser.save()
-
-      return currentUser
-    },
-  },
+  const decodedToken = jwt.verify(auth.substring(7), process.env.JWT_SECRET)
+  return User.findById(decodedToken.id).populate('friends')
 }
 
-module.exports = resolvers
-```
-
-接下来我们将用[Apollo Server Express](https://www.apollographql.com/docs/apollo-server/integrations/middleware/#apollo-server-express)替换Apollo服务器。下面的库被安装
-
-```
-npm install apollo-server-express apollo-server-core express @graphql-tools/schema
-```
-
-并且文件<i>index.js</i>改变为。
-
-```js
-const { ApolloServer } = require('apollo-server-express')
-const { ApolloServerPluginDrainHttpServer } = require('apollo-server-core')
-const { makeExecutableSchema } = require('@graphql-tools/schema')
-const express = require('express')
-const http = require('http')
-
-const jwt = require('jsonwebtoken')
-
-const JWT_SECRET = 'NEED_HERE_A_SECRET_KEY'
-
-const mongoose = require('mongoose')
-
-const User = require('./models/user')
-
-const typeDefs = require('./schema')
-const resolvers = require('./resolvers')
-
-const MONGODB_URI =
-  'MONGODB_URI'
-
-console.log('connecting to', MONGODB_URI)
-
-mongoose
-  .connect(MONGODB_URI)
-  .then(() => {
-    console.log('connected to MongoDB')
-  })
-  .catch((error) => {
-    console.log('error connection to MongoDB:', error.message)
-  })
-
-// setup is now within a function
-const start = async () => {
+// highlight-start
+const startServer = async (port) => {
   const app = express()
   const httpServer = http.createServer(app)
-
-  const schema = makeExecutableSchema({ typeDefs, resolvers })
-
+ 
   const server = new ApolloServer({
-    schema,
-    context: async ({ req }) => {
-      const auth = req ? req.headers.authorization : null
-      if (auth && auth.toLowerCase().startsWith('bearer ')) {
-        const decodedToken = jwt.verify(auth.substring(7), JWT_SECRET)
-        const currentUser = await User.findById(decodedToken.id).populate(
-          'friends'
-        )
-        return { currentUser }
-      }
-    },
+    schema: makeExecutableSchema({ typeDefs, resolvers }),
     plugins: [ApolloServerPluginDrainHttpServer({ httpServer })],
   })
-
+ 
   await server.start()
-
-  server.applyMiddleware({
-    app,
-    path: '/',
-  })
-
-  const PORT = 4000
-
-  httpServer.listen(PORT, () =>
-    console.log(`Server is now running on http://localhost:${PORT}`)
+ 
+  app.use(
+    '/',
+    cors(),
+    express.json(),
+    expressMiddleware(server, {
+      context: async ({ req }) => {
+        const auth = req.headers.authorization
+        const currentUser = await getUserFromAuthHeader(auth)
+        return { currentUser }
+      },
+    }),
+  )
+ 
+  httpServer.listen(port, () =>
+    console.log(`Server is now running on http://localhost:${port}`),
   )
 }
+// highlight-end
 
-// call the function that does the setup and starts the server
-start()
+module.exports = startServer
 ```
 
-后端代码可以在[GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-6)找到，分支<i>part8-6</i>。
+现在 *server* 变量中的 GraphQL 服务器通过 *expressMiddleware* 对象挂载到服务器根路径上，也就是监听 */* 路由。已登录用户的信息用我们之前定义的函数设置到 context 中。由于这是 Express 服务器，还需要 express-json 和 cors 两个中间件，这样请求中携带的数据才能被正确解析，也不会出现 CORS 问题。
 
-### Subscriptions on the server
+GraphQL 服务器必须先启动，Express 应用才能开始监听指定端口，所以把 _startServer_ 函数改成了 <i>async 函数</i>，以便等待 GraphQL 服务器启动：
 
-让我们实现订阅，以订阅关于新增人员的通知。
+```js
+await server.start()
+```
 
-模式是这样变化的。
+按照文档中的建议，给 GraphQL 服务器配置添加了 [ApolloServerPluginDrainHttpServer](https://www.apollographql.com/docs/apollo-server/api/plugin/drain-http-server)：
+
+```js
+  const server = new ApolloServer({
+    schema: makeExecutableSchema({ typeDefs, resolvers }),
+    plugins: [ApolloServerPluginDrainHttpServer({ httpServer })], // highlight-line
+  })
+```
+
+这个插件保证服务器进程停止时能干净地关闭服务器。比如，它让正在处理中的请求可以处理完，并关闭客户端连接，避免连接一直挂着。
+
+后端代码在 [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-6) 上，分支为 <i>part8-6</i>。
+
+### 服务器端的订阅
+
+我们来实现订阅功能，让客户端订阅「添加了新联系人」的通知。
+
+模式改动如下：
 
 ```js
 type Subscription {
   personAdded: Person!
-}
+}    
 ```
 
-所以当一个新的人被添加时，它的所有细节都会被发送给所有的订阅者。
+这样，每当添加一个新联系人，它的全部详细信息都会发送给所有订阅者。
 
-首先，我们要安装两个包，用于在GraphQL中添加订阅。
+首先，要安装为 GraphQL 添加订阅所需的包，以及一个 Node.js WebSocket 库：
 
+```bash
+npm install graphql-ws ws @graphql-tools/schema
 ```
-npm install subscriptions-transport-ws graphql-subscriptions
-```
 
-文件<i>index.js</i>被改为
+<i>server.js</i> 文件改为：
 
 ```js
 // highlight-start
-const { execute, subscribe } = require('graphql')
-const { SubscriptionServer } = require('subscriptions-transport-ws')
+const { WebSocketServer } = require('ws')
+const { useServer } = require('graphql-ws/use/ws')
 // highlight-end
 
 // ...
 
-const start = async () => {
+const startServer = async (port) => {
   const app = express()
   const httpServer = http.createServer(app)
 
+  // highlight-start
+  const wsServer = new WebSocketServer({
+    server: httpServer,
+    path: '/',
+  })
+ 
   const schema = makeExecutableSchema({ typeDefs, resolvers })
-
-// highlight-start
-  const subscriptionServer = SubscriptionServer.create(
-    {
-      schema,
-      execute,
-      subscribe,
-    },
-    {
-      server: httpServer,
-      path: '',
-    }
-  )
+  const serverCleanup = useServer({ schema }, wsServer)
   // highlight-end
 
   const server = new ApolloServer({
-    schema,
-    context: async ({ req }) => {
-      const auth = req ? req.headers.authorization : null
-      if (auth && auth.toLowerCase().startsWith('bearer ')) {
-        const decodedToken = jwt.verify(auth.substring(7), JWT_SECRET)
-        const currentUser = await User.findById(decodedToken.id).populate(
-          'friends'
-        )
-        return { currentUser }
-      }
-    },
+    // highlight-start
+    schema, 
     plugins: [
       ApolloServerPluginDrainHttpServer({ httpServer }),
-      // highlight-start
       {
         async serverWillStart() {
           return {
             async drainServer() {
-              subscriptionServer.close()
+              await serverCleanup.dispose();
             },
           }
         },
       },
-      // highlight-end
     ],
+    // highlight-end
   })
 
   await server.start()
 
-  server.applyMiddleware({
-    app,
-    path: '/',
-  })
-
-  const PORT = 4000
-
-  httpServer.listen(PORT, () =>
-    console.log(`Server is now running on http://localhost:${PORT}`)
-  )
+  // ...
 }
-
-start()
-
 ```
 
-订阅_personAdded_需要一个解析器。_addPerson_的解析器也要修改，以便向订阅者发送通知。
+使用查询和变更时，GraphQL 用 HTTP 协议通信。订阅时，客户端和服务器之间则用 [WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API) 通信。
 
-需要的修改如下。
+上面的配置除了创建 HTTP 请求监听器之外，还创建了一个监听 WebSockets 的服务，并把它绑定到服务器的 GraphQL 模式上。配置的第二部分注册了一个函数，在服务器关闭时关闭 WebSocket 连接。如果想更详细地了解这些配置，Apollo 的[文档](https://www.apollographql.com/docs/apollo-server/data/subscriptions)相当精确地解释了每一行代码的作用。
+
+与 HTTP 不同，使用 WebSockets 时服务器也可以主动发送数据。因此 WebSockets 很适合 GraphQL 订阅：当相应事件（例如创建了一个联系人）发生时，服务器必须能通知所有发起过该订阅的客户端。
+
+订阅 *personAdded* 需要一个解析函数。*addPerson* 的解析函数也要修改，让它向订阅者发送通知。
+
+先安装一个提供[发布订阅](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern)功能的库：
+
+```
+npm install graphql-subscriptions
+```
+
+<i>resolvers.js</i> 文件的改动如下：
 
 ```js
+const { GraphQLError } = require('graphql')
 const { PubSub } = require('graphql-subscriptions') // highlight-line
+const jwt = require('jsonwebtoken')
+
+const Person = require('./models/person')
+const User = require('./models/user')
+
 const pubsub = new PubSub() // highlight-line
 
+const resolvers = {
+  // ...
   Mutation: {
     addPerson: async (root, args, context) => {
-      const person = new Person({ ...args })
-      const currentUser = context.currentUser
+        const currentUser = context.currentUser
 
-      if (!currentUser) {
-        throw new AuthenticationError("not authenticated")
-      }
+        if (!currentUser) {
+          throw new GraphQLError('not authenticated', {
+            extensions: {
+              code: 'UNAUTHENTICATED',
+            },
+          })
+        }
+
+        const nameExists = await Person.exists({ name: args.name })
+
+        if (nameExists) {
+          throw new GraphQLError(`Name must be unique: ${args.name}`, {
+            extensions: {
+              code: 'BAD_USER_INPUT',
+              invalidArgs: args.name,
+            },
+          })
+        }
+
+      const person = new Person({ ...args })
 
       try {
         await person.save()
         currentUser.friends = currentUser.friends.concat(person)
         await currentUser.save()
       } catch (error) {
-        throw new UserInputError(error.message, {
-          invalidArgs: args,
+        throw new GraphQLError(`Saving person failed: ${error.message}`, {
+          extensions: {
+            code: 'BAD_USER_INPUT',
+            invalidArgs: args.name,
+            error,
+          },
         })
       }
 
@@ -512,78 +388,120 @@ const pubsub = new PubSub() // highlight-line
 
       return person
     },
+    // ...
   },
   // highlight-start
   Subscription: {
     personAdded: {
-      subscribe: () => pubsub.asyncIterableIterator(['PERSON_ADDED'])
+      subscribe: () => pubsub.asyncIterableIterator('PERSON_ADDED')
     },
   },
   // highlight-end
+}
 ```
 
-通过订阅，通信是利用对象[PubSub](https://www.apollographql.com/docs/apollo-server/data/subscriptions/#the-pubsub-class)的[发布-订阅](https://en.wikipedia.org/wiki/Publish%E2%80%93subscribe_pattern)原则进行的。添加一个新的人<i>发布</i>一个关于该操作的通知给所有使用PubSub's方法_publish_的订阅者。
+订阅的通信遵循发布订阅模式，使用 [PubSub](https://www.apollographql.com/docs/apollo-server/data/subscriptions#the-pubsub-class) 对象。
 
-_personAdded_订阅解析器通过返回一个合适的[迭代器对象](https://www.apollographql.com/docs/apollo-server/data/subscriptions/#listening-for-events)来注册所有的订阅者。
-
-可以这样用Apollo Explorer来测试订阅。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/31x.png)
-
-当蓝色按钮<i>PersonAdded</i>被按下时，资源管理器开始等待一个新的人被添加。一旦添加，添加的人的信息就会出现在资源管理器的右侧。
-
-后端代码可以在[GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-7)找到，分支<i>part8-7</i>。
-
-### Subscriptions on the client
-
-为了在我们的React应用中使用订阅，我们必须做一些改变，特别是在其[配置](https://www.apollographql.com/docs/react/data/subscriptions/)上。
-
-<i>index.js</i>中的配置必须这样修改。
+只增加了几行代码，但底层发生了很多事情。*personAdded* 订阅的解析函数注册并保存所有发起订阅的客户端信息。靠下面这段代码，客户端被保存到一个名为 <i>PERSON\_ADDED</i> 的[「迭代器对象」](https://www.apollographql.com/docs/apollo-server/data/subscriptions/#listening-for-events)中：
 
 ```js
-import { 
-  ApolloClient, InMemoryCache, createHttpLink,
-  split  // highlight-line
+Subscription: {
+  personAdded: {
+    subscribe: () => pubsub.asyncIterableIterator('PERSON_ADDED')
+  },
+},
+```
+
+迭代器名称是任意字符串，但按照惯例用大写字母写订阅名称。
+
+添加新联系人时，用 PubSub 的方法 *publish* 向所有订阅者<i>发布</i>这一操作的通知：
+
+```js
+pubsub.publish('PERSON_ADDED', { personAdded: person }) 
+```
+
+执行这一行会向迭代器 <i>PERSON\_ADDED</i> 中注册的所有客户端发送一条关于新增联系人的 WebSocket 消息。
+
+可以像这样用 Apollo Explorer 测试订阅：
+
+![Apollo Explorer 显示订阅标签页和响应](/learn/fullstackopen/img/i-8-31x.webp)
+
+订阅语句为
+
+```js
+subscription Subscription {
+  personAdded {
+    phone
+    name
+  }
+}
+```
+
+按下蓝色按钮 <i>PersonAdded</i> 后，Explorer 开始等待添加新联系人。一旦添加，新联系人的信息就显示在 Explorer 右侧。
+
+实现订阅涉及许多不同的配置。就本课程的几道练习而言，不必操心所有细节也能应付得很好。但如果要在面向实际使用的应用里实现订阅，一定要读一读 Apollo 的[订阅文档](https://www.apollographql.com/docs/apollo-server/data/subscriptions)。
+
+后端代码在 [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-7) 上，分支为 <i>part8-7</i>。
+
+### 客户端的订阅
+
+要在 React 应用中使用订阅，需要做一些改动，尤其是[配置](https://www.apollographql.com/docs/react/data/subscriptions/)方面。
+
+给前端添加 <i>graphql-ws</i> 库依赖。它为 GraphQL 订阅提供 <i>WebSocket</i> 连接：
+
+```bash
+npm install graphql-ws
+```
+
+<i>main.jsx</i> 中的配置需要这样修改：
+
+```js
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App.jsx'
+
+import {
+  ApolloClient,
+  ApolloLink, // highlight-line
+  HttpLink,
+  InMemoryCache,
 } from '@apollo/client'
 import { ApolloProvider } from '@apollo/client/react'
-import { setContext } from 'apollo-link-context'
-
+import { SetContextLink } from '@apollo/client/link/context'
 // highlight-start
+import { GraphQLWsLink } from '@apollo/client/link/subscriptions'
 import { getMainDefinition } from '@apollo/client/utilities'
-import { WebSocketLink } from '@apollo/client/link/ws'
+import { createClient } from 'graphql-ws'
 // highlight-end
 
-const authLink = setContext((_, { headers }) => {
-  const token = localStorage.getItem('phonenumbers-user-token')
+const authLink = new SetContextLink(({ headers }) => {
+  const token = localStorage.getItem('phonebook-user-token')
   return {
     headers: {
       ...headers,
-      authorization: token ? `bearer ${token}` : null,
-    }
+      authorization: token ? `Bearer ${token}` : null,
+    },
   }
 })
 
-const httpLink = new HttpLink({
-  uri: 'http://localhost:4000',
-})
+const httpLink = new HttpLink({ uri: 'http://localhost:4000' })
 
 // highlight-start
-const wsLink = new WebSocketLink({
-  uri: `ws://localhost:4000/graphql`,
-  options: {
-    reconnect: true
-  }
-})
+const wsLink = new GraphQLWsLink(
+  createClient({
+    url: 'ws://localhost:4000',
+  }),
+)
 // highlight-end
 
 // highlight-start
-const splitLink = split(
+const splitLink = ApolloLink.split(
   ({ query }) => {
     const definition = getMainDefinition(query)
     return (
       definition.kind === 'OperationDefinition' &&
       definition.operation === 'subscription'
-    );
+    )
   },
   wsLink,
   authLink.concat(httpLink),
@@ -592,76 +510,91 @@ const splitLink = split(
 
 const client = new ApolloClient({
   cache: new InMemoryCache(),
-  link: splitLink // highlight-line
+  link: splitLink, // highlight-line
 })
 
-ReactDOM.render(
-  <ApolloProvider client={client}>
-    <App />
-  </ApolloProvider>,
-  document.getElementById('root')
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <ApolloProvider client={client}>
+      <App />
+    </ApolloProvider>
+  </StrictMode>,
 )
 ```
 
-为了让它工作，我们必须安装一些依赖项。
-
-```bash
-npm install @apollo/client subscriptions-transport-ws
-```
-
-新的配置是由于应用必须有一个HTTP连接，以及一个与GraphQL服务器的WebSocket连接。
+之所以要用新配置，是因为应用与 GraphQL 服务器之间既要有 HTTP 连接，也要有 WebSocket 连接：
 
 ```js
-const wsLink = new WebSocketLink({
-  uri: `ws://localhost:4000/graphql`,
-  options: { reconnect: true }
-})
+const httpLink = new HttpLink({ uri: 'http://localhost:4000' })
 
-const httpLink = createHttpLink({
-  uri: 'http://localhost:4000',
-})
+const wsLink = new GraphQLWsLink(
+  createClient({
+    url: 'ws://localhost:4000',
+  }),
+)
 ```
 
-订阅是使用[useSubscription](https://www.apollographql.com/docs/react/api/react/hooks/#usesubscription)挂钩函数完成的。
-
-让我们这样修改代码。
+接下来修改应用，让它向服务器订阅新联系人的信息。把定义订阅的代码添加到 <i>queries.js</i> 文件中：
 
 ```js
-// highlight-start
 export const PERSON_ADDED = gql`
   subscription {
     personAdded {
       ...PersonDetails
     }
   }
+
   ${PERSON_DETAILS}
 `
-// highlight-end
+```
 
+订阅用 hook 函数 [useSubscription](https://www.apollographql.com/docs/react/api/react/hooks/#usesubscription) 创建。我们在 <i>App</i> 组件中创建一个订阅：
+
+```js
 import {
-  useQuery, useMutation, useSubscription, useApolloClient // highlight-line
+  useApolloClient,
+  useQuery,
+  useSubscription, // highlight-line
 } from '@apollo/client/react'
+import { useState } from 'react'
+import LoginForm from './components/LoginForm'
+import Notify from './components/Notify'
+import PersonForm from './components/PersonForm'
+import Persons from './components/Persons'
+import PhoneForm from './components/PhoneForm'
+import { ALL_PERSONS, PERSON_ADDED } from './queries' // highlight-line
 
 const App = () => {
-  // ...
+  const [token, setToken] = useState(
+    localStorage.getItem('phonebook-user-token'),
+  )
+  const [errorMessage, setErrorMessage] = useState(null)
+  const result = useQuery(ALL_PERSONS)
+  const client = useApolloClient()
 
+  // highlight-start
   useSubscription(PERSON_ADDED, {
     onData: ({ data }) => {
       console.log(data)
-    }
+    },
   })
+  // highlight-end
+
+  if (result.loading) {
+    return <div>loading...</div>
+  }
 
   // ...
 }
 ```
 
-当一个新的人被添加到电话簿中，无论在哪里完成，新的人的详细信息都会被打印到客户端的控制台。
+现在，无论在哪里向电话簿添加新联系人，新联系人的详细信息都会打印到客户端的控制台上：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/32e.png)
+![开发者工具显示包含 Mainroad 的 personAdded 对象数据](/learn/fullstackopen/img/i-8-32e.webp)
 
-当一个新的人被添加时，服务器向客户端发送一个通知，在_onData_属性中定义的回调函数被调用，并给出新的人的细节作为参数。
+当列表中新增一个人时，服务器把详细信息发给客户端，作为 <i>useSubscription</i> hook 的 _onData_ 属性值定义的回调函数随即被调用，服务器上新增的那个人作为参数传给它。
 
-让我们扩展我们的解决方案，当收到一个新的人的详细资料时，这个人被添加到Apollo缓存中，所以它被立即渲染到屏幕上。
+添加新联系人时，可以像下面这样向用户显示通知：
 
 ```js
 const App = () => {
@@ -669,16 +602,8 @@ const App = () => {
 
   useSubscription(PERSON_ADDED, {
     onData: ({ data }) => {
-      const addedPerson = data.data.personAdded
-      notify(`${addedPerson.name} added`)
-
-      // highlight-start
-      client.cache.updateQuery({ query: ALL_PERSONS }, ({ allPersons }) => {
-        return {
-          allPersons: allPersons.concat(addedPerson),
-        }
-      })
-      // highlight-end
+      const addedPerson = data.data.personAdded // highlight-line
+      notify(`${addedPerson.name} added`) // highlight-line
     }
   })
 
@@ -686,41 +611,74 @@ const App = () => {
 }
 ```
 
-我们的解决方案有一个小问题：一个人被添加到缓存中，也被渲染了两次，因为组件_PersonForm_也在将其添加到缓存中。
+现在，例如通过 Apollo Studio Explorer 添加的联系人，会立即渲染在应用视图中。
 
-现在让我们通过确保一个人不会被添加到缓存中两次来解决这个问题。
+不过，这个方案有个小问题。通过应用的表单添加新联系人时，这个人会在缓存里出现两次，因为 _useSubscription_ hook 和 _PersonForm_ 组件都把新联系人添加到缓存。结果就是，新添加的人在屏幕上渲染了两次。
+
+一种可能的解决办法是只在 <i>useSubscription</i> hook 中更新缓存。但不推荐这样做。好的做法是让用户立即看到自己在应用里做出的改动。订阅触发的缓存更新可能有延迟，不能完全依赖。因此我们坚持在 _useSubscription_ hook 和 _PersonForm_ 组件两处都更新缓存的方案。
+
+解决办法是保证只有当某个人还没加进缓存时才添加他。同时，我们把缓存更新操作提取为单独的辅助函数，放在 <i>utils/apolloCache.js</i> 文件中：
 
 ```js
-// highlight-start
-// function that takes care of manipulating cache
-export const updateCache = (cache, query, addedPerson) => {
-  const uniqByName = (a) => {
-    let seen = new Set()
-    return a.filter((item) => {
-      let k = item.name
-      return seen.has(k) ? false : seen.add(k)
-    })
-  }
+import { ALL_PERSONS } from '../queries'
 
-  cache.updateQuery(query, ({ allPersons }) => {
+export const addPersonToCache = (cache, personToAdd) => {
+  cache.updateQuery({ query: ALL_PERSONS }, ({ allPersons }) => {
+    const personExists = allPersons.some(
+      (person) => person.id === personToAdd.id,
+    )
+
+    if (personExists) {
+      return { allPersons }
+    }
+
     return {
-      allPersons: uniqByName(allPersons.concat(addedPerson)),
+      allPersons: allPersons.concat(personToAdd),
     }
   })
 }
-// highlight-end
+```
+
+辅助函数 _addPersonToCache_ 用熟悉的 _cache.updateQuery_ 方法更新缓存。在缓存更新逻辑中，首先检查这个人是否已经加进缓存。我们用 JavaScript 数组的 _some_ 方法，在缓存现有的联系人中查找要添加的人：
+
+```js
+  const personExists = allPersons.some(
+    (person) => person.id === personToAdd.id,
+  )
+```
+
+_some_ 方法在集合中查找符合给定条件的元素，返回一个布尔值表示是否找到匹配的元素。在我们这里，如果缓存中已经有带那个 <i>id</i> 的人，方法返回 _True_，否则返回 _False_。
+
+如果这个人已经在缓存中，就原样返回缓存内容，不再重复添加。否则，用 _concat_ 方法把新联系人追加进去，返回新的缓存内容：
+
+```js
+  if (personExists) {
+    return { allPersons }
+  }
+
+  return {
+    allPersons: allPersons.concat(personToAdd),
+  }
+```
+
+我们修改 _App_ 组件中的 _useSubscription_ hook，让它用刚创建的辅助函数 _addPersonToCache_ 更新缓存：
+
+```js
+import { addPersonToCache } from './utils/apolloCache' // highlight-line
 
 const App = () => {
-  const result = useQuery(ALL_PERSONS)
+  const [token, setToken] = useState(
+    localStorage.getItem('phonebook-user-token'),
+  )
   const [errorMessage, setErrorMessage] = useState(null)
-  const [token, setToken] = useState(null)
+  const result = useQuery(ALL_PERSONS)
   const client = useApolloClient()
 
   useSubscription(PERSON_ADDED, {
-    onData: ({ data, client }) => {
+    onData: ({ data }) => {
       const addedPerson = data.data.personAdded
       notify(`${addedPerson.name} added`)
-      updateCache(client.cache, { query: ALL_PERSONS }, addedPerson) // highlight-line
+      addPersonToCache(client.cache, addedPerson) // highlight-line
     },
   })
 
@@ -728,58 +686,50 @@ const App = () => {
 }
 ```
 
-函数_updateCache_也可用于_PersonForm_的缓存更新。
+添加新联系人时更新缓存，也同样使用这个函数：
 
 ```js
-import { updateCache } from '../App' // highlight-line
+import { addPersonToCache } from '../utils/apolloCache' // highlight-line
 
 const PersonForm = ({ setError }) => {
-  // ...
+  const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [street, setStreet] = useState('')
+  const [city, setCity] = useState('')
 
   const [createPerson] = useMutation(CREATE_PERSON, {
-    onError: (error) => {
-      setError(error.graphQLErrors[0].message)
-    },
+    onError: (error) => setError(error.message),
     update: (cache, response) => {
-      updateCache(cache, { query: ALL_PERSONS }, response.data.addPerson)  // highlight-line
+      // highlight-start
+      const addedPerson = response.data.addPerson
+      addPersonToCache(cache, addedPerson)
+      // highlight-end
     },
   })
 
-  // ..
+  // ...
 }
 ```
 
-客户端的最终代码可以在[GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-9)上找到，分支<i>part8-9</i>。
+现在缓存更新在任何情况下都能正确工作：只有当新联系人还没加进缓存时，才会把它添加进去。
 
-### n+1 problem
+客户端的最终代码在 [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-6) 上，分支为 <i>part8-6</i>。
 
-首先，你需要在你的后端项目目录中通过_mongoose_启用一个调试选项，添加一行代码，如下所示。
+### n+1 问题
 
-```js
-mongoose.connect(MONGODB_URI)
-  .then(() => {
-    console.log('connected to MongoDB')
-  })
-  .catch((error) => {
-    console.log('error connection to MongoDB:', error.message)
-  })
-
-mongoose.set('debug', true); // highlight-line
-```
-
-让我们在后端添加一些东西。让我们修改模式，使<i>Person</i>类型有一个_friendOf_字段，它告诉人们这个人在谁的朋友名单上。
+我们给后端再添点东西。修改模式，让 <i>Person</i> 类型有一个 *friendOf* 字段，表明这个人在哪些用户的好友列表中。
 
 ```js
 type Person {
   name: String!
   phone: String
   address: Address!
-  friendOf: [User!]!
+  friendOf: [User!]! // highlight-line
   id: ID!
 }
 ```
 
-该应用应该支持以下查询。
+应用应当支持下面的查询：
 
 ```js
 query {
@@ -791,27 +741,25 @@ query {
 }
 ```
 
-因为_friendOf_不是数据库中<i>Person</i>对象的字段，我们必须为它创建一个解析器，它可以解决这个问题。让我们首先创建一个返回空列表的解析器。
+*friendOf* 并不是数据库中 <i>Person</i> 对象的字段，所以必须为它编写一个解析函数来处理。先写一个返回空列表的解析函数：
 
 ```js
 Person: {
-  address: (root) => {
+  address: ({ street, city }) => {
     return {
-      street: root.street,
-      city: root.city
+      street,
+      city,
     }
   },
   // highlight-start
-  friendOf: (root) => {
-    // return list of users
-    return [
-    ]
+  friendOf: async (root) => {
+    return []
   }
   // highlight-end
 },
 ```
 
-参数_root_是正在创建朋友列表的人的对象，所以我们从所有的_User_对象中搜索那些在朋友列表中有root._id的对象。
+参数 *root* 是正在为其生成好友列表的那个人对象，所以我们从所有 *User* 对象中查找好友列表里包含 root._id 的那些：
 
 ```js
   Person: {
@@ -820,7 +768,7 @@ Person: {
       const friends = await User.find({
         friends: {
           $in: [root._id]
-        }
+        } 
       })
 
       return friends
@@ -828,9 +776,9 @@ Person: {
   },
 ```
 
-现在应用工作了。
+现在应用可以工作了。
 
-我们可以立即进行更复杂的查询。例如，有可能找到所有用户的朋友。
+我们马上就能执行更复杂的查询。例如，可以查出所有用户的好友：
 
 ```js
 query {
@@ -843,37 +791,33 @@ query {
 }
 ```
 
-然而，我们的解决方案有一个问题：它对数据库的查询量过大。如果我们把每一个查询记录到数据库，就像这样，例如。
+不过应用现在有一个问题：它发出的数据库查询多得离谱。我们在解析函数中执行数据库查询的地方加上控制台日志：
+
 ```js
-
-Query: {
-  allPersons: (root, args) => {
-    // highlight-start
-    console.log('Person.find')
-    if (!args.phone) {
-      return Person.find({})
-    }
-
-    return Person.find({ phone: { $exists: args.phone === 'YES' } })
-    // highlight-end
+allPersons: async (root, args) => {
+  console.log('Person.find') // highlight-line
+  if (!args.phone) {
+    return Person.find({})
   }
 
-// ..
-
-},
-
-// ..
-
-friendOf: async (root) => {
-  // highlight-start
-  const friends = await User.find({ friends: { $in: [root._id] } })
-  console.log("User.find")
-  // highlight-end
-  return friends
-},
+  return Person.find({ phone: { $exists: args.phone === 'YES' } })
+}
 ```
 
-并且考虑到我们有5个人被保存，并且我们查询_allPersons_，没有_phone_作为参数，我们看到一个荒谬的查询量，如下。
+```js
+friendOf: async (root) => {
+  console.log('User.find') // highlight-line
+  const friends = await User.find({
+    friends: {
+      $in: [root._id],
+    },
+  })
+
+  return friends
+}
+```
+
+可以看到，如果数据库里有五个人，前面提到的 _allPersons_ 查询会引发下列数据库查询：
 
 ```
 Person.find
@@ -884,13 +828,13 @@ User.find
 User.find
 ```
 
-所以尽管我们主要对所有的人做一个查询，但每个人都会在他们的解析器中引起一个更多的查询。
+也就是说，虽然我们本来只做了一次查询取出所有人，但每个人在解析函数里又引发了一次查询。
 
-这是著名的[n+1问题](https://www.google.com/search?q=n%2B1+problem)的一种表现，它在不同的背景下时常出现，有时会在开发者不知不觉中悄悄出现。
+这就是著名的 [n+1 问题](https://www.google.com/search?q=n%2B1+problem)的表现。它时不时出现在各种场景中，有时开发者还没察觉就中招了。
 
-n+1问题的正确解决方案取决于情况。通常，它需要使用某种连接查询，而不是多个单独的查询。
+n+1 问题的正确解法取决于具体情况。通常需要用某种连接（join）查询代替多次独立查询。
 
-在我们的情况下，最简单的解决方案是在每个_Person_对象上保存他们的朋友列表。
+在我们的情况下，最简单的办法是在每个 *Person* 对象上保存它在谁的好友列表里：
 
 ```js
 const schema = new mongoose.Schema({
@@ -907,11 +851,11 @@ const schema = new mongoose.Schema({
     type: String,
     required: true,
     minlength: 5
-  },
+  },  
   city: {
     type: String,
     required: true,
-    minlength: 5
+    minlength: 3
   },
   // highlight-start
   friendOf: [
@@ -919,16 +863,16 @@ const schema = new mongoose.Schema({
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User'
     }
-  ],
+  ], 
   // highlight-end
 })
 ```
 
-然后我们可以做一个 "连接查询"，或者在我们获取_Person_对象的时候填充_friendOf_字段。
+然后在获取 *Person* 对象时做一次「连接查询」，也就是填充（populate）这些人的 *friendOf* 字段：
 
 ```js
 Query: {
-  allPersons: (root, args) => {
+  allPersons: (root, args) => {    
     console.log('Person.find')
     if (!args.phone) {
       return Person.find({}).populate('friendOf') // highlight-line
@@ -941,9 +885,9 @@ Query: {
 }
 ```
 
-改变之后，我们就不需要为_friendOf_字段单独的解析器了。
+改完之后，就不再需要为 *friendOf* 字段单独写解析函数了。
 
-如果我们只获取姓名和电话号码，allPersons查询<i>不会导致</i>n+1的问题。
+如果只取姓名和电话号码，allPersons 查询<i>不会引发</i> n+1 问题：
 
 ```js
 query {
@@ -954,63 +898,59 @@ query {
 }
 ```
 
-如果我们修改_allPersons_做一个连接查询，因为它有时会引起一个n+1的问题，当我们不需要相关人员的信息时，它就会变得更重。通过使用解析器函数的[第四参数](https://www.apollographql.com/docs/apollo-server/data/resolvers/#resolver-arguments)，我们可以进一步优化查询。第四个参数可以用来检查查询本身，所以我们可以只在预测有n+1个问题威胁的情况下进行连接查询。然而，在我们确定值得这样做之前，我们不应该跳到这个级别的优化。
+如果因为 *allPersons* 有时会引发 n+1 问题，就让它总是做连接查询，那么在不需要关联人员信息时它反而更重了。利用解析函数的[第四个参数](https://www.apollographql.com/docs/apollo-server/data/resolvers/#resolver-arguments)，还可以进一步优化查询。第四个参数可以用来检查查询本身，这样就能只在预计有 n+1 问题风险时才做连接查询。不过，在确定值得之前，不应贸然做到这个程度的优化。
 
-[用Donald Knuth的话说](https://en.wikiquote.org/wiki/Donald_Knuth)。
+[用 Donald Knuth 的话说](https://en.wikiquote.org/wiki/Donald_Knuth)：
 
-> <i>程序员们浪费了大量的时间来考虑或担心他们程序中非关键部分的速度，而当考虑到调试和维护时，这些对效率的尝试实际上有很大的负面影响。我们应该忘记小的效率，比如说大约97%的时间。<strong>过早的优化是万恶之源。</strong></i>。
+> <i>程序员把大量时间浪费在思考或担心程序中非关键部分的速度上，而考虑到调试和维护，这些追求效率的努力实际上有很强的负面影响。我们应该忘掉那些微小的效率，大约 97% 的情况下都是如此：<strong>过早优化是万恶之源。</strong></i>
 
-Facebook's [DataLoader](https://github.com/facebook/dataloader) 库为n+1问题以及其他问题提供了一个很好的解决方案。更多关于在Apollo服务器上使用DataLoader的信息[这里](https://www.robinwieruch.de/graphql-apollo-server-tutorial/#graphql-server-data-loader-caching-batching)和[这里](http://www.petecorey.com/blog/2017/08/14/batching-graphql-queries-with-dataloader/)。
+GraphQL Foundation 的 [DataLoader](https://github.com/graphql/dataloader) 库为 n+1 问题以及其他一些问题提供了很好的解决方案。关于在 Apollo 服务器中使用 DataLoader，可以看[这里](https://www.robinwieruch.de/graphql-apollo-server-tutorial/#graphql-server-data-loader-caching-batching)和[这里](http://www.petecorey.com/blog/2017/08/14/batching-graphql-queries-with-dataloader/)。
 
-### Epilogue
+### 尾声
 
-我们在这部分创建的应用的结构并不理想：我们做了一些清理工作，但仍需要做很多事情。在互联网上可以找到更好的GraphQL应用结构的例子。例如，对于服务器
+本部分构建的应用，结构并不是最优的。我们把模式和解析函数移到各自的文件里，做了一点整理，但仍有很大的改进空间。网上能找到组织 GraphQL 应用的更好做法，例如服务器端见[这里](https://www.apollographql.com/blog/modularizing-your-graphql-schema-code)，客户端见[这里](https://medium.com/@peterpme/thoughts-on-structuring-your-apollo-queries-mutations-939ba4746cd8)。
 
-[这里](https://www.apollographql.com/blog/modularizing-your-graphql-schema-code)和客户端[这里](https://medium.com/@peterpme/thoughts-onstructuring-your-apollo-queries-mutations-939ba4746cd8) 。
-
-GraphQL已经是一个相当古老的技术，从2012年开始被Facebook使用，所以我们可以看到它已经是 "经过战斗考验的"。自从Facebook在2015年发布GraphQL以来，它慢慢得到了越来越多的关注，并可能在不久的将来威胁到REST的统治地位。REST的死亡也已经被[预测](https://www.radiofreerabbit.com/podcast/52-is-2018-the-year-graphql-kills-rest了)。即使这还不会发生，GraphQL也绝对值得[学习](https://blog.graphqleditor.com/javascript-predictions-for-2019-by-npm/)。
+GraphQL 已经是一项相当老的技术了：Facebook 从 2012 年起就在内部使用它，可以说久经考验。Facebook 在 2015 年发布了 GraphQL，此后它逐渐站稳脚跟。甚至有人在 2020 年代之前就[在这里](https://www.radiofreerabbit.com/podcast/52-is-2018-the-year-graphql-kills-rest)预言过 REST 的「死亡」，但这并没有发生。REST 仍被广泛使用，在很多场合依然表现出色，GraphQL 也不太可能取代 REST。不过 GraphQL 已经成为构建 API 的另一种选择，绝对值得了解一下。
 
 <div class="tasks">
 
-### Exercises 8.23.-8.26.
+### 练习 8.23.-8.26
 
-#### 8.23: Subscriptions - server
+#### 8.23：订阅：服务器端
 
-为订阅_bookAdded_做一个后端实现，它将所有新书的细节返回给它的订阅者。
+为订阅 *bookAdded* 做后端实现，它向订阅者返回所有新书的详细信息。
 
-#### 8.24: Subscriptions - client, part 1
+#### 8.24：订阅：客户端，第 1 部分
 
-在客户端开始使用订阅，并订阅_bookAdded_。当新书被添加时，通知用户。任何方法都可以。例如，你可以使用[window.alert](https://developer.mozilla.org/en-US/docs/Web/API/Window/alert)函数。
+在客户端开始使用订阅，订阅 *bookAdded*。添加新书时通知用户。任何方式都可以。例如，可以使用 [window.alert](https://developer.mozilla.org/en-US/docs/Web/API/Window/alert) 函数。
 
-#### 8.25: Subscriptions - client, part 2
+#### 8.25：订阅：客户端，第 2 部分
 
-当服务器通知新书时，保持应用的视图更新。你可以通过在两个浏览器标签中打开应用，在一个标签中添加新书来测试你的实现。添加新书应该更新两个标签的视图。
+当服务器发出新书通知时，让应用的图书视图保持最新（作者视图可以忽略！）。测试方法是在浏览器的两个标签页中打开应用，在其中一个标签页添加一本新书。添加新书后，两个标签页的视图都应当更新。
 
-#### 8.26: n+1
+#### 8.26：n+1
 
-用任何你喜欢的方法解决下面查询的n+1问题。
+用任何你喜欢的方法解决下面查询的 n+1 问题。
 
 ```js
 query {
   allAuthors {
-    name
+    name 
     bookCount
   }
 }
 ```
 
-### Submitting exercises and getting the credits
+### 提交练习与获得学分
 
-这一部分的练习是通过[提交系统](https://fullstackopen.com/zh/new-platform/)提交的，就像前几部分一样，但与前几部分不同，提交到不同的 "课程实例"。请记住，你必须完成至少22道练习才能通过这一部分!
+本部分的练习和前面几部分一样通过[提交系统](https://studies.cs.helsinki.fi/stats/courses/fs-graphql)提交，但与前面不同的是，提交到另一个「课程实例」。记住，要通过本部分，至少要完成 22 道练习！
 
-一旦你完成了练习并想获得学分，请通过练习提交系统告诉我们你已经完成了课程。
+完成练习并想拿学分时，请通过练习提交系统告诉我们你已经完成课程：
 
-![Submissions](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/11/21.png)
+![提交系统](/learn/fullstackopen/img/i-11-21.webp)
 
-注意 "在Moodle中完成考试 "的说明是指[全栈开放课程的考试](https://fullstackopen.com/en/part0/general_info#sign-up-for-the-exam)，在你从这部分获得学分之前必须完成。
+**注意**：要登记学分，需要先注册对应的课程部分，详见[这里](https://fullstackopen.com/en/part0/general_info#parts-and-completion)。
 
-**注意**你需要注册相应的课程部分以获得注册的学分，更多信息见[这里](https://fullstackopen.com/en/part0/general_info#parts-and-completion)。
-
-你可以通过点击其中一个旗帜图标下载完成这部分的证书。旗帜图标与证书的语言相对应。
+点击其中一个旗帜图标即可下载完成本部分的证书。旗帜图标对应证书的语言。
 
 </div>

@@ -1,4 +1,4 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), October 2026 edition. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
 The appearance of our current Notes application is quite modest. In [exercise 0.2](https://fullstackopen.com/en/part0/fundamentals_of_web_apps#exercises-0-1-0-6), the assignment was to go through Mozilla's [CSS tutorial](https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/CSS_basics).
 
@@ -197,7 +197,7 @@ When the error occurs we add a descriptive error message to the <em>errorMessage
 
 The result looks like this:
 
-![error removed from server screenshot from app](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/26e.png)
+![error removed from server screenshot from app](/learn/fullstackopen/img/i-2-26e.webp)
 
 The code for the current state of our application can be found in the  <i>part2-7</i> branch on [GitHub](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part2-7).
 
@@ -291,17 +291,17 @@ The code of the final version of our application can be found in the  <i>part2-8
 
 Use the [improved error message](https://fullstackopen.com/en/part2/adding_styles_to_react_app#improved-error-message) example from part 2 as a guide to show a notification that lasts for a few seconds after a successful operation is executed (a person is added or a number is changed):
 
-![successful green added screenshot](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/27e.png)
+![successful green added screenshot](/learn/fullstackopen/img/i-2-27e.webp)
 
 <h4>2.17*: Phonebook step 12</h4>
 
 Open your application in two browsers. **If you delete a person in browser 1** a short while before attempting to <i>change the person's phone number</i> in browser 2, you will get the following error messages:
 
-![error message 404 not found when changing multiple browsers](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/29b.png)
+![error message 404 not found when changing multiple browsers](/learn/fullstackopen/img/i-2-29b.webp)
 
 Fix the issue according to the example shown in [promise and errors](https://fullstackopen.com/en/part2/altering_data_in_server#promises-and-errors) in part 2. Modify the example so that the user is shown a message when the operation does not succeed. The messages shown for successful and unsuccessful events should look different:
 
-![error message shown on screen instead of in console feature add-on](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/28e.png)
+![error message shown on screen instead of in console feature add-on](/learn/fullstackopen/img/i-2-28e.webp)
 
 **Note** that even if you handle the exception, the first "404" error message is still printed to the console. But you should not see "Uncaught (in promise) Error".
 
@@ -337,7 +337,7 @@ const App = () => {
 
 The app breaks down:
 
-![console typerror cannot read properties of null via map from App](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/31a.png)
+![console typerror cannot read properties of null via map from App](/learn/fullstackopen/img/i-2-31a.webp)
 
 The error message gives the reason and location for the error. The code that caused the problems is the following:
 
@@ -502,7 +502,7 @@ export default App
 
 The user interface of the application has a form, in the input field of which the name of the desired currency is written. If the currency exists, the application renders the exchange rates of the currency to other currencies:
 
-![browser showing currency exchange rates with eur typed and console saying fetching exchange rates](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/32new.png)
+![browser showing currency exchange rates with eur typed and console saying fetching exchange rates](/learn/fullstackopen/img/i-2-32new.webp)
 
 The application sets the name of the currency entered to the form to the state _currency_ at the moment the button is pressed.
 
@@ -574,15 +574,15 @@ The user interface is very simple. The country to be shown is found by typing a 
 
 If there are too many (over 10) countries that match the query, then the user is prompted to make their query more specific:
 
-![too many matches screenshot](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/19b1.png)
+![too many matches screenshot](/learn/fullstackopen/img/i-2-19b1.webp)
 
 If there are ten or fewer countries, but more than one, then all countries matching the query are shown:
 
-![matching countries in a list screenshot](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/19b2.png)
+![matching countries in a list screenshot](/learn/fullstackopen/img/i-2-19b2.webp)
 
 When there is only one country matching the query, then the basic data of the country (eg. capital and area), its flag and the languages spoken are shown:
 
-![flag and additional attributes screenshot](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/19c3.png)
+![flag and additional attributes screenshot](/learn/fullstackopen/img/i-2-19c3.webp)
 
 **NB**: It is enough that your application works for most countries. Some countries, like <i>Sudan</i>, can be hard to support since the name of the country is part of the name of another country, <i>South Sudan</i>. You don't need to worry about these edge cases.
 
@@ -592,7 +592,7 @@ When there is only one country matching the query, then the basic data of the co
 
 Improve on the application in the previous exercise, such that when the names of multiple countries are shown on the page there is a button next to the name of the country, which when pressed shows the view for that country:
 
-![attach show buttons for each country feature](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/19b4.png)
+![attach show buttons for each country feature](/learn/fullstackopen/img/i-2-19b4.webp)
 
 In this exercise, it is also enough that your application works for most countries. Countries whose name appears in the name of another country, like <i>Sudan</i>, can be ignored.
 
@@ -600,7 +600,7 @@ In this exercise, it is also enough that your application works for most countri
 
 Add to the view showing the data of a single country, the weather report for the capital of that country. There are dozens of providers for weather data. One suggested API is [https://openweathermap.org](https://openweathermap.org). Note that it might take some minutes until a generated API key is valid.
 
-![weather report added feature](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/2/19x.png)
+![weather report added feature](/learn/fullstackopen/img/i-2-19x.webp)
 
 If you use Open weather map, [here](https://openweathermap.org/weather-conditions#Icon-list) is the description for how to get weather icons.
 

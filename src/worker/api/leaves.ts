@@ -104,9 +104,15 @@ export function leaveRoutes(api: Router) {
     }
     const id = crypto.randomUUID();
     const now = Date.now();
-    await c.env.DB.prepare("INSERT INTO leaves (id, user_id, from_day, to_day, reason, photo, status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'pending', ?)")
-      .bind(id, uid, b.from, b.to, b.reason, photo, now)
+    // 上面查过一次重叠是为了给出具体日期；这里在同一条语句里再判一次，双击或弱网重试也只会有一条
+    const ins = await c.env.DB.prepare(
+      `INSERT INTO leaves (id, user_id, from_day, to_day, reason, photo, status, created_at)
+       SELECT ?, ?, ?, ?, ?, ?, 'pending', ?
+       WHERE NOT EXISTS (SELECT 1 FROM leaves WHERE user_id = ? AND status IN ('pending', 'approved') AND from_day <= ? AND to_day >= ?)`,
+    )
+      .bind(id, uid, b.from, b.to, b.reason, photo, now, uid, b.to, b.from)
       .run();
+    if (!ins.meta.changes) throw new HttpError(409, "这段时间已经提交过请假了，请刷新页面查看");
     const who = await c.env.DB.prepare("SELECT name, class_name FROM users WHERE id = ?").bind(uid).first<{ name: string; class_name: string | null }>();
     await enqueue(c.env, {
       kind: "leave",
@@ -124,7 +130,9 @@ export function leaveRoutes(api: Router) {
     const row = await c.env.DB.prepare("SELECT * FROM leaves WHERE id = ? AND user_id = ?").bind(c.params.id, uid).first<LeaveRow>();
     if (!row) throw new HttpError(404, "找不到这条请假");
     if (!canCancel({ status: row.status, from: row.from_day }, cnDate(Date.now()))) throw new HttpError(409, row.status === "approved" ? "请假已经开始，不能撤回了" : "这条请假已经处理过了");
-    await c.env.DB.prepare("UPDATE leaves SET status = 'cancelled' WHERE id = ?").bind(row.id).run();
+    // 只在状态没变时才撤回：管理者可能刚好在审批
+    const done = await c.env.DB.prepare("UPDATE leaves SET status = 'cancelled' WHERE id = ? AND status = ?").bind(row.id, row.status).run();
+    if (!done.meta.changes) throw new HttpError(409, "这条请假刚刚被处理过，请刷新页面查看");
     return json({ ok: true });
   });
 
@@ -161,12 +169,20 @@ export function leaveRoutes(api: Router) {
     const { userId } = requireAdmin(c);
     const b = z.object({ approve: z.boolean(), reply: z.string().trim().max(200, "说明最多 200 字").default("") }).parse(await c.body());
     if (!b.approve && !b.reply) throw new HttpError(400, "驳回时请写明原因，同学能看到");
-    const row = await c.env.DB.prepare("SELECT status FROM leaves WHERE id = ?").bind(c.params.id).first<{ status: LeaveStatus }>();
+    const row = await c.env.DB.prepare("SELECT * FROM leaves WHERE id = ?").bind(c.params.id).first<LeaveRow>();
     if (!row) throw new HttpError(404, "找不到这条请假");
     if (row.status === "cancelled") throw new HttpError(409, "同学已经撤回了这条请假");
-    await c.env.DB.prepare("UPDATE leaves SET status = ?, reply = ?, reviewed_by = ?, reviewed_at = ? WHERE id = ?")
-      .bind(b.approve ? "approved" : "rejected", b.reply, userId, Date.now(), c.params.id)
+    // 驳回过的改判为同意时，同学可能已经另交了一条重叠的
+    if (b.approve && row.status === "rejected") {
+      const clash = await c.env.DB.prepare("SELECT from_day, to_day FROM leaves WHERE user_id = ? AND id != ? AND status IN ('pending', 'approved') AND from_day <= ? AND to_day >= ? LIMIT 1")
+        .bind(row.user_id, row.id, row.to_day, row.from_day)
+        .first<{ from_day: string; to_day: string }>();
+      if (clash) throw new HttpError(409, `这位同学另有一条重叠的请假（${clash.from_day} 至 ${clash.to_day}），请处理那一条`);
+    }
+    const done = await c.env.DB.prepare("UPDATE leaves SET status = ?, reply = ?, reviewed_by = ?, reviewed_at = ? WHERE id = ? AND status = ?")
+      .bind(b.approve ? "approved" : "rejected", b.reply, userId, Date.now(), row.id, row.status)
       .run();
+    if (!done.meta.changes) throw new HttpError(409, "这条请假的状态刚刚变了，请刷新后再审批");
     return json({ ok: true });
   });
 }

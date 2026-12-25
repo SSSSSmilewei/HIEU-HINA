@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-and-zero",
+  "type": "choice",
+  "origin": "official",
+  "title": "与运算的陷阱",
+  "prompt": "`messageCount` 为 `0` 时，下面的代码渲染什么？\n\n```js\n<div>{messageCount && <p>有新消息</p>}</div>\n```",
+  "options": [
+   "数字 `0`",
+   "什么都不显示",
+   "`<p>有新消息</p>`",
+   "文字 `false`"
+  ],
+  "answer": 0,
+  "explain": "`0 && x` 的结果是 `0`，而 React 会把数字渲染出来。应写成 `messageCount > 0 && …`。"
+ },
+ {
+  "id": "q-null",
+  "type": "choice",
+  "origin": "review",
+  "title": "什么都不渲染",
+  "prompt": "组件希望在 `isPacked` 为 `true` 时完全不显示，可以怎样写？",
+  "options": [
+   "`if (isPacked) { return null; }`",
+   "`if (isPacked) { return; } else { return 0; }`",
+   "`if (isPacked) { return 'null'; }`",
+   "`if (isPacked) { break; }`"
+  ],
+  "answer": 0,
+  "explain": "返回 `null` 表示不渲染任何内容。返回 `0` 或字符串会显示出来。"
+ },
+ {
+  "id": "q-ternary",
+  "type": "choice",
+  "origin": "review",
+  "title": "条件表达式",
+  "prompt": "`name` 为 `'帐篷'`、`isPacked` 为 `false`，`<li>{isPacked ? name + ' ✅' : name}</li>` 显示什么？",
+  "options": [
+   "帐篷",
+   "帐篷 ✅",
+   "false",
+   "空白列表项"
+  ],
+  "answer": 0,
+  "explain": "三元运算在条件为假时取冒号后面的值。"
+ }
+]

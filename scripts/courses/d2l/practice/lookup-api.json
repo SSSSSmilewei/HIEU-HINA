@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "查看用法",
+  "prompt": "想看 `torch.ones` 这个函数的参数和说明，应调用什么？",
+  "options": [
+   "`help(torch.ones)`",
+   "`dir(torch.ones)`",
+   "`type(torch.ones)`",
+   "`len(torch.ones)`"
+  ],
+  "answer": 0,
+  "explain": "`help` 打印文档；`dir` 列出对象里有哪些名字。"
+ }
+]

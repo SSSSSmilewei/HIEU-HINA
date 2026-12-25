@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-redundant",
+  "type": "choice",
+  "origin": "review",
+  "title": "多余的 state",
+  "prompt": "表单里已有 `firstName` 和 `lastName` 两个 state，页面还要显示全名。推荐做法是？",
+  "options": [
+   "渲染时直接计算 `firstName + ' ' + lastName`",
+   "再加一个 `fullName` state，改名时一起设置",
+   "用 Effect 监听两者，再写入 `fullName` state",
+   "把全名写到组件外的全局变量里"
+  ],
+  "answer": 0,
+  "explain": "能算出来的值不要存成 state，否则要时刻保持同步。"
+ }
+]

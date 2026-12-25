@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-focus",
+  "type": "choice",
+  "origin": "review",
+  "title": "聚焦输入框",
+  "prompt": "要在点击按钮时让输入框获得焦点，正确写法是？",
+  "options": [
+   "`<input ref={inputRef} />`，点击时调用 `inputRef.current.focus()`",
+   "在渲染函数里直接调用 `inputRef.current.focus()`",
+   "`<input focus={true} />`",
+   "点击时调用 `inputRef.focus()`"
+  ],
+  "answer": 0,
+  "explain": "渲染期间不要读写 ref，且首次渲染时节点还不存在；节点在 `current` 上。"
+ },
+ {
+  "id": "q-null-first",
+  "type": "choice",
+  "origin": "official",
+  "title": "首次渲染时",
+  "prompt": "组件第一次渲染的过程中，`ref={myRef}` 对应的 `myRef.current` 是什么？",
+  "options": [
+   "`null`",
+   "对应的 DOM 节点",
+   "空字符串",
+   "一个空对象"
+  ],
+  "answer": 0,
+  "explain": "React 在提交阶段才把节点写进 ref。"
+ }
+]

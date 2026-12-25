@@ -20,12 +20,15 @@ import {
   signOut,
 } from "../attendance";
 import { splitAbsent } from "../../shared/leave";
-import { setSetting } from "../db";
+import { setSetting, takeDaily } from "../db";
 import { MAX_PHOTO_BYTES, decodeBase64, getFile, putFile, sniffImage } from "../files";
 import { HttpError, type Router, json } from "../http";
 import { clientIp, requireSecret } from "../session";
 import { DAY_RE, isAdmin, memberId, requireAdmin, requireCampus } from "./common";
 import { approvedLeaves } from "./leaves";
+
+/** 现场口令每人每天最多输错几次 */
+export const CODE_TRIES_PER_DAY = 10;
 
 const PhotoBody = z.object({ photo: z.string().min(100).max(1_000_000) });
 /** 手写签名：PNG 的 base64（新版网页和 App 会传；旧版 App 不传） */
@@ -99,6 +102,11 @@ export function attendanceRoutes(api: Router) {
     if (body.kind !== "evening") attendanceError(new AttendanceError("venue_removed", VENUE_REMOVED));
     const ev = eveningState(rule, Date.now());
     if (!ev.open) attendanceError(new AttendanceError(ev.isDay ? "closed" : "not_evening_day", ev.isDay ? "现在不在晚自习签到时间" : "今天没有晚自习"));
+    if (rule.requireCode && (body.code ?? "") !== (await dailyCode(requireSecret(c.env), ev.day))) {
+      // 输错的次数按人按天记，防止把 4 位数字挨个试一遍；这一步在存照片之前
+      if (!(await takeDaily(c.env.DB, uid, "checkin_code", ev.day, CODE_TRIES_PER_DAY))) throw new HttpError(429, "今天口令输错的次数太多了，请联系管理者");
+      attendanceError(new AttendanceError("code", "口令不对，请查看屏幕上今天的 4 位数字"));
+    }
     const key = await storePhoto(c, body.photo, uid);
     const signKey = body.signature ? await storeSignature(c, body.signature, uid) : null;
     try {

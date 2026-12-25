@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-why-git",
+  "type": "choice",
+  "origin": "review",
+  "title": "Git 的由来",
+  "prompt": "Git 是在什么背景下开发出来的？",
+  "options": [
+   "GitHub 公司需要给网站配一套版本管理工具",
+   "Linux 内核社区失去了 BitKeeper 的免费使用权",
+   "RCS 停止维护，各个 Linux 发行版急需一个替代品"
+  ],
+  "answer": 1,
+  "explain": "2005 年 BitKeeper 收回了对 Linux 内核社区的免费授权，Linus Torvalds 等人于是开发了 Git。GitHub 是后来才出现的托管网站。",
+  "keepOrder": true
+ }
+]

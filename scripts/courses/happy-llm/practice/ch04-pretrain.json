@@ -1,0 +1,58 @@
+[
+ {
+  "id": "q-compute",
+  "type": "text",
+  "origin": "review",
+  "title": "估算训练计算量",
+  "prompt": "用本页的粗略公式 $C\\approx 6ND$，$N=7\\times 10^9$（参数量），$D=1\\times 10^{12}$（训练 token 数）。$C$ 约等于 $x\\times 10^{22}$ 次浮点运算，$x$ 是多少？",
+  "answer": [
+   "4.2"
+  ],
+  "explain": "6 × 7e9 × 1e12 = 4.2e22。"
+ },
+ {
+  "id": "q-zero1",
+  "type": "choice",
+  "origin": "review",
+  "title": "ZeRO-1 省了多少",
+  "prompt": "本页的例子：模型参数量 1M，混合精度下模型状态每卡占 16M，其中 Adam 状态 12M，参数和梯度合计 4M。用 4 张卡做 ZeRO-1，每张卡的模型状态是多少？",
+  "options": [
+   "7M",
+   "4M",
+   "5.5M",
+   "16M"
+  ],
+  "answer": 0,
+  "explain": "ZeRO-1 只分片 Adam 状态：12M / 4 = 3M，加上不分片的参数和梯度 4M，共 7M。4M 是连参数和梯度也分片（ZeRO-3）的结果。"
+ },
+ {
+  "id": "q-parallel",
+  "type": "choice",
+  "origin": "review",
+  "title": "该用哪种并行",
+  "prompt": "模型单张卡放得下，但希望用多张卡把总批次变大、缩短训练时间。首先应考虑什么？",
+  "options": [
+   "数据并行：每张卡有完整模型，处理不同批次，汇总梯度",
+   "模型并行：把不同的层放到不同的卡上",
+   "只用一张卡，把序列长度加倍",
+   "改用 Encoder-Decoder 结构"
+  ],
+  "answer": 0,
+  "explain": "放不下完整模型时才需要模型并行。"
+ },
+ {
+  "id": "q-clean",
+  "type": "choice",
+  "origin": "review",
+  "title": "语料处理步骤",
+  "prompt": "爬到的网页语料里有大量几乎一样的转载文章。对应本页哪一个处理步骤？",
+  "options": [
+   "语料去重",
+   "语言选择",
+   "URL 过滤",
+   "指令微调"
+  ],
+  "answer": 0,
+  "explain": "去重常用哈希计算相似度，重复文本会影响模型泛化能力。"
+ }
+]

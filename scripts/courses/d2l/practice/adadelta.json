@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "超参数特点",
+  "prompt": "按本书描述，Adadelta 与同类算法相比有什么特点？",
+  "options": [
+   "没有学习率参数",
+   "没有任何状态变量",
+   "不需要计算梯度",
+   "只能用于凸函数"
+  ],
+  "answer": 0,
+  "explain": "它用参数变化量的历史来确定步长。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "状态个数",
+  "prompt": "Adadelta 对每个参数维护几个状态变量？",
+  "answer": [
+   "2"
+  ],
+  "explain": "梯度平方和参数变化平方各一个泄漏平均。"
+ }
+]

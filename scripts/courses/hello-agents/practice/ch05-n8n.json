@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q-trigger",
+  "type": "text",
+  "origin": "review",
+  "title": "起点节点",
+  "prompt": "n8n 工作流里负责启动整个流程的节点叫什么节点？例如「收到新邮件时」。填两个汉字。",
+  "answer": [
+   "触发"
+  ],
+  "explain": "触发节点（Trigger Node）是起点，其后的常规节点处理数据和逻辑。"
+ },
+ {
+  "id": "q-memstore",
+  "type": "choice",
+  "origin": "review",
+  "title": "内存向量库",
+  "prompt": "案例用 `Simple Vector Store` 在内存中建知识库。要注意什么？",
+  "options": [
+   "数据不落盘，服务重启后需要重新加载",
+   "它不需要先把文本转换成向量就能检索",
+   "它只能存数字，不能存任何文字内容",
+   "它会自动把数据同步到所有用户的电脑"
+  ],
+  "answer": 0,
+  "explain": "内存存储适合演示和快速试验。写入前仍要用 Embeddings 节点把文本向量化。"
+ }
+]

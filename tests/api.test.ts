@@ -157,6 +157,11 @@ describe("接口", () => {
     expect((await call("lin", "POST", "/api/attendance/in", { kind: "evening", photo, code: today.data.code, signature: JPEG_B64 })).status).toBe(400);
     const ok = await call("lin", "POST", "/api/attendance/in", { kind: "evening", photo, code: today.data.code, signature: PNG_B64 });
     expect(ok.data.ok).toBe(true);
+    // 口令一天最多输错 10 次，同时发也不会超
+    const wrong = today.data.code === "0000" ? "1111" : "0000";
+    const tries = await Promise.all(Array.from({ length: 12 }, () => call("admin", "POST", "/api/attendance/in", { kind: "evening", photo, code: wrong })));
+    expect(tries.filter((r) => r.status === 400).length).toBe(10);
+    expect(tries.filter((r) => r.status === 429).length).toBe(2);
     // 场地签到已取消（旧版 App 还会发），回一句提示
     const venueTry = await call("lin", "POST", "/api/attendance/in", { kind: "venue", photo });
     expect(venueTry.status).toBe(409);

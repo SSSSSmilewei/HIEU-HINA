@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "计算顺序",
+  "prompt": "反向传播按什么顺序计算梯度？",
+  "options": [
+   "从输出层向输入层",
+   "从输入层向输出层",
+   "按参数数量从多到少",
+   "各层随机顺序同时进行"
+  ],
+  "answer": 0,
+  "explain": "链式法则从损失开始逐层向回传，前向传播的顺序相反。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "手算",
+  "prompt": "$z=wx$，$L=(z-y)^2$，取 $w=2$、$x=3$、$y=4$。$\\partial L/\\partial w$ 等于多少？",
+  "answer": [
+   "12"
+  ],
+  "explain": "$\\partial L/\\partial z=2(6-4)=4$，再乘 $x=3$ 得 12。"
+ }
+]

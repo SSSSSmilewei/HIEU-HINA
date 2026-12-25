@@ -1,45 +1,45 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-我们现在将开始入门的可能是本课程最重要的主题，即[React](https://react.dev/)库。让我们从制作一个简单的React应用开始，同时了解React的核心概念。
+现在我们开始熟悉本课程大概最重要的主题：[React](https://react.dev/) 库。我们先写一个简单的 React 应用，同时认识 React 的核心概念。
 
-到目前为止，最简单的方法是使用一个叫做[Vite](https://vitejs.dev/)的工具来开始。
+目前最简单的上手方式，是使用一个叫 [Vite](https://vitejs.dev/) 的工具。
 
-让我们用<i>create-vite</i>创建一个新的应用：
+我们用 <i>create-vite</i> 工具创建一个新应用：
 
 ```bash
 npm create vite@latest
 ```
 
-让我们按照下列方式回答<i>create-vite</i>提出的问题：
+按下面的方式回答工具提出的问题：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-create-vite.png)
+![create-vite 工具的选择界面：项目名为 part1，框架选 React，变体选 JavaScript，其余问题都回答 No](/learn/fullstackopen/img/i-1-1-create-vite.webp)
 
-我们现在创建了一个名为<i>part1</i>的应用。如果我们在回答问题“Install with npm and start now?”时选“Yes”的话，<i>create-vite</i>还会自动安装需要的依赖并启动应用。但是我们打算手动执行这些步骤，这样我们可以看看他们是怎么做的。
+现在我们创建了一个名为 <i>part1</i> 的应用。如果在 "Install with npm and start now?" 这个问题上回答 "Yes"，工具本来还能帮我们安装所需的依赖并自动启动应用。不过我们打算手动执行这些步骤，好看看它们是怎么做的。
 
-接下来，让我们进入应用的目录并安装需要的库：
+接着进入应用目录，安装所需的库：
 
 ```bash
 cd part1
 npm install
 ```
 
-该应用的打开方式如下
+用下面的方式启动应用：
 
 ```bash
 npm run dev
 ```
 
-控制台显示该应用已在本地主机的5173端口运行，地址为<http://localhost:5173/>：
+控制台显示应用已在 localhost 的 5173 端口启动，也就是地址 <http://localhost:5173/>：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite1.png)
+![控制台中 vite 运行在 localhost 5173 上的截图](/learn/fullstackopen/img/i-1-1-vite1.webp)
 
-Vite[默认](https://vitejs.dev/config/server-options.html#server-port)在端口5173启动应用。如果这个端口被占用，Vite使用下一个空闲端口号。
+Vite [默认](https://vitejs.dev/config/server-options.html#server-port)在 5173 端口启动应用。如果该端口被占用，Vite 会使用下一个空闲的端口号。
 
-打开浏览器和文本编辑器，这样你就能在屏幕上同时看到代码和网页。
+打开浏览器和文本编辑器，让代码和网页同时显示在屏幕上：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite4.png)
+![vite 初始网页和 vs code 中文件结构的截图](/learn/fullstackopen/img/i-1-1-vite4.webp)
 
-应用的代码位于<i>src</i>文件夹中。让我们简化默认代码，使文件main.jsx的内容如下所示：
+应用的代码位于 <i>src</i> 目录。我们来简化默认代码，让文件 main.jsx 的内容变成这样：
 
 ```js
 import ReactDOM from 'react-dom/client'
@@ -49,7 +49,7 @@ import App from './App'
 ReactDOM.createRoot(document.getElementById('root')).render(<App />)
 ```
 
-而文件<i>App.jsx</i>看起来是这样的：
+文件 <i>App.jsx</i> 变成这样
 
 ```js
 const App = () => {
@@ -63,19 +63,19 @@ const App = () => {
 export default App
 ```
 
-文件<i>App.css</i>、<i>index.css</i>和目录<i>assets</i>可以删除，因为我们现在的应用并不需要它们。
+文件 <i>App.css</i>、<i>index.css</i> 和目录 <i>assets</i> 现在应用里用不到，可以删掉。
 
 ### 组件
 
-文件<i>App.jsx</i>现在定义了一个名为<i>App</i>的[React组件](https://react.dev/learn/your-first-component)。文件<i>main.jsx</i>的最后一行命令
+现在文件 <i>App.jsx</i> 定义了一个名为 <i>App</i> 的 [React 组件（component）](https://react.dev/learn/your-first-component)。文件 <i>main.jsx</i> 最后一行的命令
 
 ```js
 ReactDOM.createRoot(document.getElementById('root')).render(<App />)
 ```
 
-将其内容渲染到<i>div</i>-元素中，该元素在文件<i>public/index.html</i>中定义，其<i>id</i>值为'root'。
+把组件的内容渲染（render）到 <i>div</i> 元素中。这个元素定义在文件 <i>index.html</i> 里，它的 <i>id</i> 值为 'root'。
 
-默认情况下，文件<i>index.html</i>不包含任何我们在浏览器中可见的HTML标记：
+默认情况下，文件 <i>index.html</i> 里并没有任何能在浏览器中看到的 HTML 标记：
 
 ```html
 <!doctype html>
@@ -93,9 +93,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(<App />)
 </html>
 ```
 
-你可以试着在该文件中添加一些HTML。但当使用React时，所有需要渲染的内容通常被定义为React组件。
+你可以试着往文件里添加一些 HTML。不过使用 React 时，需要渲染的内容通常都定义为 React 组件。
 
-让我们仔细看一下定义组件的代码：
+仔细看看定义组件的代码：
 
 ```js
 const App = () => (
@@ -105,9 +105,9 @@ const App = () => (
 )
 ```
 
-正如你可能猜到的，这个组件将被渲染成一个包裹着<i>p</i>-标签的<i>div</i>-标签，而<i>p</i>-标签包含文本<i>Hello world</i>。
+你大概猜到了，这个组件会渲染成一个 <i>div</i> 标签，里面包着一个含有文本 <i>Hello world</i> 的 <i>p</i> 标签。
 
-从技术角度来说，该组件被定义为一个JavaScript函数。下面是一个函数（它不接收任何参数）：
+从技术上讲，组件定义为一个 JavaScript 函数。下面就是一个函数（它不接收任何参数）：
 
 ```js
 () => (
@@ -117,15 +117,15 @@ const App = () => (
 )
 ```
 
-然后这个函数被赋值给一个常量<i>App</i>。
+然后把这个函数赋给常量 <i>App</i>：
 
 ```js
 const App = ...
 ```
 
-在JavaScript中定义函数有多种方法。这里我们将使用[箭头函数](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)，它是在较新的JavaScript版本[ECMAScript 6](https://262.ecma-international.org/6.0/index.html?_gl=1*xxe99l*_ga*MjA1MjAzOTEwMC4xNzc0MjU2OTkx*_ga_TDCK4DWEPP*czE3NzQyNTY5OTEkbzEkZzEkdDE3NzQyNTczNzUkajYwJGwwJGgw)，又称ES6中引入的。
+在 JavaScript 里定义函数有几种方式。这里用的是[箭头函数（arrow function）](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions)，它是 [ECMAScript 6](https://262.ecma-international.org/6.0/index.html?_gl=1*xxe99l*_ga*MjA1MjAzOTEwMC4xNzc0MjU2OTkx*_ga_TDCK4DWEPP*czE3NzQyNTY5OTEkbzEkZzEkdDE3NzQyNTczNzUkajYwJGwwJGgw)（也叫 ES6）这一版 JavaScript 引入的。
 
-因为函数只由一个表达式组成，所以我们使用了简写来表示这一段代码：
+因为函数体只有一个表达式，我们用了简写形式，它等同于下面这段代码：
 
 ```js
 const App = () => {
@@ -137,9 +137,9 @@ const App = () => {
 }
 ```
 
-换句话说，该函数返回表达式的值。
+换句话说，函数返回这个表达式的值。
 
-定义该组件的函数可以包含任何种类的JavaScript代码。把你的组件修改成：
+定义组件的函数里可以放任意 JavaScript 代码。把你的组件改成这样：
 
 ```js
 const App = () => {
@@ -154,25 +154,26 @@ const App = () => {
 export default App
 ```
 
-然后观察控制台中发生了什么
+观察浏览器控制台里发生了什么
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/30.png)
+![浏览器控制台显示日志，箭头指向 "Hello from component"](/learn/fullstackopen/img/i-1-30.webp)
 
-前端开发的第一规矩：
+前端 Web 开发第一法则：
 
-> <i>始终打开控制台</i>
+> <i>控制台要一直开着</i>
 
-让我们一起重复一遍：我保证在课程中，以及在我接下来的人生中，在开发网页时<i>始终打开控制台</i>。
+让我们一起复述一遍：在本课程期间，以及今后我做 Web 开发的每一天，<i>我保证让控制台一直开着</i>。
 
-也可以在一个组件内渲染动态内容。
+组件里还可以渲染动态内容。
 
-将组件修改成：
+把组件改成这样：
 
 ```js
 const App = () => {
   const now = new Date()
   const a = 10
   const b = 20
+  console.log(now, a+b)
 
   return (
     <div>
@@ -185,23 +186,23 @@ const App = () => {
 }
 ```
 
-大括号内的任何JavaScript代码都会被计算，计算的结果会被嵌入到组件产生的HTML中的定义位置。
+花括号里的任何 JavaScript 代码都会被求值，求值结果会嵌入到组件生成的 HTML 中相应的位置。
 
-注意不要丢掉组件底下的这行代码
+注意不要删掉组件末尾的这一行
 
 ```js
 export default App
 ```
 
-export语句在教材的大多数示例中都被省略了。但如果没有export语句，组件和整个应用都会无法运行。
+课程教材的大部分示例里都没有写出 export。少了它，组件和整个应用都会崩掉。
 
-还记得之前保证过始终打开控制台吗？去掉这一行后，控制台打印出了什么？
+你还记得让控制台开着的承诺吗？那里打印出了什么？
 
 ### JSX
 
-看起来React组件返回的是HTML标记。然而，事实并非如此。React组件的布局大多是用[JSX](https://react.dev/learn/writing-markup-with-jsx)编写的。虽然JSX看起来像HTML，但我们实际上是在写JavaScript。在底层，由React组件返回的JSX会被编译成JavaScript。
+React 组件看上去是在返回 HTML 标记，其实并不是。React 组件的布局大多用 [JSX](https://react.dev/learn/writing-markup-with-jsx) 编写。虽然 JSX 看起来像 HTML，但它其实是一种编写 JavaScript 的方式。在底层，React 组件返回的 JSX 会编译成 JavaScript。
 
-编译后，我们的应用如下所示：
+编译之后，我们的应用是这样的：
 
 ```js
 const App = () => {
@@ -221,19 +222,19 @@ const App = () => {
 }
 ```
 
-编译是由[Babel](https://babeljs.io/repl/)处理的。用*Vite*创建的项目会自动编译。我们将在本课程的[第7章节](https://fullstackopen.com/zh/part7)中学习更多关于这个主题的内容。
+编译工作由 [Babel](https://babeljs.io/repl/) 完成。用 *Vite* 创建的项目已经配置好自动编译。我们会在本课程的[第 7 部分](https://fullstackopen.com/en/part7)进一步了解这个话题。
 
-也可以把React写成“纯JavaScript”而不使用JSX。虽然没有正常人会这样做的。
+也可以不用 JSX，用「纯 JavaScript」来写 React。不过脑子正常的人都不会这么干。
 
-实际上，JSX很像HTML，区别在于通过JSX，你可以在大括号内编写适当的JavaScript来轻松嵌入动态内容。JSX的理念与许多模板语言非常相似，例如和Java Spring一起在服务端使用的Thymeleaf。
+实际使用中，JSX 很像 HTML，区别在于用 JSX 时，只要在花括号里写合适的 JavaScript，就能轻松嵌入动态内容。JSX 的思路和很多模板语言很相似，比如服务器端与 Java Spring 搭配使用的 Thymeleaf。
 
-JSX是“类[XML](https://developer.mozilla.org/en-US/docs/Web/XML/XML_introduction)”语言，这意味着每个标签都需要关闭。例如，换行是一个空元素，在HTML中可以这样写：
+JSX 是「类 [XML](https://developer.mozilla.org/en-US/docs/Web/XML/XML_introduction)」的，也就是说每个标签都必须闭合。比如换行是一个空元素，在 HTML 里可以这样写：
 
 ```html
 <br>
 ```
 
-但在编写JSX时，标签需要关闭：
+但在 JSX 里，这个标签必须闭合：
 
 ```html
 <br />
@@ -241,7 +242,7 @@ JSX是“类[XML](https://developer.mozilla.org/en-US/docs/Web/XML/XML_introduct
 
 ### 多个组件
 
-让我们修改<i>App.jsx</i>文件如下：
+我们把文件 <i>App.jsx</i> 改成这样：
 
 ```js
 // highlight-start
@@ -264,7 +265,7 @@ const App = () => {
 }
 ```
 
-我们定义了一个新的组件<i>Hello</i>，并把它用在了<i>App</i>组件里。当然，一个组件可以多次使用：
+我们定义了一个新组件 <i>Hello</i>，并在组件 <i>App</i> 里使用它。当然，一个组件可以使用多次：
 
 ```js
 const App = () => {
@@ -281,17 +282,17 @@ const App = () => {
 }
 ```
 
-**注意**：在这些<i>示例</i>以及将来的<i>示例</i>中，底部的<em>export</em>部分被省略。但它仍然是代码正常运行所必须的
+**注意**：从现在起，这些<i>示例</i>会省略末尾的 <em>export</em>。要让代码运行，仍然需要它
 
-用React编写组件是很容易的，通过组合组件，即使是比较复杂的应用也可以保持相当的可维护性。事实上，React的一大核心理念就是将应用由许多专门的可重复使用的组件组成。
+用 React 写组件很容易，通过组合组件，即使是更复杂的应用也能保持相当好的可维护性。实际上，React 的一个核心理念就是用许多专门化的、可复用的组件来组装应用。
 
-另一个强制的惯例是在应用的组件树的顶端有一个叫做<i>App</i>的<i>根组件</i>。然而，我们将在[第6章节](https://fullstackopen.com/zh/part6)中讲到，有些情况下，<i>App</i>实际上并不是根组件，而是被包裹在一个适当的实用组件中。
+另一个强约定是：应用组件树的顶端有一个叫 <i>App</i> 的<i>根组件</i>。不过我们会在[第 6 部分](https://fullstackopen.com/en/part6)看到，有些情况下组件 <i>App</i> 并不完全是根，它外面还包着某个合适的工具组件。
 
 ### props：向组件传递数据
 
-可以使用所谓的[props](https://react.dev/learn/passing-props-to-a-component)向组件传递数据。
+可以用所谓的 [props](https://react.dev/learn/passing-props-to-a-component) 向组件传递数据。
 
-让我们将<i>Hello</i>组件修改如下：
+把组件 <i>Hello</i> 改成这样：
 
 ```js
 const Hello = (props) => { // highlight-line
@@ -303,25 +304,25 @@ const Hello = (props) => { // highlight-line
 }
 ```
 
-现在定义组件的函数有一个参数props。作为一个参数，该参数接收一个对象，其字段对应于组件使用者定义的所有“props”。
+现在定义组件的函数有了一个参数 props。这个参数接收一个对象作为实参，对象的字段对应组件使用者定义的所有「props」。
 
-props的定义如下：
+props 这样定义：
 
 ```js
 const App = () => {
   return (
     <div>
       <h1>Greetings</h1>
-      <Hello name="George" /> // highlight-line
-      <Hello name="Daisy" /> // highlight-line
+      <Hello name='George' /> // highlight-line
+      <Hello name='Daisy' /> // highlight-line
     </div>
   )
 }
 ```
 
-props的数量可以是任意的，它们的值可以是“硬编码”的字符串或JavaScript表达式的结果。如果props的值是通过JavaScript得到的，props必须包裹在大括号中。
+props 的数量不限，它们的值可以是「写死」的字符串，也可以是 JavaScript 表达式的结果。如果 prop 的值是用 JavaScript 得到的，就必须用花括号括起来。
 
-让我们修改代码，让<i>Hello</i>组件使用两个props：
+我们修改代码，让组件 <i>Hello</i> 使用两个 prop：
 
 ```js
 const Hello = (props) => {
@@ -342,30 +343,30 @@ const App = () => {
   return (
     <div>
       <h1>Greetings</h1>
-      <Hello name="Maya" age={26 + 10} /> // highlight-line
+      <Hello name='Maya' age={26 + 10} /> // highlight-line
       <Hello name={name} age={age} />     // highlight-line
     </div>
   )
 }
 ```
 
-<i>App</i>组件发送的props有变量的值、表达式的计算结果和普通的字符串。
+组件 <i>App</i> 传出的 props 是变量的值、求和表达式的计算结果和一个普通字符串。
 
-<i>Hello</i>组件还会将对象props的值打印到控制台上。
+组件 <i>Hello</i> 还把对象 props 的值打印到控制台。
 
-我真心希望你的控制台是开着的。否则，记住之前保证过的：
+我真心希望你的控制台是开着的。如果不是，想想你的承诺：
 
-> <i>我保证在课程中，以及在我接下来的人生中，在开发网页时始终打开控制台</i>
+> <i>在本课程期间，以及今后我做 Web 开发的每一天，我保证让控制台一直开着</i>
 
-软件开发并非易事。如果不利用所有可用的工具，比如网页控制台和_console.log_打印的调试信息，那就更难了。专业人士<i>始终</i>都用这两样工具。对初学者来说，没有任何理由不用这些美妙的工具来让生活更轻松。
+软件开发很难。如果不用上一切可用的工具（比如网页控制台和用 _console.log_ 打印调试），那就更难。专业开发者<i>时时刻刻</i>都在用这两样，初学者没有任何理由不用这些能让生活轻松许多的好帮手。
 
-### 可能遇见的错误信息
+### 可能出现的错误信息
 
-如果你的项目装的React版本是18或更早的，你可能会在此时遇到这样的报错信息：
+如果你的项目安装的是 React 18 或更早版本，这时可能会看到下面的错误信息：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite5.png)
+![vs code 截图显示 eslint 错误："name is missing in props validation"](/learn/fullstackopen/img/i-1-1-vite5.webp)
 
-这实际上并不是个错误，只是工具[ESLint](https://eslint.org/)产生的警告。你可以在文件<i>eslint.config.js</i>中添加下面这一行来关闭[react/prop-types](https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/prop-types.md)警告
+这并不是真正的错误，而是 [ESLint](https://eslint.org/) 工具发出的警告。在文件 <i>eslint.config.js</i> 里添加下面这一行，就可以关掉 [react/prop-types](https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/prop-types.md) 警告
 
 ```js
 export default [
@@ -403,77 +404,77 @@ export default [
 ]
 ```
 
-我们将在[第3章节](https://fullstackopen.com/zh/part3/es_lint与代码检查#lint)详细介绍ESLint。
+我们会在[第 3 部分](https://fullstackopen.com/en/part3/validation_and_es_lint#lint)更详细地认识 ESLint。
 
-### 一些注意事项
+### 几点说明
 
-React已经能生成相当清晰的错误信息。尽管如此，你仍应该以**非常小的步骤**前进，来确保每一个改变都能如愿以偿，至少在初学的时候如此。
+React 配置成会生成相当清楚的错误信息。即便如此，至少在开始阶段，你应该**迈非常小的步子**前进，确保每一处改动都按预期工作。
 
-**控制台应始终打开**。如果浏览器报告错误，不建议继续写更多的代码，寄希望有奇迹出现。相反，你应该试着理解错误的原因，然后比如说回到之前的工作状态。
+**控制台应该一直开着**。如果浏览器报错，就不要指望出现奇迹而继续往下写代码。你应该设法弄清出错的原因，比如退回到上一个能正常工作的状态：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite6.png)
+![undefined prop 错误的截图](/learn/fullstackopen/img/i-1-1-vite6.webp)
 
-我们之前提到过，在编写React时，在代码中写<em>console.log()</em>命令（打印到控制台）是可行的，也是值得的。
+前面说过，用 React 编程时，可以而且值得在代码里写 <em>console.log()</em> 命令（它会打印到控制台）。
 
-还要记住，**React组件名称的首字母必须大写**。如果你尝试这样定义一个组件：
+另外要记住，**React 组件名的首字母必须大写**。如果你试着这样定义组件：
 
 ```js
 const footer = () => {
   return (
     <div>
-      greeting app created by <a href="https://github.com/mluukkai">mluukkai</a>
+      greeting app created by <a href='https://github.com/mluukkai'>mluukkai</a>
     </div>
   )
 }
 ```
 
-然后这样使用它
+并这样使用它
 
 ```js
 const App = () => {
   return (
     <div>
       <h1>Greetings</h1>
-      <Hello name="Maya" age={26 + 10} />
+      <Hello name='Maya' age={26 + 10} />
       <footer /> // highlight-line
     </div>
   )
 }
 ```
 
-页面不会显示在Footer组件中定义的内容，相反，React只会创建一个空的[footer](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/footer)元素，即HTML内置的元素，而不是同名的自定义React元素。如果你把组件名称的第一个字母改为大写字母，那么React就会创建一个定义在Footer组件中的<i>div</i>-元素，并在页面上渲染。
+页面不会显示 footer 组件里定义的内容，React 只会创建一个空的 [footer](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/footer) 元素，也就是内置的 HTML 元素，而不是同名的自定义 React 元素。如果把组件名的首字母改成大写，React 就会创建 Footer 组件里定义的 <i>div</i> 元素，并渲染到页面上。
 
-注意，React组件的内容（通常）需要包含**一个根元素**。比如如果我们试图定义没有最外层的<i>div</i>元素的<i>App</i>组件：
+注意，React 组件的内容（通常）需要包含**一个根元素**。比如，如果我们试图不用最外层的 <i>div</i> 元素来定义组件 <i>App</i>：
 
 ```js
 const App = () => {
   return (
     <h1>Greetings</h1>
-    <Hello name="Maya" age={26 + 10} />
+    <Hello name='Maya' age={26 + 10} />
     <Footer />
   )
 }
 ```
 
-结果一条错误信息。
+结果是一条错误信息。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/1-vite7.png)
+![多个根元素错误的截图](/learn/fullstackopen/img/i-1-1-vite7.webp)
 
-使用根元素并不是唯一可行的选择。一个组件的<i>数组</i>也是一个有效的解决方案：
+使用根元素并不是唯一可行的办法。组件<i>数组</i>也是一种有效的写法：
 
 ```js
 const App = () => {
   return [
     <h1>Greetings</h1>,
-    <Hello name="Maya" age={26 + 10} />,
+    <Hello name='Maya' age={26 + 10} />,
     <Footer />
   ]
 }
 ```
 
-然而，在定义应用的根元素时，这种做法并不特别明智，并且这样做使代码看起来有点难看。
+不过在定义应用的根组件时，这样做不太明智，而且代码看起来有点丑。
 
-由于根元素是强制规定的，我们在DOM树中有“额外的”div元素。我们可以通过使用[Fragment](https://react.dev/reference/react/Fragment)来避免“额外的”div元素，即用一个空元素来包装组件要返回的元素：
+由于必须有根元素，DOM 树里会出现「多余的」div 元素。使用[片段（fragment）](https://react.dev/reference/react/Fragment)可以避免这一点，也就是用一个空元素把组件要返回的元素包起来：
 
 ```js
 const App = () => {
@@ -483,7 +484,7 @@ const App = () => {
   return (
     <>
       <h1>Greetings</h1>
-      <Hello name="Maya" age={26 + 10} />
+      <Hello name='Maya' age={26 + 10} />
       <Hello name={name} age={age} />
       <Footer />
     </>
@@ -491,11 +492,11 @@ const App = () => {
 }
 ```
 
-现在编译成功了，由React生成的DOM也不再包含额外的div元素。
+现在它能成功编译，React 生成的 DOM 里也不再有多余的 div 元素。
 
 ### 不要渲染对象
 
-考虑一个将我们朋友的姓名和年龄打印到屏幕上的应用：
+设想一个应用，要把朋友们的名字和年龄打印到屏幕上：
 
 ```js
 const App = () => {
@@ -515,33 +516,33 @@ const App = () => {
 export default App
 ```
 
-可是，屏幕上什么都没有。我在代码里找问题找了15分钟，但是我还是不知道哪里出了问题。
+然而屏幕上什么都没出现。我在代码里找问题找了 15 分钟，就是想不出问题可能出在哪里。
 
-我终于想起来我们之前保证过的
+我终于想起了我们的承诺
 
-> <i>我保证在课程中，以及在我接下来的人生中，在开发网页时始终打开控制台</i>
+> <i>在本课程期间，以及今后我做 Web 开发的每一天，我保证让控制台一直开着</i>
 
-控制台飘着红色的文字：
+控制台正用红字尖叫：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/34new.png)
+![开发者工具显示错误，高亮标出 "Objects are not valid as a React child"](/learn/fullstackopen/img/i-1-34new.webp)
 
-问题的核心在于<i>对象不是有效的React子组件</i>，也就是说应用尝试渲染<i>对象</i>但失败了。
+问题的核心是 <i>Objects are not valid as a React child</i>，也就是应用试图渲染<i>对象</i>，又一次失败了。
 
-代码尝试这样渲染一个朋友的信息
+代码试图这样渲染一位朋友的信息
 
 ```js
 <p>{friends[0]}</p>
 ```
 
-但出了问题，因为大括号中要渲染的东西是一个对象。
+这会引发问题，因为花括号里要渲染的东西是一个对象。
 
 ```js
 { name: 'Peter', age: 4 }
 ```
 
-在React里，在大括号中渲染的每个东西都必须是原始值，比如数字或字符串。
+在 React 里，花括号中渲染的每一项都必须是原始值（primitive value），比如数字或字符串。
 
-修好的代码如下：
+修复方法如下
 
 ```js
 const App = () => {
@@ -561,21 +562,21 @@ const App = () => {
 export default App
 ```
 
-现在朋友的名字分别在大括号中渲染
+现在朋友的名字在花括号里单独渲染
 
 ```js
 {friends[0].name}
 ```
 
-年龄亦然
+年龄也是
 
 ```js
 {friends[0].age}
 ```
 
-在改正错误后，你应该按🚫来清除控制台的错误，然后刷新页面并确保没有显示新的错误信息。
+改正错误后，应该点 🚫 清掉控制台里的错误信息，然后重新加载页面，确认不再出现任何错误信息。
 
-还有一个小小的注意事项。React是支持渲染数组的，<i>只要</i>数组中的每个元素都能渲染（比如数字或字符串）。所以下面这个程序是能运行的，虽然结果可能不是我们想要的：
+对上一点再做一个小补充。React 也允许渲染数组，<i>前提是</i>数组里的值可以渲染（比如数字或字符串）。所以下面的程序是能运行的，虽然结果可能不是我们想要的：
 
 ```js
 const App = () => {
@@ -589,21 +590,20 @@ const App = () => {
 }
 ```
 
-在这一章节中，还不需要用到表格的直接渲染，我们会在下一章节中提起。
+在本部分，甚至不值得尝试直接渲染表格的做法，下一部分我们会回过头来讲。
 
 <div class="tasks">
+  <h3>练习 1.1.-1.2.</h3>
 
-  <h3>练习1.1.~1.2.</h3>
+练习通过 GitHub 提交，并在[提交应用](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)的「my submissions」标签页中把练习标记为已完成。
 
-练习通过GitHub上交，并在[上交应用](https://studies.cs.helsinki.fi/stats/courses/fullstackopen)的“my submissions”标签页中标记所有已完成的练习。
+练习**一次提交一个部分**。课程某个部分的练习一旦提交，就不能再补交该部分没做的练习。
 
-练习是**一次上交一个章节**的。当你上交了课程中某一章节的练习，你就不能再上交同一章节的未完成的练习。
+注意，本部分除了下面这些以外，还有[更多练习](https://fullstackopen.com/en/part1/a_more_complex_state_debugging_react_apps#exercises-1-6-1-14)。在做完本部分所有打算提交的练习之前，<i>不要提交</i>。
 
-请注意，在这一章节，除了下面的练习，还有[更多的练习](https://fullstackopen.com/zh/part1/复杂状态，调试_react应用#练习-1-6-1-14)。在你完成该章节的所有练习之前，<i>请不要上交你的作品</i>。
+你可以把本课程的所有练习提交到同一个仓库，也可以用多个仓库。如果把不同部分的练习提交到同一个仓库，请用合理的方式给目录命名。
 
-你可以将本课程的所有练习上交到同一个仓库，也可以使用多个仓库。如果你将不同章节的练习上交到同一个仓库，请使用合理的目录命名方案。
-
-下面是一个非常实用的上交仓库的文件结构：
+提交仓库的一种很实用的文件结构如下：
 
 ```text
 part0
@@ -616,20 +616,19 @@ part2
   countries
 ```
 
-请看这个[示例上交库](https://github.com/fullstack-hy2020/example-submission-repository)！
+参见这个[示例提交仓库](https://github.com/fullstack-hy2020/example-submission-repository)！
 
-课程的每一章节都有一个目录，每个目录下面还有一系列练习的目录，如第1章节的“unicafe”。
+课程的每个部分各有一个目录，目录下再按练习系列分成子目录，比如第 1 部分的 "unicafe"。
 
-课程中的大多数练习都会一点一点地构成更大的应用，比如这一章节的courseinfo、unicafe和anecdotes。只要上交最终完成的应用就可以了。你可以每完成一道练习就在git中做一次提交，但这不是必须的。比如练习1.1.~1.5会构建一个课程信息的应用，只需要上交完成1.5后的成果就可以了！
+课程的大多数练习是一点一点地搭出一个较大的应用，比如本部分的 courseinfo、unicafe 和 anecdotes。提交完成后的应用就够了。你可以每做完一道练习提交一次 commit，但这不是强制的。例如课程信息应用是在练习 1.1.-1.5 中搭起来的，你只需要提交 1.5 做完后的最终结果！
 
-对于每道Web应用的系列练习，建议上交所有与该应用有关的文件，除了目录<i>node\_modules</i>。
+对于每组练习对应的 Web 应用，建议提交该应用相关的所有文件，但目录 <i>node\_modules</i> 除外。
 
-  
-  <h4>1.1：课程信息，第1步</h4>
+<h4>1.1: 课程信息，第 1 步</h4>
 
-<i>我们在这道练习中将要开始处理的应用程序将在以下几道练习中得到进一步开发。在本课程的这个和接下来的练习集中，只要上交应用程序的最终状态就足够了。如果你想，你也可以为系列的每道练习创建一个git提交，但这不是必要的。</i>
+<i>本练习开始构建的应用，会在后面几道练习中继续开发。在本组以及本课程后续的练习组中，只提交应用的最终状态就够了。如果愿意，也可以为系列中的每道练习各做一次 commit，但这完全是可选的。</i>
 
-使用Vite来初始化一个新的应用。修改<i>main.jsx</i>为
+用 Vite 初始化一个新应用。把 <i>main.jsx</i> 改成下面这样
 
 ```js
 import ReactDOM from 'react-dom/client'
@@ -639,7 +638,7 @@ import App from './App'
 ReactDOM.createRoot(document.getElementById('root')).render(<App />)
 ```
 
-修改<i>App.jsx</i>为
+把 <i>App.jsx</i> 改成下面这样
 
 ```js
 const App = () => {
@@ -671,13 +670,13 @@ const App = () => {
 export default App
 ```
 
-然后删除多余的文件<i>App.css</i>和<i>index.css</i>，以及目录<i>assets</i>。
+并删除多余的文件 <i>App.css</i> 和 <i>index.css</i>，同时删除目录 <i>assets</i>。
 
-整个应用都在同一个组件中。重构代码，使其由三个新组件组成：<i>Header</i>、<i>Content</i>和<i>Total</i>。所有数据仍驻留在<i>App</i>组件中，使用<i>props</i>将必要的数据传递给每个组件。<i>Header</i>负责显示课程的名称，<i>Content</i>显示各部分及其练习的数量，<i>Total</i>显示练习的总数量。
+可惜，整个应用都写在同一个组件里。请重构代码，让它由三个新组件构成：<i>Header</i>、<i>Content</i> 和 <i>Total</i>。所有数据仍然放在 <i>App</i> 组件里，由它用 <i>props</i> 把必要的数据传给各个组件。<i>Header</i> 负责渲染课程名称，<i>Content</i> 渲染各个部分及其练习数量，<i>Total</i> 渲染练习总数。
 
-在文件<i>App.jsx</i>中定义新组件。
+在文件 <i>App.jsx</i> 中定义这些新组件。
 
-<i>App</i>组件的主体将大致如下：
+<i>App</i> 组件的主体大致如下：
 
 ```js
 const App = () => {
@@ -693,19 +692,17 @@ const App = () => {
 }
 ```
 
-**警告** 不要想着同时做好所有组件，这基本上肯定会让整个应用无法运行。一小步一小步地前进，比如首先做<i>Header</i>组件，等到确定<i>Header</i>能运行了，再做下一个组件。
+**警告** 不要试图同时编写所有组件，那样几乎肯定会让整个应用崩掉。小步前进，比如先写组件 <i>Header</i>，确定它能正常工作后，才能继续写下一个组件。
 
-当心，小步前进也许看起来很慢，但这实际上是<i>至今为止最快的</i>前进方法。知名软件开发者Robert "Uncle Bob" Martin曾说过
+小心翼翼地一小步一小步走看起来很慢，实际上却是<i>迄今最快的</i>前进方式。著名软件开发者 Robert "Uncle Bob" Martin 说过
 
-> <i>"The only way to go fast, is to go well"</i>
+> <i>「走得快的唯一办法，就是走得好」</i>
 
-> <i>“快速前进的唯一办法，是稳步前进”</i>
+也就是说，按 Martin 的看法，小步谨慎前进甚至是求快的唯一途径。
 
-也就是说，按Martin所说的，小心谨慎地小步前进甚至是快速前进的唯一的方法。
+<h4>1.2: 课程信息，第 2 步</h4>
 
-<h4>1.2：课程信息，第2步</h4>
-
-重构<i>Content</i>组件，使其本身不渲染任何部件的名称或其练习次数。相反，它只渲染三个<i>Part</i>组件，每个组件渲染一个部分的名称和练习的次数。
+重构 <i>Content</i> 组件，让它自己不再渲染任何部分名称或练习数量，而只渲染三个 <i>Part</i> 组件，每个 <i>Part</i> 渲染一个部分的名称和练习数量。
 
 ```js
 const Content = ... {
@@ -719,6 +716,6 @@ const Content = ... {
 }
 ```
 
-我们的应用目前以相当原始的方式传递信息，因为它是基于独立变量的。我们将在[第2章节](https://fullstackopen.com/zh/part2)改善，但在此之前，让我们先去第1b章学习一下JavaScript。
+目前我们的应用传递信息的方式相当原始，因为它基于一个个单独的变量。这一点我们会在[第 2 部分](https://fullstackopen.com/en/part2)解决，在那之前，先去 part1b 学习 JavaScript。
 
 </div>

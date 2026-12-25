@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-listener",
+  "type": "choice",
+  "origin": "review",
+  "title": "监听工具调用",
+  "prompt": "`ToolAwareSimpleAgent` 比 `SimpleAgent` 多了什么？",
+  "options": [
+   "每次工具调用时会执行一个回调函数",
+   "可以不通过模型直接写报告",
+   "工具调用失败时自动换一个模型",
+   "对话历史永远不会增长"
+  ],
+  "answer": 0,
+  "explain": "回调用于调试、记日志和向前端推送进度。"
+ },
+ {
+  "id": "q-date",
+  "type": "choice",
+  "origin": "review",
+  "title": "提示里的日期",
+  "prompt": "规划智能体的提示词里写入当前日期，为什么？",
+  "options": [
+   "模型不知道现在是何时，需要它才能查到最新资料",
+   "因为规划结果的 JSON 格式要求必须带一个固定的日期字段",
+   "用日期来决定返回几个子任务",
+   "让搜索结果按字母顺序排列"
+  ],
+  "answer": 0,
+  "explain": "模型的知识停在训练数据截止处。"
+ }
+]

@@ -161,7 +161,7 @@ $ ./filter -g images/yard.bmp out.bmp
 
 </details>
 
-<details markdown="1"><summary>实现 `grayscale`</summary>
+<details markdown="1"><summary>实现 <code>grayscale</code></summary>
 
 一个常见的滤镜是“灰度”滤镜，我们把一张图像转换成黑白。这是怎么做到的呢？
 
@@ -208,7 +208,7 @@ void grayscale(int height, int width, RGBTRIPLE image[height][width])
 
 </details>
 
-<details markdown="1"><summary>实现 `sepia`</summary>
+<details markdown="1"><summary>实现 <code>sepia</code></summary>
 
 大多数图像编辑程序都支持“棕褐色调”（sepia）滤镜，它让整张图像看起来有点红棕色，从而赋予图像一种老照片的感觉。
 
@@ -249,7 +249,7 @@ void sepia(int height, int width, RGBTRIPLE image[height][width])
 
 </details>
 
-<details markdown="1"><summary>实现 `reflect`</summary>
+<details markdown="1"><summary>实现 <code>reflect</code></summary>
 
 有些滤镜还可能移动像素。例如，翻转图像这种滤镜，得到的图像就好像你把原始图像放在镜子前所看到的那样。
 
@@ -278,7 +278,7 @@ void reflect(int height, int width, RGBTRIPLE image[height][width])
 
 </details>
 
-<details markdown="1"><summary>实现 `blur`</summary>
+<details markdown="1"><summary>实现 <code>blur</code></summary>
 
 有许多方法可以制造出模糊或柔化图像的效果。在这个问题中，我们将使用“方框模糊”（box blur），它的原理是：对每个像素，针对每个颜色值，通过对相邻像素的颜色值取平均，给它一个新值。
 

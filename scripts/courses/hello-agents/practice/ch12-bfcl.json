@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-ast",
+  "type": "choice",
+  "origin": "review",
+  "title": "AST 匹配",
+  "prompt": "标准答案是 `area(base=10, height=5)`。按 AST 匹配的规则，下面哪个预测算正确？",
+  "options": [
+   "`area(height=5, base=10)`",
+   "`Area(base=10, height=5)`",
+   "`area(base=10)`",
+   "`area(base=10, height=6)`"
+  ],
+  "answer": 0,
+  "explain": "参数顺序可以不同；函数名要完全一致，参数集合和值要相同。"
+ }
+]

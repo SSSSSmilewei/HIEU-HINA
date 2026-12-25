@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-gitweb",
+  "type": "choice",
+  "origin": "review",
+  "title": "GitWeb 是什么",
+  "prompt": "GitWeb 提供的是什么？",
+  "options": [
+   "带账号和合并请求的协作平台",
+   "在网页里编辑并提交代码的编辑器",
+   "在网页上浏览仓库的界面"
+  ],
+  "answer": 2,
+  "explain": "GitWeb 是一个简单的网页浏览器；带用户和合并请求管理的是 GitLab 一类平台。",
+  "keepOrder": true
+ }
+]

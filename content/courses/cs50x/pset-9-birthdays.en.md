@@ -308,7 +308,7 @@ db.execute("INSERT INTO birthdays (name, month, day) VALUES(?, ?, ?)", name, mon
 
 </details>
 
-<details markdown="1"><summary>Render birthdays in `birthdays.db`</summary>
+<details markdown="1"><summary>Render birthdays in <code>birthdays.db</code></summary>
 
 Once a user can submit birthdays and store them in `birthdays.db`, your next task is to ensure those birthdays are rendered in `index.html`.
 

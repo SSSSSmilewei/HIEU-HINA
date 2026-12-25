@@ -53,7 +53,7 @@ We hope you treat these two chapters like a puzzle hunt, where you learn how to 
 
 Like with [IEEE 754 floating point numbers](/courses/cs61c/learn/lec08#ieee-754-single-precision-floating-point), the 32 bits of a machine instruction are split into fields. Like floating point, each field has a **name** and occupies a given set of bit positions (and therefore has a fixed width). Unlike floating point, the field names and locations themselves depend on the **instruction type**.
 
-As an example, an R-type instruction is shown in fig-opcode-field. The field named `opcode` occupies the least-significant bits (bit positions 0 to 6); the `opcode` field is 7 bits wide. Also notice that the assembly instruction `opname rd rs1 rs2` shares _some_ nomenclature with instruction fields, _but not all_. For example, `rs1`, `rs2`, and `rd` are field names, but `opname` is not.
+As an example, an R-type instruction is shown in the figure below. The field named `opcode` occupies the least-significant bits (bit positions 0 to 6); the `opcode` field is 7 bits wide. Also notice that the assembly instruction `opname rd rs1 rs2` shares _some_ nomenclature with instruction fields, _but not all_. For example, `rs1`, `rs2`, and `rd` are field names, but `opname` is not.
 
 ![Template for reading a 32-bit RISC-V instruction word: annotations show bit positions, field names (for example opcode), and field widths; the bar is partitioned into funct7, rs2, rs1, funct3, rd, and opcode from bits 31 down to 0.](/learn/cs61c/assets/rv-isa-formats-i-opcode-field.webp)
 
@@ -73,7 +73,7 @@ As an example, an R-type instruction is shown in fig-opcode-field. The field nam
 The R-Type instruction format is the first row of the [instruction format table](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-types) of the [RISC-V green card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card). All **register-register arithmetic instructions use R-Type** (the "R" is for Register). We now use "arithmetic" to encompass arithmetic and bitwise operations: `add`, `xor`, `sll`, etc. 
 We recommend you reference the [arithmetic instructions table](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-arithmetic) as you explore the R-Type instruction format below.
 
-fig-r-type (fig-opcode-field with less annotation) shows the R-Type format. Notice that all register-register arithmetic instructions follow the same assembly instruction syntax `opname rd rs1 rs2`.
+The figure below (a less annotated version of the figure above) shows the R-Type format. Notice that all register-register arithmetic instructions follow the same assembly instruction syntax `opname rd rs1 rs2`.
 
 ![RISC-V R-type layout depicting assembly format: opname rd rs1 rs2 above a 32-bit bar with fields funct7 (bits 31–25), rs2 (bits 24–20), rs1 (bits 19–15), funct3 (bits 14–12), rd (bits 11–7), and opcode (bits 6–0), with rs1 and rs2 as source registers and rd as a destination register.](/learn/cs61c/assets/rv-isa-formats-i-r-type.webp)
 
@@ -98,7 +98,7 @@ fig-r-type (fig-opcode-field with less annotation) shows the R-Type format. Noti
 
 ### Assembly Instruction $\rightarrow$ Machine Instruction
 
-Consider fig-rtype-add-example, which translates `add x18 x19 x10` to a machine instruction.
+Consider the figure below, which translates `add x18 x19 x10` to a machine instruction.
 
 ![Encoding of add x18 x19 x10: funct7 is 0b0000000, rs2 is 0b01010 for register x10, rs1 is 0b10011 for register x19, funct3 is 0b000, rd is 0b10010 for register x18, and opcode is 0b0110011, with arrows tying add to funct7 and funct3 and register names to their five-bit fields.](/learn/cs61c/assets/rv-isa-formats-i-rtype-add-example.webp)
 
@@ -170,7 +170,7 @@ Explanation:
 
     **Then, find the opcode and use that to determine the instruction format type.** The `opcode` field is always the lowest 7 bits of the instruction, regardless of format. `0110011` is the opcode for R-Type instructions.
 
-2. **Split into fields according to instruction format type.**. For translation, it is not particularly useful to visually space out nybbles, as above. In fig-practice-hex-xor, the 32-bit pattern above is visually split into the six fields of the R-Type instruction format.
+2. **Split into fields according to instruction format type.**. For translation, it is not particularly useful to visually space out nybbles, as above. In the figure below, the 32-bit pattern above is visually split into the six fields of the R-Type instruction format.
 
 ![Worked R-type example: funct7 is 0b0000000, rs2 is 0b11011, rs1 is 0b00110, funct3 is 0b100, rd is 0b00101, and opcode is 0b0110011, corresponding to xor x5 x6 x27 once fields are translated.](/learn/cs61c/assets/rv-isa-formats-i-practice-hex-xor.webp)
 
@@ -188,7 +188,7 @@ Given the above, the instruction is **E.** `xor  t0  t1 s11`.
 
 ### Design Decisions for R-Type
 
-Consider all 10 R-Type instructions shown in tab-r-type, which is a reformatting of the rightmost columns of the [equivalent table](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-arithmetic) on the RISC-V green card.
+Consider all 10 R-Type instructions shown in the table below, which is a reformatting of the rightmost columns of the [equivalent table](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-arithmetic) on the RISC-V green card.
 
 Analyze this table. What do you notice? What do you wonder? The below discussion questions practice the following:
 
@@ -268,7 +268,7 @@ The I-Type instruction format is the second and third rows of the [instruction f
 
 ### I-Type: Fields
 
-We first discuss arithmetic instructions of the form `opname rd rs1 imm` like `addi`, `xori`, etc. The format is shown in fig-i-type:
+We first discuss arithmetic instructions of the form `opname rd rs1 imm` like `addi`, `xori`, etc. The format is shown in the figure below:
 
 ![RISC-V I-type layout: assembly opname rd rs1 imm above a 32-bit bar with imm[11:0] (bits 31–20), rs1 (bits 19–15), funct3 (bits 14–12), rd (bits 11–7), and opcode (bits 6–0), labeling the 12-bit immediate, source register, and destination register fields.](/learn/cs61c/assets/rv-isa-formats-i-i-type.webp)
 
@@ -286,7 +286,7 @@ I-Type Fields:
 
 ### Assembly Instruction $\rightarrow$ Machine Instruction
 
-Consider fig-itype-addi-example, which translates `addi x15 x1 -50` to a machine instruction.
+Consider the figure below, which translates `addi x15 x1 -50` to a machine instruction.
 
 ![Encoding of addi x15 x1 -50: imm[11:0] holds two’s complement 0b111111001110 for -50, rs1 is 0b00001 for x1, funct3 is 0b000 for add, rd is 0b01111 for x15, and the opcode is 0b0010011 for I-type arithmetic.](/learn/cs61c/assets/rv-isa-formats-i-itype-addi-example.webp)
 
@@ -316,7 +316,7 @@ We follow the [steps for translating assembly into machine code](#assembly-instr
 
 ### I-Type vs. R-Type
 
-fig-comparison-itype-rtype compares the two instruction formats we have seen so far:
+The figure below compares the two instruction formats we have seen so far:
 
 ![Side-by-side R-type and I-type instruction format comparison: both formats share bit positions for opcode, rd, funct3, and rs1; R-type uses bits 31–20 for funct7 plus rs2, while I-type replaces that region with a 12-bit immediate imm[11:0].](/learn/cs61c/assets/rv-isa-formats-i-comparison-itype-rtype.webp)
 
@@ -334,7 +334,7 @@ While there is no official "I*-Type" instructions, the [RV32I Unprivileged Manua
 
 > Shifts by a constant are encoded as a specialization of the I-type format.
 
-In this course we will call these "I*-Type" (where the asterisk is "mostly I-Type, save some details"). Consider tab-istar-type and the following excerpt from the manual:
+In this course we will call these "I*-Type" (where the asterisk is "mostly I-Type, save some details"). Consider the table below and the following excerpt from the manual:
 
 > The operand to be shifted is in rs1, and the shift amount is encoded in the lower 5 bits of the I-immediate field. The right shift type is encoded in bit 30.
 
@@ -368,7 +368,7 @@ Recall from an [earlier section](/courses/cs61c/learn/lec10#load-word):
 > * **Computes a memory address** `R[rs1]+imm`
 > * **Load a word** from this address in memory, `M[R[rs1] + imm][31:0]` into a **destination register**, `rd`.
 
-Loads can therefore use the I-Type instruction format (fig-load-operation-isa):
+Loads can therefore use the I-Type instruction format (see the figure below):
 
 * `imm`, `rs1`, `rd` fields
 * `opcode` (as all instructions do). Loads use opcode `000 0011`.
@@ -383,7 +383,7 @@ Observations:
 * The fact that loads perform a memory access is irrelevant to how we specify the instruction. The instruction bits simply provide enough information for the hardware to decode and execute the correct instruction.
 * Loads _do_ share some similarities with other I-Type instructions. Notably, loads also perform **register-immediate addition** to compute the memory address as `R[rs1] + imm`. Loads can therefore reuse any hardware needed for register-immediate arithmetic instructions.
 
-We recommend reviewing [the earlier chapter](/courses/cs61c/learn/lec10#learning-outcomes-1) for the description of each load instruction in tab-i-type-loads.
+We recommend reviewing [the earlier chapter](/courses/cs61c/learn/lec10#learning-outcomes-1) for the description of each load instruction in the table below.
 
 | Instruction | imm[11:0] | rs1 | funct3 | rd | opcode |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -429,7 +429,7 @@ We recommend reviewing [jump instructions](/courses/cs61c/learn/lec12#jump-instr
 
 > **J**ump **a**nd **L**ink **R**egister (`jalr rd rs1 imm`). Link the "return address" (`PC + 4`) to a register `rd`. Then perform an unconditional jump by setting `PC` to `R[rs1] + imm`.
 
-The `jalr` instruction can also be supported with the I-Type format (fig-jalr-isa):
+The `jalr` instruction can also be supported with the I-Type format (see the figure below):
 
 * `imm`, `rs1`, `rd` fields
 * `opcode` (as all instructions do). `jalr` uses opcode `110 0111`.
@@ -454,7 +454,7 @@ Observations:
 
 This section is intended for you to develop your intuition for I-Type instructions using what you learned in this section.
 
-Consider the I-Type instructions[^ebreak-ecall] shown in tab-i-type, which is a reformatting of the rightmost columns of relevant tables on the RISC-V green card.
+Consider the I-Type instructions[^ebreak-ecall] shown in the table below, which is a reformatting of the rightmost columns of relevant tables on the RISC-V green card.
 
 [^ebreak-ecall]: `ecall`, `ebreak` are out of scope in our discussion, but see more details in the [RISC-V Green Card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card) and the [RISC-V Unprivileged Manual](https://docs.riscv.org/reference/isa/unpriv/rv32.html#ecall-ebreak).
 
@@ -559,7 +559,7 @@ Store instructions have two operand registers, like in [R-type](#learning-outcom
 
 The S-Type instruction format is the fourth row of the [Instruction format table](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-types) of the [RISC-V green card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card).
 
-The format for these `storeop rs2 imm(rs1)` instructions is shown in fig-s-type:
+The format for these `storeop rs2 imm(rs1)` instructions is shown in the figure below:
 
 ![RISC-V S-type for stores: syntax is storeop rs2 imm(rs1) with imm split as imm[11:5] and imm[4:0]. rs2 is the data source register, rs1 is the base address source register, and funct3 and opcode specify the type of store; a bracket shows the two immediate pieces concatenating to form imm[11:0] added to the contents of the base register for the target memory address.](/learn/cs61c/assets/rv-isa-formats-i-s-type.webp)
 
@@ -573,7 +573,7 @@ The 12-bit immediate is still a two's complement integer with range $-2^{11} = -
 
 ### Assembly Instruction $\rightarrow$ Machine Instruction
 
-Consider the translation of `sw x14 36(x2)` to the machine instruction shown in fig-practice-sw.
+Consider the translation of `sw x14 36(x2)` to the machine instruction shown in the figure below.
 
 ![Encoding of sw x14 36(x2): imm[11:5] is 0b0000001, rs2 is 0b01110 for register x14, rs1 is 0b00010 for register x2, funct3 is 0b010, imm[4:0] is 0b00100, and opcode is 0b0100011, concatenating the split immediate and translating the store fields for a word store.](/learn/cs61c/assets/rv-isa-formats-i-practice-sw.webp)
 
@@ -592,7 +592,7 @@ We follow the [steps for translating assembly into machine code](#assembly-instr
     * `rs2`: Register `x14`. Translate $14$ to 5-bit unsigned integer representation `0b01110`.
     * `imm`: $36$ as a 12-bit two's complement, split into 7 upper-bits and 5 lower-bits:
         * $+36$ is `0b0000 0010 0100`.
-        * Split offset bits into upper and lower bit positions as shown in fig-practice-sw-imm: upper-bits `imm[11:5] = 0b0000001`, lower-bits `imm[4:0] = 0b00100`
+        * Split offset bits into upper and lower bit positions as shown in the figure below: upper-bits `imm[11:5] = 0b0000001`, lower-bits `imm[4:0] = 0b00100`
 
 1. (if needed) Convert to hexadecimal.
 
@@ -604,7 +604,7 @@ We follow the [steps for translating assembly into machine code](#assembly-instr
 
 ### S-Type vs. I-Type vs. R-Type
 
-fig-R-I-S-type-comparison compares the three instruction formats we have seen so far:
+The figure below compares the three instruction formats we have seen so far:
 
 ![Three 32-bit instruction formats comparing R-type (funct7, rs2, rs1, funct3, rd, opcode), I-type (imm[11:0], rs1, funct3, rd, opcode), and S-type (imm[11:5], rs2, rs1, funct3, imm[4:0], opcode), with shared positions for opcode, funct3, and rs1 and color coding denoting different register and immediate fields.](/learn/cs61c/assets/rv-isa-formats-i-R-I-S-type-comparison.webp)
 
@@ -633,7 +633,7 @@ The consistency between the three instruction type formats allows for simple har
 
 This section is intended as a reference for S-Type instructions based on what you learned in this section.
 
-Consider the S-Type instructions shown in tab-s-type from the RISC-V green card.
+Consider the S-Type instructions shown in the table below from the RISC-V green card.
 
 | Instruction | imm[11:5] | rs2 | rs1 | funct3 | imm[4:0] | opcode |
 | :-- | -- | -- | -- | -- | -- | --: |
@@ -650,20 +650,6 @@ Recall that store instructions write to memory with only specified bytes. We do 
 > * Store/load **byte** (8-bits): `sb` and `lb` both have a `funct3` field of `000`.
 > * Store/load **half word** (16-bits): `sh` and `lh` both have a `funct3` field of `001`.
 > * Store/load **word** (32-bits): `sw` and `lw` both have a `funct3` field of `010`
-
-<!--
-
-#### TODO: put this somewhere
-
-:::{warning} Why do we use 17 bits to specify the operation?
-
-Remember there are only 10 R-Type, 17 I/I*-Type, and 3 S-Type instructions! Across the entire base RV32I instruction set, there are certainly fewer instructions than the $2^32$ possible representable things in a 32-bit word, so some redundancy is unavoidable.
-
-More importantly, we will see that to simplify architecture design, different instruction formats **reuse the same bit positions for the same fields wherever possible**. The register fields `rs1`, `rs2`, and `rd` are therefore prioritized, and fields like `funct3` and `funct7` occupy the remaining bits.
-
-:::
-
--->
 
 ## Summary
 

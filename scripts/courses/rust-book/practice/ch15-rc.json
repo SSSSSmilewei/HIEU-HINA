@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q-strong",
+  "type": "text",
+  "origin": "review",
+  "title": "引用计数",
+  "prompt": "下面的程序输出什么？（两个数字用空格隔开）\n\n```rust\nuse std::rc::Rc;\n\nfn main() {\n    let a = Rc::new(1);\n    let _b = Rc::clone(&a);\n    {\n        let _c = Rc::clone(&a);\n        print!(\"{} \", Rc::strong_count(&a));\n    }\n    println!(\"{}\", Rc::strong_count(&a));\n}\n```",
+  "answer": [
+   "3 2"
+  ],
+  "explain": "每次 `Rc::clone` 计数加 1；内层的 `_c` 离开作用域后减 1。"
+ },
+ {
+  "id": "q-rc-clone",
+  "type": "choice",
+  "origin": "review",
+  "title": "Rc::clone",
+  "prompt": "`Rc::clone(&a)` 做了什么？",
+  "options": [
+   "只增加引用计数，不复制数据",
+   "深复制一份数据",
+   "把所有权从 `a` 转移到新变量上"
+  ],
+  "answer": 0,
+  "explain": "所以它很便宜。`Rc<T>` 只用于单线程。"
+ }
+]

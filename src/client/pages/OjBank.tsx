@@ -11,6 +11,9 @@ import { rememberBank } from "../ide/bankReturn";
 import { TopBar, useIdeShell } from "./Repos";
 import "../ide/ide.css";
 
+// 只给限定语言的题写明（见下面列表）
+const LANG_TEXT: Record<string, string> = { cpp: "C++", c: "C", java: "Java", python: "Python", sql: "SQL", scheme: "Scheme" };
+
 /**
  * 算法试炼 · 题库（故事 5.1；原「刷题区」，2026-12-11 改名）：/oj。题库列表、题单、筛选、通过率；点一道题进入做题界面 /oj/p/<题号>。
  * 和 CS61A 的作业分开（PRD 第 0 节第 6 条），共用做题界面和判题。
@@ -219,6 +222,8 @@ export function OjBankPage() {
                             {p.title}
                           </a>
                           {p.titleEn && <span className="oj-langs" lang="en">{p.titleEn}</span>}
+                          {/* 只有限定语言的题才写明；大多数题二十来种语言都能用，每行重复一遍只会挡住标题 */}
+                          {p.languages.length < 8 && <span className="oj-langs">{p.languages.map((l) => LANG_TEXT[l] ?? l).join(" · ")}</span>}
                         </td>
                         <td>{p.difficulty ? <span className={`oj-diff oj-diff-${p.difficulty}`}>{DIFFICULTY_TEXT[p.difficulty]}</span> : <span className="ide-muted">—</span>}</td>
                         <td className="num" title={st ? `${st.solved} 人通过 / ${st.tried} 人提交过` : "还没有人提交过"}>

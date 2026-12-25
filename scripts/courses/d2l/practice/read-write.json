@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "保存内容",
+  "prompt": "`torch.save(net.state_dict(), 'p.params')` 保存了什么？",
+  "options": [
+   "模型的参数，不含网络结构代码",
+   "完整的网络结构和训练数据",
+   "优化器的全部训练日志",
+   "Python 源代码文件本身"
+  ],
+  "answer": 0,
+  "explain": "加载时要先用代码建出同样结构的网络，再 `load_state_dict`。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "切换模式",
+  "prompt": "加载参数后只做预测，为什么常调用 `net.eval()`？",
+  "options": [
+   "让暂退和批量规范化按预测方式工作",
+   "把参数从磁盘重新读一遍",
+   "禁止程序使用显卡",
+   "把网络层数减少一半"
+  ],
+  "answer": 0,
+  "explain": "`eval()` 切换层的行为；它本身不关闭梯度记录。"
+ }
+]

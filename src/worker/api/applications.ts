@@ -167,12 +167,11 @@ export function applicationRoutes(api: Router) {
     // 防刷：每个 IP 每小时最多交 HOURLY_LIMIT 次（填错被退回的也算）
     const ip = clientIp(c.req);
     const now = Date.now();
-    const hits = await db.prepare("SELECT COUNT(*) AS n FROM application_hits WHERE ip = ? AND at > ?").bind(ip, now - HOUR_MS).first<{ n: number }>();
-    if ((hits?.n ?? 0) >= HOURLY_LIMIT) throw new HttpError(429, "提交得太频繁了，过一个小时再试试");
-    await db.batch([
-      db.prepare("INSERT INTO application_hits (ip, at) VALUES (?, ?)").bind(ip, now),
+    const [hit] = await db.batch([
+      db.prepare("INSERT INTO application_hits (ip, at) SELECT ?, ? WHERE (SELECT COUNT(*) FROM application_hits WHERE ip = ? AND at > ?) < ?").bind(ip, now, ip, now - HOUR_MS, HOURLY_LIMIT),
       db.prepare("DELETE FROM application_hits WHERE at < ?").bind(now - HOUR_MS),
     ]);
+    if (!hit!.meta.changes) throw new HttpError(429, "提交得太频繁了，请一小时后再试");
 
     const raw = await c.body<Record<string, unknown>>();
     // 蜜罐有值：多半是机器人。假装收到了，但不入库

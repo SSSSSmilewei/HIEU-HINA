@@ -2,9 +2,9 @@
 
 # SysY 语言规范
 
-?> SysY 官方的语言定义见[这里](https://gitlab.eduxiji.net/csc1/nscscc/compiler2021/-/blob/main/SysY%E8%AF%AD%E8%A8%80%E5%AE%9A%E4%B9%89.pdf).
-<br><br>
-编译实践课所使用的 SysY 语言和官方定义略有不同: 实践课的 SysY 向下兼容官方定义.
+> **提示：**SysY 官方的语言定义见[这里](https://gitlab.eduxiji.net/csc1/nscscc/compiler2021/-/blob/main/SysY%E8%AF%AD%E8%A8%80%E5%AE%9A%E4%B9%89.pdf).
+>
+> 编译实践课所使用的 SysY 语言和官方定义略有不同: 实践课的 SysY 向下兼容官方定义.
 
 ## 文法定义
 
@@ -180,9 +180,9 @@ const int d[4][2] = {1, 2, {3}, {5}, 7 , 8};
 const int e[4][2] = {{1, 2}, {3, 4}, {5, 6}, {7, 8}};
 ```
 
-!> SysY 中 “常量” 的定义和 C 语言中的定义有所区别: SysY 中, 所有的常量必须能在编译时被计算出来; 而 C 语言中的常量仅代表这个量不能被修改.
-<br><br>
-SysY 中的常量在概念上更接近于 C++ 中的 `constexpr` 或 Rust 中使用 `const` 定义的编译期常量。
+> **警告：**SysY 中 “常量” 的定义和 C 语言中的定义有所区别: SysY 中, 所有的常量必须能在编译时被计算出来; 而 C 语言中的常量仅代表这个量不能被修改.
+>
+> SysY 中的常量在概念上更接近于 C++ 中的 `constexpr` 或 Rust 中使用 `const` 定义的编译期常量。
 
 ### 变量定义
 

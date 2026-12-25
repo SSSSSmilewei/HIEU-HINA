@@ -3,6 +3,7 @@
 //   content/catalog.json              轻量目录（不含介绍、正文和练习），网页和 Worker 打包用
 //   <out>/learn/<slug>/course.json    去掉正文的完整课程（介绍、练习都在），课程页按需取
 //   <out>/learn/<slug>/<页 id>.md      讲义正文
+//   <out>/learn/<slug>/img/           站内托管的配图（WebP）
 //   <out>/packages/<slug>.json         自包含的课程包（正文写进 body），“导出课程包”下载的就是它
 //   <out>/schema/course-v1.json        课程包的 JSON Schema（content/schema/course-v1.json，测试会检查它是否过期）
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -33,6 +34,8 @@ export function buildCourses(root, out, courses = readCourses(root)) {
     for (const f of readdirSync(src)) if (f.endsWith(".md")) cpSync(join(src, f), join(dst, f));
     // 讲义里的图片：放课程目录 assets/，链接写 /learn/<课程>/assets/<文件>
     if (existsSync(join(src, "assets"))) cpSync(join(src, "assets"), join(dst, "assets"), { recursive: true });
+    // 站内托管的配图：/learn/<slug>/img/<名>.webp，英文图在 img/en/ 下同名
+    if (existsSync(join(src, "img"))) cpSync(join(src, "img"), join(dst, "img"), { recursive: true });
     const meta = structuredClone(c);
     const full = structuredClone(c);
     for (let mi = 0; mi < (full.modules?.length ?? 0); mi++) {

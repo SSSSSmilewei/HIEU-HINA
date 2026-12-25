@@ -1,0 +1,44 @@
+[
+ {
+  "id": "q-attr",
+  "type": "choice",
+  "origin": "review",
+  "title": "测试函数",
+  "prompt": "让一个函数被 `cargo test` 当作测试运行，需要在它前面写什么？",
+  "options": [
+   "`#[test]`",
+   "`#[cfg(run)]`",
+   "`pub test`"
+  ],
+  "answer": 0,
+  "explain": "`cargo test` 运行所有带 `#[test]` 属性的函数。"
+ },
+ {
+  "id": "q-fail",
+  "type": "choice",
+  "origin": "review",
+  "title": "什么时候算失败",
+  "prompt": "一个普通的 `#[test]` 函数在什么情况下算失败？",
+  "options": [
+   "函数里发生了 panic",
+   "函数体里从头到尾没有调用过任何断言宏",
+   "函数运行超过 1 秒"
+  ],
+  "answer": 0,
+  "explain": "`assert!` 一类宏就是通过 panic 报告失败的；什么断言都没有、正常返回也算通过。"
+ },
+ {
+  "id": "q-assert-eq",
+  "type": "choice",
+  "origin": "review",
+  "title": "断言宏",
+  "prompt": "相比 `assert!(a == b)`，`assert_eq!(a, b)` 的好处是什么？",
+  "options": [
+   "失败时会打印左右两边的值",
+   "不要求类型实现任何 trait",
+   "失败后继续执行后面的测试代码"
+  ],
+  "answer": 0,
+  "explain": "因此被比较的类型需要实现 `PartialEq` 和 `Debug`。"
+ }
+]

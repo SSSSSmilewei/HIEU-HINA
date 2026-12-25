@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-type",
+  "type": "choice",
+  "origin": "review",
+  "title": "类型对应",
+  "prompt": "前端用 TypeScript `interface` 定义与后端模型对应的类型，主要作用是什么？",
+  "options": [
+   "编写和编译时发现字段名或类型用错",
+   "在运行时替代后端的数据校验",
+   "让接口响应速度变快",
+   "自动生成后端的数据库"
+  ],
+  "answer": 0,
+  "explain": "TypeScript 类型在编译后消失，后端校验仍然必需。"
+ }
+]

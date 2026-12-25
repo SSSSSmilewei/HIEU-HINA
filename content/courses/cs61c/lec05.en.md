@@ -31,7 +31,7 @@ Based on the descriptions above, note that **storage allocation** involves setti
 
 #### Four regions of memory layout
 
-A C program’s address space contains 4 regions as shown in fig-c-mem-layout.
+A C program’s address space contains 4 regions as shown in the figure below.
 
 ![Diagram of the C address space with text at the lowest addresses, data above text, heap above data growing upward, and stack at high addresses growing downward. The shaded gap between heap and stack indicates free space available for runtime growth.](/learn/cs61c/assets/c-memory-management-c-mem-layout.webp)
 
@@ -90,19 +90,19 @@ Allocation and deallocation is incredibly fast on the stack thanks to the **stac
 The Stack segment manages stack frames like a stack data structure: **Last In, First Out (LIFO)**.
 "_Grow_" the stack by moving the stack pointer down to a lower address, thereby pushing on a "new stack frame" (i.e., a new block of memory). "_Shrink_" the stack by moving the stack pointer back up to a higher address, thereby popping off the current stack frame.
 
-In fig-c-stack, notice the stack's **downward** growth means that `fooB()`’s local variables have lower byte addresses than the variables in its caller `fooA()`, and so on.
+In the figure below, notice the stack's **downward** growth means that `fooB()`’s local variables have lower byte addresses than the variables in its caller `fooA()`, and so on.
 
 ![Call chain fooA to fooB to fooC is shown beside stacked frames. The stack is built downward as the call chain executes, having fooA on top, followed by fooB and then fooC, and finally the stack pointer sp at the lowest current frame boundary. A downward arrow indicates that new stack frames are allocated toward lower addresses.](/learn/cs61c/assets/c-memory-management-c-stack.webp)
 
 *The stack grows downward. The stack pointer (`sp`) points to the top of the stack, i.e., the address of the current stack frame.*
 
-The slidedeck in fig-c-stack-anim animates allocation and deallocation on the stack via the stack pointer.
+The slidedeck in the figure above animates allocation and deallocation on the stack via the stack pointer.
 
 > 🎥 Official Lecture Video (YouTube): "Animation that steps through the enumerated text in this section about how the memory stack works. Access [original Google Slides](https://docs.google.com/presentation/d/12ZVT3XK4WGY7nm_Z_9FKaTT1h6YxtwCu-sZMBnAROCc/edit?usp=sharing)" <https://docs.google.com/presentation/d/e/2PACX-1vT4VF2QQM8HQDb84y2sg6Bie_PURuJfOZ5yyrFh3AWCJY2lay45Vqy33iN7XIrV1fO2tIb3G7590KcW/pubembed?start=false&loop=false>
 
 *An extended animation of stack memory management in C.*
 
-> **Note:** Explanation of fig-c-stack-anim
+> **Note:** Explanation of the figure above
 >
 > 1. `main()` is called as soon as the program loads. One stack frame for `main` is allocated by moving stack pointer `sp` down to the start of this new frame (recall: blocks of memory are referred to by their lowest address).
 > 2. `a(0)` is called by `main`. `sp` moves down. Local variables for `a` are initialized in stack memory starting from `sp` and going upwards. `sp` creates enough space to store local variables, whose sizes are known at compile-time. So there is no risk that initializing these variables will spill into `main`'s frame.
@@ -120,7 +120,7 @@ The slidedeck in fig-c-stack-anim animates allocation and deallocation on the st
 >
 > When a function returns and the stack pointer moves up, the system _**does not** erase the memory_. There is "no time" to zero it out; C is too busy.
 
-Consider fig-c-stack-anim. If you had a secret password like `"Bosco"` stored in a local variable in function `d()`, and function `d()` returns, that `"Bosco"` string is still in memory even though you aren't supposed to access it. You can see this if you follow a pointer to a returned local variable; the first time you print it, it might still show the old value (like `3`), but the next time you call a function like `printf`, that new function call creates its own stack frame and clobbers the old data.
+Consider the figure above. If you had a secret password like `"Bosco"` stored in a local variable in function `d()`, and function `d()` returns, that `"Bosco"` string is still in memory even though you aren't supposed to access it. You can see this if you follow a pointer to a returned local variable; the first time you print it, it might still show the old value (like `3`), but the next time you call a function like `printf`, that new function call creates its own stack frame and clobbers the old data.
 
 ### Passing pointers into the stack
 
@@ -136,7 +136,7 @@ At this point in your programming livelihoods, you have likely found it useful t
 >
 > It is fine to use pointers into the stack as _function arguments_.
 
-The code snippet below corresponds to the stack memory layout in fig-c-stack-buf-ok. This code structure is common when `load_buf` loads data from, say, a file into a particular memory **buffer**. `main` first allocates `len` bytes of space[^size_t-info] for the buffer in its local variable `buf`, then calls `load_buf`, then processes the data in `buf`.
+The code snippet below corresponds to the stack memory layout in the figure below. This code structure is common when `load_buf` loads data from, say, a file into a particular memory **buffer**. `main` first allocates `len` bytes of space[^size_t-info] for the buffer in its local variable `buf`, then calls `load_buf`, then processes the data in `buf`.
 
 [^size_t-info]: unsigned integer type big enough to "count" memory bytes.
 
@@ -157,13 +157,13 @@ int main() {
 
 *`main` passes its own local variable `buf` into a function call `load_buf`.*
 
-All stack frames currently on the stack correspond to function calls that have not finished executing. In fig-c-stack-buf-ok, the `main` stack frame exists until `load_buf` (which `main` calls) returns, and then some. `load_buf` can "trust" that the `len` bytes of stack memory starting at `ptr` will persist throughout execution of the function and can confidently write to this area of the stack.
+All stack frames currently on the stack correspond to function calls that have not finished executing. In the figure above, the `main` stack frame exists until `load_buf` (which `main` calls) returns, and then some. `load_buf` can "trust" that the `len` bytes of stack memory starting at `ptr` will persist throughout execution of the function and can confidently write to this area of the stack.
 
 > **Warning:** Addresses lower in the stack
 >
 > It is catastrophic to return a pointer into the stack!
 
-The code snippet below corresponds to the perilous stack memory layout in fig-c-stack-buf-bad. Here, `main` still wants to load and process data from a file, but it does so by first making the buffer in a `make_buf` function call, then calls `foo` to process the data.
+The code snippet below corresponds to the perilous stack memory layout in the figure below. Here, `main` still wants to load and process data from a file, but it does so by first making the buffer in a `make_buf` function call, then calls `foo` to process the data.
 
 ```c
 char *make_buf(size_t len) {
@@ -225,7 +225,7 @@ Let's first describe the heap in contrast to the stack. Dynamic memory (that is,
 
 The stack is a relatively small pool of memory, and memory blocks are allocated as stack frames, which are adjacent to one another. By contrast, the heap is typically **huge**–much larger than the stack—and memory blocks are not necessarily allocated in contiguous order.
 
-The precise location of heap memory blocks is delegated to a built-in heap allocator implemented in the C standard library (read more in this chapter's [optional section](#learning-outcomes-3)). fig-c-heap visualizes how a heap allocator might handle four memory requests.
+The precise location of heap memory blocks is delegated to a built-in heap allocator implemented in the C standard library (read more in this chapter's [optional section](#learning-outcomes-3)). The figure below visualizes how a heap allocator might handle four memory requests.
 
 1. Request R1: `malloc` 100 bytes of space. The heap allocator finds a block low in the heap.
 1. Request R2: `malloc` 10 bytes of space. The heap allocator finds a block close to R1.
@@ -615,7 +615,6 @@ Check your knowledge!
 <details>
 <summary>Official Solution</summary>
 
-
 **False.** The four major memory sectors, stack, heap, static/data, and text/code for any given process (application) are defined by the operating system and may differ depending on what kind of memory is needed for it to run.
 
 </details>
@@ -626,7 +625,6 @@ Check your knowledge!
 
 <details>
 <summary>Official Solution</summary>
-
 
 (Almost any basic deep recursive scheme, since you're making many new function calls on top of each other without closing the previous ones, and thus, stack frames.)
 

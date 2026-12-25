@@ -90,7 +90,7 @@ $$
 
 因为 $A$ 是马尔可夫矩阵，1 是特征值。
 
-因为 $A$ 的迹是 .8，第三个特征值是 $-.2$。所以 $\lambda = 0, 1, -.2$。
+因为 $A$ 的迹是 $.8$，第三个特征值是 $-.2$。所以 $\lambda = 0, 1, -.2$。
 
 **b) 令 $u_k = A^ku(0)$。如果 $u(0) = \begin{bmatrix} 0 \\ 10 \\ 0 \end{bmatrix}$，$\lim_{k\to\infty} u_k$ 是多少？**
 
@@ -164,7 +164,7 @@ $$
 
 **a) $b = \begin{bmatrix} 3 \\ 4 \\ 1 \end{bmatrix}$ 在 $A = \begin{bmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{bmatrix}$ 的列空间上的投影 $p$ 是什么？**
 
-我们知道，第一列的 11/3 倍减去第二列的 1 倍，就是列空间中离 $\begin{bmatrix} 3 \\ 4 \\ 1 \end{bmatrix}$ 最近的点，所以答案是
+我们知道，第一列的 $11/3$ 倍减去第二列的 1 倍，就是列空间中离 $\begin{bmatrix} 3 \\ 4 \\ 1 \end{bmatrix}$ 最近的点，所以答案是
 
 $$
 A\begin{bmatrix} \hat c \\ \hat d \end{bmatrix} = \frac{11}{3}\begin{bmatrix} 1 \\ 1 \\ 1 \end{bmatrix} - \begin{bmatrix} 0 \\ 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 11/3 \\ 8/3 \\ 5/3 \end{bmatrix}.

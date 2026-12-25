@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-encoder",
+  "type": "choice",
+  "origin": "review",
+  "title": "不同输入的编码",
+  "prompt": "AlphaStar 对数量不固定的实体信息使用什么结构编码？",
+  "options": [
+   "Transformer",
+   "ResNet",
+   "普通多层感知机",
+   "反卷积残差网络"
+  ],
+  "answer": 0,
+  "explain": "标量特征用多层感知机，实体用 Transformer，小地图用 ResNet；反卷积用于输出地图上的目标位置。"
+ },
+ {
+  "id": "q-pointer",
+  "type": "choice",
+  "origin": "review",
+  "title": "指针网络",
+  "prompt": "AlphaStar 在哪个输出部分使用指针网络？",
+  "options": [
+   "从实体序列中选择要操控的单元",
+   "决定下一次动作的类型",
+   "决定两次操作之间的延时",
+   "估计当前局面的胜率"
+  ],
+  "answer": 0,
+  "explain": "指针网络的输出元素来自输入序列，适合从现有实体里挑选单元。"
+ }
+]

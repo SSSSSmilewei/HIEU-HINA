@@ -23,7 +23,7 @@ $$
 \frac{\int_1^5 \frac1x\,dx}{5 - 1} = \frac1c.
 $$
 
-In other words, for some $(1, 5)$ in $c$, $\displaystyle\int_1^5 \frac1x\,dx = \frac4c$.
+In other words, for some $c$ in $(1, 5)$, $\displaystyle\int_1^5 \frac1x\,dx = \frac4c$.
 
 Over the interval between 1 and 5, $F'(x) = \frac1x$ is largest at $x = 1$ and smallest at $x = 5$. The function $F'(x)$ decreases over the whole interval from 1 to 5, so for any $1 < c < 5$ satisfying $c$, we have $1 > \frac1c > \frac15$. This gives $4 > \displaystyle\int_1^5 \frac1x\,dx > \frac45$, or equivalently,
 

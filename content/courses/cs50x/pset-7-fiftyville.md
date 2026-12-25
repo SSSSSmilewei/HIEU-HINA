@@ -89,11 +89,7 @@ answers.txt  fiftyville.db  log.sql
 
 ## 提示
 
-- 执行
-  
-  sqlite3 fiftyville.db
-  
-  开始对数据库运行查询。
+- 执行 `sqlite3 fiftyville.db` 开始对数据库运行查询。
   
   - 运行 `sqlite3` 时，执行 `.tables` 会列出数据库中的所有表。
   - 运行 `sqlite3` 时，执行 `.schema TABLE_NAME`（其中 `TABLE_NAME` 是数据库中某个表的名字）会显示创建该表所用的 `CREATE TABLE` 命令。这有助于你了解该查询哪些列！

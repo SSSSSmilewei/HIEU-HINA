@@ -1,0 +1,65 @@
+[
+ {
+  "id": "q-mixed",
+  "type": "choice",
+  "origin": "official",
+  "title": "混合更新",
+  "prompt": "`number` 为 0 时执行下面代码，下次渲染 `number` 是几？\n\n```js\nsetNumber(number + 5);\nsetNumber(n => n + 1);\nsetNumber(42);\n```",
+  "options": [
+   "42",
+   "6",
+   "43",
+   "5"
+  ],
+  "answer": 0,
+  "explain": "队列依次处理：换成 5，加 1 得 6，再换成 42。"
+ },
+ {
+  "id": "q-updater",
+  "type": "choice",
+  "origin": "official",
+  "title": "更新函数三次",
+  "prompt": "`number` 为 0，事件处理函数里连写三次 `setNumber(n => n + 1)`，结果是？",
+  "options": [
+   "3",
+   "1",
+   "0",
+   "6"
+  ],
+  "answer": 0,
+  "explain": "更新函数接收队列中前一个结果，依次得 1、2、3。"
+ },
+ {
+  "id": "q-queue",
+  "type": "code",
+  "lang": "javascript",
+  "origin": "official",
+  "title": "实现更新队列",
+  "prompt": "实现 `getFinalState(baseState, queue)`，模拟 React 处理更新队列。`queue` 中每一项要么是数字（表示「替换为该值」），要么是函数（接收当前值返回新值）。\n\n输入两行：第一行是初始值；第二行是 JSON 数组，数字表示替换，字符串 `\"+n\"` 表示更新函数 `n => n + 1`。读入和转换已经写好，你只需实现 `getFinalState`。输出最终值。\n\n样例输入：\n\n```\n0\n[5,\"+n\",42]\n```\n\n输出：`42`。",
+  "starter": "function getFinalState(baseState, queue) {\n  let finalState = baseState;\n  // 在这里实现\n  return finalState;\n}\n\nconst base = Number(readLine());\nconst queue = JSON.parse(readLine()).map((u) => (u === '+n' ? (n) => n + 1 : u));\nconsole.log(getFinalState(base, queue));\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "0\n[5,\"+n\",42]\n",
+    "stdout": "42"
+   },
+   {
+    "name": "三个更新函数",
+    "stdin": "0\n[\"+n\",\"+n\",\"+n\"]\n",
+    "stdout": "3"
+   },
+   {
+    "name": "先替换后更新",
+    "stdin": "0\n[5,\"+n\"]\n",
+    "stdout": "6"
+   },
+   {
+    "name": "空队列",
+    "stdin": "7\n[]\n",
+    "stdout": "7"
+   }
+  ],
+  "hint": "用 `typeof update === 'function'` 区分两种项。",
+  "explain": "这就是 React 处理队列的方式：更新函数基于上一步结果，普通值直接覆盖。"
+ }
+]

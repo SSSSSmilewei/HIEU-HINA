@@ -41,6 +41,14 @@ import signalsFinal from "../../content/exams/signals-and-systems-avo-final.json
 import cs149Final from "../../content/exams/cs149-final.json";
 import cs224nFinal from "../../content/exams/cs224n-final.json";
 import cmu10708Final from "../../content/exams/cmu10-708-final.json";
+import helloAgentsFinal from "../../content/exams/hello-agents-final.json";
+import reactLearnFinal from "../../content/exams/react-learn-final.json";
+import rustBookFinal from "../../content/exams/rust-book-final.json";
+import easyRlFinal from "../../content/exams/easy-rl-final.json";
+import happyLlmFinal from "../../content/exams/happy-llm-final.json";
+import progitFinal from "../../content/exams/progit-final.json";
+import d2lFinal from "../../content/exams/d2l-final.json";
+import helloAlgoFinal from "../../content/exams/hello-algo-final.json";
 
 /**
  * 限时测验的完整内容（带标准答案），打包进 Worker，不经过公开的静态文件（故事 3.5）。
@@ -76,6 +84,14 @@ const ALL_EXAMS = [
   cs149Final,
   cs224nFinal,
   cmu10708Final,
+  helloAgentsFinal,
+  reactLearnFinal,
+  rustBookFinal,
+  easyRlFinal,
+  happyLlmFinal,
+  progitFinal,
+  d2lFinal,
+  helloAlgoFinal,
 ];
 
 export const EXAMS = new Map<string, Exam>(ALL_EXAMS.map((raw) => {

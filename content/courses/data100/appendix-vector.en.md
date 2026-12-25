@@ -52,7 +52,7 @@ $$
 
 ## The $\vec{1}$ vector
 In any $d$ dimensional space, $\vec{1}$ is the vector of all $1$'s: 
-$ \begin{bmatrix} 1 \\ \vdots \\ 1  \end{bmatrix}$
+$\begin{bmatrix} 1 \\ \vdots \\ 1  \end{bmatrix}$
 
 ## Span of a set of vectors
 The span of a set of vectors $\{\vec{v_1}, \vec{v_2}, \dots, \vec{v_p}\}$ is the set of all possible linear combinations. For these $p$ vectors:

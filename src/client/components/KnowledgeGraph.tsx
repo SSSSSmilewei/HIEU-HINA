@@ -193,14 +193,18 @@ export function KnowledgeGraph({
 
   const fit = useCallback(() => {
     const ps = [...pos.current.values()];
-    if (!ps.length) return;
+    if (!ps.length || !svgRef.current) return;
+    // 现量：排图的动画开始时尺寸还没量好，用 state 里的初值会按 800 宽摆，手机上只看得到一角
+    const r = svgRef.current.getBoundingClientRect();
+    const w = Math.max(240, r.width);
+    const h = Math.max(240, r.height);
     const minX = Math.min(...ps.map((p) => p.x)) - 90;
     const maxX = Math.max(...ps.map((p) => p.x)) + 90;
     const minY = Math.min(...ps.map((p) => p.y)) - 40;
     const maxY = Math.max(...ps.map((p) => p.y)) + 40;
-    const k = Math.min(1.4, Math.max(0.08, Math.min((size.w - 32) / (maxX - minX), (size.h - 64) / (maxY - minY))));
-    setT({ k, x: size.w / 2 - ((minX + maxX) / 2) * k, y: size.h / 2 - ((minY + maxY) / 2) * k });
-  }, [size.w, size.h]);
+    const k = Math.min(1.4, Math.max(0.08, Math.min((w - 32) / (maxX - minX), (h - 64) / (maxY - minY))));
+    setT({ k, x: w / 2 - ((minX + maxX) / 2) * k, y: h / 2 - ((minY + maxY) / 2) * k });
+  }, []);
 
   // 换图或换布局：重新排
   // biome-ignore lint/correctness/useExhaustiveDependencies: fit 依赖尺寸，尺寸变化单独处理

@@ -103,26 +103,15 @@ The lock associated with each process (`p->lock`) is the most complex lock in xv
 
 However, most uses of `p->lock` are protecting higher-level invariants of xv6's process data structures and algorithms. Here's the full set of things that `p->lock` does:
 
-- Along with `p->state`, it prevents races in allocating
-- `proc[]` slots for new processes.
-- It conceals a process from view while it is being created
-- or destroyed.
-- It prevents a parent's `wait` from collecting a
-- process that has set its state to `ZOMBIE` but has
-- not yet yielded the CPU.
-- It prevents another CPU's scheduler from deciding to run
-- a yielding process after it sets its state to `RUNNABLE` but
-- before it finishes `swtch`.
-- It ensures that only one CPU's scheduler decides to run a
-- `RUNNABLE` processes.
-- It prevents a timer interrupt from causing a process to
-- yield while it is in `swtch`.
+- Along with `p->state`, it prevents races in allocating `proc[]` slots for new processes.
+- It conceals a process from view while it is being created or destroyed.
+- It prevents a parent's `wait` from collecting a process that has set its state to `ZOMBIE` but has not yet yielded the CPU.
+- It prevents another CPU's scheduler from deciding to run a yielding process after it sets its state to `RUNNABLE` but before it finishes `swtch`.
+- It ensures that only one CPU's scheduler decides to run a `RUNNABLE` processes.
+- It prevents a timer interrupt from causing a process to yield while it is in `swtch`.
 - It prevents races between `sleep` and `wakeup`.
-- It prevents the victim process of `kill` from exiting
-- and perhaps being re-allocated between `kkill`'s check of
-- `p->pid` and setting `p->killed`.
-- It makes `kkill`'s check and write of `p->state`
-- atomic.
+- It prevents the victim process of `kill` from exiting and perhaps being re-allocated between `kkill`'s check of `p->pid` and setting `p->killed`.
+- It makes `kkill`'s check and write of `p->state` atomic.
 
 The `p->parent` field is protected by the global lock `wait_lock` rather than by `p->lock`. Only a process's parent modifies `p->parent`, though the field is read both by the process itself and by other processes searching for their children. The purpose of `wait_lock` is to act as the condition lock when `wait` sleeps waiting for any child to exit. An exiting child holds either `wait_lock` or `p->lock` until after it has set its state to `ZOMBIE`, woken up its parent, and yielded the CPU. `wait_lock` also serializes concurrent `exit`s by a parent and child, so that the `init` process (which inherits the child) is guaranteed to be woken up from its `wait`. `wait_lock` is a global lock rather than a per-process lock in each parent, because, until a process acquires it, it cannot know who its parent is.
 
@@ -140,26 +129,7 @@ Xv6's support for `kill` is not entirely satisfactory: there are sleep loops whi
 
 ### 9.7 Exercises
 
-- Implement counting semaphores in xv6.
-- Choose a few of xv6's uses of sleep and wakeup and
-- replace them with semaphores.
-- Judge the result.
-- Can you implement a sleep/wakeup scheme that just
-- needs a call to `sleep()` (perhaps with additional
-- arguments), and doesn't need anything like the
-- call to `sleep_prepare()`?
-- Fix the race mentioned above between
-- `kill`
-- and
-- `sleep`,
-- so that a
-- `kill`
-- that occurs after the victim's sleep loop checks
-- `p->killed`
-- but before it calls
-- `sleep`
-- results in the victim abandoning the current system call.
-- Design a plan so that every sleep loop checks
-- `p->killed`
-- so that, for example, a process that is in the virtio driver can return quickly from the while loop
-- if it is killed by another process.
+- Implement counting semaphores in xv6. Choose a few of xv6's uses of sleep and wakeup and replace them with semaphores. Judge the result.
+- Can you implement a sleep/wakeup scheme that just needs a call to `sleep()` (perhaps with additional arguments), and doesn't need anything like the call to `sleep_prepare()`?
+- Fix the race mentioned above between `kill` and `sleep`, so that a `kill` that occurs after the victim's sleep loop checks `p->killed` but before it calls `sleep` results in the victim abandoning the current system call.
+- Design a plan so that every sleep loop checks `p->killed` so that, for example, a process that is in the virtio driver can return quickly from the while loop if it is killed by another process.

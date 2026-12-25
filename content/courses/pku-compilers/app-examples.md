@@ -7,6 +7,6 @@
 * **Rust 实现:** [kira-rs](https://github.com/pku-minic/kira-rs), 前端基于 lalrpop.
 * **C++ 实现:** [kira-cpp](https://github.com/pku-minic/kira-cpp), 前端基于 Flex/Bison. (暂未完成, 404 是正常现象)
 
-!> 遵守学术诚信, 请勿直接抄袭/拷贝示例编译器的实现!
-<br><br>
-如发现同学们的代码存在雷同现象, 我们将进行严肃处理. 见[学术诚信](https://pku-minic.github.io/online-doc/#/preface/lab?id=学术诚信)部分的描述.
+> **警告：**遵守学术诚信, 请勿直接抄袭/拷贝示例编译器的实现!
+>
+> 如发现同学们的代码存在雷同现象, 我们将进行严肃处理. 见[学术诚信](https://pku-minic.github.io/online-doc/#/preface/lab?id=学术诚信)部分的描述.

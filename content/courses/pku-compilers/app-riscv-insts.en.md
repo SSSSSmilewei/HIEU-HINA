@@ -2,7 +2,7 @@
 
 # RISC-V Instruction Quick Reference
 
-?> This section only provides brief definitions of the RISC-V instructions that you may use in compiler practice. If you need to learn various details of the RISC-V ISA in detail, please refer to [RISC-V specification](https://github.com/riscv/riscv-isa-manual/releases/download/Ratified-IMAFDQC/riscv-spec-20191213.pdf).
+> **Note:** This section only provides brief definitions of the RISC-V instructions that you may use in compiler practice. If you need to learn various details of the RISC-V ISA in detail, please refer to [RISC-V specification](https://github.com/riscv/riscv-isa-manual/releases/download/Ratified-IMAFDQC/riscv-spec-20191213.pdf).
 
 ## Register Overview
 

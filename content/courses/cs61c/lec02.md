@@ -68,7 +68,7 @@
 * [ASCII](https://en.wikipedia.org/wiki/ASCII) 标准是一种扩展的 8 位表示，可以表示标准美式英语中使用的大写字母、小写字母和标点符号。
 * [Unicode](http://www.unicode.com) 标准表示世界上所有符号和语言，包括表情符号。Unicode 有 8 位、16 位和 32 位版本。
 
-**颜色**：HTML 颜色代码是 24 位（3 字节）表示。fig-hex-colors 展示了 [California Gold](https://brand.berkeley.edu/visual-identity/colors/) 的 HTML 颜色代码，`0xFDB515`。你将在[下一节](#学习成果)中进一步了解十六进制和二进制。
+**颜色**：HTML 颜色代码是 24 位（3 字节）表示。下图展示了 [California Gold](https://brand.berkeley.edu/visual-identity/colors/) 的 HTML 颜色代码，`0xFDB515`。你将在[下一节](#学习成果)中进一步了解十六进制和二进制。
 
 ![一张图包含一条水平的金色抽象线，将顶部的单词 Numeral 与底部的单词 Number 分隔开。这种视觉布局强化了图注：将数字符号置于线上方作为符号表示，将数置于线下方作为底层抽象概念。](/learn/cs61c/assets/number-rep-hex-colors.webp)
 
@@ -168,7 +168,7 @@ _复核_：5 bits 表示 $2^5 = 32$ 种事物，因此我们肯定可以表示 2
 
 *数字符号（以及因此数码）是数的表示。*
 
-fig-every-base-is-base-10 是一个有启发性（且幽默）的例子。一个外星人和一名宇航员正在讨论如何表示一堆石头的数量。
+下图是一个有启发性（且幽默）的例子。一个外星人和一名宇航员正在讨论如何表示一堆石头的数量。
 
 ![一名宇航员正在与一个每只手有 2 根手指的外星人交谈，地上有 4 块石头。外星人说“有 10 块石头。”宇航员说“哦，你一定是在用 4 进制。看，我用的是 10 进制。”外星人说“不。我用的是 10 进制。什么是 4 进制？”图注写着“每种进制都是 10 进制”](/learn/cs61c/assets/number-rep-every-base-is-base-10.webp)
 
@@ -180,7 +180,7 @@ fig-every-base-is-base-10 是一个有启发性（且幽默）的例子。一个
 
 尽管表示数字的进制有无数种，但作为计算机科学家，我们讨论三种对我们最有用的表示：**十进制**、**二进制**和**十六进制**表示。
 
-目前 tab-dec-hex-bin 对你来说可能没什么意义，但我们先给出它，以便你能做出一些有根据的猜测。
+目前下表对你来说可能没什么意义，但我们先给出它，以便你能做出一些有根据的猜测。
 
 | 系统 | \# 数字个数 | 数字 |
 | :--- | :-: | :--- |
@@ -341,7 +341,7 @@ $$
         * 如果否，填入 `0` 并继续。
 * 一旦 `val` 变为零，就停止此过程。
 
-这个例子的目的是教你一些在不同进制之间转换的技巧。有些学生觉得上面的算法描述比 eq-unsigned-rep 中的数学描述更容易理解。如果后者对你来说更有意义，那就采用它。
+这个例子的目的是教你一些在不同进制之间转换的技巧。有些学生觉得上面的算法描述比上方公式中的数学描述更容易理解。如果后者对你来说更有意义，那就采用它。
 
 #### 十进制 $\rightarrow$ 十六进制
 
@@ -634,7 +634,7 @@ $$
 
 归根结底，符号-数值被认为是一种稻草人[^strawman]方法，用于支持整数的通用计算。尽管如此，它在某些场景中仍有一些合理的应用，比如信号处理，在这些场景中用户更常希望将符号与数值大小解耦，更不用说把数字相加了。欢迎向我们了解更多。
 
-[^strawman]: Wikipedia: [Straw Man](https://en.wikipedia.org/wiki/Straw_man)
+[^strawman]: 维基百科：[Straw Man（稻草人）](https://en.wikipedia.org/wiki/Straw_man)
 
 ### 反码
 
@@ -766,8 +766,6 @@ $$
 \end{align}
 $$
 
-<!--TODO: there is a pedagogically simpler way to think about this. We discuss later (as in, copy over the formula from precheck summary).-->
-
 #### 补码：翻转符号
 
 将正数转换为负数（反之亦然）的硬件很简单。
@@ -781,13 +779,13 @@ $$
 
 课后：证明该算法等价于公式！
 
-直觉来自我们二进制里程表的“数字轮”表示（图 fig-twos-complement-number-wheel）。这个轮子还帮助我们识别整数溢出发生的位置：
+直觉来自我们二进制里程表的“数字轮”表示（下图）。这个轮子还帮助我们识别整数溢出发生的位置：
 
 ![一条水平数轴和一个圆形数字轮直观地表示了 4 位补码整数的连续性和溢出点。黄色警告三角形标出了最大正值 0111 与最小负值 1000 之间的关键边界，以指示算术溢出发生的位置。](/learn/cs61c/assets/number-rep-twos-complement-number-wheel.webp)
 
 *顶部：一条数轴，指示整数溢出发生的位置。底部：一个数字“轮盘”，指示相同的整数溢出位置。*
 
-在 fig-twos-complement-number-wheel 中，0 到 7 与它在每种表示中一样保持不变。但随后它跳到 $-8$。那个很酷的顶层项（$-8$）将所有负数向下拉**一**，因此在零处没有重叠。
+在上图中，0 到 7 与它在每种表示中一样保持不变。但随后它跳到 $-8$。那个很酷的顶层项（$-8$）将所有负数向下拉**一**，因此在零处没有重叠。
 
 #### 补码：C 标准（截至 2025 年）
 
@@ -814,13 +812,13 @@ $$
 * 4 位整数表示
 * 偏移码：$(2^{4-1} - 1) = 7$
 
-这里有一些图示，以备有用。fig-bias-encoding-number-line 表示一种偏移码编码，其中 $N = 4$，且偏移码 $ = 7$。里程表只是正确地工作；它向上计数并经过零，没有任何异常发生。
+这里有一些图示，以备有用。下图表示一种偏移码编码，其中 $N = 4$，且偏移码 $ = 7$。里程表只是正确地工作；它向上计数并经过零，没有任何异常发生。
 
 ![一条蓝色水平数轴显示 4 位二进制值及其对应的十进制等价值，从 -7（对应 0000）到 8（对应 1111），以说明偏移码编码。单个金色箭头指向右侧，表示随着二进制序列从 0000 递增到 1111，十进制值单调递增。](/learn/cs61c/assets/number-rep-bias-encoding-number-line.webp)
 
 *4 位偏移码编码整数的“二进制里程表”，偏移码为 7。*
 
-你可能还会发现 **数轮** 有助于观察溢出发生的位置，以及整数如何随二进制递增而增加。参见 fig-bias-encoding-number-wheel。
+你可能还会发现 **数轮** 有助于观察溢出发生的位置，以及整数如何随二进制递增而增加。参见下图。
 
 ![圆形数轮直观地表示一个 4-bit 偏移码编码的整数。轮内和轮外的值分别表示数字和位表示；轮上的刻度从 -7 (0000) 到 1 (1000) 再到 8 (1111)。](/learn/cs61c/assets/number-rep-bias-encoding-number-wheel.webp)
 
@@ -847,9 +845,6 @@ $$
   * 数字有无限位数，但计算机精度有限。这可能导致算术错误。更多内容稍后！
 
 元要点：我们做出设计决策是为了让**硬件简单**。我们舍弃了**原码**和**反码**，因为硬件会很难实现。但这里有个秘密：对**无符号数和补码数**进行数学运算用的是同一套硬件。唯一的区别在于如何计算溢出。
-
-<!--For you to consider:
-How could we represent -12.75?-->
 
 ### 教材阅读
 
@@ -879,12 +874,7 @@ Ketrina (Yim) Thompson 的精美插图：[CS Illustrated](https://www2.eecs.berk
 <details>
 <summary>官方解答</summary>
 
-
 位是数字信息的最小单位，它可以是 0 或 1。一个半字节中有 4 位，一个字节中有 8 位。
-
-
-
-<!--See: [Lecture 2 Slide 13](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g2af3b38b3e2_1_154#slide=id.g2af3b38b3e2_1_154)-->
 
 </details>
 
@@ -895,12 +885,7 @@ Ketrina (Yim) Thompson 的精美插图：[CS Illustrated](https://www2.eecs.berk
 <details>
 <summary>官方解答</summary>
 
-
 当算术运算的结果超出给定数量的位所能表示的范围时。
-
-
-
-<!--See: [Lecture 2 Slide 26](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g2af3b38b3e2_1_186#slide=id.g2af3b38b3e2_1_186)-->
 
 </details>
 
@@ -911,16 +896,11 @@ Ketrina (Yim) Thompson 的精美插图：[CS Illustrated](https://www2.eecs.berk
 <details>
 <summary>官方解答</summary>
 
-
 * **无符号**：$[0, 2^n-1]$
 * **符号-数值**：$[-(2^{n-1} - 1), 2^{n-1} - 1]$
 * **反码**：$[-(2^{n-1} - 1), 2^{n-1} - 1]$
 * **补码**：$[-2^{n-1}, 2^{n-1} - 1]$
 * **偏移码**：$[0-$bias$, 2^n-1-$bias$]$
-
-
-
-<!--See:  [Lecture 2](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g32e4dda2ba9_0_123#slide=id.g32e4dda2ba9_0_123)-->
 
 </details>
 
@@ -936,10 +916,6 @@ Ketrina (Yim) Thompson 的精美插图：[CS Illustrated](https://www2.eecs.berk
 * **反码**：2
 * **补码**：1
 * **偏移码**：1 或 0（取决于偏移码）
-
-
-
-<!--See: [Lecture 2](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g32e4dda2ba9_0_123#slide=id.g32e4dda2ba9_0_123)-->
 
 </details>
 

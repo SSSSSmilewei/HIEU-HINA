@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-expr",
+  "type": "choice",
+  "origin": "review",
+  "title": "分号",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nfn plus_one(x: i32) -> i32 {\n    x + 1;\n}\n\nfn main() {\n    println!(\"{}\", plus_one(5));\n}\n```",
+  "options": [
+   "不能：函数体没有返回 `i32` 值",
+   "能，输出 6",
+   "能，输出 ()"
+  ],
+  "answer": 0,
+  "explain": "`x + 1;` 加了分号就成了语句，函数体的值变成 `()`，和返回类型 `i32` 不符。去掉分号即可。"
+ },
+ {
+  "id": "q-block",
+  "type": "text",
+  "origin": "review",
+  "title": "代码块的值",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let y = {\n        let x = 3;\n        x + 1\n    };\n    println!(\"{y}\");\n}\n```",
+  "answer": [
+   "4"
+  ],
+  "explain": "代码块是表达式，值是末尾不带分号的 `x + 1`，即 4。"
+ },
+ {
+  "id": "q-param",
+  "type": "choice",
+  "origin": "review",
+  "title": "参数类型",
+  "prompt": "关于函数参数和返回值的类型，哪一项正确？",
+  "options": [
+   "签名里的参数类型必须写出来",
+   "参数类型都可以由调用处推断",
+   "只有返回类型必须写，参数可以省"
+  ],
+  "answer": 0,
+  "explain": "函数签名中每个参数都要声明类型，这样函数体和调用处的错误信息才能清楚。"
+ }
+]

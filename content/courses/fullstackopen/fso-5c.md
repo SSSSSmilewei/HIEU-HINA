@@ -1,32 +1,26 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-<div class="tasks">
+测试 React 应用有很多种方式。下面来看看。
 
-2024年3月3日，本部分使用的测试库从Jest更改为Vitest。如果您已经开始使用Jest进行本部分的工作，您可以在[这里](https://github.com/fullstack-hy2020/fullstack-hy2020.github.io/blob/02d8be28b1c9190f48976fbbd2435b63261282df/src/content/5/zh/part5c.md)查看旧内容。
+本课程以前用 Facebook 开发的 [Jest](http://jestjs.io/) 库测试 React 组件。现在我们改用 Vite 开发者推出的新一代测试工具 [Vitest](https://vitest.dev/)。除了配置之外，两个库提供相同的编程接口，所以测试代码几乎没有区别。
 
-</div>
-
-有许多不同的方法可以测试React应用程序。让我们来看看它们。
-
-本课程以前使用了Facebook开发的[Jest](http://jestjs.io/)库来测试React组件。我们现在使用来自Vite开发人员的新一代测试工具，称为[Vitest](https://vitest.dev/)。除了配置之外，这两个库提供了相同的编程接口，因此在测试代码中几乎没有任何区别。
-
-让我们首先安装Vitest和模拟Web浏览器的[jsdom](https://github.com/jsdom/jsdom)库：
+先安装 Vitest 和模拟 Web 浏览器的 [jsdom](https://github.com/jsdom/jsdom) 库：
 
 ```
 npm install --save-dev vitest jsdom
 ```
 
-除了Vitest之外，我们还需要另一个测试库，用于帮助我们渲染组件进行测试。目前最好的选择是[react-testing-library](https://github.com/testing-library/react-testing-library)，它在最近的时间内迅速增长了人气。还值得使用[jest-dom](https://github.com/testing-library/jest-dom)库扩展测试的表达能力。
+除了 Vitest，我们还需要另一个测试库，帮我们为测试目的渲染组件。目前最好的选择是 [react-testing-library](https://github.com/testing-library/react-testing-library)，它近来人气增长很快。用 [jest-dom](https://github.com/testing-library/jest-dom) 库来增强测试的表达能力也很值得。
 
-让我们使用以下命令安装这些库：
+用下面的命令安装这些库：
 
 ```js
 npm install --save-dev @testing-library/react @testing-library/jest-dom
 ```
 
-在我们进行第一个测试之前，我们需要进行一些配置。
+写第一个测试之前，需要做一些配置。
 
-我们在<i>package.json</i>文件中添加一个脚本来运行测试：
+在 <i>package.json</i> 文件中添加一个运行测试的脚本：
 
 ```js 
 {
@@ -38,7 +32,7 @@ npm install --save-dev @testing-library/react @testing-library/jest-dom
 }
 ```
 
-让我们在项目根目录中创建一个名为_testSetup.js_的文件，内容如下：
+在项目根目录创建文件 _testSetup.js_，内容如下
 
 ```js
 import { afterEach } from 'vitest'
@@ -50,9 +44,9 @@ afterEach(() => {
 })
 ```
 
-现在，在每个测试之后，将执行_cleanup_函数，该函数重置了模拟浏览器的jsdom。
+现在，每个测试之后都会执行 _cleanup_ 函数，重置用来模拟浏览器的 jsdom。
 
-将_vite.config.js_文件扩展如下：
+把 _vite.config.js_ 文件扩展成这样
 
 ```js
 export default defineConfig({
@@ -65,9 +59,9 @@ export default defineConfig({
 })
 ```
 
-通过设置 _globals: true_ ，我们无需在测试中导入关键字，如 _describe_ 、 _test_ 和 _expect_ 。
+有了 _globals: true_，测试中就不需要导入 _describe_、_test_ 和 _expect_ 这类关键字了。
 
-让我们首先为负责渲染注释的组件编写测试：
+先为负责渲染笔记的组件写测试：
 
 ```js
 const Note = ({ note, toggleImportance }) => {
@@ -84,13 +78,13 @@ const Note = ({ note, toggleImportance }) => {
 }
 ```
 
-请注意，_li_元素的[CSS](https://react.dev/learn#adding-styles)属性className的值为_note_，可以用于在我们的测试中访问该组件。
+注意，<i>li</i> 元素的 [CSS](https://react.dev/learn#adding-styles) 属性 className 值为 <i>note</i>，测试中可以用它来访问这个组件。
 
-### Rendering the component for tests
+### 在测试中渲染组件
 
-我们将在与组件本身位于同一目录的 _src/components/Note.test.jsx_ 文件中编写测试。
+测试写在 <i>src/components/Note.test.jsx</i> 文件中，它和组件本身在同一个目录。
 
-第一个测试验证组件是否呈现了注释的内容：
+第一个测试验证组件渲染出了笔记的内容：
 
 ```js
 import { render, screen } from '@testing-library/react'
@@ -109,24 +103,24 @@ test('renders content', () => {
 })
 ```
 
-在初始配置之后，测试使用了由react-testing-library提供的 [render](https://testing-library.com/docs/react-testing-library/api#render) 函数来渲染组件：
+完成初始配置后，测试用 react-testing-library 提供的 [render](https://testing-library.com/docs/react-testing-library/api#render) 函数渲染组件：
 
 ```js
 render(<Note note={note} />)
 ```
 
-通常，React组件会渲染到 [DOM](https://developer.mozilla.org/zh-CN/docs/Web/API/Document_Object_Model) 中。我们使用的 render 方法以适合测试的格式渲染组件，而无需将其渲染到DOM中。
+通常 React 组件渲染到 [DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model)。我们用的 render 方法以适合测试的形式渲染组件，而不把它渲染到 DOM 上。
 
-我们可以使用 [screen](https://testing-library.com/docs/queries/about#screen) 对象来访问渲染的组件。我们使用screen的 [getByText](https://testing-library.com/docs/queries/bytext) 方法来搜索具有注释内容的元素，并确保它存在：
+可以用 [screen](https://testing-library.com/docs/queries/about#screen) 对象访问渲染出的组件。我们用 screen 的 [getByText](https://testing-library.com/docs/queries/bytext) 方法查找包含笔记内容的元素，并确认它存在：
 
 ```js
   const element = screen.getByText('Component testing is done with react-testing-library')
   expect(element).toBeDefined()
 ```
 
-使用Vitest的 [expect](https://vitest.dev/api/expect.html#expect) 命令来检查元素的存在性。expect从其参数生成断言，可以使用各种条件函数来测试其有效性。现在，我们使用了 [toBeDefined](https://vitest.dev/api/expect.html#tobedefined) ，它测试expect的 _element_ 参数是否存在。
+元素是否存在用 Vitest 的 [expect](https://vitest.dev/api/expect.html#expect) 命令检查。expect 为它的参数生成一个断言，可以用各种条件函数检验这个断言是否成立。这里用的是 [toBeDefined](https://vitest.dev/api/expect.html#tobedefined)，它检查 expect 的参数 _element_ 是否存在。
 
-使用命令_npm test_运行测试：
+用 _npm test_ 命令运行测试：
 
 ```js
 $ npm test
@@ -145,7 +139,7 @@ $ npm test
    Duration  874ms (transform 51ms, setup 169ms, collect 19ms, tests 19ms, environment 454ms, prepare 87ms)
 ```
 
-Eslint在测试中抱怨关键字 _test_ 和 _expect_。这个问题可以通过在 <i>eslint.config.js</i> 中添加如下配置来解决：
+Eslint 对测试中的关键字 _test_ 和 _expect_ 有意见。在 <i>eslint.config.js</i> 文件中添加如下配置就能解决：
 
 ```js
 // ...
@@ -165,19 +159,19 @@ export default [
 ]
 ```
 
-这让 ESLint 知道在测试文件中 Vitest 关键字是全局可用的。
+这样就告诉了 ESLint，Vitest 的关键字在测试文件中是全局可用的。
 
-### Test file location
+### 测试文件的位置
 
-在 React 中，测试文件的位置至少有 [两种不同的约定](https://medium.com/@JeffLombardJr/organizing-tests-in-jest-17fc431ff850)。我们按照当前标准创建了我们的测试文件，将它们放在与被测组件相同的目录中。
+React 中关于测试文件放哪里（至少）有[两种不同的约定](https://medium.com/@JeffLombardJr/organizing-tests-in-jest-17fc431ff850)。我们按当前的标准创建测试文件，把它们放在被测组件所在的目录。
 
-另一个约定是将测试文件“正常”存储在单独的 _test_ 目录中。无论我们选择哪种约定，几乎可以肯定会有人认为是错误的。
+另一种约定是把测试文件「正常地」存放在单独的 _test_ 目录里。无论选哪种约定，几乎可以保证总有人认为它是错的。
 
-我不喜欢将测试和应用程序代码存储在同一目录中的这种方式。然而，我们现在遵循此约定，因为它是小项目的最佳实践。
+我不喜欢把测试和应用代码放在同一个目录里。不过我们暂时还是这样做，因为这是小项目中最常见的做法。
 
-### Searching for content in a component
+### 在组件中查找内容
 
-react-testing-library 包提供了多种不同的方法来调查被测组件的内容。实际上，我们的测试中的 _expect_ 根本不需要：
+react-testing-library 包提供了很多种检查被测组件内容的方式。实际上，我们测试里的 _expect_ 根本不需要：
 
 ```js
 import { render, screen } from '@testing-library/react'
@@ -197,9 +191,9 @@ test('renders content', () => {
 })
 ```
 
-如果 _getByText_ 没有找到它正在查找的元素，测试将失败。
+如果 _getByText_ 找不到要找的元素，测试就会失败。
 
-_getByText_ 命令默认情况下，会搜索只含**作为参数提供的文本**且不包含其他内容的元素。让我们假设一个组件会以如下方式将文本渲染到 HTML 元素中：
+_getByText_ 命令默认查找只包含**作为参数传入的文本**、别无其他内容的元素。假设某个组件像下面这样把文本渲染到一个 HTML 元素中：
 
 ```js
 const Note = ({ note, toggleImportance }) => {
@@ -217,7 +211,7 @@ const Note = ({ note, toggleImportance }) => {
 export default Note
 ```
 
-测试使用的 _getByText_ 方法 <i>无法</i> 找到该元素：
+测试所用的 _getByText_ 方法<i>找不到</i>这个元素：
 
 ```js
 test('renders content', () => {
@@ -234,7 +228,7 @@ test('renders content', () => {
 })
 ```
 
-如果我们想查找<i>包含</i>特定文本的元素，可以使用一个额外的选项：
+如果想查找<i>包含</i>该文本的元素，可以用一个额外的选项：
 
 ```js
 const element = screen.getByText(
@@ -242,17 +236,17 @@ const element = screen.getByText(
 )
 ```
 
-或者我们可以使用 _findByText_ 方法：
+或者用 _findByText_ 方法：
 
 ```js
 const element = await screen.findByText('Does not work anymore :(')
 ```
 
-需要注意的是，与其它 _ByText_ 方法不同，_findByText_ 返回的是一个 promise！
+要注意，与其他 _ByText_ 方法不同，_findByText_ 返回的是 Promise！
 
-在某些情况下，查询方法 _queryByText_ 的另一种形式非常有用。该方法会返回元素，但如果未找到，则<i>不会引发异常</i>。
+有些场合，这类方法的另一种形式 _queryByText_ 很有用。它返回元素，但找不到时<i>不会抛出异常</i>。
 
-我们例如可以使用该方法来确保某些内容<i>没有被渲染</i>到组件中：
+例如，可以用它来确认某个内容<i>没有渲染</i>到组件中：
 
 ```js
 test('does not render this', () => {
@@ -268,9 +262,9 @@ test('does not render this', () => {
 })
 ```
 
-还存在其他方法，例如 [getByTestId](https://testing-library.com/docs/queries/bytestid/)，它根据专门为测试目的创建的 id 字段来搜索元素。
+还有其他方法，比如 [getByTestId](https://testing-library.com/docs/queries/bytestid/)，它根据专为测试而设的 id 字段查找元素。
 
-们还可以使用 [CSS 选择器](https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_Selectors) 通过使用 [querySelector](https://developer.mozilla.org/zh-CN/docs/Web/API/Document/querySelector) 方法来查找呈现的元素对象 [container](https://testing-library.com/docs/react-testing-library/api/#container-1)，这是 render 返回的字段之一：
+也可以用 [CSS 选择器](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)查找渲染出的元素，方法是使用 [container](https://testing-library.com/docs/react-testing-library/api/#container-1) 对象的 [querySelector](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector) 方法。container 是 render 返回的字段之一：
 
 ```js
 import { render, screen } from '@testing-library/react'
@@ -293,13 +287,13 @@ test('renders content', () => {
 })
 ```
 
-**注意：**选择元素的更一致方法是使用 [数据属性](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Global_attributes/data-*)，该属性专门为测试目的而定义。使用 _react-testing-library_，我们可以利用 [getByTestId](https://testing-library.com/docs/queries/bytestid/) 方法来选择具有指定 _data-testid_ 属性的元素。
+不过，建议优先使用 <i>container</i> 对象和 CSS 选择器以外的方法来查找元素。CSS 属性经常可以在不影响应用功能的情况下改动，而用户并不知道它们的存在。最好根据用户可见的特征查找元素，例如用 _getByText_ 方法。这样测试能更好地模拟组件的实际性质，以及用户在屏幕上找元素的方式。
 
-### Debugging tests
+### 调试测试
 
-在编写测试时，我们通常会遇到许多不同类型的问题。
+编写测试时，通常会遇到各种各样的问题。
 
-对象 _screen_ 具有方法 [debug](https://testing-library.com/docs/dom-testing-library/api-debugging#screendebug)，可用于将组件的 HTML 打印到终端。如果我们按如下方式更改测试：
+_screen_ 对象有一个 [debug](https://testing-library.com/docs/dom-testing-library/api-debugging#screendebug) 方法，可以把组件的 HTML 打印到终端。如果把测试改成这样：
 
 ```js
 import { render, screen } from '@testing-library/react'
@@ -320,7 +314,7 @@ test('renders content', () => {
 })
 ```
 
-HTML被打印到控制台：
+HTML 就会打印到控制台：
 
 ```js
 console.log
@@ -338,7 +332,7 @@ console.log
   </body>
 ```
 
-也可以使用相同的方法将所需元素打印到控制台：
+也可以用同一个方法把指定的元素打印到控制台：
 
 ```js
 import { render, screen } from '@testing-library/react'
@@ -360,7 +354,7 @@ test('renders content', () => {
 })
 ```
 
-现在打印出所需元素的HTML：
+现在打印出的是指定元素的 HTML：
 
 ```js
   <li
@@ -373,17 +367,17 @@ test('renders content', () => {
   </li>
 ```
 
-### Clicking buttons in tests
+### 在测试中点击按钮
 
-除了显示内容之外，<i>Note</i> 组件还确保在按下与注释关联的按钮时调用 _toggleImportance_ 事件处理程序函数。
+除了显示内容，<i>Note</i> 组件还要保证：按下笔记对应的按钮时，事件处理函数 _toggleImportance_ 会被调用。
 
-让我们安装一个库 [user-event](https://testing-library.com/docs/user-event/intro)，它使模拟用户输入变得更容易：
+安装一个让模拟用户输入更方便一些的库 [user-event](https://testing-library.com/docs/user-event/intro)：
 
 ```bash
 npm install --save-dev @testing-library/user-event
 ```
 
-可以像这样测试此功能：
+测试这个功能可以这样做：
 
 ```js
 import { render, screen } from '@testing-library/react'
@@ -412,42 +406,42 @@ test('clicking the button calls event handler once', async () => {
 })
 ```
 
-此测试有一些与之相关的有趣之处。事件处理程序是一个使用 Vitest 定义的 [mock](https://vitest.dev/api/mock) 函数：
+这个测试中有几点很有意思。事件处理函数是用 Vitest 定义的[模拟（mock）](https://vitest.dev/api/mock)函数：
 
 ```js
 const mockHandler = vi.fn()
 ```
 
-[session](https://testing-library.com/docs/user-event/setup/) 启动以与呈现的组件进行交互：
+启动一个 [session](https://testing-library.com/docs/user-event/setup/) 与渲染出的组件交互：
 
 ```js
 const user = userEvent.setup()
 ```
 
-测试基于呈现组件的<i>文本</i>找到按钮并单击元素：
+测试<i>根据文本</i>在渲染出的组件中找到按钮，并点击该元素：
 
 ```js
 const button = screen.getByText('make not important')
 await user.click(button)
 ```
 
-单击使用 userEvent 库的 [click](https://testing-library.com/docs/user-event/convenience/#click) 方法进行。
+点击用 userEvent 库的 [click](https://testing-library.com/docs/user-event/convenience/#click) 方法完成。
 
-测试的期望使用 [toHaveLength](https://vitest.dev/api/expect.html#tohavelength) 来验证<i>mock 函数</i>已被调用一次：
+测试的期望用 [toHaveLength](https://vitest.dev/api/expect.html#tohavelength) 验证<i>模拟函数</i>恰好被调用了一次：
 
 ```js
 expect(mockHandler.mock.calls).toHaveLength(1)
 ```
 
-[Mock 对象和函数](https://en.wikipedia.org/wiki/Mock_object) 是测试中常用的 [stub](https://en.wikipedia.org/wiki/Method_stub) 组件，用于替换被测组件的依赖项。Mocks 可以返回硬编码的响应，并验证 mock 函数被调用的次数以及使用什么参数。
+对模拟函数的调用保存在模拟函数对象的 [mock.calls](https://vitest.dev/api/mock#mock-calls) 数组中。
 
-在我们的示例中，mock 函数是一个完美的选择，因为它可以很容易地用于验证该方法被调用一次。
+[模拟对象和模拟函数](https://en.wikipedia.org/wiki/Mock_object)是测试中常用的[桩（stub）](https://en.wikipedia.org/wiki/Method_stub)组件，用来替换被测组件的依赖。借助 mock，可以返回写死的响应，也可以验证模拟函数被调用了几次、用了什么参数。
 
-让我们为<i>Togglable</i>组件编写一些测试。让我们将<i>togglableContent</i> CSS 类名添加到返回子组件的 div。
+在我们的例子里，模拟函数是绝佳选择，因为用它很容易验证该方法恰好被调用了一次。
 
-### Tests for the <i>Togglable</i> component
+### <i>Togglable</i> 组件的测试
 
-让我们为 <i>Togglable</i> 组件编写一些测试。测试如下：
+我们为 <i>Togglable</i> 组件写几个测试，如下所示：
 
 ```js
 import { render, screen } from '@testing-library/react'
@@ -483,9 +477,9 @@ describe('<Togglable />', () => {
 })
 ```
 
-_beforeEach_ 函数在每个测试之前调用，然后渲染<i>Togglable</i>组件。
+_beforeEach_ 函数在每个测试之前调用，它渲染出 <i>Togglable</i> 组件。
 
-第一个测试验证<i>Togglable</i>组件是否渲染其子组件
+第一个测试验证 <i>Togglable</i> 组件渲染了它的子组件
 
 ```js
 <div>
@@ -493,9 +487,9 @@ _beforeEach_ 函数在每个测试之前调用，然后渲染<i>Togglable</i>组
 </div>
 ```
 
-其余的测试使用 _toBeVisible_ 方法来验证 <i>Togglable</i> 组件的子组件最初是不可见的，即 <i>div</i> 元素的样式中包含 _{ display: 'none' }_。另一个测试验证当按下按钮时组件变为可见，这意味着隐藏它的样式 <i>不再</i> 分配给组件。
+其余测试用 _toBeVisible_ 方法验证 <i>Togglable</i> 组件的子组件起初不可见，也就是 <i>div</i> 元素的样式包含 _{ display: 'none' }_。另一个测试验证按下按钮后组件可见，也就是说用来隐藏它的样式<i>不再</i>赋给组件。
 
-我们还可以添加一个测试，该测试可用于验证可以通过单击组件的第二个按钮来隐藏可见的内容：
+再添加一个测试，验证点击组件的第二个按钮可以隐藏已显示的内容：
 
 ```js
 describe('<Togglable />', () => {
@@ -516,9 +510,9 @@ describe('<Togglable />', () => {
 })
 ```
 
-### Testing the forms
+### 测试表单
 
-我们在之前的测试中已经使用了 [user-event](https://testing-library.com/docs/user-event/intro) 的 _click_ 函数来单击按钮。
+之前的测试里，我们已经用 [user-event](https://testing-library.com/docs/user-event/intro) 的 _click_ 函数点击按钮。
 
 ```js
 const user = userEvent.setup()
@@ -526,9 +520,9 @@ const button = screen.getByText('show...')
 await user.click(button)
 ```
 
-我们还可以使用<i>userEvent</i>模拟文本输入。
+也可以用 <i>userEvent</i> 模拟文本输入。
 
-让我们为<i>NoteForm</i>组件做一个测试。组件的代码如下。
+我们为 <i>NoteForm</i> 组件写一个测试。组件代码如下。
 
 ```js
 import { useState } from 'react'
@@ -564,7 +558,7 @@ const NoteForm = ({ createNote }) => {
 export default NoteForm
 ```
 
-该表单通过调用作为道具 _createNote_ 接收到的函数来工作，其中包含新便笺的详细信息。
+表单的工作方式是调用作为 props 接收的函数 _createNote_，并传入新笔记的详细内容。
 
 测试如下：
 
@@ -590,14 +584,14 @@ test('<NoteForm /> updates parent state and calls onSubmit', async () => {
 })
 ```
 
-测试使用函数 [getByRole](https://testing-library.com/docs/queries/byrole) 访问输入字段。
+测试用 [getByRole](https://testing-library.com/docs/queries/byrole) 函数获取输入框。
 
-userEvent 的 [type](https://testing-library.com/docs/user-event/utility#type) 方法用于向输入字段写入文本。
+userEvent 的 [type](https://testing-library.com/docs/user-event/utility#type) 方法用来向输入框写入文本。
 
-第一个测试期望确保提交表单会调用 _createNote_ 方法。
-第二个期望检查事件处理程序是否使用正确的参数调用——即在填写表单时创建具有正确内容的便笺。
+测试的第一个期望确保提交表单会调用 _createNote_ 方法。
+第二个期望检查事件处理函数是用正确的参数调用的，也就是填写表单后创建出了内容正确的笔记。
 
-值得注意的是，好的旧 _console.log_ 在测试中照常工作。例如，如果您想查看 mock 对象存储的调用是什么样的，可以执行以下操作
+值得一提的是，老朋友 _console.log_ 在测试里照常工作。例如，如果想看看模拟对象保存的调用是什么样子，可以这样做
 
 ```js
 test('<NoteForm /> updates parent state and calls onSubmit', async() => {
@@ -616,15 +610,15 @@ test('<NoteForm /> updates parent state and calls onSubmit', async() => {
 })
 ```
 
-在运行测试的过程中，打印以下内容
+测试运行过程中，控制台会打印出如下内容：
 
 ```
 [ [ { content: 'testing a form...', important: true } ] ]
 ```
 
-### About finding the elements
+### 关于查找元素
 
-让我们假设表单有两个输入字段
+假设表单有两个输入框
 
 ```js
 const NoteForm = ({ createNote }) => {
@@ -652,7 +646,7 @@ const NoteForm = ({ createNote }) => {
 }
 ```
 
-现在我们的测试用于查找输入字段的方法
+那么我们测试中查找输入框的写法
 
 ```js
 const input = screen.getByRole('textbox')
@@ -660,9 +654,9 @@ const input = screen.getByRole('textbox')
 
 会导致错误：
 
-![node error that shows two elements with textbox since we use getByRole](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/40.png)
+![node 错误显示使用 getByRole 时有两个 textbox 元素](/learn/fullstackopen/img/i-5-40.webp)
 
-错误消息建议使用<i>getAllByRole</i>。测试可以修复如下：
+错误信息建议使用 <i>getAllByRole</i>。测试可以这样修复：
 
 ```js
 const inputs = screen.getAllByRole('textbox')
@@ -670,9 +664,9 @@ const inputs = screen.getAllByRole('textbox')
 await user.type(inputs[0], 'testing a form...')
 ```
 
-方法<i>getAllByRole</i>现在返回一个数组，正确的输入字段是数组的第一个元素。然而，这种方法有点可疑，因为它依赖于输入字段的顺序。
+<i>getAllByRole</i> 方法现在返回一个数组，正确的输入框是数组的第一个元素。不过这种做法有点可疑，因为它依赖输入框的顺序。
 
-如果为输入字段定义了 <i>label</i>，可以使用 getByLabelText 方法通过它定位输入字段。例如，如果我们给输入字段添加了一个 label：
+如果给输入框定义了 <i>label</i>，就可以用 getByLabelText 方法通过它定位输入框。例如给输入框加一个 label：
 
 ```js
   // ...
@@ -686,10 +680,11 @@ await user.type(inputs[0], 'testing a form...')
   // ...
 ```
 
-测试可以按以下方式定位输入字段：
+测试就可以这样定位输入框：
 
 ```js
-test('<NoteForm /> updates parent state and calls onSubmit', () => {
+test('<NoteForm /> updates parent state and calls onSubmit', async () => {
+  const user = userEvent.setup()
   const createNote = vi.fn()
 
   render(<NoteForm createNote={createNote} />) 
@@ -697,15 +692,15 @@ test('<NoteForm /> updates parent state and calls onSubmit', () => {
   const input = screen.getByLabelText('content') // highlight-line
   const sendButton = screen.getByText('save')
 
-  userEvent.type(input, 'testing a form...' )
-  userEvent.click(sendButton)
+  await user.type(input, 'testing a form...')
+  await user.click(sendButton)
 
   expect(createNote.mock.calls).toHaveLength(1)
-  expect(createNote.mock.calls[0][0].content).toBe('testing a form...' )
+  expect(createNote.mock.calls[0][0].content).toBe('testing a form...')
 })
 ```
 
-通常输入字段有一个<i>占位符</i>文本，提示用户期望哪种类型的输入。让我们在表单中添加一个占位符：
+输入框经常带有 <i>placeholder</i> 占位文字，提示用户应该输入什么。给我们的表单加一个 placeholder：
 
 ```js
 const NoteForm = ({ createNote }) => {
@@ -732,10 +727,11 @@ const NoteForm = ({ createNote }) => {
 }
 ```
 
-现在使用 [getByPlaceholderText](https://testing-library.com/docs/queries/byplaceholdertext) 方法可以轻松找到正确的输入字段：
+现在用 [getByPlaceholderText](https://testing-library.com/docs/queries/byplaceholdertext) 方法很容易找到正确的输入框：
 
 ```js
-test('<NoteForm /> updates parent state and calls onSubmit', () => {
+test('<NoteForm /> updates parent state and calls onSubmit', async () => {
+  const user = userEvent.setup()
   const createNote = vi.fn()
 
   render(<NoteForm createNote={createNote} />) 
@@ -743,18 +739,17 @@ test('<NoteForm /> updates parent state and calls onSubmit', () => {
   const input = screen.getByPlaceholderText('write note content here') // highlight-line 
   const sendButton = screen.getByText('save')
 
-  userEvent.type(input, 'testing a form...')
-  userEvent.click(sendButton)
+  await user.type(input, 'testing a form...')
+  await user.click(sendButton)
 
   expect(createNote.mock.calls).toHaveLength(1)
   expect(createNote.mock.calls[0][0].content).toBe('testing a form...')
 })
 ```
 
-Sometimes, finding the correct element using the methods described above can be challenging. In such cases, an alternative is the method <i>querySelector</i> of the _container_ object, which is returned by _render_, as was mentioned [earlier in this part](https://fullstackopen.com/en/part5/testing_react_apps#searching-for-content-in-a-component). Any CSS selector can be used with this method for searching elements in tests.
-有时候，使用上述方法找到正确的元素可能会很困难。在这种情况下，一个替代方法是使用 _render_ 返回的 _container_ 对象上的 <i>querySelector</i> 方法，正如[本部分前面](https://fullstackopen.com/en/part5/testing_react_apps#searching-for-content-in-a-component)提到的。任何 CSS 选择器都可以与这个方法一起在测试中搜索元素。
+有时候，用上述方法找到正确的元素会比较困难。这种情况下，另一个选择是 _render_ 返回的 _container_ 对象的 <i>querySelector</i> 方法，[本部分前面](https://fullstackopen.com/en/part5/testing_react_apps#searching-for-content-in-a-component)提到过。在测试中可以用它配合任意 CSS 选择器查找元素。
 
-例如，考虑我们为输入字段定义一个唯一的 _id_：
+比如，我们给输入框定义一个唯一的 _id_：
 
 ```js
 const NoteForm = ({ createNote }) => {
@@ -781,7 +776,7 @@ const NoteForm = ({ createNote }) => {
 }
 ```
 
-现在可以在测试中找到输入元素，如下所示：
+在测试中就可以这样找到输入元素：
 
 ```js
 const { container } = render(<NoteForm createNote={createNote} />)
@@ -789,26 +784,26 @@ const { container } = render(<NoteForm createNote={createNote} />)
 const input = container.querySelector('#note-input')
 ```
 
-但是，我们将坚持在测试中使用 _getByPlaceholderText_ 的方法。
+不过，测试里我们还是坚持用 _getByPlaceholderText_。
 
-### Test coverage
+### 测试覆盖率
 
-我们可以通过使用以下命令运行测试来轻松找出我们测试的[覆盖率](https://vitest.dev/guide/coverage.html#coverage)。
+用下面的命令运行测试，就能轻松得知测试的[覆盖率（coverage）](https://vitest.dev/guide/coverage.html#coverage)。
 
 ```js
 npm test -- --coverage
 ```
 
-当你第一次运行该命令时，Vitest 会询问你是否要安装必需的库 _@vitest/coverage-v8_。安装它，然后再次运行该命令：
+第一次运行该命令时，Vitest 会询问是否要安装所需的库 _@vitest/coverage-v8_。安装它，然后再运行一次命令：
 
-![terminal output of test coverage](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/18new.png)
+![终端中的测试覆盖率输出](/learn/fullstackopen/img/i-5-18new.webp)
 
-HTML 报告将生成到<i>coverage</i>目录。
-该报告将告诉我们每个组件中未测试代码的行：
+<i>coverage</i> 目录中会生成一份 HTML 报告。
+报告会告诉我们每个组件中哪些代码行没有被测试：
 
-![HTML report of the test coverage](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/19newer.png)
+![测试覆盖率的 HTML 报告](/learn/fullstackopen/img/i-5-19newer.webp)
 
-让我们把 <i>coverage/</i> 添加到 <i>.gitignore</i> 文件中，以将其内容排除在版本控制之外：
+把目录 <i>coverage/</i> 添加到 <i>.gitignore</i> 文件，让它的内容不纳入版本控制：
 
 ```js
 //...
@@ -816,45 +811,45 @@ HTML 报告将生成到<i>coverage</i>目录。
 coverage/
 ```
 
-你可以在 [这个 GitHub 仓库](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part5-8) 的<i>part5-8</i>分支中找到我们当前应用程序的完整代码。
+当前应用的完整代码可以在[这个 GitHub 仓库](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part5-8)的 <i>part5-8</i> 分支中找到。
 
 <div class="tasks">
 
-### Exercises 5.13.-5.16.
+### 练习 5.13.-5.16.
 
-#### 5.13: Blog List Tests, step 1
+#### 5.13：博客列表测试，第 1 步
 
-进行一项测试，检查显示博客的组件是否渲染了博客的标题和作者，但默认情况下不渲染其 URL 或点赞数。
+编写一个测试，检查显示博客的组件默认渲染博客的标题和作者，但不渲染其 URL 和点赞数。
 
-根据需要向组件添加 CSS 类以帮助测试。
+按需给组件添加 CSS 类来辅助测试。
 
-#### 5.14: Blog List Tests, step 2
+#### 5.14：博客列表测试，第 2 步
 
-进行一项测试，检查在单击控制显示详情的按钮时显示博客的 URL 和点赞数。
+编写一个测试，检查点击控制详情显示的按钮后，会显示博客的 URL 和点赞数。
 
-#### 5.15: Blog List Tests, step 3
+#### 5.15：博客列表测试，第 3 步
 
-进行一项测试，以确保如果<i>点赞</i>按钮被单击两次，则组件作为道具接收的事件处理程序将被调用两次。
+编写一个测试，确保点击两次 <i>like</i> 按钮时，组件作为 props 接收的事件处理函数被调用两次。
 
-#### 5.16: Blog List Tests, step 4
+#### 5.16：博客列表测试，第 4 步
 
-为新博客表单进行一项测试。该测试应检查表单在创建新博客时使用正确的详细信息调用它作为道具接收的事件处理程序。
+为新建博客表单编写测试。测试应检查：创建新博客时，表单用正确的详细信息调用它作为 props 接收的事件处理函数。
 
 </div>
 
-### Frontend integration tests
+### 前端集成测试
 
-在课程材料的上一部分中，我们为后端编写了集成测试，该测试测试了它的逻辑并通过后端提供的 API 连接数据库。在编写这些测试时，我们有意识地决定不编写单元测试，因为该后端代码相当简单，并且我们应用程序中的错误很可能发生在比单元测试更适合的更复杂的情况下。
+在教材的上一部分，我们为后端编写了集成测试，通过后端提供的 API 测试它的逻辑并连接数据库。编写这些测试时，我们有意决定不写单元测试，因为那个后端的代码相当简单，应用中的 bug 很可能出现在更复杂的场景里，单元测试并不擅长应对。
 
-到目前为止，我们对前端的所有测试都是单元测试，这些测试验证了各个组件的正确功能。单元测试有时很有用，但即使是全面的单元测试套件也不足以验证应用程序作为一个整体是否正常工作。
+到目前为止，我们的前端测试都是单元测试，验证各个组件单独工作正确。单元测试有时很有用，但即使是一套全面的单元测试，也不足以验证应用作为整体能正常工作。
 
-我们还可以对前端进行集成测试。集成测试测试了多个组件的协作。这比单元测试困难得多，因为我们必须模拟来自服务器的数据。
-我们选择专注于进行端到端测试来测试整个应用程序。我们将在本部分的最后一章中进行端到端测试。
+我们也可以为前端编写集成测试。集成测试检验多个组件之间的协作。它比单元测试难得多，因为比如需要模拟来自服务器的数据。
+我们选择把精力放在编写端到端测试上，用它测试整个应用。本部分下一章将讲解端到端测试。
 
-### Snapshot testing
+### 快照测试
 
-Vitest 提供了一种与“传统”测试完全不同的替代方案，称为[快照](https://vitest.dev/guide/snapshot)测试。快照测试的有趣之处在于，开发人员自己不需要定义任何测试，采用快照测试很简单。
+Vitest 提供了一种与「传统」测试完全不同的方式，叫做[快照（snapshot）](https://vitest.dev/guide/snapshot)测试。快照测试的有趣之处在于开发者不需要自己定义任何测试，采用起来非常简单。
 
-基本原则是将组件更改后定义的 HTML 代码与更改前存在的 HTML 代码进行比较。
+基本原理是：把组件改动之后定义的 HTML 代码，与改动之前的 HTML 代码做比较。
 
-如果快照注意到组件定义的 HTML 中发生了一些变化，那么它要么是新功能，要么是意外造成的“错误”。快照测试会通知开发人员组件的 HTML 代码是否发生变化。开发人员必须告诉 Vitest 更改是需要的还是不需要的。如果对 HTML 代码的更改是意外的，那么它强烈暗示存在错误，并且开发人员可以轻松地通过快照测试了解这些潜在问题。
+如果快照发现组件定义的 HTML 有变化，那么要么是新功能，要么是意外造成的「bug」。组件的 HTML 代码发生变化时，快照测试会通知开发者。开发者必须告诉 Vitest 这个变化是有意的还是无意的。如果 HTML 代码的变化出乎意料，这强烈暗示存在 bug，而借助快照测试，开发者能轻松发现这类潜在问题。

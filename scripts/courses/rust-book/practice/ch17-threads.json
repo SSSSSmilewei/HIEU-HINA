@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-choose",
+  "type": "choice",
+  "origin": "review",
+  "title": "怎么选",
+  "prompt": "大量网络请求大部分时间在等待，更适合用什么？",
+  "options": [
+   "async",
+   "每个请求开一个系统线程",
+   "单线程顺序处理"
+  ],
+  "answer": 0,
+  "explain": "IO 密集适合 async；CPU 密集且可并行的工作适合线程，两者也可组合。"
+ }
+]

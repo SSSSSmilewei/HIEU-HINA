@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-t2t",
+  "type": "choice",
+  "origin": "review",
+  "title": "大一统思想",
+  "prompt": "T5 怎样让同一个模型处理分类、翻译、摘要等不同任务？",
+  "options": [
+   "输入前加任务前缀，输入和输出都统一成纯文本",
+   "为每个任务单独接一个不同结构的分类头",
+   "每个任务使用各自独立的一套编码器参数",
+   "把所有任务都改成判断两个句子是否相连"
+  ],
+  "answer": 0,
+  "explain": "例如 `translate English to German: …`、`summarize: …`，输出本身也是一段文本。"
+ },
+ {
+  "id": "q-t5pos",
+  "type": "choice",
+  "origin": "review",
+  "title": "T5 怎样用相对位置",
+  "prompt": "按本页描述，T5 把相对位置信息加在哪里？",
+  "options": [
+   "按相对位置查出可学习偏置，加到注意力分数上再做 Softmax",
+   "在 Softmax 归一化之后，再把每个词的绝对位置编号直接乘到注意力权重上",
+   "把正弦位置编码直接拼接在输出层",
+   "用双向 LSTM 先处理一遍输入"
+  ],
+  "answer": 0,
+  "explain": "偏置在 Softmax 之前加入，因此最终权重之和仍为 1。"
+ },
+ {
+  "id": "q-t5arch",
+  "type": "choice",
+  "origin": "review",
+  "title": "T5 的结构",
+  "prompt": "T5 Decoder 中的 Encoder-Decoder Attention，其 Key 和 Value 来自哪里？",
+  "options": [
+   "Encoder 的输出",
+   "Decoder 自己的输入",
+   "词表的嵌入矩阵",
+   "任务前缀单独生成的向量"
+  ],
+  "answer": 0,
+  "explain": "Query 来自 Decoder，Key 和 Value 来自 Encoder，这和原始 Transformer 一致。"
+ }
+]

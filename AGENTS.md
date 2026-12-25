@@ -41,7 +41,7 @@
 
 **工程**
 - 一次只做一类事：搬代码时不改行为，改行为时不搬代码。
-- 数据库迁移只做加法（`src/worker/db.ts`，现在 v27）；对外接口路径不改（旧版 App 还在调）。
+- 数据库迁移只做加法（`src/worker/db.ts`，现在 v28）；对外接口路径不改（旧版 App 还在调）。
 - 课程内容改 `content/`，不改构建产物；改了课程包 / 知识块 / 题目格式后跑 `npx tsx scripts/schema.ts`。
 - 取色库 `@material/material-color-utilities` 不进 `package.json`，前端用时按需加载。
 - 动 App 时禁止 Material 控件（`app/tool/check_no_material.sh`），不要对整个 `app/lib` 跑 `dart format`，构建号只能往上加。
@@ -60,6 +60,6 @@ cd app && flutter analyze && flutter test && bash tool/check_no_material.sh   # 
 
 ## 本机状态备忘
 
-- 只有一个工作目录 `HIEU-HINA`，当前分支 `feat/motion`，工作区大量未提交内容等负责人说做完后一次提交。
+- 只有一个工作目录 `HIEU-HINA`，当前分支 `feat/motion`，2026-12-25 本机改动已提交并合并 `origin/main`，未推送。
 - 两个旧 stash（`oj work`、`oj work 2`）内容已核对并入，等负责人说「删」。
 - 本机、不进仓库的东西：`.staging/`（课程和题库缓存、Python 环境、截图、`docs-archive/` 旧文档存档）、`.local/`（本机数据库、判题数据 `judge-data/`、Forgejo 开发数据）。判题数据备份在 `~/1_Shanmoew/600_Coding/judge-data-backup-2026-12-06.tar.gz`。

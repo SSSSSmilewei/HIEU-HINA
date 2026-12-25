@@ -1,18 +1,18 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-在过去的两部分中，我们主要集中在后端，而我们在[第二章节](https://fullstackopen.com/en/part2)中开发的前端还不支持我们在第四章节中对后端实现的用户管理。
+前两部分我们主要关注后端。我们在[第 2 部分](https://fullstackopen.com/en/part2)开发的前端，还不支持第 4 部分在后端实现的用户管理。
 
-目前，前端显示现有的笔记，并允许用户将一个笔记的状态从重要改为不重要，反之亦然。由于第四章节中对后端所做的修改，新的笔记不能再被添加：后端现在期望一个验证用户身份的令牌与新的笔记一起被发送。
+目前前端能显示已有笔记，也能让用户把笔记在「重要」和「不重要」之间切换。但由于第 4 部分对后端的改动，现在无法添加新笔记了：后端要求新笔记必须附带一个验证用户身份的 token。
 
-我们现在要在前端实现一部分所需的用户管理功能。让我们从用户登录开始。在这一部分中，我们将假设新用户不会从前端添加。
+现在我们在前端实现所需用户管理功能的一部分。先从用户登录开始。在整个这一部分中，我们假定不会从前端添加新用户。
 
-### Adding a Login Form
+### 添加登录表单
 
-现在，一个登录表格已经被添加到页面的顶部。添加新笔记的表格也被移到了笔记列表的底部。
+页面顶部现在加上了一个登录表单：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/1e.png)
+![浏览器显示笔记应用的用户登录界面](/learn/fullstackopen/img/i-5-1new.webp)
 
-<i>App</i>组件的代码现在看起来如下。
+<i>App</i> 组件的代码现在是这样：
 
 ```js
 const App = () => {
@@ -81,25 +81,25 @@ const App = () => {
 export default App
 ```
 
-当前的应用代码可以在[Github](https://github.com/fullstack-hy2020/part2-notes/tree/part5-1)的分支<i>part5-1</i>上找到。如果你克隆了这个 repo，在尝试运行前端之前，别忘了运行_npm install_。
+当前应用代码可以在 [GitHub](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part5-1) 的 <i>part5-1</i> 分支中找到。如果你克隆了仓库，运行前端之前别忘了先执行 _npm install_。
 
-如果前端没有连接到后端，它将不会显示任何注释。你可以在第四章节的文件夹中用_npm run dev_来启动后端。这将在3001端口运行后端。当它处于激活状态时，在一个单独的终端窗口中，你可以用_npm start_启动前端，现在你可以看到第四章节中保存在MongoDB数据库中的注释。
+前端如果没有连上后端，就不会显示任何笔记。你可以在第 4 部分的后端文件夹里用 _npm run dev_ 启动后端，它会运行在 3001 端口。后端运行的同时，在另一个终端窗口用 _npm run dev_ 启动前端，就能看到第 4 部分保存在 MongoDB 数据库里的笔记了。
 
-从现在开始记住这一点。
+从现在起请记住这一点。
 
-登录表单的处理方式与我们在[第二部分](https://fullstackopen.com/en/part2/forms)中处理表单的方式相同。应用的状态有<i>username</i>和<i>password</i>字段来存储表单中的数据。表单字段有事件处理器，它们将字段中的变化同步到<i>App</i>组件的状态中。这些事件处理器很简单：给它们一个对象作为参数，它们从对象中解构出<i>target</i>字段，并将其值保存到状态中。
+登录表单的处理方式和[第 2 部分](https://fullstackopen.com/en/part2/forms)处理表单的方式一样。应用的 state 中有 <i>username</i> 和 <i>password</i> 两个字段，用来存放表单数据。表单字段带有事件处理函数，把字段的变化同步到 <i>App</i> 组件的 state。事件处理函数很简单：它们接收一个对象作为参数，从中解构出 <i>target</i> 字段，再把它的值保存到 state。
 
 ```js
 ({ target }) => setUsername(target.value)
 ```
 
-负责处理表单中数据的_handleLogin_方法还没有被实现。
+负责处理表单数据的 _handleLogin_ 方法还没有实现。
 
-### Adding Logic to the Login Form
+### 给登录表单添加逻辑
 
-登录是通过向服务器地址<i>api/login</i>发送一个HTTP POST请求来完成。让我们把负责这个请求的代码分离到自己的模块中，放到<i>services/login.js</i>文件中。
+登录是通过向服务器地址 <i>api/login</i> 发送 HTTP POST 请求完成的。我们把负责这个请求的代码单独放进一个模块，即 <i>services/login.js</i> 文件。
 
-我们将使用<i>async/await</i>语法而不是 promise 来处理HTTP请求。
+发 HTTP 请求时，我们用 <i>async/await</i> 语法代替 Promise 写法：
 
 ```js
 import axios from 'axios'
@@ -113,7 +113,7 @@ const login = async credentials => {
 export default { login }
 ```
 
-The method for handling the login can be implemented as follows:
+处理登录的方法可以这样实现：
 
 ```js
 import loginService from './services/login' // highlight-line
@@ -150,15 +150,15 @@ const App = () => {
 }
 ```
 
-如果登录成功，表单字段被清空，<i>并且</i>服务器响应（包括一个<i>token</i>和用户详细信息）被保存到应用状态的<i>user</i>字段。
+如果登录成功，清空表单字段，<i>并且</i>把服务器的响应（包括 <i>token</i> 和用户信息）保存到应用 state 的 <i>user</i> 字段。
 
-如果登录失败，或运行_loginService.login_函数导致错误，用户将被通知。
+如果登录失败，或者运行 _loginService.login_ 函数出错，则通知用户。
 
-### Conditional Rendering of the Login Form
+### 登录表单的条件渲染
 
-用户不会以任何方式得到关于成功登录的通知。让我们修改应用，只有在<i>用户没有登录的情况下才显示登录表单</i>，所以当_user == null_。只有当<i>用户登录</i>时，才会显示添加新笔记的表单，所以<i>用户</i>包含用户的详细信息。
+登录成功时用户得不到任何提示。我们修改应用，只在<i>用户未登录</i>时（即 _user === null_）显示登录表单；只在<i>用户已登录</i>时（即 <i>user</i> state 中有用户信息）显示添加笔记的表单。
 
-让我们在<i>App</i>组件中添加两个辅助函数来生成表单。
+给 <i>App</i> 组件添加两个生成表单的辅助函数：
 
 ```js
 const App = () => {
@@ -203,7 +203,7 @@ const App = () => {
 }
 ```
 
-并有条件地渲染它们。
+然后有条件地渲染它们：
 
 ```js
 const App = () => {
@@ -246,15 +246,15 @@ const App = () => {
 }
 ```
 
-一个看起来有点奇怪，但常用的[React技巧](https://reactjs.org/docs/conditional-rendering.html#inline-if-with-logical--operator)被用来有条件地渲染表单。
+这里用了一个看起来有点怪、但很常见的 [React 技巧](https://react.dev/learn/conditional-rendering#logical-and-operator-)来条件渲染表单：
 
 ```js
 {!user && loginForm()}
 ```
 
-如果第一条语句计算为false，或者是[falsy](https://developer.mozilla.org/en-US/docs/Glossary/Falsy)，第二条语句(生成表单)根本就不会被执行。
+如果第一个表达式求值为 false 或是[假值（falsy）](https://developer.mozilla.org/en-US/docs/Glossary/Falsy)，第二个表达式（生成表单）根本不会执行。
 
-我们再做一个修改。如果用户已经登录，他们的名字就会显示在屏幕上。
+再做一处修改。如果用户已登录，就在屏幕上显示其姓名：
 
 ```js
 return (
@@ -275,18 +275,17 @@ return (
     <div>
       <button onClick={() => setShowAll(!showAll)}>
     // ...
-)
 ```
 
-解决方案并不完美，但我们暂时就这样吧。
+这个方案并不完美，不过暂时就这样。
 
-我们的主要组件<i>App</i>目前太大。我们现在所做的改变清楚地表明，表单应该被重构为它们自己的组件。然而，我们将把这个问题留给一个可选的练习。
+我们的主组件 <i>App</i> 现在实在太大了。刚做的这些改动清楚地表明，两个表单应当重构成各自的组件。不过这留作一道选做练习。
 
-目前的应用代码可以在[Github](https://github.com/fullstack-hy2020/part2-notes/tree/part5-2)上找到，分支<i>part5-2</i>。
+当前应用代码可以在 [GitHub](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part5-2) 的 <i>part5-2</i> 分支中找到。
 
-### Note on Using the Label Element
+### 关于 label 元素的使用
 
-我们在登录表单的 <i>input</i> 字段中使用了 [label](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label) 元素。用户名的 <i>input</i> 字段放置在相应的 <i>label</i> 元素内部：
+我们给登录表单中的 <i>input</i> 字段用了 [label](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label) 元素。用户名的 <i>input</i> 字段放在对应的 <i>label</i> 元素内部：
 
 ```js
 <div>
@@ -302,7 +301,7 @@ return (
 // ...
 ```
 
-我们为什么要以这种方式实现表单？从外观上看，使用更简单的代码，不使用单独的 <i>label</i> 元素也可以达到相同的效果：
+为什么要这样实现表单？从视觉上看，不单独用 <i>label</i> 元素、用更简单的代码也能得到同样效果：
 
 ```js
 <div>
@@ -316,15 +315,15 @@ return (
 // ...
 ```
 
-<i>label</i> 元素用于表单中，用于描述和命名 <i>input</i> 字段。它为输入字段提供描述，帮助用户理解应向每个字段输入什么信息。这种描述与相应的输入字段程可编程地关联，提高了表单的可访问性。
+<i>label</i> 元素在表单中用来描述和命名 <i>input</i> 字段。它为输入框提供说明，帮助用户明白每个字段该填什么。这段说明在程序层面与对应的输入框相关联，提升了表单的无障碍性。
 
-这样，当输入字段被选中时，屏幕阅读器可以读出字段名称给用户听，点击标签的文本会自动聚焦到正确的输入字段。建议始终使用 <i>label</i> 元素与 <i>input</i> 字段配合使用，即使不使用它也能达到相同的外观效果。
+这样一来，当输入框被选中时，屏幕阅读器可以把字段名读给用户；点击 label 的文字时，焦点会自动落到正确的输入框上。即使不用 <i>label</i> 也能达到同样的视觉效果，仍然建议总是给 <i>input</i> 字段配上 <i>label</i> 元素。
 
-有[几种方法](https://react.dev/reference/react-dom/components/input#providing-a-label-for-an-input)可以将特定 <i>label</i> 与 <i>input</i> 元素关联起来。最简单的方法是将 <i>input</i> 元素放置在相应的 <i>label</i> 元素内部，正如本材料所示。这会自动将 <i>label</i> 与正确的输入字段关联起来，无需额外配置。
+把某个 <i>label</i> 关联到 <i>input</i> 元素有[几种方式](https://react.dev/reference/react-dom/components/input#providing-a-label-for-an-input)。最简单的是像本教材演示的那样，把 <i>input</i> 元素放在对应的 <i>label</i> 元素内部。这样 <i>label</i> 会自动关联到正确的输入框，不需要任何额外配置。
 
-### Creating new notes
+### 创建新笔记
 
-登录成功后返回的令牌被保存在应用的状态中--<i>用户</i>的字段<i>token</i>。
+登录成功后返回的 token 保存在应用的 state 中，即 <i>user</i> 的 <i>token</i> 字段：
 
 ```js
 const handleLogin = async (event) => {
@@ -343,9 +342,9 @@ const handleLogin = async (event) => {
 }
 ```
 
-让我们修复创建新的注释，使其与后端一起工作。这意味着在HTTP请求的授权头中添加登录用户的令牌。
+我们来修好创建新笔记的功能，让它能配合后端工作。这意味着要把已登录用户的 token 加到 HTTP 请求的 Authorization 请求头里。
 
-<i>noteService</i>模块的变化是这样的。
+<i>noteService</i> 模块改成这样：
 
 ```js
 import axios from 'axios'
@@ -383,9 +382,9 @@ const update = (id, newObject) => {
 export default { getAll, create, update, setToken } // highlight-line
 ```
 
-noteService模块包含一个私有变量_token_。它的值可以通过模块导出的函数_setToken_来改变。_create_，现在使用async/await语法，将token设置为<i>Authorization</i>头。这个头被作为<i>post</i>方法的第三个参数交给axios。
+noteService 模块中有一个私有变量 _token_。模块导出的 _setToken_ 函数可以修改它的值。_create_ 现在改用 async/await 语法，把 token 设置到 <i>Authorization</i> 请求头上。请求头作为 <i>post</i> 方法的第三个参数传给 axios。
 
-负责登录的事件处理程序必须改变，以便在登录成功后调用<code>noteService.setToken(user.token)</code>方法。
+负责登录的事件处理函数必须修改，让它在登录成功时调用 <code>noteService.setToken(user.token)</code> 方法：
 
 ```js
 const handleLogin = async (event) => {
@@ -403,37 +402,37 @@ const handleLogin = async (event) => {
 }
 ```
 
-现在添加新的笔记又开始工作了!
+现在又可以添加新笔记了！
 
-### Saving the token to the browser's local storage
+### 把 token 保存到浏览器的 local storage
 
-我们的应用有一个缺陷：当页面被重新渲染时，用户的登录信息消失了。这也拖慢了开发速度。例如，当我们测试创建新的笔记时，我们每次都要重新登录。
+我们的应用有个小缺陷：如果刷新浏览器（例如按 F5），用户的登录信息就消失了。
 
-这个问题可以通过将登录信息保存到[本地存储](https://developer.mozilla.org/en-US/docs/Web/API/Storage)来轻松解决。本地存储是浏览器中的一个[键-值](https://en.wikipedia.org/wiki/Key-value_database)数据库。
+把登录信息保存到 [local storage](https://developer.mozilla.org/en-US/docs/Web/API/Storage) 就能轻松解决。Local Storage 是浏览器中的一个[键值](https://en.wikipedia.org/wiki/Key-value_database)数据库。
 
-它非常容易使用。通过[setItem](https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem)方法将与某个<i>key</i>对应的<i>value</i>保存到数据库中。例如。
+它用起来很简单。用 [setItem](https://developer.mozilla.org/en-US/docs/Web/API/Storage/setItem) 方法可以把某个<i>键（key）</i>对应的<i>值（value）</i>存进数据库。例如：
 
 ```js
 window.localStorage.setItem('name', 'juha tauriainen')
 ```
 
-将作为第二个参数的字符串保存为键<i>name</i>的值。
+把第二个参数给出的字符串保存为键 <i>name</i> 的值。
 
-键的值可以通过方法[getItem](https://developer.mozilla.org/en-US/docs/Web/API/Storage/getItem)找到。
+用 [getItem](https://developer.mozilla.org/en-US/docs/Web/API/Storage/getItem) 方法可以查到某个键的值：
 
 ```js
 window.localStorage.getItem('name')
 ```
 
-和 [removeItem](https://developer.mozilla.org/en-US/docs/Web/API/Storage/removeItem) 删除一个键。
+而 [removeItem](https://developer.mozilla.org/en-US/docs/Web/API/Storage/removeItem) 用来删除键。
 
-即使页面被重新渲染，本地存储中的值也会持续存在。这个存储是[origin](https://developer.mozilla.org/en-US/docs/Glossary/Origin)特定的，所以每个网络应用都有自己的存储。
+即使页面重新渲染，local storage 中的值也会保留。这个存储是按[源（origin）](https://developer.mozilla.org/en-US/docs/Glossary/Origin)区分的，每个 Web 应用有自己独立的存储。
 
-让我们扩展我们的应用，使其将登录用户的详细信息保存在本地存储中。
+我们来扩展应用，让它把已登录用户的信息保存到 local storage。
 
-保存到存储空间的值是[DOMstrings](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage#description)，所以我们不能原封不动地保存一个JavaScript对象。该对象必须首先被解析为JSON，使用_JSON.stringify_方法。相应地，当一个JSON对象从本地存储中读取时，必须用_JSON.parse_将其解析为JavaScript。
+存储中保存的值是 [DOMstring](https://docs.w3cub.com/dom/domstring)，所以不能原样保存 JavaScript 对象。对象必须先用 _JSON.stringify_ 方法转成 JSON。相应地，从 local storage 读出 JSON 对象时，要用 _JSON.parse_ 解析回 JavaScript。
 
-登录方法的变化如下：
+登录方法的改动如下：
 
 ```js
   const handleLogin = async (event) => {
@@ -456,17 +455,17 @@ window.localStorage.getItem('name')
   }
 ```
 
-登录用户的详细信息现在被保存到本地存储中，并且可以在控制台中查看（通过在控制台中输入_window.localStorage_）。
+现在已登录用户的信息会保存到 local storage，可以在控制台查看（输入 _window.localStorage_）：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/3e.png)
+![浏览器控制台显示保存在 local storage 中的用户数据](/learn/fullstackopen/img/i-5-3e.webp)
 
-你也可以使用开发者工具检查本地存储。在Chrome上，进入<i>Application</i>标签，选择<i>Local Storage</i>（更多细节[这里](https://developers.google.com/web/tools/chrome-devtools/storage/localstorage)）。在Firefox上，进入<i>Storage</i>标签，并选择<i>Local Storage</i>（详细信息[here](https://developer.mozilla.org/en-US/docs/Tools/Storage_Inspector)）。
+也可以用开发者工具查看 local storage。在 Chrome 中打开 <i>Application</i> 标签页，选择 <i>Local Storage</i>（详见[这里](https://developer.chrome.com/docs/devtools/storage/localstorage)）。在 Firefox 中打开 <i>Storage</i> 标签页，选择 <i>Local Storage</i>（详见[这里](https://firefox-source-docs.mozilla.org/devtools-user/storage_inspector/index.html)）。
 
-我们仍然需要修改我们的应用，以便当我们进入页面时，应用检查是否已经在本地存储中找到了登录用户的详细资料。如果可以，这些细节就会被保存到应用的状态和<i>noteService</i>。
+我们还得修改应用：进入页面时，检查 local storage 中是否已经有已登录用户的信息。如果有，就把信息保存到应用的 state 和 <i>noteService</i> 中。
 
-正确的方法是使用[效果钩子](https://reactjs.org/docs/hooks-effect.html)：这是我们在[第二章节](https://fullstackopen.com/en/part2/getting_data_from_server#effect-hooks)中第一次遇到的机制，用来从服务器上获取笔记。
+正确的做法是用 [effect hook](https://react.dev/reference/react/useEffect)：这个机制我们在[第 2 部分](https://fullstackopen.com/en/part2/getting_data_from_server#effect-hooks)第一次遇到，用它从服务器获取笔记。
 
-我们可以有多个效果钩子，所以让我们创建第二个效果钩子来处理页面的第一次加载。
+effect hook 可以有多个，所以我们再创建一个，处理页面的首次加载：
 
 ```js
 const App = () => {
@@ -499,77 +498,73 @@ const App = () => {
 }
 ```
 
-空数组作为效果的参数，确保效果只在组件被渲染[首次](https://reactjs.org/docs/hooks-reference.html#conditionally-firing-an-effect)时执行。
+副作用函数的参数传空数组，保证它只在组件[首次](https://react.dev/reference/react/useEffect#parameters)渲染时执行。
 
-现在，一个用户会在应用中永远保持登录状态。我们也许应该添加一个<i>logout</i>功能，从本地存储中删除登录的细节。然而，我们将把它作为一个练习。
+现在用户会永远保持登录状态。大概应该添加一个<i>退出登录</i>功能，从 local storage 中删除登录信息。不过这留作练习。
 
-我们可以使用控制台注销用户，目前这已经足够了。
-
-你可以用命令注销。
+可以用控制台让用户退出登录，目前这样就够了。可以用下面的命令退出：
 
 ```js
 window.localStorage.removeItem('loggedNoteappUser')
 ```
 
-或者使用完全清空<i>localstorage</i>的命令。
+或者用这条彻底清空 <i>localstorage</i> 的命令：
 
 ```js
 window.localStorage.clear()
 ```
 
-目前的应用代码可以在[Github](https://github.com/fullstack-hy2020/part2-notes/tree/part5-3)上找到，分支<i>part5-3</i>。
+当前应用代码可以在 [GitHub](https://github.com/fullstack-hy2020/part2-notes-frontend/tree/part5-3) 的 <i>part5-3</i> 分支中找到。
 
 <div class="tasks">
 
-### Exercises 5.1.-5.4.
+### 练习 5.1.-5.4.
 
-我们现在将为我们在上一部分创建的博客列表后端创建一个前端。你可以使用GitHub上的[此应用](https://github.com/fullstack-hy2020/bloglist-frontend)作为你的解决方案的基础。该应用希望你的后端运行在3003端口。
+现在为上一部分做的博客列表后端创建一个前端。你可以用 GitHub 上的[这个应用](https://github.com/fullstack-hy2020/bloglist-frontend)作为起点。需要像[第 3 部分](https://fullstackopen.com/en/part3/deploying_app_to_internet#proxy)演示的那样，通过代理连接你的后端。
 
-提交你完成的解决方案就可以了。你可以在每次练习后做一次提交，但这不是必须的。
+只提交完成后的解答就够了。你可以在每个练习之后 commit，但不强制。
 
-前几个练习是对我们到目前为止所学的关于React的所有知识的回顾。它们可能很有挑战性，特别是如果你的后端不完整的话。
+开头几个练习复习我们目前学过的所有 React 知识。它们可能有难度，尤其是当你的后端还不完整时。最好使用我们标记为第 4 部分答案的那个后端。
 
-最好是使用第四章节的模型答案中的后端。
+做练习时，记得用上我们讲过的所有调试方法，尤其要盯着控制台。
 
-在做练习的时候，要记住我们说过的所有调试方法，特别是要注意观察控制台。
+**警告：**如果你发现自己在混用 _async/await_ 和 _then_，99.9% 可以肯定哪里做错了。二选一，绝不要两个都用。
 
-**警告：**如果你注意到你在同一函数中混入了async/await和_then_命令，那么99.9%的人肯定是做错了。请使用其中之一，不要同时使用。
+#### 5.1：博客列表前端，第 1 步
 
-#### 5.1: Blog List Frontend, step1
-
-用命令从[Github](https://github.com/fullstack-hy2020/bloglist-frontend)克隆应用。
+用下面的命令从 [GitHub](https://github.com/fullstack-hy2020/bloglist-frontend) 克隆应用：
 
 ```bash
 git clone https://github.com/fullstack-hy2020/bloglist-frontend
 ```
 
-<i>remove the git configuration of the cloned application</i>
+<i>删除克隆下来的应用的 git 配置</i>
 
 ```bash
 cd bloglist-frontend   // go to cloned repository
 rm -rf .git
 ```
 
-应用以常规方式启动，但你必须先安装其依赖关系。
+应用按通常方式启动，但要先安装依赖：
 
 ```bash
 npm install
-npm start
+npm run dev
 ```
 
-在前端实现登录功能。登录成功后返回的令牌被保存到应用的状态<i>user</i>。
+在前端实现登录功能。登录成功后返回的 token 保存到应用的 <i>user</i> state 中。
 
-如果用户没有登录，<i>只有</i>登录表单是可见的。
+如果用户未登录，<i>只</i>显示登录表单。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/4e.png)
+![浏览器只显示登录表单](/learn/fullstackopen/img/i-5-4e.webp)
 
-如果用户已登录，将显示用户的名字和博客列表。
+如果用户已登录，显示用户姓名和博客列表。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/5e.png)
+![浏览器显示博客列表和当前登录用户](/learn/fullstackopen/img/i-5-5e.webp)
 
-登录的用户的详细资料还不需要保存到本地存储。
+已登录用户的信息暂时不需要保存到 local storage。
 
-**NB** 你可以像这样实现登录表单的条件渲染，例如。
+**注意**：登录表单的条件渲染可以像下面这样实现，例如：
 
 ```js
   if (user === null) {
@@ -594,46 +589,46 @@ npm start
 }
 ```
 
-#### 5.2: Blog List Frontend, step2
+#### 5.2：博客列表前端，第 2 步
 
-通过使用本地存储使登录成为"永久"。同时实现一个注销的方法。
+用 local storage 让登录「永久有效」。另外实现退出登录的方法。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/6e.png)
+![浏览器在登录后显示退出按钮](/learn/fullstackopen/img/i-5-6e.webp)
 
-确保浏览器在注销后不会记住用户的详细信息。
+确保退出登录后浏览器不再记住用户信息。
 
-#### 5.3: Blog List Frontend, step3
+#### 5.3：博客列表前端，第 3 步
 
-扩展你的应用，允许登录的用户添加新的博客。
+扩展应用，让已登录用户能添加新博客：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/7e.png)
+![浏览器显示新建博客表单](/learn/fullstackopen/img/i-5-7e.webp)
 
-#### 5.4: Blog List Frontend, step4
+#### 5.4：博客列表前端，第 4 步
 
-实施通知，在页面顶部告知用户成功和不成功的操作。例如，当一个新博客被添加时，可以显示以下通知。
+在页面顶部实现通知，告诉用户操作成功与否。例如添加新博客时，可以显示如下通知：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/8e.png)
+![浏览器显示操作成功的通知](/learn/fullstackopen/img/i-5-8e.webp)
 
-登录失败可以显示以下通知。
+登录失败时可以显示如下通知：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/9e.png)
+![浏览器显示登录失败的通知](/learn/fullstackopen/img/i-5-9e.webp)
 
-通知必须在几秒钟内可见。添加颜色并不是强制性的。
+通知必须显示几秒钟。添加颜色不是强制要求。
 
 </div>
 
-### A note on using local storage
+### 关于使用 local storage 的说明
 
-在上一部分的[结尾](https://fullstackopen.com/en/part4/token_authentication#problems-of-token-based-authentication)我们提到，基于令牌的认证的挑战是如何应对令牌持有者对API的访问需要被撤销的情况。
+上一部分[结尾](https://fullstackopen.com/en/part4/token_authentication#problems-of-token-based-authentication)提到，基于 token 的身份认证的难点在于：需要撤销 token 持有者对 API 的访问权时该怎么办。
 
-这个问题有两种解决方案。第一个是限制令牌的有效期限。这迫使用户在令牌过期后重新登录到应用。另一种方法是将每个令牌的有效期信息保存到后端数据库中。这种解决方案通常被称为<i>服务器端会话</i>。
+这个问题有两种解决办法。第一种是限制 token 的有效期，token 过期后强制用户重新登录应用。另一种是把每个 token 的有效性信息保存到后端数据库，这种方案常称为<i>服务器端会话</i>。
 
-无论如何检查和确保令牌的有效性，如果应用有安全漏洞，允许[跨站脚本（XSS）](https://owasp.org/www-community/attacks/xss/)攻击，将令牌保存在本地存储中可能包含安全风险。如果应用允许用户注入任意的JavaScript代码（例如使用一个表单），然后由应用执行，那么XSS攻击就有可能。当以合理的方式使用React时，这应该是不可能的，因为[React对其渲染的所有文本进行消毒](https://reactjs.org/docs/introducing-jsx.html#jsx-prevents-injection-attacks)，这意味着它不会将渲染的内容作为JavaScript执行。
+无论 token 的有效性如何检查和保证，如果应用存在允许[跨站脚本（Cross Site Scripting，XSS）](https://owasp.org/www-community/attacks/xss/)攻击的安全漏洞，把 token 保存在 local storage 就可能有安全风险。如果应用允许用户注入任意 JavaScript 代码（例如通过表单）并随后执行它，就可能发生 XSS 攻击。只要合理使用 React，这应该不会发生，因为 [React 会净化](https://legacy.reactjs.org/docs/introducing-jsx.html#jsx-prevents-injection-attacks)它渲染的所有文本，也就是说不会把渲染的内容当作 JavaScript 执行。
 
-如果想安全起见，最好的选择是不将令牌存储到本地存储。在泄漏令牌可能产生悲剧性后果的情况下，这可能是一个选择。
+如果想稳妥行事，最好的选择是不把 token 存进 local storage。在 token 泄露可能造成灾难性后果的场合，可以考虑这样做。
 
-有人建议将登录用户的身份保存为[httpOnly cookies](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies#restrict_access_to_cookies)，这样JavaScript代码就不能访问令牌了。这个解决方案的缺点是，它将使实施SPA-应用变得更加复杂。人们至少需要实现一个单独的页面来登录。
+有人建议用 [httpOnly cookie](https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies#restrict_access_to_cookies) 保存登录用户的身份，这样 JavaScript 代码完全无法访问 token。这个方案的缺点是会让 SPA 应用的实现复杂一些，至少需要单独做一个登录页面。
 
-然而，注意到即使使用httpOnly cookies也不能保证任何事情是好的。甚至有人建议，只使用httpOnly cookies[并不比](https://academind.com/tutorials/localstorage-vs-cookies-xss/)使用本地存储更安全。
+不过要注意，即使用 httpOnly cookie 也不能保证什么。甚至有人认为 httpOnly cookie 并不比 local storage [更安全](https://academind.com/tutorials/localstorage-vs-cookies-xss/)。
 
-所以不管使用什么解决方案，最重要的是[尽量减少XSS攻击的风险](https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html)。
+所以无论采用哪种方案，最重要的是从根本上[把 XSS 攻击的风险降到最低](https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html)。

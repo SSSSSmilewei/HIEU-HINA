@@ -52,17 +52,9 @@ rm sort.zip
 
 ## 提示
 
-<details markdown="1"><summary>研究这些 `.txt` 文件</summary>
+<details markdown="1"><summary>研究这些 <code>.txt</code> 文件</summary>
 
-- 我们提供了多个
-
-  .txt
-
-  文件。这些文件包含
-
-  n
-
-  行数值，顺序要么是逆序的，要么是打乱的，要么是已排序的。
+- 我们提供了多个 `.txt` 文件。这些文件包含 `n` 行数值，顺序要么是逆序的，要么是打乱的，要么是已排序的。
 
   - 例如，`reversed10000.txt` 包含 10,000 行从 `10000` 开始倒序排列的数字，而 `random50000.txt` 包含 50,000 行随机顺序的数字。
 - 不同类型的 `.txt` 文件可能有助于你判断哪个是哪种排序。想想每种算法处理已经排好序的列表时表现如何。逆序的列表呢？打乱的列表呢？不妨对每种类型各取一个较小的列表，手动走一遍每种排序的过程。
@@ -71,26 +63,10 @@ rm sort.zip
 
 <details markdown="1"><summary>用不同的输入给每个排序计时</summary>
 
-- 要在文本文件上运行这些排序，请在终端中运行
-
-  ./[program_name] [text_file.txt]
-
-  。请确保已经用
-
-  cd
-
-  进入了
-
-  sort
-
-  目录！
+- 要在文本文件上运行这些排序，请在终端中运行 `./[program_name] [text_file.txt]`。请确保已经用 `cd` 进入了 `sort` 目录！
 
   - 例如，要用 `sort1` 对 `reversed10000.txt` 排序，运行 `./sort1 reversed10000.txt`。
-- 给排序计时可能会有帮助。为此，运行
-
-  time ./[sort_file] [text_file.txt]
-
-  。
+- 给排序计时可能会有帮助。为此，运行 `time ./[sort_file] [text_file.txt]`。
 
   - 例如，你可以运行 `time ./sort1 reversed10000.txt`，让 `sort1` 处理 10,000 个逆序的数字。在终端输出的末尾，你可以查看 `real` 时间，了解程序运行实际花了多长时间。
 

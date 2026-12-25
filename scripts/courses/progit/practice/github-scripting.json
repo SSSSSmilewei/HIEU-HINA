@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-webhook",
+  "type": "choice",
+  "origin": "review",
+  "title": "Webhook",
+  "prompt": "GitHub Webhook 的作用是什么？",
+  "options": [
+   "发生事件时向指定网址发送 HTTP 请求",
+   "在每个人本地提交前运行检查脚本",
+   "定时把整个仓库打包发到邮箱"
+  ],
+  "answer": 0,
+  "explain": "Webhook 是服务器端事件通知；本地提交前的检查是 Git 钩子 `pre-commit`。",
+  "keepOrder": true
+ }
+]

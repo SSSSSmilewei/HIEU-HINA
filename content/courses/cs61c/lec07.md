@@ -35,7 +35,7 @@
 
 这些函数是**泛型函数**（简称**泛型**[^java]），因为它们不对正在分配或释放的内存类型做任何假设。正如在[上一节](/courses/cs61c/learn/lec05#学习成果-1)中所述，我们将 `malloc` 和 `realloc` 调用的返回值强制转换为适当的指针类型，并在局部带类型的指针变量中使用它们。
 
-[^java]: Java also supports generics to (among other things) support the creation of data structures that can hold any reference type, e.g.,  `DataStructure<T>`
+[^java]: Java 也支持泛型，用途之一是创建可以存放任意引用类型的数据结构，例如 `DataStructure<T>`
 
 ### 动机：`swap_int`、`swap_short`、`swap_string`
 
@@ -108,7 +108,7 @@ char *s2 = "61C";
 swap_string(&s1, &s2);
 ```
 
-fig-swap-string-before 展示了调用 `swap_string` 开始时内存的一个简单示例；fig-swap-string-after 展示了调用返回前一刻的内存。
+下面第一幅图展示了调用 `swap_string` 开始时内存的一个简单示例；第二幅图展示了调用返回前一刻的内存。
 
 ![swap_string 初始状态：ptr1 和 ptr2 分别指向变量 s1 和 s2，其中 s1 存储字符串 CS 的地址 0x0FACE0，s2 存储字符串 61C 的地址 0x0ABBA0，二者均以空字符终止。](/learn/cs61c/assets/c-generics-swap-string-before.webp)
 
@@ -118,17 +118,17 @@ fig-swap-string-before 展示了调用 `swap_string` 开始时内存的一个简
 
 *就在 `swap_string` 调用返回之前。*
 
-点击下方以显示 fig-swap-string-before 和 fig-swap-string-after 的解释。
+点击下方以显示上面两幅图的解释。
 
 > **注**：解释
 >
-> fig-swap-string-before:
+> 交换前：
 >
 > * [函数调用](#swap_string)：变量 `s1` 和 `s2` 的_地址_分别作为 `ptr1` 和 `ptr2` 传递给 `swap_string` 函数调用。这些变量的类型为 `char *`，因此指向这些变量的指针类型为 `char **`。`ptr1` 存储地址 `0x7F...F0`；`ptr2` 存储地址 `0x7F...F4`。
 > * `s1` 是指向位于 `0x0FACE0` 的字符串的指针。`s1` 将值 `0x0FACE0` 存储在地址 `0x7F...F0` 处。
 > * `s2` 是指向位于 `0x0ABBA0` 的字符串的指针。`s2` 将值 `0x0ABBA0` 存储在地址 `0x7F...F4` 处。
 >
-> fig-swap-string-after:
+> 交换后：
 >
 > * [第 2 行](#swap_string)：局部变量 `temp` 复制 `ptr1` 处的值，该值为 `0x0FACE0`。
 > * [第 3 行](#swap_string)：将 `ptr1` 处的值设置为 `ptr2` 处值的副本。右侧 `*ptr2` 解引用 `ptr2`，求值为 `0x0ABBA0`（因为这些是地址 `0x7F...F4` 处的字节）。左侧 `*ptr1` 表示目标位置——地址 `0x7F...F0` 处的字节。
@@ -333,7 +333,7 @@ swap(&data1, &data2, sizeof(data1));
 
 我们希望使用 `swap` 函数编写一个函数 `swap_ends`，用于交换数组中第一个和最后一个元素。
 
-[下面的代码](#应用swap_ends)将更新数组 `arr`，如 fig-swap-ends 所示：
+[下面的代码](#应用swap_ends)将更新数组 `arr`，如下图所示：
 
 ```c
 int main() {
@@ -380,7 +380,7 @@ void swap_ends(void *arr, size_t nelems, size_t nbytes) {
 > * **E.**  其他
 >
 
-**答案**：让我们考虑 `swap` 做什么。它接收两个指针并交换这些位置上的 `nbytes`。要交换 fig-swap-ends 中数组的两端，我们希望传入 `0x100` 和 `0x110` 进行交换。
+**答案**：让我们考虑 `swap` 做什么。它接收两个指针并交换这些位置上的 `nbytes`。要交换上图中数组的两端，我们希望传入 `0x100` 和 `0x110` 进行交换。
 
 选项 C 显式地做到了这一点：
 
@@ -572,7 +572,7 @@ K&R 7.8.5, 8.7
 
 #### 十进制前缀
 
-我们会发现，使用“kilo”“giga”等前缀来表示大的十进制数非常方便。  tab-base-10-prefixes 描述了本课程中常用的十进制前缀。
+我们会发现，使用“kilo”“giga”等前缀来表示大的十进制数非常方便。下表描述了本课程中常用的十进制前缀。
 
 | 前缀 | 缩写 | 幂 | 数值 |
 | :--- | :--- | :--- | :--- |
@@ -599,7 +599,7 @@ K&R 7.8.5, 8.7
 
 ### IEC（二进制）前缀
 
-IEC（国际电工委员会）定义了“kibi”、“mebi”等二进制前缀，用于描述较大的二进制数。tab-binary-prefixes 描述了本课程中常用的二进制前缀。
+IEC（国际电工委员会）定义了“kibi”、“mebi”等二进制前缀，用于描述较大的二进制数。下表描述了本课程中常用的二进制前缀。
 
 | 前缀 | 缩写 | 幂 | 数值 |
 | :--- | :--- | :--- | :--- |
@@ -626,7 +626,7 @@ IEC（国际电工委员会）定义了“kibi”、“mebi”等二进制前缀
 
 在较小的数值下，二进制和十进制是可比的，因为一千（kilo，$10^3$）接近 1,024（kibi，$2^{10}$）。这 2.4% 的差异会以指数方式累积，二进制前缀始终表示比其十进制对应前缀更大的数值。[^comparison]。
 
-[^comparison]: See [Wikipedia](https://en.wikipedia.org/wiki/Binary_prefix#Comparison_of_binary_and_decimal_prefixes)
+[^comparison]: 参见 [Wikipedia](https://en.wikipedia.org/wiki/Binary_prefix#Comparison_of_binary_and_decimal_prefixes)
 
 无论如何，为了记住哪些二进制前缀对应哪些十进制前缀，我们建议记住这个近似关系：
 
@@ -658,10 +658,12 @@ $$ 2^{10} \approx 10^3 $$
 >
 > 2.5 TiB 是：
 >
+> $$
 > \begin{align}
 > 2.5 \times 2^{40} &= 2^{40+x} \\
 > &= 2^x \times 2^{40}
 > \end{align}
+> $$
 >
 > 我们需要的总位数是以下各项之和：
 >
@@ -674,7 +676,12 @@ $$ 2^{10} \approx 10^3 $$
 
 你应该非常熟悉十进制前缀和二进制前缀。以下是一些助记口诀，由往届学生和讲师提供：
 
-
+* Kid meets giant Texas people exercising zen yoga. – Rolf O
+* Kind men give ten percent extra, zestfully, youthfully. – Hava E
+* Kindness means giving, teaching, permeating excess zeal yourself. – Hava E
+* Kindergarten means giving teachers perfect examples (of) zeal (&) youth
+* Kissing Mel Gibson, Teddy Pendergrass exclaimed: “Zesty, yo!” – Dan G
+* Kissing mom gives ten percent extra zeal & youth!
 
 ### 该用哪一个？
 
@@ -686,7 +693,7 @@ $$ 2^{10} \approx 10^3 $$
 
 题外话：请记住，十进制数比其二进制对应值小，例如，1TB 约为 1TiB 的 90%。这一数值差异已成为针对存储制造商的多起诉讼的焦点，这些诉讼指控他们[虚假宣传](https://en.wikipedia.org/wiki/Vroegh_v._Eastman_Kodak_Co.)等。
 
-在本课程中，我们将使用 tab-base-10-prefixes 和 tab-binary-prefixes 中的缩写来表示数字。
+在本课程中，我们将使用上面两张表中的缩写来表示数字。
 
 ### 简短练习
 

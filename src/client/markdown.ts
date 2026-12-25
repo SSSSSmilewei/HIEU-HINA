@@ -1,7 +1,8 @@
 import hljs from "highlight.js/lib/common";
-import { Marked } from "marked";
+import { Lexer, Marked } from "marked";
 import DOMPurify from "dompurify";
 import katex from "katex";
+import { footnotes } from "./footnotes";
 
 /**
  * Markdown → HTML（讲义、介绍、练手题）。这个模块按需加载（import("./markdown")），不进首屏。
@@ -67,11 +68,16 @@ function cleanHtml(html: string): string {
 }
 
 /**
- * 中文里的 **加粗**：CommonMark 规定 ** 两边是标点、外侧紧挨汉字时不算强调（“**“引号”**的”这种），
- * 中文资料里很常见。先把成对的 ** 换成占位符，渲染后再换回 <strong>。
+ * 中文里的 **加粗**：CommonMark 规定 ** 两边是标点、外侧紧挨汉字时不算强调（“**“引号”**的”“**62.5%**的”这种），
+ * 中文资料里很常见。先把成对的 ** 换成占位符，渲染后再换回 <strong>。代码块和行内代码里的 ** 不动。
  */
+const CJK = "\\u3000-\\u303f\\u3400-\\u9fff\\uff00-\\uffef“”‘’";
+const STRONG = new RegExp(`(^ {0,3}(\`{3,}|~{3,})[^\\n]*\\n[\\s\\S]*?(?:^ {0,3}\\2[^\\n]*$|(?![\\s\\S])))|(?<!\`)(\`+)(?!\`)(?:(?!\\n[ \\t]*\\n)[\\s\\S])*?(?<!\`)\\3(?!\`)|(?<![*\\\\])\\*\\*(?![\\s*])([^*\\n]+?)(?<!\\s)\\*\\*(?!\\*)`, "gm");
+const HAS_CJK = new RegExp(`[${CJK}]`);
 function cjkStrong(md: string): string {
-  return md.replace(/\*\*(?=\S)([^*\n]+?)(?<=\S)\*\*/g, (m, inner: string) => (/[　-〿＀-￯“”‘’（）《》]/.test(m) ? `\u0001${inner}\u0002` : m));
+  return md.replace(STRONG, (m, _block, _fence, _tick, inner: string | undefined, at: number) =>
+    inner && HAS_CJK.test(`${md[at - 1] ?? ""}${m}${md[at + m.length] ?? ""}`) ? `\u0001${inner}\u0002` : m,
+  );
 }
 
 /**
@@ -158,7 +164,8 @@ function makeMarked() {
         return `<img src="${esc(safeUrl(href, true))}" alt="${esc(text)}"${title ? ` title="${esc(title)}"` : ""} loading="lazy">`;
       },
       html({ text }) {
-        return text;
+        // 折叠块的标题在 HTML 块里，marked 不解析；里面的公式和行内代码单独解析一次
+        return text.replace(/(<summary>)([\s\S]*?)(<\/summary>)/gi, (_, open, inner: string, close) => open + this.parser.parseInline(new Lexer(m.defaults).inlineTokens(inner)) + close);
       },
     },
   });
@@ -174,7 +181,7 @@ function videos(md: string): string {
 
 export function renderMarkdown(md: string): string {
   formulas = [];
-  return fillMath(cleanHtml(marked.parse(videos(md), { async: false }) as string));
+  return fillMath(cleanHtml(marked.parse(footnotes(videos(md)), { async: false }) as string));
 }
 
 /** 行内（选项、短提示），不包 <p> */

@@ -1,143 +1,152 @@
-> 本页是 Full Stack Open 官方教材（© University of Helsinki，CC BY-NC-SA 3.0）对应章节的官方中文翻译，按原样收录，仅供本校内部非商业学习交流；右侧/下方英文为同一章节的官方英文原文。
+> 来源：Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0）。中文为海纳协会机器辅助翻译的非官方译文，仅抽查校对，按同一协议共享，仅供非商业学习；版权归原作者所有。
 
-我们接下来将实现一个React应用，它使用我们创建的GraphQL服务器。
+接下来，我们实现一个 React 应用，让它使用我们刚做好的 GraphQL 服务器。
 
-服务器的当前代码可以在[GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-3)上找到，分支<i>part8-3</i>。
+服务器目前的代码在 [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-backend/tree/part8-3) 上，分支为 <i>part8-3</i>。
 
-理论上，我们可以使用GraphQL与HTTP POST请求。下面是一个使用Postman的例子。
+理论上，我们可以直接用 HTTP POST 请求来使用 GraphQL。下面是用 Postman 做这件事的例子：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/8x.png)
+![Postman 显示向 localhost:4000 graphql 发送 allPersons 查询](/learn/fullstackopen/img/i-8-8x.webp)
 
-通信的工作方式是向http://localhost:4000/graphql 发送HTTP POST请求。查询本身是一个字符串，作为键<i>query</i>的值发送。
+通信方式是向 <http://localhost:4000/graphql> 发送 HTTP POST 请求。查询本身是一个字符串，作为 <i>query</i> 键的值发送。
 
-我们可以通过使用Axios来处理React应用和GraphQL之间的通信。然而，在大多数情况下，这样做是不太明智的。使用一个能够抽象出不必要的通信细节的高阶库是一个更好的主意。
+我们可以用 Axios 来处理 React 应用与 GraphQL 之间的通信。不过大多数时候这样做并不明智。更好的办法是使用一个更高层的库，由它把通信中不必要的细节封装起来。
 
-目前，有两个不错的选择。Facebook的[Relay](https://facebook.github.io/relay/)和[Apollo Client](https://www.apollographql.com/docs/react/)，它是我们在上一节使用的同一个库的客户端。Apollo绝对是这两个中最受欢迎的，我们在这一节也会使用它。
+目前有两个不错的选择：Facebook 的 [Relay](https://facebook.github.io/relay/)，以及 [Apollo Client](https://www.apollographql.com/docs/react/)，后者是上一节所用那个库的客户端部分。两者中 Apollo 的流行程度远远领先，本节也使用它。
 
-### Apollo client
+### Apollo 客户端
 
-让我们创建一个新的React-app。在写这篇文章的时候（2022年4月21日），Apollo客户端不能很好地与React 18版本一起工作。所以我们通过改变文件<i>package.json</i>将项目降级到以前的版本，如下所示。
-
-```js
-{
-  "dependencies": {
-    "react": "^17.0.2", // highlight-line
-    "react-dom": "^17.0.2", // highlight-line
-    "react-scripts": "5.0.0",
-    "web-vitals": "^2.1.4"
-  },
-  // ...
-}
-```
-
-更改后，通过运行以下程序重新安装依赖关系
-
-```js
-npm install
-```
-
-现在我们可以继续安装[Apollo客户端](https://www.apollographql.com/docs/react/get-started/)所需的依赖项。
+我们创建一个新的 React 应用，并安装 [Apollo 客户端](https://www.apollographql.com/docs/react/get-started/)所需的依赖。
 
 ```bash
 npm install @apollo/client graphql
 ```
 
-我们将用以下代码开始我们的应用。
+把 <i>main.jsx</i> 文件的默认内容替换为下面的程序骨架：
 
 ```js
-import ReactDOM from 'react-dom'
-import App from './App'
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App.jsx'
 
-import { ApolloClient, HttpLink, InMemoryCache, gql } from '@apollo/client'
+import { ApolloClient, gql, HttpLink, InMemoryCache } from '@apollo/client'
 
 const client = new ApolloClient({
-  cache: new InMemoryCache(),
   link: new HttpLink({
     uri: 'http://localhost:4000',
-  })
+  }),
+  cache: new InMemoryCache(),
 })
 
 const query = gql`
-query {
-  allPersons {
-    name,
-    phone,
-    address {
-      street,
-      city
+  query {
+    allPersons {
+      name
+      phone
+      address {
+        street
+        city
+      }
+      id
     }
-    id
   }
-}
 `
 
-client.query({ query })
-  .then((response) => {
-    console.log(response.data)
-  })
-
-ReactDOM.render(<App />, document.getElementById('root'))
-```
-
-代码的开头创建了一个新的[客户端](https://www.apollographql.com/docs/react/get-started/#create-a-client)对象，然后用它向服务器发送一个查询。
-
-```js
-client.query({ query })
-  .then((response) => {
-    console.log(response.data)
-  })
-```
-
-服务器的响应被打印到控制台。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/9a.png)
-
-应用可以使用_client_对象与GraphQL服务器通信。通过用[ApolloProvider](https://www.apollographql.com/docs/react/get-started/#connect-your-client-to-react)包装<i>App</i>组件，可以使应用的所有组件都能访问该客户端。
-
-```js
-import ReactDOM from 'react-dom'
-import App from './App'
-
-import { ApolloClient, HttpLink, InMemoryCache } from '@apollo/client'
-import { ApolloProvider } from '@apollo/client/react' // highlight-line
-
-const client = new ApolloClient({
-  cache: new InMemoryCache(),
-  link: new HttpLink({
-    uri: 'http://localhost:4000',
-  })
+client.query({ query }).then((response) => {
+  console.log(response.data)
 })
 
-ReactDOM.render(
-  <ApolloProvider client={client}> // highlight-line
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
     <App />
-  </ApolloProvider>, // highlight-line
-  document.getElementById('root')
+  </StrictMode>,
 )
 ```
 
-### Making queries
+代码开头创建了一个新的 [client](https://www.apollographql.com/docs/react/get-started#step-3-initialize-apolloclient) 对象，随后用它向服务器发送查询：
 
-我们准备实现应用的主视图，它显示一个电话号码列表。
+```js
+client.query({ query }).then((response) => {
+  console.log(response.data)
+})
+```
 
-Apollo客户端提供了一些替代方案来进行[查询](https://www.apollographql.com/docs/react/data/queries/)。
+服务器的响应打印到控制台上：
 
-目前，使用钩子函数[useQuery](https://www.apollographql.com/docs/react/api/react/hooks/#usequery)是最主要的做法。
+![开发者工具中显示包含 3 个人的 allPersons 数组](/learn/fullstackopen/img/i-8-9a.webp)
 
-查询是由<i>App</i>组件进行的，其代码如下。
+构成查询的模板字面量前面加了一个 _gql_ 标签，它从 @apollo/client 包中导入：
+
+```js
+import { ApolloClient, gql, HttpLink, InMemoryCache } from '@apollo/client' // highlight-line
+
+// ...
+
+const query = gql // highlight-line `
+  query {
+    allPersons {
+      name
+      phone
+      address {
+        street
+        city
+      }
+      id
+    }
+  }
+`
+```
+
+有了这个标签，VS Code 的 GraphQL 扩展和其他工具就能识别出这段定义是 GraphQL，从而提供编辑器语法高亮等功能。在服务器端，我们是通过在模板字面量前加类型注释来达到同样效果的，因为服务器使用的 @apollo/server 库没有提供对应的 _gql_ 标签。
+
+应用可以通过 *client* 对象与 GraphQL 服务器通信。用 [ApolloProvider](https://www.apollographql.com/docs/react/get-started#step-4-connect-your-client-to-react) 包裹 <i>App</i> 组件，就能让应用里的所有组件都访问到这个客户端。
+
+```js
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App.jsx'
+
+import { ApolloClient, gql, HttpLink, InMemoryCache } from '@apollo/client'
+import { ApolloProvider } from '@apollo/client/react' // highlight-line
+
+const client = new ApolloClient({
+  link: new HttpLink({
+    uri: 'http://localhost:4000',
+  }),
+  cache: new InMemoryCache(),
+})
+
+// ...
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <ApolloProvider client={client}> // highlight-line
+      <App />
+    </ApolloProvider> // highlight-line
+  </StrictMode>,
+)
+```
+
+### 发起查询
+
+现在可以实现应用的主视图了，它显示一个包含姓名和电话号码的联系人列表。
+
+Apollo Client 提供了几种发起[查询](https://www.apollographql.com/docs/react/data/queries/)的方式。目前占主流的做法是使用 hook 函数 [useQuery](https://www.apollographql.com/docs/react/api/react/hooks/#usequery)。
+
+查询由 <i>App</i> 组件发起，代码如下：
 
 ```js
 import { gql } from '@apollo/client'
 import { useQuery } from '@apollo/client/react'
 
 const ALL_PERSONS = gql`
-query {
-  allPersons {
-    name
-    phone
-    id
+  query {
+    allPersons {
+      name
+      phone
+      id
+    }
   }
-}
 `
 
 const App = () => {
@@ -157,13 +166,7 @@ const App = () => {
 export default App
 ```
 
-当被调用时，_useQuery_做出它作为参数收到的查询。
-
-它返回一个有多个[字段]的对象(https://www.apollographql.com/docs/react/api/react/hooks/#result)。
-
-如果查询还没有收到响应，字段<i>loading</i>为真。
-
-然后下面的代码会被渲染。
+调用 *useQuery* 时，它会执行作为参数传入的查询。它返回一个带有多个[字段](https://www.apollographql.com/docs/react/api/react/hooks/#result)的对象。如果查询还没有收到响应，字段 <i>loading</i> 就是 true。这时渲染下面的代码：
 
 ```js
 if (result.loading) {
@@ -171,7 +174,7 @@ if (result.loading) {
 }
 ```
 
-当收到响应时，可以从<i>data</i>字段中找到<i>allPersons</i>查询的结果，我们可以将名字的列表渲染在屏幕上。
+收到响应后，<i>allPersons</i> 查询的结果可以在 <i>data</i> 字段中找到，于是我们就能把姓名列表渲染到屏幕上。
 
 ```js
 <div>
@@ -179,7 +182,7 @@ if (result.loading) {
 </div>
 ```
 
-让我们把显示人名列表分离成自己的组件。
+把联系人的显示部分拆到单独的组件里，放在文件 <i>src/components/Persons.jsx</i> 中：
 
 ```js
 const Persons = ({ persons }) => {
@@ -187,59 +190,66 @@ const Persons = ({ persons }) => {
     <div>
       <h2>Persons</h2>
       {persons.map(p =>
-        <div key={p.name}>
+        <div key={p.id}>
           {p.name} {p.phone}
-        </div>
+        </div>  
       )}
     </div>
   )
 }
+
+export default Persons
 ```
 
-_App_组件仍然进行查询，并将结果传递给新的组件进行渲染。
+*App* 组件仍然负责发起查询，再把结果传给新组件去渲染：
 
 ```js
+import { gql } from '@apollo/client'
+import { useQuery } from '@apollo/client/react'
+import Persons from './components/Persons' // highlight-line
+
+// ...
+
 const App = () => {
   const result = useQuery(ALL_PERSONS)
 
-  if (result.loading)  {
+  if (result.loading) {
     return <div>loading...</div>
   }
 
-  return (
-    <Persons persons={result.data.allPersons}/>
-  )
+  return <Persons persons={result.data.allPersons} /> // highlight-line
 }
+
 ```
 
-### Named queries and variables
+### 命名查询与变量
 
-我们来实现查看一个人的地址细节的功能。<i>findPerson</i>查询很适合于此。
+我们来实现查看某个人地址详情的功能。<i>findPerson</i> 查询正适合做这件事。
 
-我们在上一章所做的查询将参数硬编码到查询中。
+上一章做的查询，参数是硬编码在查询里的：
 
 ```js
 query {
   findPerson(name: "Arto Hellas") {
-    phone
-    city
+    phone 
+    city 
     street
     id
   }
 }
 ```
 
-当我们以编程方式进行查询时，我们必须能够动态地给他们参数。
+用程序发起查询时，我们必须能动态地给它们传参数。
 
-GraphQL[变量](https://graphql.org/learn/queries/#variables)很适合于此。为了能够使用变量，我们也必须为我们的查询命名。
+GraphQL 的[变量](https://graphql.org/learn/queries/#variables)很适合做这件事。要使用变量，还必须给查询命名。
 
-查询的一个好的格式是这样的。
+查询可以这样写：
 
 ```js
 query findPersonByName($nameToSearch: String!) {
   findPerson(name: $nameToSearch) {
     name
-    phone
+    phone 
     address {
       street
       city
@@ -248,19 +258,19 @@ query findPersonByName($nameToSearch: String!) {
 }
 ```
 
-查询的名字是<i>findPersonByName</i>，它被赋予一个字符串<i>$nameToSearch</i>作为参数。
+查询的名字是 <i>findPersonByName</i>，它接收一个字符串参数 <i>$nameToSearch</i>。
 
-也可以用Apollo Explorer进行带参数的查询。参数在<i>Variables</i>中给出。
+在 Apollo Explorer 中也可以执行带参数的查询。参数填写在 <i>Variables</i> 里：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/10x.png)
+![Apollo Studio 中的 findPersonByName 查询，nameToSearch 为 Arto Hellas 并高亮](/learn/fullstackopen/img/i-8-10x.webp)
 
-_useQuery_钩子非常适用于在组件渲染时进行查询的情况。  然而，我们现在想只在用户想看一个特定人的细节时才进行查询，所以查询只[按要求]进行(https://www.apollographql.com/docs/react/data/queries/#executing-queries-manually)。
+*useQuery* hook 适合组件渲染时就执行查询的场景。可是现在，我们希望只有当用户想看某个人的详情时才发起查询，也就是[按需](https://www.apollographql.com/docs/react/data/queries/#executing-queries-manually)执行。
 
-这种情况的一个可能性是钩子函数[useLazyQuery](https://www.apollographql.com/docs/react/api/react/hooks/#uselazyquery)，它可以定义一个查询，当用户想看一个人的详细信息时才执行<i></i>。
+对这类情况，一种办法是使用 hook 函数 [useLazyQuery](https://www.apollographql.com/docs/react/api/react/useLazyQuery)，它能定义一个<i>等到</i>用户想看某人详情时才执行的查询。
 
-然而，在我们的案例中，我们可以坚持使用_useQuery_，并使用选项[skip](https://www.apollographql.com/docs/react/data/queries/#skip)，这使得只有在设定的条件为真时才可以进行查询。
+不过在我们这里，继续用 *useQuery* 就行，配合 [skip](https://www.apollographql.com/docs/react/data/queries#skipoptional) 选项，只在设定的条件成立时才执行查询。
 
-解决方案如下。
+改动之后，<i>Persons.jsx</i> 文件如下：
 
 ```js
 import { useState } from 'react'
@@ -318,7 +328,7 @@ const Persons = ({ persons }) => {
     <div>
       <h2>Persons</h2>
       {persons.map((p) => (
-        <div key={p.name}>
+        <div key={p.id}>
           {p.name} {p.phone}
           <button onClick={() => setNameToSearch(p.name)}> // highlight-line
             show address // highlight-line
@@ -332,9 +342,9 @@ const Persons = ({ persons }) => {
 export default Persons
 ```
 
-代码有相当大的变化，所有的变化并不完全明显。
+代码改动相当大，而且有些改动并不是一眼就能看出来的。
 
-当按下一个人的按钮<i>显示地址</i>时，这个人的名字被设置为状态<i>nameToSearch</i>。
+当按下某个人的 <i>show address</i> 按钮时，这个人的名字会写入 state <i>nameToSearch</i>：
 
 ```js
 <button onClick={() => setNameToSearch(p.name)}>
@@ -342,7 +352,7 @@ export default Persons
 </button>
 ```
 
-这导致组件重新渲染。在渲染时，获取用户详细信息的查询<i>FIND_PERSON</i>被执行，<i>如果变量nameToSearch</i>有一个值。
+这会让组件重新渲染。渲染时，如果变量 <i>nameToSearch</i> 有值，就执行获取用户详情的查询 <i>FIND_PERSON</i>：
 
 ```js
 const result = useQuery(FIND_PERSON, {
@@ -351,9 +361,9 @@ const result = useQuery(FIND_PERSON, {
 })
 ```
 
-当用户对看到任何一个人的详细信息不感兴趣时，状态变量<i>nameToSearch</i>为空，查询不被执行。
+当用户不想查看任何人的详情时，状态变量 <i>nameToSearch</i> 是 null，查询也就不会执行。
 
-如果状态变量<i>nameToSearch</i>有一个值，并且查询结果已经准备好了，组件<i>Person</i>会显示一个人的详细信息。
+如果 state <i>nameToSearch</i> 有值，并且查询结果已经就绪，组件 <i>Person</i> 就渲染这个人的详细信息：
 
 ```js
 if (nameToSearch && result.data) {
@@ -366,58 +376,58 @@ if (nameToSearch && result.data) {
 }
 ```
 
-一个单一的人的视图如下所示：
+单个联系人视图如下：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/11.png)
+![浏览器显示单个联系人](/learn/fullstackopen/img/i-8-11.webp)
 
-当用户想返回到人物列表时，_nameToSearch_状态被设置为_null_。
+当用户想返回联系人列表时，就把 *nameToSearch* 状态设为 *null*。
 
-该应用的当前代码可以在[GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-1)分支<i>part8-1</i>找到。
+应用目前的代码在 [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-1) 上，分支为 <i>part8-1</i>。
 
-### Cache
+### 缓存
 
-当我们进行多次查询时，例如查询Arto Hellas的详细地址，我们注意到一些有趣的事情：向后端查询只在第一次进行。在这之后，尽管代码再次进行相同的查询，但查询不会被发送到后端。
+当我们执行多次查询，比如查看 Arto Hellas 的地址详情时，会注意到一个有趣的现象：只有第一次会向后端发送查询。之后即使代码再次执行同一个查询，也不会再发给后端。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/12.png)
+![浏览器开发者工具的网络标签中显示 graphql 请求的响应](/learn/fullstackopen/img/i-8-12.webp)
 
-Apollo客户端将查询的响应保存到[cache](https://www.apollographql.com/docs/react/caching/overview/)。为了优化性能，如果查询的响应已经在缓存中，查询根本不会被发送到服务器。
+Apollo 客户端把查询的响应保存在[缓存](https://www.apollographql.com/docs/react/caching/overview/)里。为了优化性能，如果某个查询的响应已经在缓存中，就根本不会向服务器发送这个查询。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/13x.png)
+![Apollo 开发者工具显示 root_query 下的 allPersons](/learn/fullstackopen/img/i-8-13x.webp)
 
-缓存显示了查询<i>findPerson</i>后Arto Hellas的详细信息。
+执行 <i>findPerson</i> 查询之后，缓存中显示出 Arto Hellas 的详细信息：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/13z.png)
+![Apollo 开发者工具显示第一个人的详细信息](/learn/fullstackopen/img/i-8-13z.webp)
 
-### Doing mutations
+### 执行变更
 
-我们来实现添加新人物的功能。
+我们来实现添加新联系人的功能。
 
-在上一章中，我们对改变的参数进行了硬编码。现在，我们需要一个使用[变量](https://graphql.org/learn/queries/#variables)的addPerson改变的版本。
+上一章里，变更的参数是硬编码的。现在我们需要一个使用[变量](https://graphql.org/learn/queries/#variables)的 addPerson 变更：
 
 ```js
 const CREATE_PERSON = gql`
-mutation createPerson($name: String!, $street: String!, $city: String!, $phone: String) {
-  addPerson(
-    name: $name,
-    street: $street,
-    city: $city,
-    phone: $phone
+  mutation createPerson(
+    $name: String!
+    $street: String!
+    $city: String!
+    $phone: String
   ) {
-    name
-    phone
-    id
-    address {
-      street
-      city
+    addPerson(name: $name, street: $street, city: $city, phone: $phone) {
+      name
+      phone
+      id
+      address {
+        street
+        city
+      }
     }
   }
-}
 `
 ```
 
-钩子函数[useMutation](https://www.apollographql.com/docs/react/api/react/hooks/#usemutation)提供了制作改变的功能。
+hook 函数 [useMutation](https://www.apollographql.com/docs/react/api/react/hooks/#usemutation) 提供了执行变更的功能。
 
-让我们创建一个新的组件，用于在目录中添加一个新的人。
+创建一个新组件 <i>PersonForm</i>，用来向应用添加新联系人。文件 <i>src/components/PersonForm.jsx</i> 的内容如下：
 
 ```js
 import { useState } from 'react'
@@ -425,7 +435,22 @@ import { gql } from '@apollo/client'
 import { useMutation } from '@apollo/client/react'
 
 const CREATE_PERSON = gql`
-  // ...
+  mutation createPerson(
+    $name: String!
+    $street: String!
+    $city: String!
+    $phone: String
+  ) {
+    addPerson(name: $name, street: $street, city: $city, phone: $phone) {
+      name
+      phone
+      id
+      address {
+        street
+        city
+      }
+    }
+  }
 `
 
 const PersonForm = () => {
@@ -434,13 +459,13 @@ const PersonForm = () => {
   const [street, setStreet] = useState('')
   const [city, setCity] = useState('')
 
-  const [ createPerson ] = useMutation(CREATE_PERSON) // highlight-line
+  const [createPerson] = useMutation(CREATE_PERSON) // highlight-line
 
   const submit = (event) => {
     event.preventDefault()
 
     // highlight-start
-    createPerson({  variables: { name, phone, street, city } })
+    createPerson({ variables: { name, phone, street, city } })
     // highlight-end
 
     setName('')
@@ -482,31 +507,55 @@ const PersonForm = () => {
 export default PersonForm
 ```
 
-这个表单的代码很简单，有趣的几行已经被强调了。
-
-我们可以使用_useMutation_钩子来定义改变函数。
-
-该钩子返回一个<i>array</i>，其中的第一个元素包含引起改变的函数。
+表单代码很直白，值得注意的几行已经高亮。我们可以用 *useMutation* hook 定义变更函数。这个 hook 返回一个<i>数组</i>，它的第一个元素是触发变更的函数。
 
 ```js
-const [ createPerson ] = useMutation(CREATE_PERSON)
+const [createPerson] = useMutation(CREATE_PERSON)
 ```
 
-查询变量在查询时接收数值。
+发起查询时，查询变量获得具体的值：
 
 ```js
-createPerson({  variables: { name, phone, street, city } })
+createPerson({ variables: { name, phone, street, city } })
 ```
 
-新的人员添加得很好，但屏幕没有更新。这是因为Apollo客户端不能自动更新应用的缓存，所以它仍然包含改变前的状态。
+在 <i>App.jsx</i> 文件中启用 <i>PersonForm</i> 组件：
 
-我们可以通过重新加载页面来更新屏幕，因为当页面被重新加载时，缓存被清空。然而，一定有更好的方法来做到这一点。
+```js
+import { gql } from '@apollo/client'
+import { useQuery } from '@apollo/client/react'
+import PersonForm from './components/PersonForm' // highlight-line
+import Persons from './components/Persons'
 
-### Updating the cache
+// ...
 
-对此有几个不同的解决方案。一种方法是对所有的人进行查询[poll](https://www.apollographql.com/docs/react/data/queries/#polling)服务器，或者反复进行查询。
+const App = () => {
+  const result = useQuery(ALL_PERSONS)
 
-变化很小。让我们把查询设置为每两秒轮询一次。
+  if (result.loading) {
+    return <div>loading...</div>
+  }
+
+  // highlight-start
+  return (
+    <div>
+      <Persons persons={result.data.allPersons} />
+      <PersonForm /> 
+    </div>
+  )
+  // highlight-end
+}
+
+export default App
+```
+
+新联系人能正常添加，但界面没有更新。这是因为 Apollo Client 无法自动更新应用的缓存，缓存里仍是变更之前的状态。刷新页面可以让界面更新，因为刷新时缓存会清空。不过一定有更好的办法。
+
+### 更新缓存
+
+解决办法有好几种。其中一种是让获取所有人的查询对服务器进行[轮询（poll）](https://www.apollographql.com/docs/react/data/queries/#polling)，也就是反复执行这个查询。
+
+改动很小。我们让查询每两秒轮询一次：
 
 ```js
 const App = () => {
@@ -529,16 +578,65 @@ const App = () => {
 export default App
 ```
 
-解决方案很简单，每当一个用户添加一个新的人，它就会立即出现在所有用户的屏幕上。
+办法很简单：每当有用户添加新联系人，它就会立即出现在所有用户的屏幕上。
 
-这个解决方案的坏处是所有无意义的网络流量。
+轮询的缺点当然是带来不必要的网络流量。此外页面还可能开始闪烁，因为每次查询更新组件都会重新渲染，而 _result.loading_ 会在一瞬间为 true，于是 <i>loading...</i> 文字在屏幕上一闪而过。
 
-另一个保持缓存同步的简单方法是使用_useMutation_钩子的[refetchQueries](https://www.apollographql.com/docs/react/data/refetching/)参数来定义，每当创建一个新的人，就重新进行获取所有人员的查询。
+另一个让缓存保持同步的简单办法，是使用 *useMutation* hook 的 [refetchQueries](https://www.apollographql.com/docs/react/data/refetching/) 参数，指定每当创建新联系人时，重新执行一次获取所有人的查询。
 
 ```js
-const ALL_PERSONS = gql`
-  query  {
-    allPersons  {
+// ...
+
+const ALL_PERSONS = gql // highlight-line `
+  query { // highlight-line
+    allPersons { // highlight-line
+      name // highlight-line
+      phone // highlight-line
+      id // highlight-line
+    } // highlight-line
+  } // highlight-line
+` // highlight-line
+
+const PersonForm = () => {
+  const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
+  const [street, setStreet] = useState('')
+  const [city, setCity] = useState('')
+
+  // highlight-start
+  const [createPerson] = useMutation(CREATE_PERSON, {
+    refetchQueries: [{ query: ALL_PERSONS }],
+  })
+  // highlight-end
+
+  // ...
+}
+```
+
+这种方案的优缺点几乎与前一种相反。它不会为了「以防万一」而反复查询，因此没有多余的网络流量。但是，如果某个用户改变了服务器的状态，这些变化不会立即显示给其他用户。
+
+如果要执行多个查询，可以在 refetchQueries 里传入多个对象。这样就能同时更新应用的不同部分。示例如下：
+
+```js
+const [createPerson] = useMutation(CREATE_PERSON, {
+  refetchQueries: [
+    { query: ALL_PERSONS },
+    { query: OTHER_QUERY },
+    { query: ANOTHER_QUERY },
+  ], // pass as many queries as you need
+})
+```
+
+更新缓存还有其他方法，本部分后面会讲到。
+
+目前，查询和组件定义在代码的同一个地方。我们把查询定义拆到单独的文件 <i>src/queries.js</i> 中：
+
+```js 
+import { gql } from '@apollo/client'
+
+export const ALL_PERSONS = gql`
+  query {
+    allPersons {
       name
       phone
       id
@@ -546,51 +644,41 @@ const ALL_PERSONS = gql`
   }
 `
 
-const PersonForm = (props) => {
-  // ...
-
-  const [ createPerson ] = useMutation(CREATE_PERSON, {
-    refetchQueries: [ { query: ALL_PERSONS } ] // highlight-line
-  })
-```
-
-这个解决方案的优点和缺点几乎与前一个解决方案相反。没有额外的网络流量，因为查询不是为了以防万一而进行的。  然而，如果一个用户现在更新了服务器的状态，这些变化不会立即显示给其他用户。
-
-如果你想做多个查询，你可以在refetchQueries里面传递多个对象。这将允许你同时更新你的应用的不同部分。下面是一个例子。
-```js
-    const [ createPerson ] = useMutation(CREATE_PERSON, {
-    refetchQueries: [ { query: ALL_PERSONS }, { query: OTHER_QUERY }, { query: ... } ] // pass as many queries as you need
-  })
-```
-
-还有其他更新缓存的方法。在这一部分的后面会有更多的介绍。
-
-目前，在我们的代码中，查询和组件被定义在同一个地方。
-
-让我们把查询的定义分开到他们自己的文件<i>queries.js</i>。
-
-```js
-import { gql  } from '@apollo/client'
-
-export const ALL_PERSONS = gql`
-  query {
-    // ...
-  }
-`
 export const FIND_PERSON = gql`
   query findPersonByName($nameToSearch: String!) {
-    // ...
+    findPerson(name: $nameToSearch) {
+      name
+      phone
+      id
+      address {
+        street
+        city
+      }
+    }
   }
 `
 
 export const CREATE_PERSON = gql`
-  mutation createPerson($name: String!, $street: String!, $city: String!, $phone: String) {
-    // ...
+  mutation createPerson(
+    $name: String!
+    $street: String!
+    $city: String!
+    $phone: String
+  ) {
+    addPerson(name: $name, street: $street, city: $city, phone: $phone) {
+      name
+      phone
+      id
+      address {
+        street
+        city
+      }
+    }
   }
 `
 ```
 
-然后每个组件导入它需要的查询。
+然后每个组件导入它需要的查询：
 
 ```js
 import { ALL_PERSONS } from './queries'
@@ -601,40 +689,55 @@ const App = () => {
 }
 ```
 
-该应用的当前代码可以在[GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-2)分支<i>part8-2</i>上找到。
+应用目前的代码在 [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-2) 上，分支为 <i>part8-2</i>。
 
-### Handling mutation errors
+### 处理变更错误
 
-试图用无效的数据创建一个人，会导致一个错误。
+如果尝试创建一个无效的联系人，例如使用应用里已经存在的名字，结果什么也不会发生。这个人没有添加进应用，我们也收不到任何错误信息。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/14x.png)
+之前我们在服务器上定义了一项检查，阻止添加重名联系人，遇到这种情况就抛出错误。但是前端还没有处理这个错误。利用 _useMutation_ hook 的 _onError_ [选项](https://www.apollographql.com/docs/react/api/react/hooks/#params-2)，可以为变更注册一个错误处理函数。
 
-我们应该处理这个异常。我们可以使用_useMutation_钩子的_onError_[选项](https://www.apollographql.com/docs/react/api/react/hooks/#params-2)向改变注册一个错误处理函数。
-
-让我们给改变注册一个错误处理函数，该函数使用_setError_。
-
-它收到的函数作为参数来设置一个错误信息。
+我们来给变更注册错误处理函数。<i>PersonForm</i> 组件通过 prop 接收一个 _setError_ 函数，用它设置描述错误的消息：
 
 ```js
-const PersonForm = ({ setError }) => {
-  // ...
+const PersonForm = ({ setError }) => { // highlight-line
+  // ... 
 
   const [ createPerson ] = useMutation(CREATE_PERSON, {
     refetchQueries: [  {query: ALL_PERSONS } ],
-    // highlight-start
-    onError: (error) => {
-      setError(error.graphQLErrors[0].message)
-    }
-    // highlight-end
+    onError: (error) => setError(error.message), // highlight-line
   })
 
   // ...
 }
 ```
 
-然后我们就可以在屏幕上渲染必要的错误信息。
+在文件 <i>scr/components/Notify.jsx</i> 中为通知创建一个单独的组件：
 
 ```js
+const Notify = ({ errorMessage }) => {
+  if (!errorMessage) {
+    return null
+  }
+  return (
+    <div style={{ color: 'red' }}>
+      {errorMessage}
+    </div>
+  )
+}
+
+export default Notify
+```
+
+组件通过 prop 接收一条可能存在的错误消息。如果设置了错误消息，就把它渲染到屏幕上。
+
+在 <i>App.jsx</i> 文件中渲染显示错误消息的 <i>Notify</i> 组件：
+
+```js
+import Notify from './components/Notify' // highlight-line
+
+// ... 
+
 const App = () => {
   const [errorMessage, setErrorMessage] = useState(null) // highlight-line
 
@@ -661,33 +764,19 @@ const App = () => {
     </div>
   )
 }
-
-// highlight-start
-const Notify = ({errorMessage}) => {
-  if ( !errorMessage ) {
-    return null
-  }
-
-  return (
-    <div style={{color: 'red'}}>
-    {errorMessage}
-    </div>
-  )
-}
-// highlight-end
 ```
 
-现在用户可以通过一个简单的通知来了解错误。
+现在用户可以通过一条简单的通知得知出错了。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/15.png)
+![浏览器用红字显示 name must be unique](/learn/fullstackopen/img/i-8-15.webp)
 
-该应用的当前代码可以在[GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-3)分支<i>part8-3</i>上找到。
+应用目前的代码在 [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-3) 上，分支为 <i>part8-3</i>。
 
-### Updating a phone number
+### 更新电话号码
 
-让我们在我们的应用中增加改变人的电话号码的可能性。这个解决方案与我们用于添加新人员的方案几乎相同。
+我们给应用增加修改联系人电话号码的功能。做法和添加新联系人时几乎一样。
 
-同样，改变需要参数。
+这个变更同样需要使用变量。把下面的查询添加到 <i>queries.js</i> 文件中：
 
 ```js
 export const EDIT_NUMBER = gql`
@@ -705,14 +794,11 @@ export const EDIT_NUMBER = gql`
 `
 ```
 
-负责更改的<i>PhoneForm</i>组件很简单。这个表单有个人姓名和新电话号码的字段，并调用_changeNumber_函数。这个函数是用_useMutation_钩子完成的。
-
-代码中有趣的行已经被突出显示。
+在文件 <i>src/components/PhoneForm.jsx</i> 中创建一个新组件 <i>PhoneForm</i>，用来更新电话号码。该组件给应用添加一个表单，可以为选定的联系人输入新号码。值得注意的部分已经高亮：
 
 ```js
 import { useState } from 'react'
 import { useMutation } from '@apollo/client/react'
-
 import { EDIT_NUMBER } from '../queries'
 
 const PhoneForm = () => {
@@ -760,146 +846,118 @@ const PhoneForm = () => {
 export default PhoneForm
 ```
 
-它看起来很暗淡，但它能工作。
+<i>PhoneForm</i> 组件很直白：它通过表单询问联系人姓名和新的电话号码。提交表单时，它调用用 _useMutation_ hook 创建的、负责更新的 _changeNumber_ 函数。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/22a.png)
-
-令人惊讶的是，当一个人的号码被改变时，新号码会自动出现在由<i>Persons</i>组件渲染的人员列表中。
-
-发生这种情况是因为每个人都有一个<i>ID</i>类型的识别字段，所以当一个人的详细资料随着改变而改变时，保存在缓存中的资料会自动更新。
-
-目前的应用代码可以在[GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-4)分支<i>part8-4</i>上找到。
-
-我们的应用仍然有一个小缺陷。如果我们试图改变一个不存在的名字的电话号码，似乎什么都不会发生。
-
-这种情况发生的原因是，如果找不到一个具有该名字的人。
-
-改变的响应是<i>null</i>。
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/23ea.png)
-
-对于GraphQL，这不是一个错误，所以注册一个_onError_错误处理程序是没有用的。
-
-我们可以使用由_useMutation_钩子返回的_result_字段作为其第二个参数来生成一个错误信息。
+在 <i>App.jsx</i> 文件中启用新组件：
 
 ```js
-const PhoneForm = ({ setError }) => {
+import PhoneForm from './components/PhoneForm' // highlight-line
+
+const App = () => {
+  // ...
+
+  return (
+    <div>
+      <Notify errorMessage={errorMessage} />
+      <Persons persons={result.data.allPersons} />
+      <PersonForm setError={notify} />
+      <PhoneForm setError={notify} /> // highlight-line
+    </div>
+  )
+}
+```
+
+样子很简陋，但能用：
+
+![浏览器显示主页面，姓名和电话输入框中填有内容](/learn/fullstackopen/img/i-8-22a.webp)
+
+出人意料的是，当某人的号码修改后，新号码会自动出现在 <i>Persons</i> 组件渲染的联系人列表上。原因是每个人都有一个 <i>ID</i> 类型的标识字段，所以当变更修改了某人的信息时，缓存中保存的这个人的信息会自动更新。
+
+应用还有一个小毛病。如果尝试给一个不存在的名字改号码，看起来什么也没发生。这是因为找不到给定名字的人时，变更的响应是 <i>null</i>：
+
+![开发者工具的网络标签显示向 localhost 的请求，响应中 editNumber 为 null](/learn/fullstackopen/img/i-8-23ea.webp)
+
+在 GraphQL 看来这并不算错误状态，所以这里注册 _onError_ 错误处理函数没有用。不过我们可以给 _useMutation_ hook 添加一个 _onCompleted_ 回调函数，在里面生成可能需要的错误消息：
+
+```js
+const PhoneForm = ({ setError }) => { // highlight-line
   const [name, setName] = useState('')
   const [phone, setPhone] = useState('')
 
-  const [ changeNumber, result ] = useMutation(EDIT_NUMBER) // highlight-line
-
-  const submit = (event) => {
-    // ...
-  }
-
   // highlight-start
-  useEffect(() => {
-    if (result.data && result.data.editNumber === null) {
-      setError('person not found')
+  const [changeNumber] = useMutation(EDIT_NUMBER, {
+    onCompleted: (data) => {
+      if (!data.editNumber) {
+        setError('person not found')
+      }
     }
-
-  }, [result.data])
+  })
   // highlight-end
 
   // ...
 }
 ```
 
-如果找不到一个人，或者_result.data.editNumber_是_null_，该组件使用它作为prop收到的回调函数来设置一个合适的错误信息。
+只要变更成功完成，_onCompleted_ 回调函数就一定会执行。如果没找到这个人，也就是查询结果 _data.editNumber_ 为 _null_，组件就用通过 props 收到的回调函数 _setError_ 设置相应的错误消息。
 
-我们希望只在改变的结果中设置错误信息
+应用目前的代码在 [GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-4) 上，分支为 <i>part8-4</i>。
 
-_result.data_发生变化，所以我们使用useEffect钩子来控制设置错误信息。
+### Apollo Client 与应用状态
 
-使用useEffect会导致一个ESLint警告。
+在我们的例子中，应用状态的管理基本上交给了 Apollo Client。这是 GraphQL 应用里相当典型的做法。我们的例子只用 React 组件的 state 来管理表单状态和显示错误通知。因此使用 GraphQL 时，可能并没有什么站得住脚的理由再用 Redux 管理应用状态。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/41x.png)
-
-这个警告毫无意义，最简单的解决办法是忽略该行的ESLint规则。
-
-```js
-useEffect(() => {
-  if (result.data && !result.data.editNumber) {
-    setError('name not found')
-  }
-// highlight-start
-}, [result.data])  // eslint-disable-line
-// highlight-end
-```
-
-我们可以尝试通过在useEffect's第二参数数组中加入_setError_函数来摆脱这个警告。
-
-```js
-useEffect(() => {
-  if (result.data && !result.data.editNumber) {
-    setError('name not found')
-  }
-// highlight-start
-}, [result.data, setError])
-// highlight-end
-```
-
-但是，如果_notify_函数没有被包裹到[useCallback](https://reactjs.org/docs/hooks-reference.html#usecallback)函数中，这个解决方案就不起作用。  如果不是这样，这将导致一个无休止的循环。当通知被删除后，_App_组件被重新渲染，一个<i>新版本</i>的_notify_被创建，导致效果函数被执行，从而导致一个新的通知，等等，等等......
-
-该应用的当前代码可以在[GitHub](https://github.com/fullstack-hy2020/graphql-phonebook-frontend/tree/part8-5)分支<i>part8-5</i>上找到。
-
-### Apollo Client and the applications state
-
-在我们的例子中，应用的状态管理主要由Apollo客户端负责。这是一个非常典型的GraphQL应用的解决方案。
-
-我们的例子只使用React组件的状态来管理表单的状态和显示错误通知。因此，在使用GraphQL时，可能没有合理的理由使用Redux来管理应用的状态。
-
-必要时，Apollo可以将应用的本地状态保存到[Apollo cache](https://www.apollographql.com/docs/react/local-state/local-state-management/)。
+必要时，Apollo 支持把应用的本地状态保存到 [Apollo 缓存](https://www.apollographql.com/docs/react/local-state/local-state-management/)中。
 
 <div class="tasks">
 
-### Exercises 8.8.-8.12.
+### 练习 8.8.-8.12
 
-通过这些练习，我们将为GraphQL库实现一个前端。
+在这组练习中，我们为 GraphQL 图书馆实现前端。
 
-以[这个项目](https://github.com/fullstack-hy2020/library-frontend)作为你的应用的开始。
+以[这个项目](https://github.com/fullstack-hy2020/library-frontend)作为应用的起点。
 
-你可以使用Apollo客户端的渲染prop组件<i>Query</i>和<i>Mutation</i>来实现你的应用，或者使用Apollo客户端3.0提供的钩子。
+**注意**：如果愿意，也可以用 [React router](https://fullstackopen.com/en/part7/react_router) 来实现应用的导航！
 
-#### 8.8: Authors view
+#### 8.8：作者视图
 
-实现一个Authors视图，在一个页面上显示所有作者的详细信息，如下所示。
+实现一个 Authors 视图，在一个页面上显示所有作者的详细信息，如下所示：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/16.png)
+![浏览器显示 5 位作者和按钮](/learn/fullstackopen/img/i-8-16.webp)
 
-#### 8.9: Books view
+#### 8.9：图书视图
 
-实现一个书籍视图，在一个页面上显示所有书籍的所有其他细节，除了他们的流派。
+实现一个 Books 视图，显示所有图书除体裁以外的详细信息。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/17.png)
+![浏览器显示 7 本书和按钮](/learn/fullstackopen/img/i-8-17.webp)
 
-#### 8.10: Adding a book
+#### 8.10：添加图书
 
-实现一个向你的应用添加新书的可能性。该功能可以是这样的。
+为应用实现添加新书的功能。功能可以是这个样子：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/18.png)
+![浏览器显示已填好数据的添加图书表单](/learn/fullstackopen/img/i-8-18.webp)
 
-确保在添加新书后，作者和书籍视图保持最新状态。
+确保添加新书后，Authors 和 Books 视图的内容保持最新。
 
-在进行查询或改变时出现问题，从开发者控制台检查服务器的响应情况。
+如果执行查询或变更时遇到问题，请在开发者控制台查看服务器的响应内容：
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/42ea.png)
+![浏览器中未处理的 rejection，开发者工具的网络预览高亮显示错误消息](/learn/fullstackopen/img/i-8-42x.webp)
 
-#### 8.11: Authors birth year
+Chrome 扩展 [Apollo Client Devtools](https://chrome.google.com/webstore/detail/apollo-client-developer-t/jdkknkkbebbapilgoeccciglkfbmbnfm/related) 对排查这类问题很有帮助。
 
-实现设置作者出生年份的可能性。你可以创建一个新的视图来设置出生年份，或者把它放在作者视图中。
+#### 8.11：作者的出生年份
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/20.png)
+实现设置作者出生年份的功能。可以新建一个视图来设置出生年份，也可以放在 Authors 视图里：
 
-确保作者视图在设置出生年份后保持更新。
+![浏览器显示出生年份的文本输入框](/learn/fullstackopen/img/i-8-20.webp)
 
-#### 8.12: Authors birth year advanced
+确保设置出生年份后，Authors 视图的内容保持最新。
 
-改变出生年月表，使出生年月只能为现有作者设置。使用[选择标签](https://react.dev/reference/react-dom/components/select)、[反应选择](https://github.com/JedWatson/react-select)，或其他机制。
+#### 8.12：作者出生年份进阶版
 
-一个使用react select库的解决方案看起来如下。
+改造出生年份表单，使得只能通过下拉菜单为已有作者设置出生年份。例如，可以使用 [select 元素](https://react.dev/reference/react-dom/components/select)，或者 [react-select](https://github.com/JedWatson/react-select) 这样的独立库。
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/8/21.png)
+使用 <i>select</i> 元素的实现效果如下：
+
+![浏览器显示为已有作者名设置出生年份的选项](/learn/fullstackopen/img/i-8-21a.webp)
 
 </div>

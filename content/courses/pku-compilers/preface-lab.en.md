@@ -58,7 +58,7 @@ On this site, self-study progress is evaluated via the **4 on-site OJ assignment
 
 ## Deadline
 
-?> The following regulations apply to the spring semester of 2022.
+> **Note:** The following regulations apply to the spring semester of 2022.
 
 1. The soft deadline for the online judge part is 23:59 Beijing time on June 12, 2022 (Sunday).
 2. The hard deadline for the online judge part is 23:59 Beijing time on June 25, 2022 (Saturday); after that, the online judge system will no longer accept any submissions.
@@ -66,7 +66,7 @@ On this site, self-study progress is evaluated via the **4 on-site OJ assignment
 
 ## Academic Integrity
 
-!> Academic integrity is far more important than the course practice itself.
+> **Warning:** Academic integrity is far more important than the course practice itself.
 
 Before starting the course practice, we need to clarify the following principles:
 

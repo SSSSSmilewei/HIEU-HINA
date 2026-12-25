@@ -168,4 +168,4 @@ procedure withdraw(amount w) {
 
 - [2021 年秋季期中考试第 3 题：EvanBot Alpha](https://assets.cs161.org/exams/fa21/fa21mt1.pdf#page=4)
 
-[^1]：例如，Windows XP 由大约 4000 万行代码组成——所有这些代码都在 TCB 中。代码量如此之大，几乎可以肯定某处会存在安全漏洞。
+[^1]: 例如，Windows XP 由大约 4000 万行代码组成——所有这些代码都在 TCB 中。代码量如此之大，几乎可以肯定某处会存在安全漏洞。

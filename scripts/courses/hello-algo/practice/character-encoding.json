@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q-utf8-bytes",
+  "type": "text",
+  "origin": "review",
+  "title": "UTF-8 占几个字节",
+  "prompt": "按书中的说法（常用汉字 3 字节，ASCII 字符 1 字节），字符串 `Hi算法` 用 UTF-8 编码共占多少字节？（填整数）",
+  "answer": [
+   "8"
+  ],
+  "explain": "`H`、`i` 各 1 字节，「算」「法」各 3 字节，共 $1+1+3+3=8$。按每个字符 2 字节算是把它当成了定长编码。"
+ },
+ {
+  "id": "q-unicode-utf8",
+  "type": "choice",
+  "origin": "review",
+  "title": "字符集与编码",
+  "prompt": "关于 Unicode 和 UTF-8，哪种说法正确？",
+  "options": [
+   "Unicode 给字符分配码点，UTF-8 规定码点怎么存成字节",
+   "UTF-8 是字符集，Unicode 是它的一种存储方式",
+   "两者是同一个标准的两个名字，可以随意混用",
+   "Unicode 规定每个字符固定占 2 字节存储"
+  ],
+  "answer": 0,
+  "explain": "Unicode 只规定「哪个字符是几号」，不规定存储方式；UTF-8 是其中一种变长编码（1～4 字节），并兼容 ASCII。"
+ }
+]

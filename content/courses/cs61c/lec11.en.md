@@ -27,7 +27,7 @@ Recall that assembly language is typically produced by a compiler.[^call] An ass
 
 ![Diagram of the C address space with text at the lowest addresses, data above text, heap above data growing upward, stack growing downward from the highest addresses, and unused space between heap and stack.](/learn/cs61c/assets/c-memory-management-c-mem-layout.webp)
 
-*The C memory layout (reprint of fig-c-mem-layout from [this section](/courses/cs61c/learn/lec03#learning-outcomes)).*
+*The C memory layout (reprint of the figure above from [this section](/courses/cs61c/learn/lec03#learning-outcomes)).*
 
 [^call]: We expand on the compiler-assembler-linker-loader process in a [later section](/courses/cs61c/learn/lec15#learning-outcomes).
 
@@ -49,7 +49,7 @@ The **Program Counter** (PC[^pc]) is effectively a pointer to memory and is a re
 
 [^pc-name]: Intel calls the program counter an Instruction Pointer (IP). Verilog syntax is PC, though the [RISC-V Unprivileged Manual](https://docs.riscv.org/reference/isa/unpriv/rv32.html) calls it `pc`.
 
-We revisit our [conceptual computer layout](/courses/cs61c/learn/lec09#conceptual-layout-of-a-computer) from [earlier](/courses/cs61c/learn/lec09#learning-outcomes-1) and focus on the program counter in fig-program-counter.
+We revisit our [conceptual computer layout](/courses/cs61c/learn/lec09#conceptual-layout-of-a-computer) from [earlier](/courses/cs61c/learn/lec09#learning-outcomes-1) and focus on the program counter in the figure below.
 
 ![Processor and memory block diagram: the datapath contains the program counter, registers, and ALU; an orange arrow labeled instruction address runs from the PC to the program region in memory, and read instruction returns to the control unit.](/learn/cs61c/assets/rv-decision-making-program-counter.webp)
 
@@ -114,7 +114,7 @@ In C and higher-level languages, we specify decision-making with **control flow*
 
 [^fn-call]: More later!
 
-If we consider the processor as a central component, we **transfer** control to subsequent statements for their execution. Control flow can specify **conditional** or **unconditional** transfer to out-of-order statements. Consider the C code in fig-c-control-flow:
+If we consider the processor as a central component, we **transfer** control to subsequent statements for their execution. Control flow can specify **conditional** or **unconditional** transfer to out-of-order statements. Consider the C code in the figure below:
 
 ![Line-numbered C snippet with foo and main: green and black arrows from the if show conditional paths to the then body or past it otherwise, while blue arrows show unconditional call into foo and return to the line after the call.](/learn/cs61c/assets/rv-decision-making-c-control-flow.webp)
 
@@ -144,7 +144,7 @@ When run, this instruction will unconditionally **J**ump to the instruction labe
 
 #### Branch Example
 
-How do we use branch instructions? Let's check out `beq` and `bne` in tab-rv-beq-bne:
+How do we use branch instructions? Let's check out `beq` and `bne` in the table below:
 
 | Instruction | `beq rs1 rs2 Label` | `bne rs1 rs2 Label` |
 | :--: | :--- | :--- |
@@ -237,7 +237,7 @@ End:   # …
 
 ### Branch Instructions Summary
 
-tab-rv-branch lists the conditional branch instructions from the [RISC-V green card Control table](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-control):
+The table below lists the conditional branch instructions from the [RISC-V green card Control table](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-control):
 
 | Instruction | Name/Description |
 |:--- |:---|
@@ -256,17 +256,11 @@ This set[^mnemonic] is sufficient to describe the C comparators: `==`, `!=`, `>`
 
 In other words, `bgt`, `bgtu`, `ble`, `bleu` are pseudoinstructions! We leave their translation as an exercise to you :-)
 
-We have also discussed one jump **pseudo**instruction in tab-rv-jump. We will explain this pseudoinstruction in more detail in a [future section](/courses/cs61c/learn/lec12#jump-instructions).
+We have also discussed one jump **pseudo**instruction in the table below. We will explain this pseudoinstruction in more detail in a [future section](/courses/cs61c/learn/lec12#jump-instructions).
 
 | Instruction | Name/Description |
 |:--- |:---|
 | `j Label` | Unconditional jump |
-
-<!--
-
-| Instruction | Name/Description |
-|:--- |:---|
-| <pre># Choice B<br/>bne x13 x14 End<br/>add x10 x11 x12<br/>End:   # …</pre> | asdf | -->
 
 ## Loops
 
@@ -683,7 +677,7 @@ line3;
 > The use of [goto](https://en.wikipedia.org/wiki/Goto) was historically popular in earlier programming languages, likely because it reflected how assembly languages execute instructions. Nowadays, modern C and higher-level languages advocate for structured control flow statements via `if-else`, `for` and `while` loops, etc.
 
 >
-> fig-goto-xkcd gives us one humorous (if not fictional) reason why we should not use `goto` in C programming.
+> The figure below gives us one humorous (if not fictional) reason why we should not use `goto` in C programming.
 >
 
 ![xkcd comic in four panels: a programmer chooses goto main_sub3 instead of restructuring, compiles, then a velociraptor attacks; the joke warns against careless goto use.](/learn/cs61c/assets/rv-decision-making-goto-xkcd.webp)
@@ -759,7 +753,7 @@ The below are abbreviations that will be used in the table:
 
 [See: Reprint of the RV32I branch instruction reference table with B-type opcode, funct3 comparisons, and PC-relative branch semantics from the branches section.](#branch-instructions-summary)
 
-*Branch Instructions (reprint of tab-rv-branch from [this section](#learning-outcomes-1)).*
+*Branch Instructions (reprint of the table above from [this section](#learning-outcomes-1)).*
 
 ### Textbook Readings
 

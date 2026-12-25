@@ -781,15 +781,16 @@ vote_2d.head()
 ### Exploring the Principal Components
 We can also look at $V^T$ directly to try to gain insight into why each component is as it is.
 
-````{dropdown} Click to see the code
-:open: false
+<details>
+<summary>Click to see the code</summary>
+
 ```python
 fig_eig = px.bar(x=vote_pivot_centered.columns, y=vt[0, :])
 # extract the trace from the figure
 fig_eig.show()
 ```
 
-````
+</details>
 
 ```python
 fig_eig = px.bar(x=vote_pivot_centered.columns, y=vt[0, :])
@@ -799,8 +800,9 @@ fig_eig.show()
 
 We have the party affiliation labels so we can see if this eigenvector aligns with one of the parties.
 
-````{dropdown} Click to see the code
-:open: false
+<details>
+<summary>Click to see the code</summary>
+
 ```python
 party_line_votes = (
     vote_pivot_centered.join(legs.set_index("leg_id")["party"])
@@ -817,7 +819,7 @@ fig = px.bar(
 fig.for_each_annotation(lambda a: a.update(text=a.text.split("=")[-1]))
 ```
 
-````
+</details>
 
 ```python
 party_line_votes = (
@@ -1253,8 +1255,8 @@ images = pd.DataFrame(
         "labels": train_labels[sample_idx],
         "class": [class_dict[x] for x in train_labels[sample_idx]],
     }
-)```
-````
+)
+```
 
 ```python
 class_names = [

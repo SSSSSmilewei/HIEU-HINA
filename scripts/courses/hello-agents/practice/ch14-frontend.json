@@ -1,0 +1,14 @@
+[
+ {
+  "id": "q-sse",
+  "type": "text",
+  "origin": "review",
+  "title": "服务器推送",
+  "prompt": "前端实时显示研究进度，用的是哪种服务器单向推送技术？填英文缩写。",
+  "answer": [
+   "sse",
+   "SSE"
+  ],
+  "explain": "SSE（Server-Sent Events）以 `text/event-stream` 持续推送事件。"
+ }
+]

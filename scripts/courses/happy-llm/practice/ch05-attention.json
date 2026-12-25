@@ -1,0 +1,58 @@
+[
+ {
+  "id": "q-nrep",
+  "type": "text",
+  "origin": "review",
+  "title": "键值要重复几次",
+  "prompt": "本页默认配置 `n_heads = 16`、`n_kv_heads = 8`。`repeat_kv` 中的 `n_rep` 是多少？（只填数字）",
+  "answer": [
+   "2"
+  ],
+  "explain": "`n_rep = n_heads // n_kv_heads = 2`：每组 K、V 被两个查询头共用。"
+ },
+ {
+  "id": "q-wk",
+  "type": "choice",
+  "origin": "review",
+  "title": "K 的投影输出多宽",
+  "prompt": "`dim = 768`、`n_heads = 16`、`n_kv_heads = 8`。线性层 `wk` 的输出维度是多少？",
+  "options": [
+   "384",
+   "768",
+   "48",
+   "96"
+  ],
+  "answer": 0,
+  "explain": "`head_dim = 768 // 16 = 48`，`wk` 输出 `n_kv_heads * head_dim = 384`。分组查询注意力正是靠减少 K、V 头数省显存。"
+ },
+ {
+  "id": "q-rope",
+  "type": "choice",
+  "origin": "review",
+  "title": "RoPE 作用在哪",
+  "prompt": "本页的旋转嵌入 `apply_rotary_emb` 处理的是哪些张量？",
+  "options": [
+   "查询 `xq` 和键 `xk`",
+   "值 `xv` 和输出投影 `wo`",
+   "只处理输入的词嵌入",
+   "只处理最终的 logits"
+  ],
+  "answer": 0,
+  "explain": "旋转位置编码在计算 $QK^T$ 之前旋转 Query 和 Key，Value 不变。"
+ },
+ {
+  "id": "q-freqs",
+  "type": "choice",
+  "origin": "review",
+  "title": "freqs_cos 的形状",
+  "prompt": "`precompute_freqs_cis(48, 50)` 返回的 `freqs_cos` 是什么形状？",
+  "options": [
+   "(50, 24)",
+   "(50, 48)",
+   "(48, 50)",
+   "(24, 24)"
+  ],
+  "answer": 0,
+  "explain": "每个位置一行，每两个维度共用一个频率，所以列数是 48 的一半。"
+ }
+]

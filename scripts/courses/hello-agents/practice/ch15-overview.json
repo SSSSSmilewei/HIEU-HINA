@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-arch",
+  "type": "choice",
+  "origin": "review",
+  "title": "分工",
+  "prompt": "赛博小镇里，NPC 的回复内容由哪一侧生成？",
+  "options": [
+   "FastAPI 后端调用智能体生成",
+   "Godot 前端用固定对话树生成",
+   "显卡渲染引擎生成",
+   "由玩家自己填写"
+  ],
+  "answer": 0,
+  "explain": "Godot 负责画面和交互，通过 HTTP 把消息发给后端。"
+ }
+]

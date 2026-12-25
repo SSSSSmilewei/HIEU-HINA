@@ -84,27 +84,11 @@ app.py  birthdays.db  static/  templates/
 
 完成这个 web 应用的实现，让用户可以存储并记录生日。
 
-- 当通过
-  
-  GET
-  
-  请求
-  
-  /
-  
-  路由时，你的 web 应用应该用一张表格显示数据库中所有的人及其生日。
+- 当通过 `GET` 请求 `/` 路由时，你的 web 应用应该用一张表格显示数据库中所有的人及其生日。
   
   - 首先，在 `app.py` 的 `GET` 请求处理中添加逻辑，查询 `birthdays.db` 数据库中的所有生日，并把全部数据传给你的 `index.html` 模板。
   - 然后，在 `index.html` 中添加逻辑，把每个生日渲染为表格中的一行。每一行应有两列：一列是此人的姓名，另一列是此人的生日。
-- 当通过
-  
-  POST
-  
-  请求
-  
-  /
-  
-  路由时，你的 web 应用应该向数据库中添加一个新的生日，然后重新渲染首页。
+- 当通过 `POST` 请求 `/` 路由时，你的 web 应用应该向数据库中添加一个新的生日，然后重新渲染首页。
   
   - 首先，在 `index.html` 中添加一个 HTML 表单。该表单应让用户输入姓名、生日的月份和生日的日期。务必让表单提交到 `/`（即它的“action”），方法（method）为 `post`。
   - 然后，在 `app.py` 的 `POST` 请求处理中添加逻辑，根据用户提交的数据，向 `birthdays` 表中 `INSERT` 一个新行。
@@ -323,7 +307,7 @@ db.execute("INSERT INTO birthdays (name, month, day) VALUES(?, ?, ?)", name, mon
 
 </details>
 
-<details markdown="1"><summary>渲染 `birthdays.db` 中的生日</summary>
+<details markdown="1"><summary>渲染 <code>birthdays.db</code> 中的生日</summary>
 
 一旦用户可以提交生日并把它们存入 `birthdays.db`，你的下一个任务就是确保这些生日在 `index.html` 中渲染出来。
 

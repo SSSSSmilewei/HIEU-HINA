@@ -170,13 +170,13 @@ img {
 @keyframes sheet-in {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.98);
+    transform: scale(0.96);
   }
 }
 @keyframes sheet-out {
   to {
     opacity: 0;
-    transform: translateY(16px) scale(0.98);
+    transform: scale(0.96);
   }
 }
 @keyframes sheet-up {
@@ -250,15 +250,16 @@ img {
 }
 /* 列表进场：整块一起淡入，不逐个错开（错开的进场动画只留给签到成功页） */
 .rise {
-  animation: fade-in 220ms var(--ease) both;
+  animation: fade-in var(--m-medium) var(--ease) both;
 }
 .done .rise {
-  animation: rise 460ms var(--ease) both;
-  animation-delay: calc(var(--i, 0) * 40ms);
+  animation: rise var(--m-ct) var(--ease) both;
+  animation-delay: calc(var(--i, 0) * var(--m-step));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
+  /* 判题、加载的图形要一直转，否则看起来像卡住了 */
+  *:not(.spin, .md-loader),
   *::before,
   *::after,
   ::view-transition-group(*),
@@ -281,7 +282,7 @@ img {
 /* 轻微淡入，不超过 400ms；减少动态效果时由上面的 prefers-reduced-motion 规则关掉 */
 .welcome-in {
   display: inline-block;
-  animation: fade-in 320ms var(--ease) both;
+  animation: fade-in var(--m-page) var(--ease) both;
 }
 
 .guest-card {
@@ -467,12 +468,12 @@ img {
   height: 8px;
   border-radius: 4px;
   background: var(--now);
-  animation: pulse-dot 2.4s ease-in-out infinite;
+  animation: pulse-dot var(--m-loop-pulse) ease-in-out infinite;
 }
 .me-card {
   margin-top: auto;
   padding: 10px;
-  border-radius: 18px;
+  border-radius: var(--r-card);
   background: var(--well);
   display: flex;
   align-items: center;
@@ -798,7 +799,7 @@ img {
   border-radius: 50%;
   border: 2px solid currentColor;
   border-right-color: transparent;
-  animation: spin 700ms linear infinite;
+  animation: spin var(--m-loop-spin) linear infinite;
 }
 @keyframes spin {
   to {
@@ -948,7 +949,7 @@ img {
   height: 7px;
   border-radius: 4px;
   background: var(--now);
-  animation: pulse-dot 2.4s ease-in-out infinite;
+  animation: pulse-dot var(--m-loop-pulse) ease-in-out infinite;
 }
 
 .bar {
@@ -1049,7 +1050,7 @@ textarea.input {
   border-radius: var(--r-sm);
   background: linear-gradient(90deg, var(--well) 0%, var(--line) 50%, var(--well) 100%);
   background-size: 200% 100%;
-  animation: shimmer 1.4s linear infinite;
+  animation: shimmer var(--m-loop-shimmer) linear infinite;
 }
 
 .empty {
@@ -1119,7 +1120,13 @@ textarea.input {
   animation: toast-in var(--t-slow) var(--spring) both;
 }
 .toast.leaving {
-  animation: fade-out 200ms var(--ease-in) both;
+  /* 离开时不占位置，后一条直接补上来 */
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  animation: fade-out var(--m-medium) var(--ease-in) both;
 }
 .toast-error {
   color: var(--bad-ink);
@@ -1134,10 +1141,10 @@ textarea.input {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  animation: fade-in 420ms var(--ease) both;
+  animation: fade-in var(--m-medium) var(--ease) both;
 }
 .scrim.leaving {
-  animation: fade-out 320ms var(--ease-in) both;
+  animation: fade-out var(--m-medium) var(--ease-in) both;
 }
 .dialog {
   width: 440px;
@@ -1156,13 +1163,13 @@ textarea.input {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  animation: sheet-in 640ms var(--spring) both;
+  animation: sheet-in var(--m-ct) var(--spring) both;
 }
 .dialog-wide {
   width: 640px;
 }
 .scrim.leaving .dialog {
-  animation: sheet-out 320ms var(--ease-in) both;
+  animation: sheet-out var(--m-medium) var(--ease-in) both;
 }
 .dialog-head {
   display: flex;
@@ -1176,7 +1183,7 @@ textarea.input {
   justify-content: flex-end;
   flex-wrap: wrap;
 }
-@media (max-width: 899px) {
+@media (max-width: 599px) {
   .scrim {
     align-items: flex-end;
     padding: 0;
@@ -1186,10 +1193,10 @@ textarea.input {
     border-radius: var(--r-hero) var(--r-hero) 0 0;
     padding-bottom: calc(24px + env(safe-area-inset-bottom));
     max-height: 92dvh;
-    animation: sheet-up 560ms var(--ease) both;
+    animation: sheet-up var(--m-ct) var(--ease) both;
   }
   .scrim.leaving .dialog {
-    animation: sheet-down 360ms var(--ease-in) both;
+    animation: sheet-down var(--m-medium) var(--ease-in) both;
   }
   .dialog-actions .btn {
     flex: 1 1 0;
@@ -1205,7 +1212,7 @@ textarea.input {
   justify-content: center;
 }
 .boot .brand-mark {
-  animation: breathe 1.6s ease-in-out infinite;
+  animation: breathe var(--m-loop-breathe) ease-in-out infinite;
 }
 .error-box {
   padding: 20px;
@@ -1242,8 +1249,8 @@ textarea.input {
 .wall i,
 .mini-wall i {
   border-radius: 8px;
-  animation: cell-in 420ms var(--ease) both;
-  animation-delay: calc(var(--c, 0) * 16ms);
+  animation: cell-in var(--m-ct) var(--ease) both;
+  animation-delay: calc(var(--c, 0) * var(--m-step) * 0.4);
 }
 .l0 {
   box-shadow: inset 0 0 0 1px var(--heat-line);
@@ -1303,11 +1310,11 @@ textarea.input {
   bottom: 16px;
   width: min(460px, calc(100% - 32px));
   padding: 20px 22px 22px;
-  border-radius: 24px;
+  border-radius: var(--r-card);
   display: flex;
   flex-direction: column;
   gap: 14px;
-  animation: rise 520ms var(--ease) 240ms both;
+  animation: rise var(--m-ct) var(--ease) var(--m-medium) both;
 }
 .hero-title {
   font-size: var(--fs-2xl);
@@ -1401,11 +1408,11 @@ textarea.input {
   color: #fff;
 }
 .check-btn[aria-pressed="true"] svg {
-  animation: pop 360ms var(--ease);
+  animation: pop var(--m-page) var(--ease);
 }
 .check-btn[aria-pressed="true"] path {
   stroke-dasharray: 24;
-  animation: draw 320ms var(--ease) 60ms both;
+  animation: draw var(--m-page) var(--ease) var(--m-short) both;
 }
 
 .night-card {
@@ -1486,7 +1493,7 @@ a.course-title:hover {
 }
 .why-box {
   padding: 16px 18px;
-  border-radius: 18px;
+  border-radius: var(--r-card);
   background: var(--tint);
   display: flex;
   gap: 12px;
@@ -1504,7 +1511,7 @@ a.course-title:hover {
 }
 .unit {
   padding: 12px 14px;
-  border-radius: 18px;
+  border-radius: var(--r-card);
   display: flex;
   align-items: center;
   gap: 14px;
@@ -1599,7 +1606,7 @@ a.course-title:hover {
   font-variant-numeric: tabular-nums;
 }
 .dial-arc {
-  animation: draw 900ms var(--ease) both;
+  animation: draw var(--m-draw) var(--ease) both;
 }
 .code-boxes {
   display: flex;
@@ -1750,7 +1757,7 @@ a.course-title:hover {
   flex-direction: column;
   align-items: center;
   gap: 16px;
-  animation: sheet-up 420ms var(--ease) both;
+  animation: sheet-up var(--m-ct) var(--ease) both;
 }
 .camera-controls {
   width: 100%;
@@ -1852,7 +1859,7 @@ a.course-title:hover {
   inset: 22px;
   border-radius: 50%;
   border: 2px solid var(--accent);
-  animation: wave-ring 1.4s var(--ease) 600ms 2 both;
+  animation: wave-ring var(--m-loop-shimmer) var(--ease) calc(var(--m-ct) * 1.5) 2 both;
 }
 .done-badge svg.track {
   position: absolute;
@@ -1869,7 +1876,7 @@ a.course-title:hover {
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: disk 560ms var(--ease) both;
+  animation: disk var(--m-ct) var(--ease) both;
 }
 .done-week {
   display: grid;
@@ -1884,7 +1891,7 @@ a.course-title:hover {
   box-shadow:
     0 0 0 1.5px var(--surface),
     0 0 0 3px var(--now);
-  animation: light-up 600ms var(--ease) 900ms both;
+  animation: light-up var(--m-ct) var(--ease) var(--m-draw) both;
 }
 
 /* ---------- 热力图 ---------- */
@@ -1940,8 +1947,8 @@ a.course-title:hover {
   background: transparent;
 }
 .hm.wave .hm-cell {
-  animation: rise 360ms var(--ease) both;
-  animation-delay: calc(var(--w) * 8ms);
+  animation: rise var(--m-page) var(--ease) both;
+  animation-delay: calc(var(--w) * var(--m-step) * 0.2);
 }
 .hm-cell.today {
   box-shadow:
@@ -2026,7 +2033,7 @@ a.course-title:hover {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  animation: rise 560ms var(--ease) 200ms both;
+  animation: rise var(--m-ct) var(--ease) var(--m-medium) both;
   background: var(--glass-strong);
 }
 
@@ -2058,7 +2065,7 @@ a.course-title:hover {
   padding: 24px;
   background: var(--bg);
   overflow-y: auto;
-  animation: fade-in 700ms var(--ease) both;
+  animation: fade-in var(--m-ct) var(--ease) both;
 }
 .onb-card {
   width: 560px;
@@ -2070,7 +2077,7 @@ a.course-title:hover {
   gap: 20px;
   background: var(--glass-strong);
   border: 1px solid var(--glass-edge);
-  animation: rise 800ms var(--ease) 150ms both;
+  animation: rise var(--m-ct) var(--ease) var(--m-short) both;
 }
 .onb-bar {
   height: 6px;
@@ -2082,10 +2089,10 @@ a.course-title:hover {
   display: block;
   height: 100%;
   background: var(--accent);
-  transition: width 700ms var(--ease);
+  transition: width var(--m-ct) var(--ease);
 }
 .onb-step {
-  animation: rise 650ms var(--ease) both;
+  animation: rise var(--m-ct) var(--ease) both;
 }
 
 /* ---------- 协会介绍、学生成就 ---------- */
@@ -2495,7 +2502,7 @@ a.unit-title:hover {
   padding: 4px 10px;
   border-radius: var(--r-pill, 999px);
   cursor: pointer;
-  transition: background 140ms ease, color 140ms ease;
+  transition: background var(--m-short) var(--m-std), color var(--m-short) var(--m-std);
 }
 .lang-btn:hover {
   color: var(--ink);
@@ -2504,6 +2511,15 @@ a.unit-title:hover {
   background: var(--cta);
   color: var(--cta-ink);
   font-weight: 500;
+}
+/* 脚注：注释留在原处，字号小一档；跳转时留出顶栏的高度 */
+.prose .fn {
+  font-size: 0.85em;
+  color: var(--text-2, inherit);
+  scroll-margin-top: 96px;
+}
+.prose sup a[href^="#fn-"] {
+  text-decoration: none;
 }
 .prose .bi-pair {
   margin: 0 0 1.25em;
@@ -2602,6 +2618,10 @@ a.unit-title:hover {
 .prose .math-block {
   margin: 0 0 1em;
 }
+/* 其他地方的代码块（题面、对话框等）间距由外层定，正文里的按上面留一行 */
+:where(pre.code) {
+  margin: 0;
+}
 /* 独立公式：居中，太宽时横向滚动 */
 .prose .math-block {
   overflow-x: auto;
@@ -2610,6 +2630,26 @@ a.unit-title:hover {
 }
 .prose .katex {
   font-size: 1.1em;
+}
+/* 公式编号：KaTeX 的类名也叫 .tag，去掉站内标签的底色；编号排在公式后面，公式太宽时一起横向滚动，不压住公式 */
+.katex-display .katex .katex-html > .tag {
+  position: static;
+  display: inline-block;
+  margin-left: auto;
+  padding: 0 0 0 1.5em;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+.katex-display .katex-html:has(> .tag) {
+  display: flex;
+  align-items: baseline;
+  width: max-content;
+  min-width: 100%;
+}
+.katex-display .katex-html:has(> .tag) > .base:first-child {
+  margin-left: auto;
 }
 .prose ul,
 .prose ol {
@@ -2657,6 +2697,16 @@ a.unit-title:hover {
 .prose blockquote > :last-child {
   margin-bottom: 0;
 }
+/* 讲义开头的来源说明：每页都有，写小一点、不加底色，第一屏留给正文 */
+.prose > blockquote:first-child,
+.prose > .bi-pair:first-child blockquote {
+  padding: 0;
+  border-left: 0;
+  background: none;
+  color: var(--sub);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+}
 .prose code {
   font-family: var(--font-mono);
   font-size: 0.88em;
@@ -2667,7 +2717,6 @@ a.unit-title:hover {
 .prose pre,
 pre.code {
   position: relative;
-  margin: 0;
   padding: 14px 16px;
   overflow-x: auto;
   border: 1px solid var(--line);
@@ -3512,7 +3561,7 @@ pre.code code {
 .mm-group {
   width: 180px;
   padding: 8px 12px;
-  border-radius: 14px;
+  border-radius: var(--r-ctl);
   background: var(--well);
 }
 .mm-group .mm-title {
@@ -3521,7 +3570,7 @@ pre.code code {
 .mm-course,
 .mm-link {
   padding: 10px 12px;
-  border-radius: 14px;
+  border-radius: var(--r-ctl);
   background: var(--surface);
   border: 1px solid var(--line);
   transition: border-color var(--t-fast) var(--ease);
@@ -3610,7 +3659,7 @@ pre.code code {
 .signature-pad {
   width: 100%;
   height: 200px;
-  border-radius: 14px;
+  border-radius: var(--r-ctl);
   border: 1px dashed var(--line-strong);
   background: #ffffff;
   touch-action: none;
@@ -3802,7 +3851,7 @@ body.pin-mode .pin-board [data-anchor]:hover {
   background: var(--pin-tint);
   border-left: 3px solid var(--pin);
   border-radius: 0 8px 8px 0;
-  transition: top 160ms var(--ease), height 160ms var(--ease);
+  transition: top var(--m-short) var(--ease), height var(--m-short) var(--ease);
 }
 
 /* 图钉：水滴形，旋转 45° 后尖角朝左 */
@@ -3827,7 +3876,7 @@ body.pin-mode .pin-board [data-anchor]:hover {
   cursor: pointer;
   transition:
     scale var(--t-fast) var(--ease),
-    top 160ms var(--ease);
+    top var(--m-short) var(--ease);
 }
 .pin-dot > span {
   rotate: -45deg;
@@ -3856,7 +3905,7 @@ body.pin-mode .pin-board [data-anchor]:hover {
 }
 .pin-dot.draft {
   border-style: dashed;
-  animation: pin-drop 220ms var(--ease);
+  animation: pin-drop var(--m-medium) var(--ease);
 }
 .pin-dot.active {
   scale: 1.18;
@@ -3938,6 +3987,18 @@ body.pin-mode .pin-board [data-anchor]:hover {
 }
 .pin-tip b {
   margin-right: 4px;
+}
+@media (max-width: 599px) {
+  /* 手机上按钮放到文字下面，不和文字抢宽度 */
+  .pin-tip {
+    flex-wrap: wrap;
+  }
+  .pin-tip > .grow {
+    flex-basis: calc(100% - 30px);
+  }
+  .pin-tip-acts {
+    margin-left: auto;
+  }
 }
 
 /* 宽屏：鼠标停在哪一段，右侧边栏出现「＋」 */
@@ -4314,7 +4375,7 @@ body.pin-mode .pin-board [data-anchor]:hover {
   gap: 12px;
   padding: 12px 14px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-ctl);
   background: none;
   color: var(--ink);
   text-align: left;
@@ -4406,7 +4467,7 @@ body.pin-mode .pin-board [data-anchor]:hover {
   gap: 12px;
   padding: 12px 14px;
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--r-ctl);
   background: none;
   color: var(--ink);
   text-align: left;
@@ -4595,7 +4656,7 @@ body.pin-mode .pin-board [data-anchor]:hover {
   align-items: center;
   gap: 12px;
   padding: 12px 14px;
-  border-radius: 14px;
+  border-radius: var(--r-ctl);
   background: var(--well);
   color: inherit;
   text-decoration: none;

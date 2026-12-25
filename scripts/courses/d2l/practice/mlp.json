@@ -1,0 +1,56 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "为什么需要激活函数",
+  "prompt": "如果多层感知机的隐藏层后面不加非线性激活函数，会怎样？",
+  "options": [
+   "整个网络等价于一个单层线性（仿射）模型",
+   "网络无法进行反向传播，训练一开始就会报错停止",
+   "网络的参数个数会自动减少到零",
+   "输出只能取 0 和 1 两个值"
+  ],
+  "answer": 0,
+  "explain": "仿射变换的复合仍是仿射变换，多叠几层不增加表达能力。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "ReLU",
+  "prompt": "$\\mathrm{ReLU}$ 作用在向量 $(-2, 0, 3)$ 上，三个输出之和是多少？",
+  "answer": [
+   "3"
+  ],
+  "explain": "输出是 $(0,0,3)$。"
+ },
+ {
+  "id": "q3",
+  "type": "code",
+  "lang": "python",
+  "origin": "review",
+  "title": "单隐藏层前向",
+  "prompt": "输入是 2 维向量 `x`，隐藏层有 `h` 个单元，激活函数是 ReLU，输出是一个数：$o=\\sum_j v_j\\,\\mathrm{ReLU}(w_{j1}x_1+w_{j2}x_2+b_j)+c$。\n\n第一行 `x1 x2`；第二行 `h`；接下来 `h` 行每行 `w1 w2 b v`；最后一行 `c`。全部是整数，输出一个整数。\n\n样例输入：\n\n```text\n1 1\n2\n1 1 0 1\n1 1 -1 -2\n0\n```\n\n输出：`0`",
+  "starter": "x1, x2 = map(int, input().split())\nh = int(input())\nunits = [list(map(int, input().split())) for _ in range(h)]\nc = int(input())\n# 计算输出 o\n",
+  "hint": "ReLU(z) 就是 max(z, 0)。样例实现的是异或。",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "1 1\n2\n1 1 0 1\n1 1 -1 -2\n0\n",
+    "stdout": "0\n"
+   },
+   {
+    "name": "异或 (1,0)",
+    "stdin": "1 0\n2\n1 1 0 1\n1 1 -1 -2\n0\n",
+    "stdout": "1\n"
+   },
+   {
+    "name": "负值被截断",
+    "stdin": "-3 0\n1\n1 0 0 5\n7\n",
+    "stdout": "7\n"
+   }
+  ],
+  "explain": "ReLU 作用在每个隐藏单元的加权和上，之后才乘输出权重。漏掉 ReLU 时整个网络退化成线性函数。"
+ }
+]

@@ -65,19 +65,19 @@ End:
 
 **1.** `beq x19 x10 End`, **if branch is not taken.** In this case, PC updates to the next sequential instruction. The PC-relative offset is **$+4$**.
 
-**2.** `beq x19 x10 End`, **if branch is taken**. In this case, PC updates to the instruction tagged with the `End` label. Consider fig-offsets, which assigns toy addresses to each instruction in the above assembly. Here, the `pc` updates from `beq` (at address `0x0C`) to `End`'s instruction (at address `0x1C`). This difference is `0x10`, or **+16**. This corresponds to the fourth instruction _after_ `beq`.
+**2.** `beq x19 x10 End`, **if branch is taken**. In this case, PC updates to the instruction tagged with the `End` label. Consider the figure below, which assigns toy addresses to each instruction in the above assembly. Here, the `pc` updates from `beq` (at address `0x0C`) to `End`'s instruction (at address `0x1C`). This difference is `0x10`, or **+16**. This corresponds to the fourth instruction _after_ `beq`.
 
 ![Assembly at memory addresses 0x0c–0x1c: Loop beq x19 x10 End, then add and addi instructions, an unconditional j Loop instruction, and an End label for a target instruction; curved arrows show a forward branch from beq to End and a backward jump from j Loop to Loop.](/learn/cs61c/assets/rv-isa-formats-ii-offsets.webp)
 
 *Code illustrated example with jump operation.*
 
-**3.** `j Loop`. In this case, PC updates to the instruction tagged with the `Loop` label (here, `beq`). Still considering fig-offsets, the `pc` updates from `j` (at address `0x18`) to `Loop`'s instruction (at address `0x0C`). This difference is **$-12$**. This corresponds to three instructions _before_ `j`.
+**3.** `j Loop`. In this case, PC updates to the instruction tagged with the `Loop` label (here, `beq`). Still considering the figure above, the `pc` updates from `j` (at address `0x18`) to `Loop`'s instruction (at address `0x0C`). This difference is **$-12$**. This corresponds to three instructions _before_ `j`.
 
 #### Absolute Addressing
 
 By contrast, **absolute addressing** supplies a new address to overwrite the PC. This addressing mode is **position-dependent** and is brittle to code movement (as we will see later). 
 
-Only `jalr` (an [I-Type instruction](/courses/cs61c/learn/lec13#jalr-i-type)) uses absolute addressing by setting `PC = R[rs1] + imm`. Doing so often involves building a 32-bit immediate, which is possible using the [U-Type](#learning-outcomes-4) instruction format we discuss in this chapter.
+Only `jalr` (an [I-Type instruction](/courses/cs61c/learn/lec13#jalr-i-type)) uses absolute addressing by setting `PC = R[rs1] + imm`. Doing so often involves building a 32-bit immediate, which is possible using the [U-Type](#learning-outcomes-3) instruction format we discuss in this chapter.
 
 ## B-Type
 
@@ -121,7 +121,7 @@ In this course, we only focus on RISC-V processors with 32-bit instructions. Imp
 
 Recall a core component of RISC-V design is to keep fields as consistent as possible across instruction formats. We have already seen how source/destination register fields `rs1`, `rs2`, and `rd` are consistent across formats, allowing clearer consistency of which registers to **read** and which to **write**.
 
-RISC-V also tries to keep bit positions of immediates consistent. The "**swirling**" of immediate bits in fig-ISB-type-comparison actually simplifies hardware design!
+RISC-V also tries to keep bit positions of immediates consistent. The "**swirling**" of immediate bits in the figure below actually simplifies hardware design!
 
 ![Side-by-side comparison of I-type, S-type, and B-type instruction formats, showing how the same immediate bits are packed into each format and how B-type instructions rearrange bits 11 and 12 relative to I-type and S-type while keeping rs1, rs2, funct3, and opcode field bit positions aligned.](/learn/cs61c/assets/rv-isa-formats-ii-ISB-type-comparison.webp)
 
@@ -134,67 +134,6 @@ Observations:
 * S-Type, B-Type instruction formats have **just two bits that change meaning**:
   * The instruction bit `inst[31]` is immediate bit `imm[11]` in S-Type and `imm[12]` in B-Type.
   * The instruction bit `inst[7]` is immediate bit `imm[0]` in S-Type and `imm[11]` in B-Type.
-
-<!--
-
-:::{tip} Quick Check
-
-RV32I: For 32-bit instructions, imm[1] = imm[0] = 0.
-
-:::
-
-### Visuals
-
-:::{figure} images/branch-isa-register.png
-:label: fig-branch-isa-register
-:width: 100%
-:alt: "B-type instruction format layout: branchop rs1 rs2 Label with fields imm[12|10:5], rs2, rs1, funct3, imm[4:1|11], and opcode; brackets label rs1 and rs2 as the two source registers compared by the branch."
-
-Branch operation instruction format with registers.
-:::
-
-:::{figure} images/branch-isa-offset.png
-:label: fig-branch-isa-offset
-:width: 100%
-:alt: "B-type encoding plus a second bar reconstructing the 13-bit signed branch offset: instruction bits map to offset bits 12:1, with an implied 0 in the least significant bit 0 position for instruction alignment."
-
-Branch operation instruction format with labeled offset.
-:::
-
-:::{figure} images/practice-beq.png
-:label: fig-practice-beq
-:width: 100%
-:alt: "Compact B-type field table with binary values: imm[12|10:5] as 0b0000000, rs2 as 0b01010, rs1 as 0b10011, funct3 as 0b000, imm[4:1|11] as 0b10000, and opcode as 0b1100011, consistent with the instruction beq."
-
-Branch operation instruction example.
-:::
-
-:::{figure} images/branch-example.png
-:label: fig-branch-example
-:width: 100%
-:alt: "Annotated encoding of beq x19 x10 End: brackets map rs1 to x19 and rs2 to x10, an arrow ties beq to funct3 000, the opcode field is labeled B-type, and the branch offset is split across imm[12|10:5] and imm[4:1|11] with an implicit bit zero for imm[0]."
-
-Branch operation instruction example.
-:::
-
-:::{figure} images/branch-example-sol.png
-:label: fig-branch-example-sol
-:width: 100%
-:alt: "Same beq machine word as above with a second diagram assembling the immediate into a 13-bit signed byte offset 16 (four instructions), matching a forward branch to the End label."
-
-Branch operation instruction example solution.
-:::
-
-|   |   |   | funct3 |   | opcode |   |
-| :-- | -- | -- | -- | -- | -- | --: |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `000` | `imm[4:1\|11]` | `1100011` | `beq` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `001` | `imm[4:1\|11]` | `1100011` | `bne` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `100` | `imm[4:1\|11]` | `1100011` | `blt` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `110` | `imm[4:1\|11]` | `1100011` | `bltu` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `101` | `imm[4:1\|11]` | `1100011` | `bge` |
-| `imm[12\|10:5]` | `rs2` | `rs1` | `111` | `imm[4:1\|11]` | `1100011` | `bgeu` |
-
--->
 
 ## J-Type
 
@@ -258,44 +197,7 @@ auipc ra <hi20bits*>
 jalr  x0 ra <lo12bits>
 ```
 
-See the discussion of [U-Type instructions](#learning-outcomes-4) `lui` and `auipc`. Just like with resolving [`li` pseudoinstructions](#load-immediate-pseudoinstruction), `jalr` sign-extends immediates. So if `lo12bits` has sign bit set, increment `hi20bits` by 1.
-
-
-
-<!--
-
-### Visuals
-
-
-
-:::{figure} images/jal-isa.png
-:label: fig-jal-isa
-:width: 100%
-:alt: "J-type jal instruction format: syntax jal rd Label with bits 31–12 holding the scrambled 20-bit immediate, rd in bits 11–7 holding the destination register, and opcode as 0b1101111 in bits 6–0 for jal instruction; text explains a 21-bit signed PC-relative byte offset with implicit lsb zero and destination register rd loaded with PC plus four."
-
-jal instruction format.
-:::
-
-|   |   | opcode |   |
-| :-- | -- | -- | --: |
-| `imm[20\|10:1\|11\|19:12]` | `rd` | `1101111` | `jal` |
-
----
-title: "A Bit About Machine Program"
-subtitle: TODO
----
-
-### Learning Outcomes
-
-* TODO
-* TODO
-
-
-TODO: unconditional branch "definition" -- include this later when we discuss instruction formats
-
-You might wonder if you can just make an unconditional branch using a conditional one, like beq x0, x0, label. While that would always jump, there is a catch: the range of a branch is shorter. Because RISC-V uses 32-bit instructions, we have to fit the instruction type, the registers being compared, and the label (an immediate value) into those 32 bits. A dedicated jump instruction doesn't need to specify registers to compare, so its immediate value can be larger, allowing it to reach farther in the program.
-
--->
+See the discussion of [U-Type instructions](#learning-outcomes-3) `lui` and `auipc`. Just like with resolving [`li` pseudoinstructions](#load-immediate-pseudoinstruction), `jalr` sign-extends immediates. So if `lo12bits` has sign bit set, increment `hi20bits` by 1.
 
 ## U-Type
 
@@ -325,13 +227,13 @@ From the P&H textbook (Chapter 2.10), one such instruction, `lui`, is **L**oad *
 
 > ...load a 20-bit constant into bits 12 through 31 of a register. The rightmost 12 bits are filled with zeros.
 
-In tab-lui, we call this upper immediate `immu` and the 32-bit immediate `imm`.
+In the table below, we call this upper immediate `immu` and the 32-bit immediate `imm`.
 
 | Instruction | Name | Description |
 | :--- | :--- | :--- |
 | `lui rd immu` | Load Upper Immediate | `imm = immu << 12`<br/>`R[rd] = imm` |
 
-As shown in fig-u-type-immu, `imm = immu << 12`; this 32-bit numeric constant `imm` is then written to register `rd`.
+As shown in the figure below, `imm = immu << 12`; this 32-bit numeric constant `imm` is then written to register `rd`.
 
 ![32-bit U-Type instruction format: the 20-bit field immu sits in bits 31–12, bits 11–0 are zero, and the full immediate imm is formed by concatenating immu with twelve zero in the least significant bit positions.](/learn/cs61c/assets/rv-isa-formats-ii-u-type-immu.webp)
 
@@ -339,7 +241,7 @@ As shown in fig-u-type-immu, `imm = immu << 12`; this 32-bit numeric constant `i
 
 #### Load Immediate Pseudoinstruction
 
-With this new instruction, we can now return to translating the `li` pseudoinstruction, Load Immediate. When we [introduced](/courses/cs61c/learn/lec09#pseudoinstructions) load immediate, you may have noticed a footnote in tab-mv-li:
+With this new instruction, we can now return to translating the `li` pseudoinstruction, Load Immediate. When we [introduced](/courses/cs61c/learn/lec09#pseudoinstructions) load immediate, you may have noticed a footnote in the table below:
 
 > This description is incomplete given the range of `imm` in `addi`. See the [green-card](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-pseudoinstructions) and a [later section](#load-immediate-pseudoinstruction) for the full translation of load immediates.
 
@@ -420,7 +322,7 @@ addi x10 x10 0xAFE
 > 1. `lui` sets `x10` to `0xB0BAC000`.
 > 2. `addi` sets `x10` to `0xB0BAC000 + 0xFFFFFAFE`, because the 12-bit immediate `0xAFE` is a two's complement negative number. `x10` is then set to `0xB0BABAFE`.
 >
-> fig-li-lui-strawman "cutely"[^pain] illustrates this "subtraction by one" using hexadecimal arithmetic and algebraic properties.
+> The figure below "cutely"[^pain] illustrates this "subtraction by one" using hexadecimal arithmetic and algebraic properties.
 >
 > [^pain]: For some definition of "cute"; here, "cool math"
 >
@@ -460,13 +362,13 @@ The U-Type instruction format is only used by `lui` and `auipc` and is the one o
 
 *The U-Type Instruction Format.*
 
-U-Type has only three fields (fig-u-type):
+U-Type has only three fields (see the figure above):
 
 * **Register operand**: The U-Type field `rd` is the destination register to put the immediate.
 
-* **Opcode**: The U-Type field `opcode` specifies the operation: `auipc` or `lui` (tab-u-type).
+* **Opcode**: The U-Type field `opcode` specifies the operation: `auipc` or `lui` (see the table below).
 
-* **Constant operand**: The **upper immediate field** (we'll call it `immu`) specifies a 20-bit immediate value. `immu` is **left-shifted** by 12 to form the upper 20 bits of a 32-bit numeric constant `imm` (fig-u-type-immu).
+* **Constant operand**: The **upper immediate field** (we'll call it `immu`) specifies a 20-bit immediate value. `immu` is **left-shifted** by 12 to form the upper 20 bits of a 32-bit numeric constant `imm` (see the figure above).
 
 | Instruction | imm[31:12] ("immu") | rd | opcode |
 | :-- | :-- | :-- | :-- |
@@ -520,8 +422,6 @@ Below is an example of a series of RISC-V instructions with their corresponding 
 
 P&H 2.5, 2.10
 
-<!-- ## Additional References -->
-
 ### Exercises
 
 Check your knowledge!
@@ -535,7 +435,6 @@ Check your knowledge!
 <details>
 <summary>Official Solution</summary>
 
-
 **True.** The opcode field of an instruction uniquely identifies the instruction type and allows us to identify the instruction format we’re working with. The opcode is located in the lowest 7 bits of the machine instruction (bits 0-6).
 
 </details>
@@ -547,7 +446,6 @@ Check your knowledge!
 <details>
 <summary>Official Solution</summary>
 
-
 **False.** This is a bit of a trick question. It is true that every regular instruction in RISC-V will always be encoded in 32-bits. However, `li` is actually a pseudo-instruction! Recall that pseudo-instructions can translate into one or more RISC-V instructions. In this case, li will be translated into an `addi` and `lui` instruction. Therefore, `li x5 0x44331416` will actually be encoded in 64-bits, as it represents two RISC-V instructions.
 
 </details>
@@ -558,7 +456,6 @@ Check your knowledge!
 
 <details>
 <summary>Official Solution</summary>
-
 
 **False.** Branch instruction offsets have an implicit zero as the least significant bit, so we can only move the PC in offsets divisible by 2 (refer back to [this section](#learning-outcomes-2) for an explanation why this is!). The full offset for a branch instruction will be the 13-bit offset `{imm[12:1], 0}`, where we take the immediate bits from our instruction’s binary encoding and add the implicit zero.
 

@@ -87,7 +87,7 @@ babynames.groupby("Year")
 <pandas.core.groupby.generic.DataFrameGroupBy object at 0x12fc94290>
 ```
 
-这个奇怪的输出是什么意思？调用 `.groupby` ⟨[文档]⟩(https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.groupby.html) 生成一个 `GroupBy` 对象。你可以把它想象为一组“迷你”分组的子-`DataFrame`，其中每个组/子-`DataFrame` 包含 `babynames` 中对应特定年份的所有行。
+这个奇怪的输出是什么意思？调用 `.groupby` [（文档）](https://pandas.pydata.org/pandas-docs/stable/reference/api/pandas.DataFrame.groupby.html) 生成一个 `GroupBy` 对象。你可以把它想象为一组“迷你”分组的子-`DataFrame`，其中每个组/子-`DataFrame` 包含 `babynames` 中对应特定年份的所有行。
 
 下图显示了 `babynames` 的简化视图，以帮助说明这个想法。
 
@@ -115,7 +115,7 @@ Year
 
 ![Example of how a dataframe is conceptually transformed by group by and an aggregation.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/pandas_3/images/agg.png)
 
-调用 `.agg` 把每个子帧（也就是每个分组 / 子 `DataFrame`）压缩回了一行。于是我们得到最终输出：一个以 `\"Year\"` 为索引的 `DataFrame`，原始 `babynames` DataFrame 里每个不同的年份各占一行。
+调用 `.agg` 把每个子帧（也就是每个分组 / 子 `DataFrame`）压缩回了一行。于是我们得到最终输出：一个以 `"Year"` 为索引的 `DataFrame`，原始 `babynames` DataFrame 里每个不同的年份各占一行。
 
 我们可以使用许多不同的聚合函数，所有这些函数在不同的应用中都很有用。
 
@@ -251,7 +251,7 @@ babynames_new.head()
 4   Frances            F  1910
 ```
 
-如果我们按数据集中的每个名字来分组，`\"First Letter\"` 对组内所有成员来说都是相同的。这意味着只要选取组内 `\"First Letter\"` 的第一个条目，就能代表该组的全部数据。
+如果我们按数据集中的每个名字来分组，`"First Letter"` 对组内所有成员来说都是相同的。这意味着只要选取组内 `"First Letter"` 的第一个条目，就能代表该组的全部数据。
 
 我们可以使用字典对每个列在分组时应用不同的聚合函数。
 
@@ -396,7 +396,7 @@ Aahana    1.0  0.269231
 
 在上面显示的行中，我们可以看到每个显示的行都有`Year`值为`1.0`。
 
-这就是你在Data 8中看到的逻辑的"**`pandas`**-ification**。你在Data 8学到的很多逻辑在Data 100中都会对你很有帮助。
+这就是把你在 Data 8 中见过的逻辑「**`pandas` 化**」。你在 Data 8 学到的很多逻辑，在 Data 100 中都会对你很有帮助。
 
 ### 干扰列（Nuisance Columns）
 

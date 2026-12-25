@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-bigram",
+  "type": "text",
+  "origin": "review",
+  "title": "手算 Bigram",
+  "prompt": "语料只有两句：`datawhale agent learns` 和 `datawhale agent works`。按 Bigram 的最大似然估计，$P(\\text{works}\\mid\\text{agent})$ 是多少？填小数。",
+  "answer": [
+   "0.5",
+   ".5",
+   "1/2"
+  ],
+  "explain": "`agent` 出现 2 次，其中 1 次后面接 `works`，所以是 $1/2$。"
+ },
+ {
+  "id": "q-sparse",
+  "type": "choice",
+  "origin": "review",
+  "title": "概率变成 0",
+  "prompt": "N-gram 模型遇到语料里从没出现过的词对时，最大似然估计的概率是多少、问题出在哪？",
+  "options": [
+   "是 0，整句概率随之为 0，这就是数据稀疏问题",
+   "是 1，因为语料里找不到任何反例可以用来否定这个词对",
+   "是平均值，模型会自动借用近义词的计数",
+   "无法计算，因为链式法则只适用于见过的句子"
+  ],
+  "answer": 0,
+  "explain": "计数为 0 使连乘结果为 0。N-gram 也不理解词义，不能从相近的词上借经验。"
+ }
+]

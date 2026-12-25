@@ -39,6 +39,6 @@ Cats（Computer Aided Typing Software）是一个测量打字速度的程序：�
 
 ## 怎么做
 
-1. 下载起始代码，解压。每做完一题运行 `python3 ok -q 题号 --local`。
+1. 下载起始代码，解压。每做完一题运行 `python3 ok -q problem_number --local`。
 2. 运行 `python3 cats_gui.py` 可以在浏览器里打开图形界面亲自测速。
 3. 用到的知识：序列和列表推导式（第 11–12 讲）、递归和树形递归（第 9–10 讲）、数据抽象（第 13 讲）。建议先完成作业 3、实验 4 再开始。

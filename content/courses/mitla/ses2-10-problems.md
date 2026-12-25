@@ -35,7 +35,7 @@ $$
 <details>
 <summary>解答</summary>
 
-$A$ 的特征值是 $\lambda_1 = 1$ 和 $\lambda_2 = 3$，对应的特征向量是 $x_1 = (1, 0)$ 和 $x_2 = (1, 2)$。由此得到
+$A$ 的特征值是 $\lambda_1 = 1$ 和 $\lambda_2 = 3$，对应的特征向量是 $x_1 = (1, 0)$ 和 $x_2 = (1, 2)$。由此得到 $S$、$\Lambda$ 和 $S^{-1}$：
 
 $$
 S = \begin{bmatrix} 1 & 1 \\ 0 & 2 \end{bmatrix}, \quad \Lambda = \begin{bmatrix} 1 & 0 \\ 0 & 3 \end{bmatrix}, \quad S^{-1} = \begin{bmatrix} 1 & -1/2 \\ 0 & 1/2 \end{bmatrix}.

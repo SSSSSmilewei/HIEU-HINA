@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-stream",
+  "type": "choice",
+  "origin": "review",
+  "title": "Stream",
+  "prompt": "`Stream` 和什么最相似？",
+  "options": [
+   "异步版本的迭代器：陆续产出多个值",
+   "只产出一个值的 future",
+   "固定长度的数组"
+  ],
+  "answer": 0,
+  "explain": "用 `while let Some(x) = stream.next().await` 逐个取。"
+ }
+]

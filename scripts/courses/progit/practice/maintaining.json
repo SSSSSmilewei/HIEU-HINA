@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-topic-try",
+  "type": "choice",
+  "origin": "review",
+  "title": "先放主题分支",
+  "prompt": "收到一批别人贡献的改动时，书中建议先怎么做？",
+  "options": [
+   "直接应用到 `master` 上，有问题再说",
+   "先打一个发布标签，再应用到标签上",
+   "建一个主题分支应用它们，测试后再合并"
+  ],
+  "answer": 2,
+  "explain": "主题分支把尚未确认的工作隔离开，不满意可以直接丢弃。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-apply-am",
+  "type": "choice",
+  "origin": "review",
+  "title": "apply 与 am",
+  "prompt": "对 `git format-patch` 生成的补丁，用 `git am` 而不是 `git apply` 的好处是？",
+  "options": [
+   "保留作者和提交说明并直接生成提交",
+   "可以在不是 Git 仓库的目录里运行",
+   "遇到冲突时会自动采用补丁的版本"
+  ],
+  "answer": 0,
+  "explain": "`git apply` 只改工作目录，提交需要自己做，作者信息也会丢失。",
+  "keepOrder": true
+ }
+]

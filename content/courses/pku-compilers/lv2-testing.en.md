@@ -21,7 +21,7 @@ compiler -riscv 输入文件 -o 输出文件
 
 Here, `-riscv` indicates that your compiler should output a RISC-V assembly file, `<input-file>` represents the path of the input SysY source file, and `<output-file>` represents the output file path for the RISC-V assembly. Your compiler should parse `<input-file>` and output the generated RISC-V assembly to `<output-file>`.
 
-?> To be compatible with both Koopa IR and RISC-V tests, your compiler should be able to determine, based on the value of the command-line argument, which kind of test is currently being executed, and then decide whether only IR generation is needed, or target code generation is also needed, and output Koopa IR or RISC-V assembly to the output file.
+> **Note:** To be compatible with both Koopa IR and RISC-V tests, your compiler should be able to determine, based on the value of the command-line argument, which kind of test is currently being executed, and then decide whether only IR generation is needed, or target code generation is also needed, and output Koopa IR or RISC-V assembly to the output file.
 
 For detailed instructions on how to use the lab environment/test scripts, please refer to [Lab Environment Usage Instructions](https://pku-minic.github.io/online-doc/#/misc-app-ref/environment).
 

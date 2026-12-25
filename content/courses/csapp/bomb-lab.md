@@ -115,7 +115,7 @@ objdump -d bomb > bomb.asm # full disassembly, saved for reading
 
 - 先 `x/s` 格式串：两个整数，还是「数 字符 数」三个字段。
 - 确认 switch 的上界检查（`cmp` 立即数 + 条件跳转到爆炸）。
-- 找 `jmp *(基址,索引,8)` 的基址，`x/8gx` 把表打出来。
+- 找 `jmp *(base,index,8)` 的基址，`x/8gx` 把表打出来。
 - 选一个 case，读它对第二、三个输入的比较，反推满足条件的具体值。
 - 注意：任何满足某个 case 的输入都合法，答案不唯一。
 

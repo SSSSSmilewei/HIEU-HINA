@@ -17,7 +17,7 @@
 
 为了制造更好的计算机并让我们的应用程序运行得更快，我们花了相当大一部分时间试图理解构建更好计算机背后的原理。我们已经看到，流水线是一种通过在流水线中同时处理多条指令来提高性能的方法。
 
-从20世纪90年代到21世纪初，流水线是人们试图提高处理器性能的主要方式；在此期间，我们不断构建越来越深的流水线，并同时利用这一点来提高时钟频率。然而，随着每一代处理器的推出，功耗需求不断飙升——真的不可持续（fig-power-density-pred）。最终，摩尔定律也逐渐放缓。
+从20世纪90年代到21世纪初，流水线是人们试图提高处理器性能的主要方式；在此期间，我们不断构建越来越深的流水线，并同时利用这一点来提高时钟频率。然而，随着每一代处理器的推出，功耗需求不断飙升——真的不可持续（下图）。最终，摩尔定律也逐渐放缓。
 
 ![多核时代分析中跨越 1970 年至 2010 年的预计功率密度随时间变化趋势图。图中包含与其他热参考的标注比较，包括热板、核反应堆火箭喷嘴和太阳表面。](/learn/cs61c/assets/parallel-performance-power-density-prediction.webp)
 
@@ -41,25 +41,27 @@
 
 它提醒我们，改进的机会受改进事件所消耗的_时间比例_影响。
 
-**Amdahl 定律**是下面这个简单的公式 eq-amdahl-01：
+**Amdahl 定律**是下面这个简单的公式：
 
 $$
 
 \text{Exec. time with improvement} = \frac{\text{Exec. time affected by improvement}}{\text{Amount of improvement}} + \text{Exec. time not affected}
 $$
 
-我们将 Amdahl 定律改写为公式 eq-amdahl-02，以体现给定程序改进、增强或优化所带来的**加速比**：
+我们将 Amdahl 定律改写为下方公式，以体现给定程序改进、增强或优化所带来的**加速比**：
 
 $$
-
+\begin{aligned}
 \text{Speedup with enhancement} &= \frac{\text{Exec. time before enhancement}}{\text{Exec. time after enhancement}} \\
+\end{aligned}
 $$
 
-最后，我们根据程序中因改进而被优化/影响的比例 $\text{frac}_{\text{optimized}}$ 以及该程序组成部分的加速因子 $\text{factor}_{\text{improvement}}$ 进行改写，得到公式 eq-amdahl-03：
+最后，我们根据程序中因改进而被优化/影响的比例 $\text{frac}_{\text{optimized}}$ 以及该程序组成部分的加速因子 $\text{factor}_{\text{improvement}}$ 进行改写，得到下方公式：
 
 $$
-
+\begin{aligned}
 \text{Speedup with enhancement} &= \dfrac{1}{\left(1 - \text{frac}_{\text{optimized}}\right) + \dfrac{\text{frac}_{\text{optimized}}}{\text{factor}_{\text{improvement}}}}
+\end{aligned}
 $$
 
 Amdahl 定律告诉我们，程序执行时间的整体改进并不是线性的。
@@ -72,11 +74,13 @@ Amdahl 定律告诉我们，程序执行时间的整体改进并不是线性的�
 
 *程序中三分之一部分的执行时间可以因某种增强而加速 2 倍。*
 
-由于这种增强带来的整体程序加速比可以使用 Amdahl 定律（公式 eq-amdahl-03）计算。这里，$\text{frac}_{\text{optimized}} = 1/3$ 和 $\text{factor}_{\text{improvement}} = 2$。
+由于这种增强带来的整体程序加速比可以使用 Amdahl 定律（下方公式）计算。这里，$\text{frac}_{\text{optimized}} = 1/3$ 和 $\text{factor}_{\text{improvement}} = 2$。
 
 $$
+\begin{aligned}
 \text{speedup} &= \dfrac{1}{2/3 + \frac{1/3}{2}} \\
 &= 1.2
+\end{aligned}
 $$
 
 由于并行是另一种程序优化，_由_并行带来的性能提升受限于必须顺序执行的软件处理所占比例。我们在下面说明这一限制。
@@ -108,7 +112,7 @@ $$
 
 应用程序几乎**永远无法**被完全并行化；总会有一些代码必须串行执行。
 
-作为类比，考虑 fig-parallel-analogy，其中我们与无限多的同学合作撰写项目报告。借助云技术，每位同学可以并行地开展研究并更新共享文档。然而，即使同学数量趋于无穷，项目仍有一部分不可避免地需要在大量并行工作之前和之后串行执行，例如协调并行工作本身，或检查一致性并打印报告。这些串行部分也可能增加，并最终超过并行化带来的任何性能收益。
+作为类比，考虑下图，其中我们与无限多的同学合作撰写项目报告。借助云技术，每位同学可以并行地开展研究并更新共享文档。然而，即使同学数量趋于无穷，项目仍有一部分不可避免地需要在大量并行工作之前和之后串行执行，例如协调并行工作本身，或检查一致性并打印报告。这些串行部分也可能增加，并最终超过并行化带来的任何性能收益。
 
 ![阿姆达尔定律限制的流程类比：一个单独的串行前序框通向三条并行泳道，不同工作者在其中同时获取或更新文件，每条泳道标有不同员工姓名；弯曲箭头表示并发进展。三条泳道重新汇合到一个最终串行框，表示无法重叠的报告或集成工作，强调并行片段仍然会留下串行首尾部分。](/learn/cs61c/assets/parallel-performance-parallel-analogy.webp)
 
@@ -117,13 +121,15 @@ $$
 在最简单的情况下，假设由 $P$ 个处理器带来的并行加速比为 $\text{factor}_{\text{improvement}} = P$。若令 $s$ 表示程序中串行部分所占比例，那么最终加速比受限于 $s$：
 
 $$
+\begin{aligned}
 \text{Speedup}(P) &= \frac{\text{Original program time}}{\text{Parallelized program time}} \\
 &= \frac{1}{s + \dfrac{1 - s}{P}} \\
-&\rightarrow \dfrac{1}{s} \text{ as } P \rightarrow \infty 
+&\rightarrow \dfrac{1}{s} \text{ as } P \rightarrow \infty
+\end{aligned}
 $$
 
 在理想情况下，当加速比因子 $P$ 趋于无穷大时——如果你有一百万甚至一万亿个处理器——加速比仍然不会大于 1/s，这由串行部分决定。[^energy]
-这一理论极限如 fig-amdahl-plot 所示。
+这一理论极限如下图所示。
 
 [^energy]: 能耗在这里也会是一个巨大的限制……！
 
@@ -145,18 +151,6 @@ $$
 >
 
 归根结底，硬件中的并行并不能解决所有问题。我们需要选择、设计并编写真正能够利用我们架构中可用并行性的软件任务。进入下一节！
-
-<!-- Other exercises
-
-Consider an enhancement which runs 20 times faster but which is only usable
-25% of the time
-Speedup w/ E = 1/(.75 + .25/20) = 1.31
-What if its usable only 15% of the time?
-Speedup w/ E = 1/(.85 + .15/20) = 1.17
-
-Amdahl’s Law tells us that to achieve linear speedup with 100 processors, none of the original computation can be scalar!
-To get a speedup of 90 from 100 processors, the percentage of the original program that could be scalar would have to be 0.1% or less
-Speedup w/ E = 1/(.001 + .999/100) = 90.99 -->
 
 ## 循环展开，GCC
 
@@ -318,7 +312,6 @@ gcc -g3 -std=c11 -Wall -O0 matmul.c run_matmul.c -o run_matmul
 > * `-foptimize-strlen`：将各种标准 C 字符串函数（例如 `strlen`、`strchr` 或 `strcpy`）……优化为更快的替代实现。
 > * `-foptimize-crc`：检测计算 CRC（执行多项式长除法）的循环，并用更快的实现替换它们。
 
-
 > **注**：一些 `-O3` 优化
 >
 > * `-floop-interchange`：在 graphite 之外执行循环交换。此标志可以改善循环嵌套上的缓存性能，并允许进行进一步的循环优化，例如向量化。
@@ -381,13 +374,13 @@ gcc -g3 -std=c11 -Wall -O0 matmul.c run_matmul.c -o run_matmul
 
 矩阵乘法定义为 $C = AB$，其中矩阵为 $A$、$B$ 和 $C$。如果 $\mathbb{R}$ 是所有实数的集合，那么这三个矩阵的维度为：$A \in \mathbb{R}^{n \times d}, B \in \mathbb{R}^{d \times m}, C \in \mathbb{R}^{n \times m}$。
 
-为了计算结果矩阵 $C$ 的每个元素，我们取 $A$ 的一行与 $B$ 的一列的点积。两个向量的**点积**是这两个向量逐元素乘积之和。fig-matmul-00 展示了如何计算 $C$ 的第 0 行、第 0 列元素 $C_{00}$：将 $A$ 的（从 0 开始索引的）第 0 行与 $B$ 的第 0 列逐元素相乘，然后把所有结果相加。
+为了计算结果矩阵 $C$ 的每个元素，我们取 $A$ 的一行与 $B$ 的一列的点积。两个向量的**点积**是这两个向量逐元素乘积之和。下图展示了如何计算 $C$ 的第 0 行、第 0 列元素 $C_{00}$：将 $A$ 的（从 0 开始索引的）第 0 行与 $B$ 的第 0 列逐元素相乘，然后把所有结果相加。
 
 ![可视化图包含三个矩阵矩形，由表示各个元素的较小方块组成。第一个矩形显示一个宽矩阵 A，其中第 0 行被高亮显示。中间的矩阵显示一个高矩阵 B，其中第 0 列被高亮显示。右侧的结果矩阵是一个方阵，其中 0,0 元素被高亮显示，展示 A 的第 0 行与 B 的第 0 列的点积如何得到 C 的 0,0 元素。](/learn/cs61c/assets/parallel-performance-matmul-00.webp)
 
 *通过取 $A$ 的第 $0$ 行与 $B$ 的第 $0$ 列的点积来计算 $C_{00}$。*
 
-类似地，为了计算 $C_{01}$，我们可以将 $A$ 的第 0 行与 $B$ 的第 1 列逐元素相乘，然后把所有结果相加，如 fig-matmul-ij 所示。
+类似地，为了计算 $C_{01}$，我们可以将 $A$ 的第 0 行与 $B$ 的第 1 列逐元素相乘，然后把所有结果相加，如下图所示。
 
 ![计算结果矩阵中 Cij 的一般可视化：将矩阵 A 的第 i 行与矩阵 B 的第 j 列做点积。该图再次显示三个矩形，并高亮显示行、列以及结果元素，以展示矩阵乘法。](/learn/cs61c/assets/parallel-performance-matmul-ij.webp)
 
@@ -442,7 +435,7 @@ matrix_d_t *dgemm(matrix_d_t *A, matrix_d_t *B) {
 
 ```
 
-fig-dgemm 展示了 [DGEMM 代码](#dgemm-代码基准测试) 的最内层循环，用于计算 $C_{ij}$，其中 $i = j = 0$。
+下图展示了 [DGEMM 代码](#dgemm-代码基准测试) 的最内层循环，用于计算 $C_{ij}$，其中 $i = j = 0$。
 
 ![展示 DGEMM 嵌套循环结构以及 i、j 和 k 维度上索引映射的三矩阵示意图。矩阵 A 的第 0 行与矩阵 B 的第 0 列相乘得到矩阵 C 中的元素 0,0。](/learn/cs61c/assets/parallel-performance-dgemm.webp)
 
@@ -490,7 +483,7 @@ void free_mat_d(matrix_d_t *mat);
 
 [^col-major]: C 和 Python（例如 NumPy）使用**行主序**约定，不过其他语言（例如 FORTRAN）中存在**列主序**约定。一种理由是，在 C 中，`A[i][j]` 几乎不可避免地意味着行主序，因为它可以重写为 `(A[i])[j]`，其中 `A[i]` 是一行。更多内容请见 [Wikipedia](https://en.wikipedia.org/wiki/Row-_and_column-major_order)。
 
-在 fig-matmul-row-major 中，`A[i]` 的每个元素都是矩阵 $A$ 的第 $i$ 行；此外，第 $i+1$ 行的第 0 个元素紧接在第 $i$ 行的最后一个元素之后，如 fig-matmul-row-major 所示。
+在下图中，`A[i]` 的每个元素都是矩阵 $A$ 的第 $i$ 行；此外，第 $i+1$ 行的第 0 个元素紧接在第 $i$ 行的最后一个元素之后，如下图所示。
 
 ![矩阵内存布局示意图，展示内存中 A、B、C 矩阵的行主序存储顺序。上方矩形展示了宽 Nx8 矩阵，其元素标号为 1 到 16。下方矩形展示了矩阵的 Nx8 个元素在存储该矩阵的内存连续空间中的布局。](/learn/cs61c/assets/parallel-performance-matmul-row-major.webp)
 
@@ -552,8 +545,6 @@ C[i][j] = sum;
 >
 > 
 
-<!-- TODO put benchmark here, not in Drive -->
-
 >
 
 **GCC 选项**：目前，除非另有说明，所有 C 基准测试都在 `gcc` 中通过传入选项 `O0` 编译，且**不开启任何优化标志**。 
@@ -563,7 +554,7 @@ C[i][j] = sum;
 gcc -g3 -std=c11 -Wall -O0 matmul.c run_matmul.c -o run_matmul
 ```
 
-**计时**：对于非线程程序（不使用 [OpenMP](/courses/cs61c/learn/lec32#学习成果)[^openmp-timing]），我们使用 C 标准库 `<time.h>` 中的 clock。`CLOCKS_PER_SEC` 名称[^time-h]用于将 clock() 函数返回的值转换为秒。
+**计时**：对于非线程程序（不使用 [OpenMP](/courses/cs61c/learn/lec32#学习成果-1)[^openmp-timing]），我们使用 C 标准库 `<time.h>` 中的 clock。`CLOCKS_PER_SEC` 名称[^time-h]用于将 clock() 函数返回的值转换为秒。
 
 [^time-h]: 有关 `CLOCKS_PER_SEC` 和 `clock()` 的更多信息，请参阅 `<time.h>` 的 [UNIX 规范](https://pubs.opengroup.org/onlinepubs/7908799/xsh/time.h.html)。
 
@@ -582,7 +573,7 @@ int main() {
 }
 ```
 
-[^openmp-timing]: 关于多线程程序的计时，请参阅[后面的章节](/courses/cs61c/learn/lec32#学习成果-1)。
+[^openmp-timing]: 关于多线程程序的计时，请参阅[后面的章节](/courses/cs61c/learn/lec32#学习成果-2)。
 
 **机器**：**本节**中的演示运行在**共享的**课程 hive 机器上。  Intel(R) Core(TM) [i7-8700T](https://www.intel.com/content/www/us/en/products/sku/129948/intel-core-i78700t-processor-12m-cache-up-to-4-00-ghz/specifications.html) 处理器。6 核（每核 2 线程），缓存大小为 12MiB。
 
@@ -646,7 +637,7 @@ matrix_t *igemm(matrix_t *mat_A, matrix_t *mat_B) {
 
 **FLOPS**（每秒浮点运算次数）统计浮点运算（例如浮点加法、浮点乘法等）的数量，并按测得的程序执行时间进行折算。
 
-tab-flops 展示了标准 Python 或 C 实现的 DGEMM 的 FLOPS（以及 megaflops 和 gigaflops）。
+下表展示了标准 Python 或 C 实现的 DGEMM 的 FLOPS（以及 megaflops 和 gigaflops）。
 
 | N | Python (MFLOPS) | Python (GFLOPS) | C (GFLOPS) |
 | :--- | :--- | :--- | :--- |
@@ -840,7 +831,7 @@ transpose: 0.204523 seconds
 
 ### DGEMM 6：GCC 优化
 
-我们使用不同的 `gcc` 优化标志运行 [原始 DGEMM](#dgemm-代码基准测试)、[`register` DGEMM](#dgemm-4register-关键字)、[转置 DGEMM](#dgemm-5带矩阵转置的缓存分块)，并在 tab-dgemm-gcc 中报告结果。
+我们使用不同的 `gcc` 优化标志运行 [原始 DGEMM](#dgemm-代码基准测试)、[`register` DGEMM](#dgemm-4register-关键字)、[转置 DGEMM](#dgemm-5带矩阵转置的缓存分块)，并在下表中报告结果。
 
 *使用不同优化标志时 DGEMM/矩阵乘法的运行时间（秒）。*
 

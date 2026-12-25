@@ -167,8 +167,10 @@ Rows starting at row 0 and ending at row 239536 evaluate to `True` and are thus 
 ```python
 print("The 0th item in this 'logical_operator' is: {}".format(logical_operator.iloc[0]))
 print("The 239536th item in this 'logical_operator' is: {}".format(logical_operator.iloc[239536]))
-print("The 239537th item in this 'logical_operator' is: {}".format(logical_operator.iloc[239537]))```
-````
+print("The 239537th item in this 'logical_operator' is: {}".format(logical_operator.iloc[239537]))
+```
+
+</details>
 
 ```python
 print("The 0th item in this 'logical_operator' is: {}".format(logical_operator.iloc[0]))
@@ -839,6 +841,3 @@ babynames.head(5)
 Manipulating `DataFrames` is not a skill that is mastered in just one day. Due to the flexibility of `pandas`, there are many different ways to get from point A to point B. We recommend trying multiple different ways to solve the same problem to gain even more practice and reach that point of mastery sooner.  
 
 Next, we will start digging deeper into the mechanics behind grouping data.
-
-</details>
-

@@ -1,4 +1,4 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), October 2026 edition. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
 So far we have tested the backend as a whole on an API level using integration tests and tested some frontend components using unit tests.
 
@@ -18,7 +18,7 @@ Perhaps the two easiest libraries for End to End testing at the moment are [Play
 
 From the statistics on [npmtrends.com](https://npmtrends.com/cypress-vs-playwright) we can see that Playwright surpassed Cypress in download numbers during 2024, and its popularity continues to grow:
 
-![cypress vs playwright in npm trends](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/pwc.png)
+![cypress vs playwright in npm trends](/learn/fullstackopen/img/i-5-pwc.webp)
 
 This course has been using Cypress for years. Now our choice is Playwright.
 
@@ -36,7 +36,7 @@ npm init playwright@latest
 
 The installation script will ask a few questions, answer them as follows:
 
-![answer: javascript, tests, false, true](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play0.png)
+![answer: javascript, tests, false, true](/learn/fullstackopen/img/i-5-play0.webp)
 
 Note that when installing Playwright your operating system may not support all of the browsers Playwright offers and you may see an error message like below:
 ```
@@ -195,11 +195,11 @@ The second check is done without using the auxiliary variable.
 
 The test fails because an old year ended up in the test. Playwright opens the test report in the browser and it becomes clear that Playwright has actually performed the tests with three different browsers: Chrome, Firefox and Webkit, i.e. the browser engine used by Safari:
 
-![test report showing the test failing in three different browsers](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play2.png)
+![test report showing the test failing in three different browsers](/learn/fullstackopen/img/i-5-play2.webp)
 
 By clicking on the report of one of the browsers, we can see a more detailed error message:
 
-![test error message](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play3a.png)
+![test error message](/learn/fullstackopen/img/i-5-play3a.webp)
 
 In the big picture, it is of course a very good thing that the testing takes place with all three commonly used browser engines, but this is slow, and when developing the tests it is probably best to carry them out mainly with only one browser. You can define the browser engine to be used with the command line parameter:
 
@@ -267,11 +267,11 @@ npm test -- --ui
 
 We now see that the test finds the button
 
-![playwright UI rendering the notes app while testing it](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play4.png)
+![playwright UI rendering the notes app while testing it](/learn/fullstackopen/img/i-5-play4.webp)
 
 After clicking, the form will appear
 
-![playwright UI rendering the login form of the notes app](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play5.png)
+![playwright UI rendering the login form of the notes app](/learn/fullstackopen/img/i-5-play5.webp)
 
 When the form is opened, the test should look for the text fields and enter the username and password in them. Let's make the first attempt using the method [page.getByRole](https://playwright.dev/docs/api/class-page#page-get-by-role):
 
@@ -1104,7 +1104,7 @@ npm test -- -g'one of those can be made nonimportant' --debug
 
 Playwright-inspector shows the progress of the tests step by step. The arrow-dot button at the top takes the tests one step further. The elements found by the locators and the interaction with the browser are visualized in the browser:
 
-![playwright inspector highlighting element found by the selected locator in the application](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play6a.png)
+![playwright inspector highlighting element found by the selected locator in the application](/learn/fullstackopen/img/i-5-play6a.webp)
 
 By default, debug steps through the test command by command. If it is a complex test, it can be quite a burden to step through the test to the point of interest. This can be avoided by using the command _await page.pause()_:
 
@@ -1143,7 +1143,7 @@ Now in the test you can go to _page.pause()_ in one step, by pressing the green 
 
 When we now run the test and jump to the _page.pause()_ command, we find an interesting fact:
 
-![playwright inspector showing the state of the application at page.pause](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play6b.png)
+![playwright inspector showing the state of the application at page.pause](/learn/fullstackopen/img/i-5-play6b.webp)
 
 It seems that the browser <i>does not render</i> all the notes created in the block _beforeEach_. What is the problem?
 
@@ -1184,7 +1184,7 @@ Trace looks practically the same as running tests in UI mode.
 
 UI mode and Trace Viewer also offer the possibility of assisted search for locators. This is done by pressing the double circle on the left side of the lower bar, and then by clicking on the desired user interface element. Playwright displays the element locator:
 
-![playwright's trace viewer with red arrows pointing at the locator assisted search location and to the element selected with it showing a suggested locator for the element](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play8.png)
+![playwright's trace viewer with red arrows pointing at the locator assisted search location and to the element selected with it showing a suggested locator for the element](/learn/fullstackopen/img/i-5-play8.webp)
 
 Playwright suggests the following as the locator for the third note
 
@@ -1210,7 +1210,7 @@ npx playwright codegen http://localhost:5173/
 
 When the _Record_ mode is on, the test generator "records" the user's interaction in the Playwright inspector, from where it is possible to copy the locators and actions to the tests:
 
-![playwright's record mode enabled with its output in the inspector after user interaction](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/5/play9.png)
+![playwright's record mode enabled with its output in the inspector after user interaction](/learn/fullstackopen/img/i-5-play9.webp)
 
 Instead of the command line, Playwright can also be used via the [VS Code](https://marketplace.visualstudio.com/items?itemName=ms-playwright.playwright) plugin. The plugin offers many convenient features, e.g. use of breakpoints when debugging tests.
 

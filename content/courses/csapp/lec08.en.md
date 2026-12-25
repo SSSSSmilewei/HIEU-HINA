@@ -88,7 +88,7 @@ U ──▶ [U[0] ──▶ 7 ]           U2 ──▶ [ 1  2  3 ]
       24 bytes total            36 bytes, contiguous
 ```
 
-A multilevel pointer int **pp is "a pointer to a pointer"; it takes two dereferences to reach an int. Accessing U[i] takes one addressing step (loading U[i]), and then *U[i] takes a second (loading the pointed-to integer); accessing U2[i][j] always remains a single D(Rb,Ri,s). At assembly level the two "two-dimensional structures" are distinguishable at a glance: single addressing means a true two-dimensional array, two loads mean a pointer array — an important clue when reverse-engineering data structures.
+A multilevel pointer `int **pp` is "a pointer to a pointer"; it takes two dereferences to reach an int. Accessing U[i] takes one addressing step (loading U[i]), and then *U[i] takes a second (loading the pointed-to integer); accessing U2[i][j] always remains a single D(Rb,Ri,s). At assembly level the two "two-dimensional structures" are distinguishable at a glance: single addressing means a true two-dimensional array, two loads mean a pointer array — an important clue when reverse-engineering data structures.
 
 The most common practical pointer array is the command line: in main(int argc, char *argv[]), argv is an array of string addresses, with argv[argc] equal to NULL as a sentinel. Traversing it means walking the pointer array, dereferencing one entry at a time, until hitting NULL:
 
@@ -97,7 +97,7 @@ for (char **p = argv; *p != NULL; p++)
     printf("%s\n", *p);   /* p is char**, *p is one string */
 ```
 
-Note the type of p is char **: p walks the pointer array in steps of 8; *p is a char *, and what it hands to %s is a string's first address. Two levels of pointer doing their own jobs in one line — the confluence of this section's two concepts.
+Note the type of p is `char **`: p walks the pointer array in steps of 8; *p is a `char *`, and what it hands to %s is a string's first address. Two levels of pointer doing their own jobs in one line — the confluence of this section's two concepts.
 
 ### Variable-Length Arrays
 

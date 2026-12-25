@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-pick",
+  "type": "choice",
+  "origin": "review",
+  "title": "选哪个平台",
+  "prompt": "团队主要需求是「把 Gmail、数据库和几个业务系统串起来自动处理，中间用一下大模型」。按本节的定位，最合适的是哪个？",
+  "options": [
+   "n8n",
+   "Coze",
+   "FastGPT",
+   "一个纯聊天机器人"
+  ],
+  "answer": 0,
+  "explain": "n8n 本质是工作流自动化工具，强项是连接各种服务；FastGPT 侧重知识库问答，Coze 侧重零代码搭建智能体。"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-precommit",
+  "type": "choice",
+  "origin": "review",
+  "title": "提交前检查",
+  "prompt": "想在每次提交前自动运行代码检查，不通过就中止提交，用哪个钩子？",
+  "options": [
+   "`pre-commit`",
+   "`post-commit`",
+   "`pre-receive`"
+  ],
+  "answer": 0,
+  "explain": "`pre-commit` 以非零值退出会中止提交；`post-commit` 在提交完成后才运行。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-clone-hooks",
+  "type": "choice",
+  "origin": "review",
+  "title": "钩子会被克隆吗",
+  "prompt": "同学克隆你的仓库后，你本地 `.git/hooks` 里的脚本会自动在他那边生效吗？",
+  "options": [
+   "会，钩子和提交一起传输",
+   "不会，客户端钩子不随克隆复制",
+   "只有 `pre-push` 会生效"
+  ],
+  "answer": 1,
+  "explain": "要强制执行的规则应放在服务器端钩子上。",
+  "keepOrder": true
+ }
+]

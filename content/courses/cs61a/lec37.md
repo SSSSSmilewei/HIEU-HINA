@@ -40,7 +40,7 @@ def as_dict(t):
 按照设计步骤：
 
 - 签名：`as_dict` 是「Tree → 从整数到整数列表的字典」；辅助函数 `f` 是「Tree → None」，它的作用是向 `result` 里添加键值对。
-- 目的说明：`f(x)` 把 `{x.label: x 的孩子的标签列表}` 加进 `result`，再对每个孩子递归。
+- 目的说明：`f(x)` 把 `{x.label: the list of x's children's labels}`（即「x.label → x 的各个孩子的标签列表」）加进 `result`，再对每个孩子递归。
 - 模板：处理当前节点 + 对每个分支递归。
 
 注意 `result[x.label] = s` 先放进字典、之后再往 `s` 里添加元素也是对的，因为字典里保存的是同一个列表对象。

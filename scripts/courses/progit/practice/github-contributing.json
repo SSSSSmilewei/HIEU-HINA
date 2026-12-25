@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-fork",
+  "type": "choice",
+  "origin": "review",
+  "title": "分叉",
+  "prompt": "你没有某个 GitHub 项目的推送权限，想提交改进。第一步通常是？",
+  "options": [
+   "分叉（Fork）该项目到自己账户下",
+   "直接 `git push` 到原项目的新分支",
+   "给维护者发邮件索要账号"
+  ],
+  "answer": 0,
+  "explain": "分叉得到一个自己有写权限的副本，改完推上去再发起拉取请求。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-pr-update",
+  "type": "choice",
+  "origin": "review",
+  "title": "更新拉取请求",
+  "prompt": "拉取请求提交后，评审要求再改一处。应该怎么做？",
+  "options": [
+   "关掉原请求，重新分叉一次项目",
+   "在同一分支上提交并推送，请求会自动更新",
+   "在评论区粘贴改好的整个文件"
+  ],
+  "answer": 1,
+  "explain": "拉取请求跟踪的是分支，分支上的新提交会自动出现在其中。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-behind",
+  "type": "choice",
+  "origin": "review",
+  "title": "跟上上游",
+  "prompt": "拉取请求提示与目标分支冲突。合理的处理办法是？",
+  "options": [
+   "删除自己的分支，让维护者照描述重新写",
+   "把自己的主题分支改名为 `master` 后强推",
+   "把上游主分支合并进自己的主题分支，解决冲突后推送"
+  ],
+  "answer": 2,
+  "explain": "添加上游远程、抓取、合并、解决冲突，再推回同一分支。",
+  "keepOrder": true
+ }
+]

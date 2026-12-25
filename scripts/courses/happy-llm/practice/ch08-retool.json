@@ -1,0 +1,59 @@
+[
+ {
+  "id": "q-isaction",
+  "type": "choice",
+  "origin": "review",
+  "title": "动作还是观察",
+  "prompt": "ReTool 轨迹中，下面哪一项属于环境的 observation，而不是模型的动作？",
+  "options": [
+   "代码运行后返回的 stdout",
+   "模型写出的 Python 代码",
+   "模型给出的最终答案",
+   "模型在调用工具前的推理文字"
+  ],
+  "answer": 0,
+  "explain": "解释器是环境，它返回的输出或报错是观察结果；其余都由模型生成。"
+ },
+ {
+  "id": "q-fresh",
+  "type": "choice",
+  "origin": "review",
+  "title": "两次调用之间",
+  "prompt": "第一次调用里定义了 `values`，第二次调用直接 `print(sum(values))` 会怎样？",
+  "options": [
+   "报 `NameError`，因为每次执行都是全新的进程",
+   "正常输出第一次调用里那个列表的元素之和，因为变量会一直保留",
+   "输出 0",
+   "系统自动把第一次的代码拼到前面"
+  ],
+  "answer": 0,
+  "explain": "工具说明写明每次执行从头开始，需要的数据要重新定义。"
+ },
+ {
+  "id": "q-mask",
+  "type": "choice",
+  "origin": "review",
+  "title": "反馈掩码",
+  "prompt": "interpreter feedback mask 对执行结果做了什么？",
+  "options": [
+   "保留在上下文中，old logprob 与 advantage 置 0",
+   "把执行结果从上下文中整段删掉，模型续写时只能看到自己写过的代码",
+   "给它与最终答案相同的 advantage",
+   "用它替换最终答案参与奖励计算"
+  ],
+  "answer": 0,
+  "explain": "模型需要看见结果，但不为环境文字计算策略损失。"
+ },
+ {
+  "id": "q-adv",
+  "type": "text",
+  "origin": "review",
+  "title": "算中心化优势",
+  "prompt": "4 条同题轨迹的奖励为 +1、+1、+1、−1。最后一条的 advantage 是多少？（只填数字）",
+  "answer": [
+   "-1.5",
+   "−1.5"
+  ],
+  "explain": "均值 0.5，$-1-0.5=-1.5$。"
+ }
+]

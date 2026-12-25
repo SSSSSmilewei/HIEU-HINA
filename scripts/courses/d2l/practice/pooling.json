@@ -1,0 +1,56 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "origin": "review",
+  "title": "最大汇聚",
+  "prompt": "对 `[[0,1,2],[3,4,5],[6,7,8]]` 做 $2\\times2$、步幅 1 的最大汇聚，输出四个数之和是多少？",
+  "answer": [
+   "24"
+  ],
+  "explain": "输出是 `[[4,5],[7,8]]`。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "通道数",
+  "prompt": "对 64 通道的特征图做汇聚，输出有几个通道？",
+  "options": [
+   "64 个",
+   "1 个",
+   "32 个",
+   "128 个"
+  ],
+  "answer": 0,
+  "explain": "汇聚在每个通道上单独进行，不像卷积那样跨通道求和。"
+ },
+ {
+  "id": "q3",
+  "type": "code",
+  "lang": "python",
+  "origin": "review",
+  "title": "二维最大汇聚",
+  "prompt": "窗口 $p\\times p$，步幅等于 `p`，不填充（边缘放不下的部分丢弃）。\n\n第一行 `h w p`，接下来 `h` 行整数矩阵。按行输出结果。\n\n样例输入：\n\n```text\n2 4 2\n1 3 2 0\n4 2 9 1\n```\n\n输出：`4 9`",
+  "starter": "h, w, p = map(int, input().split())\nX = [list(map(int, input().split())) for _ in range(h)]\n# 按行输出\n",
+  "hint": "窗口左上角的行号、列号都以 p 为步长。",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "2 4 2\n1 3 2 0\n4 2 9 1\n",
+    "stdout": "4 9\n"
+   },
+   {
+    "name": "边缘丢弃",
+    "stdin": "3 3 2\n1 2 3\n4 5 6\n7 8 9\n",
+    "stdout": "5\n"
+   },
+   {
+    "name": "全是负数",
+    "stdin": "2 2 2\n-5 -3\n-4 -9\n",
+    "stdout": "-3\n"
+   }
+  ],
+  "explain": "步幅等于窗口大小时窗口互不重叠。取最大值的初值不能写 0，否则全负数的输入会出错。"
+ }
+]

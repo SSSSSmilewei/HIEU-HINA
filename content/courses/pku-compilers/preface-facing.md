@@ -2,7 +2,7 @@
 
 # 如何面对问题
 
-!> 请仔细阅读本节, 在你遇到问题时, 这些内容可能会很有用.
+> **警告：**请仔细阅读本节, 在你遇到问题时, 这些内容可能会很有用.
 
 ## 面对问题/完成实践的态度
 
@@ -35,7 +35,7 @@
 * 遇到自己解决不了的问题: **STFW** (Search The F... Fantastic Web), **RTFM** (Read The Fantastic Manual), **RTFSC** (Read The Fantastic Source Code). 搜索引擎和文档/手册里通常能找到绝大部分问题的答案, 如果没有, 源码里一定会有.
 * 学会摆脱对百度的依赖, **在 Google/Bing 上用英文搜索问题**. 中文互联网什么样相信各位心中自有 B-tree.
 
-?> 如果你在解决问题的过程中实在坚持不下去了, [听听尼尔叔叔的鼓励](https://www.bilibili.com/video/BV1Fi4y1t7uG).
+> **提示：**如果你在解决问题的过程中实在坚持不下去了, [听听尼尔叔叔的鼓励](https://www.bilibili.com/video/BV1Fi4y1t7uG).
 
 ## 如何提问
 

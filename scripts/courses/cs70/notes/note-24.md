@@ -65,7 +65,7 @@ $$F(x) = \mathbb{P}[X \le x] = \int_{-\infty}^{x} f(z)\,\mathrm{d}z$$
 
 $$f(x) = \frac{\mathrm{d}F(x)}{\mathrm{d}x}$$
 
-要与离散概率建立联系，可以把连续随机变量 $X$ 近似为「落在实直线上可数无穷多个长度为 $\mathrm{d}x$ 的区间之一」的概率集合，即概率 $\mathbb{P}[x_k < X \le x_k + \mathrm{d}x]$（$x_k = k\,\mathrm{d}x$，$k \in \mathbb{Z}$）。在这一视角下 $\mathbb{P}[X \le x_i] = \sum_{j \le i} \mathbb{P}[x_j < X \le x_j + \mathrm{d}x]$，与密度函数联系起来就是：
+要与离散概率建立联系，可以把连续随机变量 $X$ 近似为「落在实直线上可数无穷多个长度为 $\mathrm{d}x$ 的区间之一」的概率集合，即概率 $\mathbb{P}[x_k < X \le x_k + \mathrm{d}x]$（$x_k = k\,\mathrm{d}x$，$k \in \mathbb{Z}$）。在这一视角下 $\mathbb{P}[X \le x_i] = \sum_{j \le i} \mathbb{P}[x_j < X \le x_j + \mathrm{d}x]$，与概率密度函数 $f(x)$ 联系起来就是：
 
 $$F(x_i) = \mathbb{P}[X \le x_i] \approx \sum_{j \le i} f(x_j)\,\mathrm{d}x$$
 

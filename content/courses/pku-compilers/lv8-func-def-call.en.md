@@ -83,7 +83,7 @@ fun @main(): i32 {
 }
 ```
 
-!> This chapter introduces global symbol definitions. In Koopa IR, a global symbol cannot have the same name as another global symbol, and a local symbol (a symbol located inside a function) cannot have the same name as another global symbol or local symbol. The above rules apply to both named symbols and temporary symbols.
+> **Warning:** This chapter introduces global symbol definitions. In Koopa IR, a global symbol cannot have the same name as another global symbol, and a local symbol (a symbol located inside a function) cannot have the same name as another global symbol or local symbol. The above rules apply to both named symbols and temporary symbols.
 
 You may notice that, in the `@half` function, we allocated a separate block of memory named `%x` for the parameter `@x`. Wouldn't it be fine to use `@x` directly? For example, like this:
 

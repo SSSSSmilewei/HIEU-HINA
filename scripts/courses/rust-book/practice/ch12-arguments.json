@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q-args0",
+  "type": "choice",
+  "origin": "review",
+  "title": "第一个参数",
+  "prompt": "运行 `cargo run -- needle poem.txt`，`env::args().collect()` 得到的 `args[1]` 是什么？",
+  "options": [
+   "\"needle\"",
+   "程序本身的路径",
+   "\"poem.txt\""
+  ],
+  "answer": 0,
+  "explain": "`args[0]` 是程序名，用户参数从下标 1 开始。"
+ },
+ {
+  "id": "q-collect",
+  "type": "text",
+  "origin": "review",
+  "title": "收集参数",
+  "prompt": "把迭代器变成 `Vec<String>` 常用哪个方法？（只写方法名）",
+  "answer": [
+   "collect"
+  ],
+  "explain": "`collect` 能生成多种集合，通常需要标注目标类型。"
+ }
+]

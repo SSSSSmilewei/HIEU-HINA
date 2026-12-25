@@ -398,7 +398,7 @@ Aahana    1.0  0.269231
 
 In the rows shown above, we can see that every row shown has a `Year` value of `1.0`.
 
-This is the "**`pandas`**-ification" of logic you saw in Data 8. Much of the logic you've learned in Data 8 will serve you well in Data 100.
+This is the "**`pandas`-ification**" of logic you saw in Data 8. Much of the logic you've learned in Data 8 will serve you well in Data 100.
 
 ### Nuisance Columns
 

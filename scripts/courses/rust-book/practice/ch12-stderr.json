@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-eprintln",
+  "type": "choice",
+  "origin": "review",
+  "title": "标准错误",
+  "prompt": "运行 `cargo run > output.txt`，用 `eprintln!` 打印的错误信息会出现在哪里？",
+  "options": [
+   "仍然显示在终端上",
+   "写进 `output.txt`",
+   "被丢弃"
+  ],
+  "answer": 0,
+  "explain": "`>` 只重定向标准输出，`eprintln!` 写到标准错误。"
+ }
+]

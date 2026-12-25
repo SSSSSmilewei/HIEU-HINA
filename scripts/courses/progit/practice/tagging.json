@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-annotated",
+  "type": "choice",
+  "origin": "review",
+  "title": "附注标签",
+  "prompt": "`git tag v1.0` 和 `git tag -a v1.0 -m \"release\"` 的区别是什么？",
+  "options": [
+   "后者会额外保存打标签者、日期和说明",
+   "前者会随新提交自动向前移动",
+   "前者打在远程仓库，后者打在本地"
+  ],
+  "answer": 0,
+  "explain": "轻量标签只是某个提交的引用；附注标签是一个完整的对象。标签都不会随提交移动。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-push-tag",
+  "type": "choice",
+  "origin": "review",
+  "title": "标签没推上去",
+  "prompt": "打了标签 `hw1-final` 后运行 `git push origin master`，老师在远程看不到标签。应补哪条命令？",
+  "options": [
+   "`git commit --tags -m \"final\"`",
+   "`git push origin hw1-final`",
+   "`git tag -u hw1-final`"
+  ],
+  "answer": 1,
+  "explain": "`git push` 默认不传标签，需要显式推送标签名，或用 `git push origin --tags`。",
+  "keepOrder": true
+ }
+]

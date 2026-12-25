@@ -1,0 +1,62 @@
+[
+ {
+  "id": "q-why-sft",
+  "type": "choice",
+  "origin": "review",
+  "title": "预训练之后缺什么",
+  "prompt": "只做过预训练的模型为什么还需要 SFT？",
+  "options": [
+   "它只会续写下文，不知道该按指令的含义作答",
+   "它还没有学到任何语言知识",
+   "它的参数量需要在 SFT 中扩大",
+   "它无法处理超过 512 个 token 的输入"
+  ],
+  "answer": 0,
+  "explain": "知识主要来自预训练；SFT 教模型遵循指令，把能力用出来。"
+ },
+ {
+  "id": "q-format",
+  "type": "choice",
+  "origin": "review",
+  "title": "拼出 LLaMA 格式",
+  "prompt": "LLaMA 的 SFT 格式是 `### Instruction:\\n{{content}}\\n\\n### Response:\\n`。一条样本的 `instruction` 是「将下列文本翻译成英文：」，`input` 是「今天天气真好」，`content` 应当填什么？",
+  "options": [
+   "`instruction` 和 `input` 拼接起来的完整指令",
+   "只把 `instruction` 填进去作为用户提问，而 `input` 部分直接丢弃不用",
+   "只填 `input`，`instruction` 丢弃",
+   "把 `output` 的译文也一起填进去"
+  ],
+  "answer": 0,
+  "explain": "模型看到的是一条能直接执行的完整指令；`output` 是要拟合的回复，不在指令部分。"
+ },
+ {
+  "id": "q-multiturn",
+  "type": "choice",
+  "origin": "review",
+  "title": "多轮样本怎么构造",
+  "prompt": "三轮对话记为 `<p1><c1><p2><c2><p3><c3>`。本页认为最合理的构造方式是哪一种？",
+  "options": [
+   "一个样本，只遮住各个提问部分，三轮回复都参与损失",
+   "一个样本，只有最后一轮回复参与损失",
+   "切成三个样本，每个样本重复包含前面的历史",
+   "三轮拆成三个互不相干的单轮样本"
+  ],
+  "answer": 0,
+  "explain": "只算最后一轮会浪费信息，切成多个样本会重复计算。因果模型从左到右预测，前轮输出不影响后轮。"
+ },
+ {
+  "id": "q-source",
+  "type": "choice",
+  "origin": "review",
+  "title": "多轮能力从哪来",
+  "prompt": "模型支持多轮对话的能力主要在哪个阶段获得？",
+  "options": [
+   "SFT 阶段，用多轮对话格式的数据训练",
+   "预训练阶段，与数据格式无关",
+   "推理时加大采样温度",
+   "训练分词器的阶段"
+  ],
+  "answer": 0,
+  "explain": "需要在 SFT 数据里构造多轮对话，让模型学会利用历史。"
+ }
+]

@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-send",
+  "type": "choice",
+  "origin": "review",
+  "title": "Send",
+  "prompt": "一个类型实现了 `Send` 表示什么？",
+  "options": [
+   "它的所有权可以在线程间转移",
+   "它可以通过通道发送到网络上",
+   "多个线程可以同时修改它"
+  ],
+  "answer": 0,
+  "explain": "允许多个线程通过引用访问对应的是 `Sync`。`Rc<T>` 两者都没有。"
+ }
+]

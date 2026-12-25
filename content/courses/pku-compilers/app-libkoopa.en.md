@@ -1030,7 +1030,7 @@ typedef int koopa_raw_file_t;
 - **Build**: Build a raw program structure that is easy to analyze.
 - **Export**: Export program objects as Koopa IR text or LLVM IR text.
 
-!> All objects returned by `libkoopa` (such as `program`, `builder`) must be manually freed using the corresponding `_delete` function.
+> **Warning:** All objects returned by `libkoopa` (such as `program`, `builder`) must be manually freed using the corresponding `_delete` function.
 
 ### koopa_parse_from_file
 
@@ -1192,7 +1192,7 @@ koopa_parse_from_string("...", &program);
 koopa_delete_program(program);
 ```
 
-?> If you are using C++ to call `libkoopa` and are worried about forgetting to free memory, or find manually freeing memory troublesome: you can encapsulate the process of Koopa constructing program objects in a C++ class, or manage it with `unique_ptr` (which supports custom deleter functions), thereby leveraging RAII to automatically free memory.
+> **Note:** If you are using C++ to call `libkoopa` and are worried about forgetting to free memory, or find manually freeing memory troublesome: you can encapsulate the process of Koopa constructing program objects in a C++ class, or manage it with `unique_ptr` (which supports custom deleter functions), thereby leveraging RAII to automatically free memory.
 
 ### koopa_dump_to_file
 

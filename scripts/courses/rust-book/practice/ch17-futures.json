@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-lazy-future",
+  "type": "choice",
+  "origin": "review",
+  "title": "future 是惰性的",
+  "prompt": "调用一个 `async fn` 但不 `.await` 它（也不交给运行时），函数体会执行吗？",
+  "options": [
+   "不会",
+   "会，立即在后台执行",
+   "会，在程序退出前执行"
+  ],
+  "answer": 0,
+  "explain": "future 是惰性的，只有被轮询时才推进。"
+ },
+ {
+  "id": "q-runtime",
+  "type": "choice",
+  "origin": "review",
+  "title": "运行时",
+  "prompt": "为什么 `main` 函数本身不能直接标成 `async`？",
+  "options": [
+   "需要一个运行时来驱动 future",
+   "`main` 不允许有函数体以外的关键字",
+   "异步函数不能打印内容"
+  ],
+  "answer": 0,
+  "explain": "书中用 `trpl::block_on` 启动运行时并执行异步代码块。"
+ }
+]

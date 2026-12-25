@@ -1,0 +1,56 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "origin": "review",
+  "title": "手算互相关",
+  "prompt": "输入为 `[[0,1,2],[3,4,5],[6,7,8]]`，核为 `[[0,1],[2,3]]`。输出左上角元素是多少？",
+  "answer": [
+   "19"
+  ],
+  "explain": "$0\\times0+1\\times1+3\\times2+4\\times3=19$。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "边缘检测",
+  "prompt": "用核 `[[1, -1]]` 做互相关，哪种区域的输出为 0？",
+  "options": [
+   "水平方向相邻像素相同的区域",
+   "水平方向由亮变暗的边界",
+   "水平方向由暗变亮的边界",
+   "像素值全部大于 1 的任何区域"
+  ],
+  "answer": 0,
+  "explain": "输出是左像素减右像素，相同则为 0；边界处非零。"
+ },
+ {
+  "id": "q3",
+  "type": "code",
+  "lang": "python",
+  "origin": "review",
+  "title": "二维互相关",
+  "prompt": "实现二维互相关运算（不填充，步幅 1）。\n\n第一行 `h w kh kw`；接下来 `h` 行输入矩阵，再接 `kh` 行卷积核。全部是整数。按行输出结果矩阵。\n\n样例输入：\n\n```text\n3 3 2 2\n0 1 2\n3 4 5\n6 7 8\n0 1\n2 3\n```\n\n输出：\n\n```text\n19 25\n37 43\n```",
+  "starter": "h, w, kh, kw = map(int, input().split())\nX = [list(map(int, input().split())) for _ in range(h)]\nK = [list(map(int, input().split())) for _ in range(kh)]\n# 计算并按行输出\n",
+  "hint": "输出大小是 (h-kh+1) × (w-kw+1)，注意不要翻转卷积核。",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "3 3 2 2\n0 1 2\n3 4 5\n6 7 8\n0 1\n2 3\n",
+    "stdout": "19 25\n37 43\n"
+   },
+   {
+    "name": "核与输入同大",
+    "stdin": "2 2 2 2\n1 2\n3 4\n1 0\n0 1\n",
+    "stdout": "5\n"
+   },
+   {
+    "name": "边缘检测",
+    "stdin": "1 4 1 2\n1 1 0 0\n1 -1\n",
+    "stdout": "0 1 0\n"
+   }
+  ],
+  "explain": "深度学习里的卷积层实际做互相关，核不翻转；每个输出是窗口与核按元素相乘后求和。"
+ }
+]

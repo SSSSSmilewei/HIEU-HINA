@@ -1,0 +1,93 @@
+[
+ {
+  "id": "q-boundary-claim",
+  "type": "choice",
+  "origin": "official",
+  "title": "找到就返回对吗",
+  "prompt": "在 `[1, 2, 2, 2, 4, 6]` 中二分找 2，第一次就在下标 2 命中。数字 2 的左、右边界下标是？",
+  "options": [
+   "1 和 3",
+   "2 和 2",
+   "2 和 3",
+   "1 和 4"
+  ],
+  "answer": 0,
+  "explain": "命中只说明找到了某一个 2。左边界下标 1、右边界下标 3，需要在相等时继续向一侧收缩。"
+ },
+ {
+  "id": "q-binary-search",
+  "type": "code",
+  "origin": "official",
+  "title": "实现二分查找",
+  "prompt": "第一行输入严格递增的整数数组，第二行输入 `target`。用二分查找输出它的下标，不存在输出 `-1`。\n\n样例输入：\n\n```\n2 5 8 12 16 23 38\n16\n```\n\n样例输出：\n\n```\n4\n```",
+  "lang": "python",
+  "starter": "def search(nums, target):\n    left, right = 0, len(nums) - 1\n    # 双闭区间二分\n    return -2\n\nnums = list(map(int, input().split()))\nprint(search(nums, int(input())))\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "2 5 8 12 16 23 38\n16\n",
+    "stdout": "4\n"
+   },
+   {
+    "name": "首元素",
+    "stdin": "2 5 8 12\n2\n",
+    "stdout": "0\n"
+   },
+   {
+    "name": "末元素",
+    "stdin": "2 5 8 12\n12\n",
+    "stdout": "3\n"
+   },
+   {
+    "name": "不存在",
+    "stdin": "2 5 8 12\n6\n",
+    "stdout": "-1\n"
+   },
+   {
+    "name": "单元素不命中",
+    "stdin": "7\n3\n",
+    "stdout": "-1\n"
+   }
+  ],
+  "hint": "`mid = (left + right) // 2`。",
+  "explain": "循环条件 `left <= right`，每次把边界移到 `mid ± 1`。写成 `left = mid` 可能死循环。"
+ },
+ {
+  "id": "q-search-insert",
+  "type": "code",
+  "origin": "official",
+  "title": "插入位置",
+  "prompt": "第一行输入严格递增的整数数组，第二行输入 `target`。若存在输出其下标，否则输出插入后仍有序的位置。要求二分查找。\n\n样例输入：\n\n```\n1 3 5 6\n4\n```\n\n样例输出：\n\n```\n2\n```",
+  "lang": "python",
+  "starter": "def search_insert(nums, target):\n    left, right = 0, len(nums) - 1\n    # 循环结束时 left 就是插入位置\n    return 0\n\nnums = list(map(int, input().split()))\nprint(search_insert(nums, int(input())))\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "1 3 5 6\n4\n",
+    "stdout": "2\n"
+   },
+   {
+    "name": "插到开头",
+    "stdin": "3 5 7\n1\n",
+    "stdout": "0\n"
+   },
+   {
+    "name": "插到末尾",
+    "stdin": "3 5 7\n9\n",
+    "stdout": "3\n"
+   },
+   {
+    "name": "已存在",
+    "stdin": "3 5 7\n5\n",
+    "stdout": "1\n"
+   },
+   {
+    "name": "单元素",
+    "stdin": "4\n8\n",
+    "stdout": "1\n"
+   }
+  ],
+  "hint": "和二分查找几乎一样，只是最后返回 `left`。",
+  "explain": "当 `nums[mid] >= target` 时 `right = mid - 1`，否则 `left = mid + 1`；结束时 `left` 左边都比 `target` 小。返回值可能等于数组长度。"
+ }
+]

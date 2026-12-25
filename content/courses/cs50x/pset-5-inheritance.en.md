@@ -78,7 +78,7 @@ Complete the implementation of `inheritance.c`, such that it creates a family of
 
 ## Hints
 
-<details markdown="1"><summary>Understand the code in `inheritance.c`</summary>
+<details markdown="1"><summary>Understand the code in <code>inheritance.c</code></summary>
 
 Take a look at the distribution code in `inheritance.c`.
 
@@ -126,7 +126,7 @@ The `create_family` and `free_family` functions are left to you to write!
 
 </details>
 
-<details markdown="1"><summary>Complete the `create_family` function</summary>
+<details markdown="1"><summary>Complete the <code>create_family</code> function</summary>
 
 The `create_family` function should return a pointer to a `person` who has inherited their blood type from the number of `generations` given as input.
 
@@ -186,7 +186,7 @@ return new_person;
 
 </details>
 
-<details markdown="1"><summary>Complete the `free_family` function</summary>
+<details markdown="1"><summary>Complete the <code>free_family</code> function</summary>
 
 The `free_family` function should accept as input a pointer to a `person`, free memory for that person, and then recursively free memory for all of their ancestors.
 

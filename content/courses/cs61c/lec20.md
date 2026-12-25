@@ -22,7 +22,7 @@
 
 RISC-V 处理器硬件有**许多**这样的变体；本章我们将讨论其中一种处理器，不久还会讨论第二种。市场上还有许多其他 RISC-V 芯片设计[^sifive]。归根结底，_所有 RISC-V 处理器都必须正确执行 RISC-V 指令_。让我们看看这是如何做到的！
 
-[^sifive]：参见 [SiFive](https://www.sifive.com/boards/hifive-premier-p550) 了解一些额外的示例。
+[^sifive]: 参见 [SiFive](https://www.sifive.com/boards/hifive-premier-p550) 了解一些额外的示例。
 
 > **提示**：硬件描述本质上是并行的
 >
@@ -73,7 +73,7 @@ CPU 是一个复杂的数字逻辑系统，它使用组合逻辑更新状态。�
 
 #### 处理器作为状态机？
 
-理论上，为了设计我们的 CPU，我们可以实现类似 fig-monolithic-datapath 的东西。我们可以构造一个“有限”状态机，把每条指令视为一个单独的状态，然后指定用于转换到其他所有可能指令的组合逻辑。
+理论上，为了设计我们的 CPU，我们可以实现类似下图的东西。我们可以构造一个“有限”状态机，把每条指令视为一个单独的状态，然后指定用于转换到其他所有可能指令的组合逻辑。
 
 ![一个稻草人式的单体 CPU 数据通路，被画成一个笨重的逻辑块并连接到状态元件，用以说明为何按指令复制硬件不切实际。](/learn/cs61c/assets/datapath-monolithic-datapath.webp)
 
@@ -112,13 +112,13 @@ CPU 是一个复杂的数字逻辑系统，它使用组合逻辑更新状态。�
 
 [^wb-phase]: 对于我们的单周期数据通路，更准确地说，在 `WB` 期间，我们通过确保寄存器 `rd` 的输入 D 在时钟下一个上升沿之前的建立时间保持稳定，来设置要写回寄存器堆的值。然后，在上升沿时，寄存器 `rd` 接收该值，随后经过 clk-to-q 延迟，在其输出 Q 上得到正确的值。更多内容见：[RegFile](#寄存器堆regfile)
 
-在下一节中，我们将介绍 RISC-V **数据通路** 的关键要素。现在，我们先给出 fig-five-step-single-cycle-datapath，并让你猜猜每个硬件模块的含义。
+在下一节中，我们将介绍 RISC-V **数据通路** 的关键要素。现在，我们先给出下图，并让你猜猜每个硬件模块的含义。
 
 ![单周期数据通路概览，标注了 IF、ID、EX、MEM 和 WB，展示了一个指令周期内的状态元件、ALU 和多路选择器路径。](/learn/cs61c/assets/datapath-five-step-single-cycle-datapath.webp)
 
 *单周期数据通路的五个步骤。有关每个硬件模块的说明，请参见[本节](#学习成果)。*
 
-下面我们用 fig-five-step-single-cycle-control 来强调数据通路与控制之间的抽象层。控制逻辑根据指令选择“需要的”数据通路线路。控制逻辑指定是否需要将数据写入内存或寄存器、执行哪种算术或逻辑运算、MUX 的选择信号等。
+下面我们用下图来强调数据通路与控制之间的抽象层。控制逻辑根据指令选择“需要的”数据通路线路。控制逻辑指定是否需要将数据写入内存或寄存器、执行哪种算术或逻辑运算、MUX 的选择信号等。
 
 ![标注了控制影响的同一五步数据通路，突出显示控制信号如何为每条指令选择活动的数据路径。](/learn/cs61c/assets/datapath-five-step-single-cycle-control.webp)
 
@@ -168,7 +168,7 @@ CPU 是一个复杂的数字逻辑系统，它使用组合逻辑更新状态。�
 
 #### 程序计数器
 
-程序计数器（PC）是 fig-element-pc 中的 32 位寄存器，保存**当前指令**的值，即在当前时钟周期要执行的指令。
+程序计数器（PC）是下图中的 32 位寄存器，保存**当前指令**的值，即在当前时钟周期要执行的指令。
 
 ![程序计数器模块：一个 N 位寄存器，带有数据输入、写使能、时钟输入和 N 位数据输出。](/learn/cs61c/assets/datapath-element-pc.webp)
 
@@ -330,20 +330,11 @@ add ...
 
 ![仅执行 add 的数据通路变体，其中 IMEM、PC、RegFile 和 ALU 处于活动状态，而 DMEM 断开且未使用。](/learn/cs61c/assets/datapath-add-no-dmem.webp)
 
-*目前，我们断开 DMEM，因为它在 `add` 中未使用（fig-add-no-dmem）。当我们讨论[加载和存储](/courses/cs61c/learn/lec21#学习成果)时，会将其重新加入。*
+*目前，我们断开 DMEM，因为它在 `add` 中未使用（上图）。当我们讨论[加载和存储](/courses/cs61c/learn/lec21#学习成果)时，会将其重新加入。*
 
 ### 追踪 `add` 数据通路
 
 基于上述分析，我们现在可以在处理器的关键元件之间连接导线。
-
-<!-- ::::{figure}
-:label: anim-datapath-add
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-add.pptx
-:width: 100%
-:title: "Slides tracing through the `add` Datapath."
-:::
-The `add` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 官方讲座视频（YouTube）：《追踪 `add` 数据通路的幻灯片。》<https://docs.google.com/presentation/d/e/2PACX-1vTjoG1_5TXfFBOQnHyRBwkrcRobHXJH4WCXyt57uABZuIpE3eBShew6e1ma0qVJ3A/pubembed?start=false&loop=false>
 
@@ -360,7 +351,7 @@ The `add` datapath. Use the menu bar to trace through the animation or download 
 
     经过一段延迟后，RegFile 将 `rdata1` 和 `rdata2` 信号更新为 `R[rs1]` 和 `R[rs2]` 的值，其中 `rs1` 和 `rs2` 由指令 `inst` 确定。
 
-1. **执行**：我们的 ALU（见[下文](#算术逻辑单元alu)）应执行 *加法* 操作。目前，我们只需将此块标记为加法器。将两个 RegFile 输出信号馈入“ALU”的 `A` 和 `B` 输入（在 anim-datapath-add 中标记为 Add 块）。经过一段延迟后，该块的输出信号更新为两个输入值的 *和*。
+1. **执行**：我们的 ALU（见[下文](#算术逻辑单元alu)）应执行 *加法* 操作。目前，我们只需将此块标记为加法器。将两个 RegFile 输出信号馈入“ALU”的 `A` 和 `B` 输入（在上方动画中标记为 Add 块）。经过一段延迟后，该块的输出信号更新为两个输入值的 *和*。
 
 1. **访存**：（我们不访问内存，因此跳过此步。）
 
@@ -384,7 +375,7 @@ add ...
 * RegFile：我们仍然**读取**两个寄存器 `rs1` 和 `rs2`，并写入一个寄存器 `rd`。但现在要写入的值是两个被读取寄存器值的**差**，`R[rs1] - R[rs2]`。
 * PC：我们**读取** PC 寄存器并向其**写入**。要写入的值是 `pc + 4`。
 
-`sub` 与 `add` 几乎相同，只是现在 ALU 执行减法。我们通过假定控制逻辑“块”具有更高复杂度（fig-sub-datapath）来实现对 `add` 和 `sub` 两者的支持。
+`sub` 与 `add` 几乎相同，只是现在 ALU 执行减法。我们通过假定控制逻辑“块”具有更高复杂度（下图）来实现对 `add` 和 `sub` 两者的支持。
 
 ![用于 add 和 sub 的数据通路，其中控制逻辑对指令位进行译码并驱动 ALUSel，而寄存器与 PC 路径保持不变。](/learn/cs61c/assets/datapath-sub-datapath.webp)
 
@@ -409,7 +400,7 @@ add ...
 
 我们鼓励你在阅读更多示例数据通路轨迹后再回顾本节。
 
-在[上一章](/courses/cs61c/learn/lec19#学习目标-1)中，我们实现了一个基本的四运算 ALU。如 fig-element-alu 和 tab-alu-signals 所示，RISC-V ALU 采用相同的输入和输出，但控制信号 `ALUSel` 要宽得多，以适应完整 RISC-V 数据通路所需的功能。
+在[上一章](/courses/cs61c/learn/lec19#学习目标-1)中，我们实现了一个基本的四运算 ALU。如下图和下表所示，RISC-V ALU 采用相同的输入和输出，但控制信号 `ALUSel` 要宽得多，以适应完整 RISC-V 数据通路所需的功能。
 
 ![ALU 模块符号，输入为 A、B 和 ALUSel，输出为 ALUResult，表示跨指令类型使用的算术和逻辑运算。](/learn/cs61c/assets/datapath-element-alu.webp)
 
@@ -419,10 +410,10 @@ add ...
 | :-- | :-- | :-- | :-- |
 | `A` | 输入 | 32  | 用于 ALU 运算中输入 A 的数据 |
 | `B` | 输入 | 32  | 用于 ALU 运算中输入 B 的数据 |
-| `ALUSel` | 输入 | 4 | 选择 ALU 应执行的操作（见 tab-alu-operations） |
+| `ALUSel` | 输入 | 4 | 选择 ALU 应执行的操作（见上表） |
 | `ALUResult` | 输出 | 32 | ALU 运算的结果 |
 
-在完整的 RISC-V 实现中，我们的 ALU（fig-element-alu）必须为许多信号执行算术运算：
+在完整的 RISC-V 实现中，我们的 ALU（上图）必须为许多信号执行算术运算：
 
 * 针对 R-Type 指令的寄存器-寄存器算术和逻辑运算
 * 针对 [I-Type](#学习目标-1) 指令的寄存器-立即数算术和逻辑运算
@@ -436,7 +427,7 @@ add ...
 
 > **注意**：课程项目 vs. RISC-V ISA
 >
-> 请注意，像 ALU 这样的功能单元的实现**有意未在 ISA 中规定**。一般来说，你不能/不应期望所有 RISC-V 架构都遵循 tab-alu-signals 中的任何规范，包括但不限于：
+> 请注意，像 ALU 这样的功能单元的实现**有意未在 ISA 中规定**。一般来说，你不能/不应期望所有 RISC-V 架构都遵循下表中的任何规范，包括但不限于：
 >
 > * 指定的 `ALUSel` 值（例如，add 具有 `ALUSel=0`）
 > * 对通用乘法的支持（不在基础 RV32I ISA 中）
@@ -504,7 +495,7 @@ add ...
 
 `addi` 指令更新与 R-Type 指令相同的两个状态。但我们现在需要构建一个立即数 `imm`！
 
-为此，我们**复用** R-Type 数据通路中已经存在的内容，然后考虑需要添加哪些额外模块。在 fig-addi-cloud 中，我们注意到：
+为此，我们**复用** R-Type 数据通路中已经存在的内容，然后考虑需要添加哪些额外模块。在下图中，我们注意到：
 
 * 我们可以保持数据通路的 `PC = PC + 4` 部分不变。
 * 我们可以复用数据通路中 RegFile 部分的大部分读取/写入逻辑。我们仍然希望读取 `R[rs1]` 并写入 `R[rd]`。
@@ -516,7 +507,7 @@ add ...
 
 *`addi`：复用 `PC = PC + 4` 循环，并且理想情况下复用 ALU 中的“add”操作。*
 
-因此，我们需要**额外的逻辑**，对于 I-Type 指令，将立即数 `imm` 送入 ALU 输入 `B`（而不是用于 R-Type 的 `R[rs2]`）。fig-addi-new-blocks 引入了两个新模块，并将它们连接到我们现有的数据通路：
+因此，我们需要**额外的逻辑**，对于 I-Type 指令，将立即数 `imm` 送入 ALU 输入 `B`（而不是用于 R-Type 的 `R[rs2]`）。下图引入了两个新模块，并将它们连接到我们现有的数据通路：
 
 1. 一个新的 **mux** 根据新的控制信号 `BSel` 选择 ALU 输入 `B`。在[上一节](/courses/cs61c/learn/lec19#学习成果)中阅读有关 mux/多路选择器的内容。
     * 将 `BSel` 设置为 `1`，以传入立即数 `imm`。
@@ -530,16 +521,6 @@ add ...
 ### 追踪 `addi` 数据通路
 
 让我们利用这些新知识来逐步梳理 `addi` 数据通路。
-
-<!-- ::::{figure}
-:label: anim-datapath-addi
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/datapath/pptx/datapath-addi.pptx
-:width: 100%
-:alt: "Addi datapath trace slide showing control choices and data flow from IMEM and RegFile through ALU to writeback."
-:title: "Slides walking through the `addi` Datapath."
-:::
-The `addi` datapath. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file. 
-:::: -->
 
 > 🎥 官方讲座视频（YouTube）：《追踪 `addi` 数据通路的幻灯片。》<https://docs.google.com/presentation/d/e/2PACX-1vTd4As46cq50NW45y6rUi3eNLajyd-yaaiO2hky-fUgX5G5i5vQCgvdo0hQ78c2Bg/pubembed?start=false&loop=false>
 
@@ -582,7 +563,7 @@ The `addi` datapath. Use the menu bar to trace through the animation or download
 
 > **注**：立即数生成器是组合逻辑
 >
-> 在完整的 RISC-V 实现中，我们的立即数生成器（fig-element-immgen）会为所有带立即数的指令格式生成 32 位值。精确的 32 位输出 `imm` 取决于指令 `inst`，它指定了：
+> 在完整的 RISC-V 实现中，我们的立即数生成器（下图）会为所有带立即数的指令格式生成 32 位值。精确的 32 位输出 `imm` 取决于指令 `inst`，它指定了：
 >
 > * 立即数的“类型”，基于指令格式类型：I 型、S 型、B 型、J 型和 U 型。
 > * 指令中的立即数字段，这取决于指令类型。
@@ -601,7 +582,7 @@ The `addi` datapath. Use the menu bar to trace through the animation or download
 
 回想一下，立即数的各位存储在指令的不同位中，具体取决于指令类型。`ImmSel` 信号在控制逻辑中实现，它将决定该子电路应生成哪种类型的立即数。
 
-立即数的存储格式列于下方 tab-immgen-types 中。
+立即数的存储格式列于下方表中。
 
 <table style="border: 1px solid black; border-collapse: collapse; font-family: monospace; width: 100%;">
   <thead>
@@ -660,14 +641,14 @@ The `addi` datapath. Use the menu bar to trace through the animation or download
 观察/提醒：
 
 * 应将 I* 型立即数当作 I 型立即数处理，因为 ALU 在计算移位时只应使用 B 输入的最低 5 位。
-* 回想一下，所有立即数都是 32 位并且是**符号扩展**的。符号扩展在 tab-immgen-types 中表示为 `inst[31]` 在高位重复。
+* 回想一下，所有立即数都是 32 位并且是**符号扩展**的。符号扩展在上表中表示为 `inst[31]` 在高位重复。
 * U 型指令需要将立即数左移 12 位（例如，在参考卡上 `lui` 写作 `rd = imm << 12`）。这应该在立即数生成器中完成，这样数据通路就不需要执行任何额外的移位。
 
 在以下小节中，我们“迭代地”构建立即数生成器，以支持 I 型，然后支持 S 型，再支持 B 型。我们将 J 型和 U 型立即数的实现留给你和课程项目。
 
 #### I 型
 
-首先，假设我们的数据通路只支持来自 I 型指令的立即数。在这种情况下，立即数生成器将执行两个操作，如 fig-immgen-i-type 所示。
+首先，假设我们的数据通路只支持来自 I 型指令的立即数。在这种情况下，立即数生成器将执行两个操作，如下图所示。
 
 ![使用多路选择器选择立即数低位、同时共享符号扩展和中间位连线的 I 型和 S 型 ImmGen 示意图。](/learn/cs61c/assets/datapath-immgen-i-type.webp)
 
@@ -681,7 +662,7 @@ The `addi` datapath. Use the menu bar to trace through the animation or download
 
 #### I-Type、S-Type
 
-接下来，假设我们的数据通路支持来自 I-Type 和 S-Type 指令的立即数。立即数生成器必须根据立即数类型设置低位 `imm[4:0]`。在 fig-immgen-i-s-type 中，我们用一个多路选择器实现这种选择。
+接下来，假设我们的数据通路支持来自 I-Type 和 S-Type 指令的立即数。立即数生成器必须根据立即数类型设置低位 `imm[4:0]`。在下图中，我们用一个多路选择器实现这种选择。
 
 ![用于 I-type 和 S-type 的 ImmGen，带有一个多路选择器，用于路由分散的指令位并共享符号扩展。](/learn/cs61c/assets/datapath-immgen-i-s-type.webp)
 
@@ -695,7 +676,7 @@ The `addi` datapath. Use the menu bar to trace through the animation or download
 
 #### I-Type、S-Type、B-Type
 
-最后，假设我们的数据通路支持 I-Type、S-Type 和 B-Type 指令。立即数生成器的设计如 fig-immgen-i-s-b-type 所示，现在使用了更多的多路选择器。
+最后，假设我们的数据通路支持 I-Type、S-Type 和 B-Type 指令。立即数生成器的设计如下图所示，现在使用了更多的多路选择器。
 
 ![用于 I-type、S-type 和 B-type 的 ImmGen，带有多个多路选择器，用于路由分散的指令位、符号扩展和隐式零放置。](/learn/cs61c/assets/datapath-immgen-i-s-b-type.webp)
 

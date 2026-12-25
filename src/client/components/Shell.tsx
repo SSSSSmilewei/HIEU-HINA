@@ -223,13 +223,13 @@ export function Sidebar({ me, nav }: { me: Me; nav: NavState }) {
               <Link to="/me" className="me-card-link" aria-label="我的主页">
                 <Avatar src={me.member?.avatar} name={name} />
               </Link>
-              <Link to="/me" className="grow stack me-card-link me-card-text" style={{ gap: 0, minWidth: 0 }}>
+              <Link to="/me" tabIndex={nav.expanded ? undefined : -1} className="grow stack me-card-link me-card-text" style={{ gap: 0, minWidth: 0 }}>
                 <span style={{ fontSize: "var(--fs-sm)", lineHeight: "22px", fontWeight: 600 }} className="ellipsis">
                   {name}
                 </span>
                 <span className="xsmall sub ellipsis">{[me.member?.className, isAdmin ? "管理员" : null].filter(Boolean).join(" · ") || me.member?.studentNo}</span>
               </Link>
-              <Link to="/settings#settings" className="icon-btn me-card-text" aria-label="外观与设置" style={{ border: 0, background: "transparent" }}>
+              <Link to="/settings#settings" tabIndex={nav.expanded ? undefined : -1} className="icon-btn me-card-text" aria-label="外观与设置" style={{ border: 0, background: "transparent" }}>
                 <Icon name="sun" size={18} />
               </Link>
             </div>
@@ -242,7 +242,7 @@ export function Sidebar({ me, nav }: { me: Me; nav: NavState }) {
                 <Link to={loginHref(path + search)} className="btn btn-primary btn-sm">
                   登录
                 </Link>
-                <Link to={loginHref(path + search, "register")} className="btn btn-ghost btn-sm me-card-text">
+                <Link to={loginHref(path + search, "register")} tabIndex={nav.expanded ? undefined : -1} className="btn btn-ghost btn-sm me-card-text">
                   注册
                 </Link>
               </span>

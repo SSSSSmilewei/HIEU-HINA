@@ -222,7 +222,7 @@ TIME IN TOTAL:
 
 ## 提示
 
-<details markdown="1"><summary>实现 `load`</summary>
+<details markdown="1"><summary>实现 <code>load</code></summary>
 
 补全 `load` 函数。`load` 应把词典加载到内存中（具体来说，是加载到一个哈希表中！）。如果成功，`load` 应返回 `true`，否则返回 `false`。
 
@@ -293,7 +293,7 @@ bool load(const char *dictionary)
 
 </details>
 
-<details markdown="1"><summary>实现 `hash`</summary>
+<details markdown="1"><summary>实现 <code>hash</code></summary>
 
 补全 `hash` 函数。`hash` 应接受一个字符串 `word` 作为输入，并返回一个正的（“无符号的”，unsigned）`int`。
 
@@ -301,7 +301,7 @@ bool load(const char *dictionary)
 
 </details>
 
-<details markdown="1"><summary>实现 `size`</summary>
+<details markdown="1"><summary>实现 <code>size</code></summary>
 
 补全 `size` 函数。`size` 应返回词典中已加载的单词数。针对这个问题，可以考虑两种方法：
 
@@ -312,7 +312,7 @@ bool load(const char *dictionary)
 
 </details>
 
-<details markdown="1"><summary>实现 `check`</summary>
+<details markdown="1"><summary>实现 <code>check</code></summary>
 
 补全 `check` 函数。如果某个单词在词典中，`check` 应返回 `true`，否则返回 `false`。
 
@@ -328,7 +328,7 @@ bool load(const char *dictionary)
 
 </details>
 
-<details markdown="1"><summary>实现 `unload`</summary>
+<details markdown="1"><summary>实现 <code>unload</code></summary>
 
 补全 `unload` 函数。务必在 `unload` 中 `free` 掉你在 `load` 中分配的所有内存！
 

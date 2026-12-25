@@ -52,7 +52,7 @@ and respond with “y” followed by Enter at the prompt to remove the ZIP file 
 
 ## Hints
 
-<details markdown="1"><summary>Explore the `.txt` files</summary>
+<details markdown="1"><summary>Explore the <code>.txt</code> files</summary>
 
 - Multiple `.txt` files are provided to you. These files contain `n` lines of values, either reversed, shuffled, or sorted.
 

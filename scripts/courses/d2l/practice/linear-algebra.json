@@ -1,0 +1,53 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "origin": "review",
+  "title": "矩阵乘法形状",
+  "prompt": "$\\mathbf{A}$ 的形状是 $5\\times 4$，$\\mathbf{B}$ 的形状是 $4\\times 3$。$\\mathbf{AB}$ 有多少个元素？",
+  "answer": [
+   "15"
+  ],
+  "explain": "结果形状是 $5\\times 3$，即 15 个元素。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "范数",
+  "prompt": "向量 $(3,-4)$ 的 $L_2$ 范数是多少？",
+  "answer": [
+   "5",
+   "5.0"
+  ],
+  "explain": "$\\sqrt{3^2+(-4)^2}=5$。$L_1$ 范数才是 $3+4=7$。"
+ },
+ {
+  "id": "q3",
+  "type": "code",
+  "lang": "python",
+  "origin": "review",
+  "title": "矩阵乘向量",
+  "prompt": "计算 $\\mathbf{y}=\\mathbf{Ax}$。\n\n第一行是两个整数 `m n`；接下来 `m` 行是矩阵的各行；最后一行是长度为 `n` 的向量。输出一行 `m` 个整数。\n\n样例输入：\n\n```text\n2 3\n1 2 3\n4 5 6\n1 0 -1\n```\n\n输出：`-2 -2`",
+  "starter": "m, n = map(int, input().split())\nA = [list(map(int, input().split())) for _ in range(m)]\nx = list(map(int, input().split()))\n# 计算并输出 y\n",
+  "hint": "y 的第 i 个元素是 A 第 i 行与 x 的点积。",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "2 3\n1 2 3\n4 5 6\n1 0 -1\n",
+    "stdout": "-2 -2\n"
+   },
+   {
+    "name": "1×1",
+    "stdin": "1 1\n7\n6\n",
+    "stdout": "42\n"
+   },
+   {
+    "name": "三行一列",
+    "stdin": "3 1\n1\n2\n3\n2\n",
+    "stdout": "2 4 6\n"
+   }
+  ],
+  "explain": "矩阵乘向量的结果长度等于矩阵的行数。常见错误是按列求点积，相当于乘了转置。"
+ }
+]

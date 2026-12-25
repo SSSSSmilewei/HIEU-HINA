@@ -86,7 +86,7 @@ Complete the implementation of `volume.c`, such that it changes the volume of a 
 
 ## Hints
 
-<details markdown="1"><summary>Understand the code in `volume.c`</summary>
+<details markdown="1"><summary>Understand the code in <code>volume.c</code></summary>
 
 Notice first that `volume.c` is already set up to take three command-line arguments, `input`, `output`, and `factor`.
 

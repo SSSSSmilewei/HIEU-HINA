@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-no-deps",
+  "type": "choice",
+  "origin": "official",
+  "title": "缺少依赖数组",
+  "prompt": "下面代码有什么问题？\n\n```js\nconst [count, setCount] = useState(0);\nuseEffect(() => {\n  setCount(count + 1);\n});\n```",
+  "options": [
+   "形成无限循环：Effect 更新 state，渲染后又执行 Effect",
+   "只执行一次，`count` 停在 1",
+   "Effect 永远不会执行",
+   "依赖数组缺失会导致语法错误"
+  ],
+  "answer": 0,
+  "explain": "没有依赖数组时每次渲染后都执行。"
+ },
+ {
+  "id": "q-double-connect",
+  "type": "choice",
+  "origin": "official",
+  "title": "开发时连接两次",
+  "prompt": "开发环境下 Effect 里的连接打印了两次。正确的应对是？",
+  "options": [
+   "返回清理函数，在其中断开连接",
+   "用一个 ref 记录「已经连过了」，让 Effect 第二次执行时直接返回",
+   "关闭严格模式",
+   "把连接代码挪到组件函数体里"
+  ],
+  "answer": 0,
+  "explain": "React 在开发环境故意重新挂载以检查清理是否正确；问题是缺清理，而不是执行了两次。"
+ },
+ {
+  "id": "q-empty-deps",
+  "type": "choice",
+  "origin": "official",
+  "title": "空依赖数组",
+  "prompt": "`useEffect(fn, [])` 中的 `fn` 在生产环境何时执行？",
+  "options": [
+   "仅在组件挂载后",
+   "每次渲染后",
+   "仅在组件卸载时",
+   "渲染之前"
+  ],
+  "answer": 0,
+  "explain": "空数组表示没有会变化的依赖；卸载时执行的是 `fn` 返回的清理函数。"
+ }
+]

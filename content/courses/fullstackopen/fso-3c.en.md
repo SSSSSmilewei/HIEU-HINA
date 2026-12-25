@@ -1,4 +1,4 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), October 2026 edition. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
 Before we move into the main topic of persisting data in a database, we will take a look at a few different ways of debugging Node applications.
 
@@ -10,7 +10,7 @@ Debugging Node applications is slightly more difficult than debugging JavaScript
 
 The Visual Studio Code debugger can be useful in some situations. You can launch the application in debugging mode like this (in this and the next few images, the notes have a field _date_ which has been removed from the current version of the application):
 
-![screenshot showing how to launch debugger in vscode](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/35x.png)
+![screenshot showing how to launch debugger in vscode](/learn/fullstackopen/img/i-3-35x.webp)
 
 Note that the application shouldn't be running in another console, otherwise the port will already be in use.
 
@@ -18,7 +18,7 @@ __NB__ A newer version of Visual Studio Code may have _Run_ instead of _Debug_. 
 
 Below you can see a screenshot where the code execution has been paused in the middle of saving a new note:
 
-![vscode screenshot of execution at a breakpoint](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/36x.png)
+![vscode screenshot of execution at a breakpoint](/learn/fullstackopen/img/i-3-36x.webp)
 
 The execution stopped at the <i>breakpoint</i> in line 69. In the console, you can see the value of the <i>note</i> variable. In the top left window, you can see other things related to the state of the application.
 
@@ -36,15 +36,15 @@ node --inspect index.js
 
 You can access the debugger by clicking the green icon - the node logo - that appears in the Chrome developer console:
 
-![dev tools with green node logo icon](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/37.png)
+![dev tools with green node logo icon](/learn/fullstackopen/img/i-3-37.webp)
 
 The debugging view works the same way as it did with React applications. The <i>Sources</i> tab can be used for setting breakpoints where the execution of the code will be paused.
 
-![dev tools sources tab breakpoint and watch variables](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/38eb.png)
+![dev tools sources tab breakpoint and watch variables](/learn/fullstackopen/img/i-3-38eb.webp)
 
 All of the application's <i>console.log</i> messages will appear in the <i>Console</i> tab of the debugger. You can also inspect values of variables and execute your own JavaScript code.
 
-![dev tools console tab showing note object typed in](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/39ea.png)
+![dev tools console tab showing note object typed in](/learn/fullstackopen/img/i-3-39ea.webp)
 
 #### Question everything
 
@@ -72,7 +72,7 @@ Naturally, you can install and run MongoDB on your computer. However, the intern
 
 Once you've created and logged into your account, let's create a new cluster using the button visible on the front page. From the view that opens, select the free plan, determine the cloud provider and data center, and create the cluster:
 
-![mongodb picking shared, aws and region](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo2.png)
+![mongodb picking shared, aws and region](/learn/fullstackopen/img/i-3-mongo2.webp)
 
 The provider selected is <i>AWS</i> and the region is <i>Stockholm (eu-north-1)</i>. Note that if you choose something else, your database connection string will be slightly different from this example. Wait for the cluster to be ready, which will take a few minutes.
 
@@ -80,21 +80,21 @@ The provider selected is <i>AWS</i> and the region is <i>Stockholm (eu-north-1)<
 
 Let's use the <i>security</i> tab for creating user credentials for the database. Please note that these are not the same credentials you use for logging into MongoDB Atlas. These will be used for your application to connect to the database.
 
-![mongodb security quickstart](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo3.png)
+![mongodb security quickstart](/learn/fullstackopen/img/i-3-mongo3.webp)
 
 Next, we have to define the IP addresses that are allowed access to the database. For the sake of simplicity we will allow access from all IP addresses:
 
-![mongodb network access/add ip access list](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo4.png)
+![mongodb network access/add ip access list](/learn/fullstackopen/img/i-3-mongo4.webp)
 
 Note: In case the modal menu is different for you, according to MongoDB documentation, adding 0.0.0.0 as an IP allows access from anywhere as well.
 
 Finally, we are ready to connect to our database. To do this, we need the database connection string, which can be found by selecting <i>Connect</i> and then <i>Drivers</i> from the view, under the <i>Connect to your application</i> section:
 
-![mongodb database deployment connect](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo5.png)
+![mongodb database deployment connect](/learn/fullstackopen/img/i-3-mongo5.webp)
 
 The view displays the <i>MongoDB URI</i>, which is the address of the database that we will supply to the MongoDB client library we will add to our application:
 
-![mongodb connect application](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo6new.png)
+![mongodb connect application](/learn/fullstackopen/img/i-3-mongo6new.webp)
 
 The address looks like this:
 
@@ -172,11 +172,11 @@ When the code is run with the command <i>node mongo.js yourPassword</i>, Mongo w
 
 We can view the current state of the database from the MongoDB Atlas from <i>Browse collections</i>, in the Database tab.
 
-![mongodb databases browse collections button](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo7.png)
+![mongodb databases browse collections button](/learn/fullstackopen/img/i-3-mongo7.webp)
 
 As the view states, the <i>document</i> matching the note has been added to the <i>notes</i> collection in the <i>myFirstDatabase</i> database.
 
-![mongodb collections tab db myfirst app notes](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo8new.png)
+![mongodb collections tab db myfirst app notes](/learn/fullstackopen/img/i-3-mongo8new.webp)
 
 Let's destroy the default database <i>test</i> and change the name of the database referenced in our connection string to <i>noteApp</i> instead, by modifying the URI:
 
@@ -186,7 +186,7 @@ const url = `mongodb+srv://fullstack:${password}@cluster0.a5qfl.mongodb.net/note
 
 Let's run our code again:
 
-![mongodb collections tab noteApp notes](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/mongo9.png)
+![mongodb collections tab noteApp notes](/learn/fullstackopen/img/i-3-mongo9.webp)
 
 The data is now stored in the right database. The view also offers the <i>create database</i> functionality, that can be used to create new databases from the website. Creating a database like this is not necessary, since MongoDB Atlas automatically creates a new database when an application tries to connect to a database that does not exist yet.
 
@@ -256,7 +256,7 @@ Note.find({}).then(result => {
 
 When the code is executed, the program prints all the notes stored in the database:
 
-![node mongo.js outputs notes as JSON](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/70new.png)
+![node mongo.js outputs notes as JSON](/learn/fullstackopen/img/i-3-70new.webp)
 
 The objects are retrieved from the database with the [find](https://mongoosejs.com/docs/api/model.html#model_Model-find) method of the _Note_ model. The parameter of the method is an object expressing search conditions. Since the parameter is an empty object<code>{}</code>, we get all of the notes stored in the _notes_ collection.
 
@@ -382,7 +382,7 @@ app.get('/api/notes', (request, response) => {
 
 Let's start the backend with the command <code>node --watch index.js yourpassword</code> so we can verify in the browser that the backend correctly displays all notes saved to the database:
 
-![api/notes in browser shows notes in JSON](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/44ea.png)
+![api/notes in browser shows notes in JSON](/learn/fullstackopen/img/i-3-44ea.webp)
 
 The application works almost perfectly. The frontend assumes that every object has a unique id in the <i>id</i> field. We also don't want to return the mongo versioning field <i>\_\_v</i> to the frontend.
 
@@ -480,7 +480,7 @@ mongoose.connect(url, { family: 4 })
 
 The method for establishing the connection is now given functions for dealing with a successful and unsuccessful connection attempt. Both functions just log a message to the console about the success status:
 
-![node output when wrong username/password](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/45e.png)
+![node output when wrong username/password](/learn/fullstackopen/img/i-3-45e.webp)
 
 Defining Node [modules](https://nodejs.org/docs/latest-v18.x/api/modules.html) differs slightly from the way of defining [ES6 modules](https://fullstackopen.com/en/part2/rendering_a_collection_modules#refactoring-modules) in part 2.
 
@@ -513,7 +513,7 @@ We also added the hardcoded port of the server into the <em>PORT</em> environmen
 
 **The <i>.env</i> file should be gitignored right away since we do not want to publish any confidential information publicly online!**
 
-![.gitignore in vscode with .env line added](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/45ae.png)
+![.gitignore in vscode with .env line added](/learn/fullstackopen/img/i-3-45ae.webp)
 
 The environment variables defined in the <i>.env</i> file can be taken into use with the expression <em>require('dotenv').config()</em> and you can reference them in your code just like you would reference normal environment variables, with the <em>process.env.MONGODB_URI</em> syntax.
 
@@ -553,7 +553,7 @@ fly secrets set MONGODB_URI="mongodb+srv://fullstack:thepasswordishere@cluster0.
 
 **Render users:** When using Render, the database url is given by defining the proper env in the dashboard:
 
-![browser showing render environment variables](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/render-env.png)
+![browser showing render environment variables](/learn/fullstackopen/img/i-3-render-env.webp)
 
 Set just the URL starting with <i>mongodb+srv://...</i> to the _value_ field.
 
@@ -604,7 +604,7 @@ app.get('/api/notes/:id', (request, response) => {
 
 When the backend gets expanded, it's a good idea to test the backend first with **the browser, Postman or the VS Code REST client**. Next, let's try creating a new note after taking the database into use:
 
-![VS code rest client doing a post](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/46new.png)
+![VS code rest client doing a post](/learn/fullstackopen/img/i-3-46new.webp)
 
 Only once everything has been verified to work in the backend, is it a good idea to test that the frontend works with the backend. It is highly inefficient to test things exclusively through the frontend.
 
@@ -740,7 +740,7 @@ The reason the error handler gets called might be something completely different
 
 Every time you're working on a project with a backend, <i>it is critical to keep an eye on the console output of the backend</i>. If you are working on a small screen, it is enough to just see a tiny slice of the output in the background. Any error messages will catch your attention even when the console is far back in the background:
 
-![sample screenshot showing tiny slice of output](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/15b.png)
+![sample screenshot showing tiny slice of output](/learn/fullstackopen/img/i-3-15b.webp)
 
 ### Moving error handling into middleware
 
@@ -948,6 +948,6 @@ Also update the handling of the HTTP GET <i>api/persons/:id</i> and <i>info</i> 
 
 Inspecting an individual phonebook entry from the browser should look like this:
 
-![screenshot of browser showing one person with api/persons/their_id](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/3/49.png)
+![screenshot of browser showing one person with api/persons/their_id](/learn/fullstackopen/img/i-3-49.webp)
 
 </div>

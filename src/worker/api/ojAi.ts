@@ -42,13 +42,23 @@ async function loadProblem(env: Env, id: string): Promise<ProblemLite | null> {
   return parts.length === 3 ? (data.problems?.find((p) => p.id === parts[2]) ?? null) : data;
 }
 
-/** 每人每天的次数；考试进行中不能用 AI（故事 3.5） */
-async function useQuota(db: D1Database, uid: string, now: number) {
+/** 考试进行中不能用 AI（故事 3.5）；每人每天有次数上限。AI 没答上来（fn 抛错）时把次数还回去 */
+async function withQuota<T>(db: D1Database, uid: string, fn: () => Promise<T>): Promise<T> {
+  const now = Date.now();
   if (await activeExam(db, uid, now)) throw new HttpError(403, "测验进行中，不能使用 AI 助教。交卷之后就可以用了");
   const day = cnDate(now);
-  const row = await db.prepare("SELECT count FROM oj_ai_usage WHERE user_id = ? AND day = ?").bind(uid, day).first<{ count: number }>();
-  if ((row?.count ?? 0) >= OJ_AI_DAILY_LIMIT) throw new HttpError(429, `今天请 AI 的次数用完了（每天 ${OJ_AI_DAILY_LIMIT} 次），明天再来，或者先在讨论区问问同学`);
-  await db.prepare("INSERT INTO oj_ai_usage (user_id, day, count) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET count = count + 1").bind(uid, day).run();
+  // 一条语句里「没到上限才加一」：同时来几个请求也不会超
+  const r = await db
+    .prepare("INSERT INTO oj_ai_usage (user_id, day, count) VALUES (?, ?, 1) ON CONFLICT(user_id, day) DO UPDATE SET count = count + 1 WHERE count < ?")
+    .bind(uid, day, OJ_AI_DAILY_LIMIT)
+    .run();
+  if (!r.meta.changes) throw new HttpError(429, `今天请 AI 的次数用完了（每天 ${OJ_AI_DAILY_LIMIT} 次），明天再来，或者先在讨论区问问同学`);
+  try {
+    return await fn();
+  } catch (e) {
+    await db.prepare("UPDATE oj_ai_usage SET count = count - 1 WHERE user_id = ? AND day = ? AND count > 0").bind(uid, day).run();
+    throw e;
+  }
 }
 
 /** 把回答里过长的代码块换成提示，防止 AI 直接把答案写出来 */
@@ -144,19 +154,18 @@ export function ojAiRoutes(api: Router) {
     const b = await readBody(c);
     const p = await loadProblem(c.env, b.problem);
     if (!p) throw new HttpError(404, "没有这道题");
-    await useQuota(c.env.DB, u.id, Date.now());
-    const text = await ask(c, RULES, `${context(p, b)}\n\n请给同学「下一步」的一条提示：先说哪里不对、为什么，再给一个方向。150 字以内。`, 500);
+    const text = await withQuota(c.env.DB, u.id, () => ask(c, RULES, `${context(p, b)}\n\n请给同学「下一步」的一条提示：先说哪里不对、为什么，再给一个方向。150 字以内。`, 500));
     return json({ answer: guardAnswer(text) });
   });
 
   api.post("/api/oj/ai/ask", async (c) => {
     const u = requireUser(c);
     const b = await readBody(c);
-    if (!b.question?.trim()) throw new HttpError(400, "请写下你的问题");
+    const question = b.question?.trim();
+    if (!question) throw new HttpError(400, "请写下你的问题");
     const p = await loadProblem(c.env, b.problem);
     if (!p) throw new HttpError(404, "没有这道题");
-    await useQuota(c.env.DB, u.id, Date.now());
-    const text = await ask(c, RULES, `${context(p, b)}\n\n同学的问题：${b.question.trim()}\n\n请回答，400 字以内。`, 900);
+    const text = await withQuota(c.env.DB, u.id, () => ask(c, RULES, `${context(p, b)}\n\n同学的问题：${question}\n\n请回答，400 字以内。`, 900));
     return json({ answer: guardAnswer(text) });
   });
 
@@ -171,13 +180,12 @@ export function ojAiRoutes(api: Router) {
     if (!row || row.user_id !== u.id) throw new HttpError(404, "没有这次提交");
     const p = await loadProblem(c.env, row.problem);
     if (!p) throw new HttpError(404, "没有这道题");
-    await useQuota(db, u.id, Date.now());
     const b: AiBody = { problem: row.problem, files: JSON.parse(row.files) as Record<string, string>, result: JSON.parse(row.result) as JudgeResult };
     const system = `${RULES}\n现在请你评阅同学的一次提交。对错已经由测试判定，你只评思路、边界情况和代码质量。只输出一个 JSON 对象。`;
     const user = `${context(p, b)}\n\n输出 JSON：{"summary": 一句话总评, "approach": 思路评价, "edgeCases": 边界情况是否考虑周全（没考虑到的举例说明）, "quality": 可读性、命名、结构, "suggestions": [最多 3 条改进建议，不写完整代码], "score": 0 到 100 的整数，代表代码质量和思路的清晰程度}`;
     let review: Review;
     try {
-      review = parseReview(await ask(c, system, user, 900, true));
+      review = await withQuota(db, u.id, async () => parseReview(await ask(c, system, user, 900, true)));
     } catch (e) {
       if (e instanceof HttpError) throw e;
       throw new HttpError(502, "AI 的评语格式不对，再试一次");

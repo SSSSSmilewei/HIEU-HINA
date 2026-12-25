@@ -3,6 +3,8 @@ import { itemsOf } from "../../shared/courses";
 import { recordActivity } from "../activity";
 import { ModelError, complete, modelConfig } from "../ai";
 import { getCourse, getPackageJson } from "../catalog";
+import { cnDate } from "../../shared/heatmap";
+import { giveBackDaily, takeDaily } from "../db";
 import { type Ctx, HttpError, type Router, json } from "../http";
 import { adminLink, enqueue, flush } from "../notify";
 import { isAdmin, requireAdmin, requireUser, shownName, viewerId } from "./common";
@@ -253,12 +255,8 @@ export function pinRoutes(api: Router) {
     if (pin.kind === "note") throw new HttpError(400, "标记不能请 AI 回答；想问的话请改用「提问」");
     const db = c.env.DB;
     if (await activeExam(db, u.id)) throw new HttpError(403, "测验进行中，不能请 AI 回答。交卷之后就可以使用");
-    const dayStart = Date.parse(`${new Date(Date.now() + 8 * 3_600_000).toISOString().slice(0, 10)}T00:00:00+08:00`);
-    const [mine, onPin] = await Promise.all([
-      db.prepare("SELECT COUNT(*) AS n FROM pin_messages WHERE author_kind = 'agent' AND user_id = ? AND created_at >= ?").bind(u.id, dayStart).first<{ n: number }>(),
-      db.prepare("SELECT COUNT(*) AS n FROM pin_messages WHERE author_kind = 'agent' AND pin_id = ?").bind(pin.id).first<{ n: number }>(),
-    ]);
-    if ((mine?.n ?? 0) >= AI_DAILY_LIMIT) throw new HttpError(429, `今天请 AI 回答的次数用完了（每天 ${AI_DAILY_LIMIT} 次）`);
+    const day = cnDate(Date.now());
+    const onPin = await db.prepare("SELECT COUNT(*) AS n FROM pin_messages WHERE author_kind = 'agent' AND pin_id = ?").bind(pin.id).first<{ n: number }>();
     if ((onPin?.n ?? 0) >= AI_PER_PIN) throw new HttpError(429, `这颗钉子 AI 已经回答了 ${AI_PER_PIN} 次，接下来请同学们讨论吧`);
 
     const meta = await getCourse(db, pin.course);
@@ -285,10 +283,12 @@ export function pinRoutes(api: Router) {
     ]
       .filter((x) => x !== null)
       .join("\n");
+    if (!(await takeDaily(db, u.id, "pin_ai", day, AI_DAILY_LIMIT))) throw new HttpError(429, `今天请 AI 回答的次数用完了（每天 ${AI_DAILY_LIMIT} 次）`);
     let text: string;
     try {
       text = (await complete(cfg, { system: AI_SYSTEM, user, maxTokens: 800, json: false })).text.trim();
     } catch (err) {
+      await giveBackDaily(db, u.id, "pin_ai", day);
       console.error(JSON.stringify({ msg: "pin ai failed", error: String(err) }));
       throw new HttpError(502, err instanceof ModelError ? "AI 暂时没回应，过一会儿再试" : "AI 出了点问题，过一会儿再试");
     }

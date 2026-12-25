@@ -48,7 +48,7 @@
 
 ![The population and the sampling distribution for the mean is shown first. Then 5 different samples are shown. One sample's bootstrap distribution doesn't contain the population mean at all. The other four samples' bootstrap distributions do contain the population mean with one centered on it, two clearly containing it, and one containing it in one of its tails.](https://raw.githubusercontent.com/DS-100/course-notes/main/content/inference_causality/images/bootstrapped_samples.png)
 
-在现实世界中，我们不知道总体分布。引导抽样分布的中心是应用于我们原始样本的估计量，因此我们无法了解估计量的真实期望值；引导抽样**的中心和分布范围是** *近似值***。引导抽样**并不能提高我们的估计值**。引导抽样分布的质量也取决于原始样本的质量。如果我们的原始样本不是总体的一个代表性样本（如上图中的样本 5），那么引导抽样就几乎毫无用处。
+在现实世界中，我们不知道总体分布。引导抽样分布的中心是应用于我们原始样本的估计量，因此我们无法了解估计量的真实期望值；引导抽样的**中心和分布范围是*近似值***。引导抽样**并不能提高我们的估计值**。引导抽样分布的质量也取决于原始样本的质量。如果我们的原始样本不是总体的一个代表性样本（如上图中的样本 5），那么引导抽样就几乎毫无用处。
 
 > **注意——引导抽样局限性**
 > 总体而言，引导抽样在 *大样本* 时效果更好，此时总体分布 *不严重倾斜*（无异常值），且估计量为 *“低方差”*（对极端值不敏感）。

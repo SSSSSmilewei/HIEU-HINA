@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-headfile",
+  "type": "choice",
+  "origin": "review",
+  "title": "HEAD 文件",
+  "prompt": "在 `master` 分支上查看 `.git/HEAD`，内容是什么样的？",
+  "options": [
+   "最新提交的 40 位 SHA-1",
+   "`refs/remotes/origin/HEAD`",
+   "`ref: refs/heads/master`"
+  ],
+  "answer": 2,
+  "explain": "`HEAD` 通常是指向分支引用的符号引用；分离头指针时才直接存 SHA-1。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-branchfile",
+  "type": "choice",
+  "origin": "review",
+  "title": "分支文件",
+  "prompt": "`.git/refs/heads/test` 这个引用里保存的是什么？",
+  "options": [
+   "一个提交对象的 SHA-1",
+   "该分支全部提交的列表",
+   "分支创建时的工作目录快照"
+  ],
+  "answer": 0,
+  "explain": "一个分支就是指向某个提交的引用。",
+  "keepOrder": true
+ }
+]

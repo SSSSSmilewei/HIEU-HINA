@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-push-borrow",
+  "type": "choice",
+  "origin": "review",
+  "title": "持有引用时 push",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let mut v = vec![1, 2, 3];\n    let first = &v[0];\n    v.push(4);\n    println!(\"{first}\");\n}\n```",
+  "options": [
+   "不能：`first` 还在借用 `v`，不能 `push`",
+   "能，输出 1",
+   "能，`first` 会跟着更新，输出 4"
+  ],
+  "answer": 0,
+  "explain": "`push` 可能让 vector 重新分配内存，原来的引用就会悬垂，所以借用规则禁止。"
+ },
+ {
+  "id": "q-get",
+  "type": "choice",
+  "origin": "review",
+  "title": "越界访问",
+  "prompt": "`v` 只有 3 个元素，`v.get(100)` 的结果是什么？",
+  "options": [
+   "返回 `None`",
+   "程序 panic 并打印越界信息",
+   "返回 0"
+  ],
+  "answer": 0,
+  "explain": "`get` 返回 `Option`；用 `&v[100]` 才会 panic。"
+ },
+ {
+  "id": "q-iter-mut",
+  "type": "text",
+  "origin": "review",
+  "title": "修改元素",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let mut v = vec![1, 2, 3];\n    for n in &mut v {\n        *n += 10;\n    }\n    println!(\"{v:?}\");\n}\n```",
+  "answer": [
+   "[11, 12, 13]"
+  ],
+  "explain": "遍历 `&mut v` 拿到可变引用，用 `*n` 解引用后加 10。"
+ }
+]

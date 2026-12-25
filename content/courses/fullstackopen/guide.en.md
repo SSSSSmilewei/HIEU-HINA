@@ -4,21 +4,21 @@
 
 ## What this course is
 
-Full Stack Open is the University of Helsinki's free full stack web development MOOC: modern web applications with JavaScript, a React single-page frontend, Node.js and Express on the server, data stored in MongoDB, APIs in both REST and GraphQL, plus testing, TypeScript, React Native, CI/CD, containers and relational databases. All fourteen parts (Part 0–13) are mirrored here in the official bilingual edition. The official estimate is 15–20 hours per part, so the whole course adds up to more than 200 hours.
+Full Stack Open is the University of Helsinki's free full stack web development MOOC: modern web applications with JavaScript, a React single-page frontend, Node.js and Express on the server, data stored in MongoDB, APIs in both REST and GraphQL, plus testing, TypeScript, React Native, CI/CD, containers and relational databases. All fourteen parts (Part 0–13) are mirrored here in Chinese and English. The official estimate is 15–20 hours per part, so the whole course adds up to more than 200 hours.
 
 The course is built by the teaching team led by Matti Luukkainen. You do not need prior JavaScript knowledge, but you do need solid general programming skills, basic web programming and database concepts, and working knowledge of Git.
 
-## Where the bilingual text comes from
+## Where the two languages come from
 
-Every chapter here has a Chinese page and an English page: the Chinese is the official translation maintained by the Helsinki team in the official repository, and the English is the official original of the same chapter. Both are reproduced as-is under CC BY-NC-SA 3.0 for non-commercial study within our school only, as noted in the quote block at the top of every page.
+Every chapter here has a Chinese page and an English page: the English is the current official original from the official repository, and the Chinese is an unofficial machine-assisted translation by the HIANA association that has only been spot-checked. Both are shared under CC BY-NC-SA 3.0 for non-commercial study, as noted in the quote block at the top of every page.
 
-The official Chinese translation does not always track the latest English revision, so for some chapters the English shown here is the official historical version that the Chinese translation was based on. That way the two panes you read side by side are the same edition of the material and the paragraphs line up. Note also that **the official Chinese translation of Part 13a stops after line 87**; the remainder of that chapter retains the official English text as-is.
+The official Chinese translation lags behind the current English edition, so it is not used here. The official submission system and the exercise numbering follow the English edition; wherever the Chinese reads oddly or disagrees with the English, trust the English original.
 
 ## How to study on this site
 
 The fourteen parts are numbered from 0 and the official advice is to study them in order (mastery learning): read the material, do enough exercises of one part, and only then move on. The viewer lets you switch between Chinese, English and side-by-side mode; when a translation feels off, switch to the English original and compare.
 
-Reading items carry comprehension checks (42 in-site practice questions in total, covering multiple choice, fill-in, and in-browser code exercises) to verify that you understood each chapter; they supplement rather than replace the official exercises. **This course does not include an in-site timed final exam**; progress is evaluated primarily through the 42 in-site practice checks and the official exercise submission system (studies.cs.helsinki.fi).
+Reading items carry comprehension checks (44 in-site practice questions in total, covering multiple choice, fill-in, and in-browser code exercises) to verify that you understood each chapter; they supplement rather than replace the official exercises. **This course does not include an in-site timed final exam**; progress is evaluated primarily through the 44 in-site practice checks and the official exercise submission system (studies.cs.helsinki.fi).
 
 ## How to do the official exercises
 
@@ -28,7 +28,7 @@ The exercises are the heart of this course — reading without building is not l
 
 ## Parts overview and what is optional
 
-The main track (Parts 0–9): React and data flow (0–2), Node.js, Express and MongoDB (3), testing and user authentication (4–5), Redux state management (6), routing, styling and bundling (7), GraphQL (8), TypeScript (9). Finishing Parts 0–5 already means you can build and deploy a full stack application on your own — that range is also the official core course covered by the certificate.
+The main track (Parts 0–9): React and data flow (0–2), Node.js, Express and MongoDB (3), testing, user authentication and frontend routing (4–5), state management with Zustand, TanStack Query and Context (6), more on hooks, bundlers and further topics (7), GraphQL (8), TypeScript (9). Finishing Parts 0–5 already means you can build and deploy a full stack application on your own — that range is also the official core course covered by the certificate.
 
 Optional parts (learn as needed):
 

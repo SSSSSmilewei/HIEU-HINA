@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-skip",
+  "type": "choice",
+  "origin": "review",
+  "title": "哪些位置进损失",
+  "prompt": "SFT 训练时，下面哪种 token 会参与损失计算？",
+  "options": [
+   "助手回复正文和紧随其后的 `<|im_end|>`",
+   "系统提示、用户提问以及它们前后的 `<|im_start|>` 角色标记",
+   "系统提示的内容",
+   "补齐长度用的填充位置"
+  ],
+  "answer": 0,
+  "explain": "其余位置标签为 `-100`，交叉熵会跳过，`masked_loss` 也只按监督 token 数平均。"
+ },
+ {
+  "id": "q-empty",
+  "type": "choice",
+  "origin": "review",
+  "title": "整批都没有回复",
+  "prompt": "如果一个批次里没有任何完整的助手回复，`masked_loss` 会怎样？",
+  "options": [
+   "返回保留计算图的零损失，避免除以零",
+   "返回无穷大，提示数据有问题",
+   "抛出异常并终止训练",
+   "改为对所有位置求平均"
+  ],
+  "answer": 0,
+  "explain": "返回 `loss.sum() * 0.0`，梯度累积在多卡上仍能保持同步。"
+ }
+]

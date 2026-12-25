@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q-format",
+  "type": "choice",
+  "origin": "review",
+  "title": "笔记格式",
+  "prompt": "NoteTool 的每条笔记用什么格式保存？",
+  "options": [
+   "带 YAML 元数据头的 Markdown 文件",
+   "存进关系数据库，每一条笔记单独建立一张带固定字段的数据表",
+   "只能由程序读取的二进制文件",
+   "全部追加在同一行纯文本里"
+  ],
+  "answer": 0,
+  "explain": "人能直接看和改，机器能解析元数据，也适合用 Git 管版本。"
+ },
+ {
+  "id": "q-type",
+  "type": "choice",
+  "origin": "review",
+  "title": "记成什么类型",
+  "prompt": "重构任务中发现「缺少测试数据库，迁移脚本没法验证」。按本节分类最适合记成哪种类型？",
+  "options": [
+   "`blocker`",
+   "`conclusion`",
+   "`reference`",
+   "`task_state`"
+  ],
+  "answer": 0,
+  "explain": "`blocker` 记录阻塞问题；`conclusion` 是结论，`action` 是下一步行动。"
+ }
+]

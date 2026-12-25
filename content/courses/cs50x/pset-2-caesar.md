@@ -199,7 +199,7 @@ Usage: ./caesar key
 check50 cs50/problems/2026/x/caesar
 ```
 
-<details markdown="1"><summary>如何使用 `debug50`</summary>
+<details markdown="1"><summary>如何使用 <code>debug50</code></summary>
 
 想运行 `debug50`？在用 `make` 成功编译代码之后，可以这样做：
 

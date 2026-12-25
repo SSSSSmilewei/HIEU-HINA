@@ -1,931 +1,269 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), October 2026 edition. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
-So far, we have followed the state management conventions recommended by React. We have placed the state and the methods for handling it to [the root component](https://reactjs.org/docs/lifting-state-up.html) of the application. The state and its handler methods have then been passed to other components with props. This works up to a certain point, but when applications grow larger, state management becomes challenging. 
+We have followed React's recommended practice for managing application state by defining the state needed by multiple components and the functions that handle it in the [top-level](https://reactjs.org/docs/lifting-state-up.html) components of the component hierarchy. Most of the state and the functions handling it have typically been defined directly in the root component and passed via props to the components that need them. This works up to a point, but as the application grows, state management becomes challenging.
 
-### Flux-architecture
+### Flux architecture
 
-Facebook developed the [Flux](https://facebook.github.io/flux/docs/in-depth-overview/)- architecture to make state management easier. In Flux, the state is separated completely from the React-components into its own <i>stores</i>.
-State in the store is not changed directly, but with different <i>actions</i>.
+Facebook developed the [Flux](https://facebookarchive.github.io/flux/docs/in-depth-overview) architecture in the early days of React's history to ease state management problems. In Flux, the management of application state is separated entirely into external <i>stores</i> outside of React components. The state in the store is not changed directly but through specific <i>actions</i> that are created to that purpose.
 
-When an action changes the state of the store, the views are rerendered: 
+When an action changes the store's state, the views are re-rendered:
 
-![](https://facebook.github.io/flux/img/overview/flux-simple-f8-diagram-1300w.png)
+![Action -> Dispatcher -> Store -> View](/learn/fullstackopen/img/i-6-flux1.webp)
 
-If some action on the application, for example pushing a button, causes the need to change the state, the change is made with an action. 
-This causes rerendering the view again: 
+If the use of the application (e.g., pressing a button) causes a need to change the state, the change is made through an action. This in turn causes the view to be re-rendered:
 
-![](https://facebook.github.io/flux/img/overview/flux-simple-f8-diagram-with-client-action-1300w.png)
+![Action -> Dispatcher -> Store -> View -> Action -> Dispatcher -> View](/learn/fullstackopen/img/i-6-flux2.webp)
 
-Flux offers a standard way for how and where the application's state is kept and how it is modified. 
+Flux thus provides a standard way for how and where the application state is kept and for making changes to it.
 
 ### Redux
 
-Facebook has an implementation for Flux, but we will be using the [Redux](https://redux.js.org) - library. It works with the same principle, but is a bit simpler. Facebook also uses Redux now instead of their original Flux. 
+[Redux](https://redux.js.org), which follows the Flux architecture, was the dominant state management solution for React applications for nearly a decade. On this course, Redux was also used until spring 2026. Redux has always been plagued by complexity and a large amount of boilerplate code. The situation improved significantly with the introduction of [Redux Toolkit](https://redux-toolkit.js.org/), but despite this, the community continued to develop alternative state management solutions, such as [MobX](https://mobx.js.org/), [Recoil](https://recoiljs.org/) and [Jotai](https://www.npmjs.com/package/jotai). Their popularity has varied.
 
-We will get to know Redux by implementing a counter application yet again: 
+The most interesting, and without a doubt the most popular of the new arrivals is [Zustand](https://zustand.docs.pmnd.rs/), and it is also our choice for a state management solution. Zustand appears to have already caught up with Redux in popularity:
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/1.png)
+![](/learn/fullstackopen/img/i-6-redux-vs-rest.webp)
 
-Create a new create-react-app-application and install </i>redux</i> with the command
+### Zustand
+
+Let's get familiar with Zustand by once again implementing a counter application:
+
+![Rendered integer and three buttons: plus, minus and zero](/learn/fullstackopen/img/i-6-1.webp)
+
+Create a new Vite application and install <i>Zustand</i>:
 
 ```bash
-npm install redux
+npm install zustand
 ```
 
-As in Flux, in Redux the state is also stored in a [store](https://redux.js.org/basics/store).
+The first version, where only the counter increment works, is as follows:
 
-The whole state of the application is stored into <i>one</i> JavaScript-object in the store. Because our application only needs the value of the counter, we will save it straight to the store. If the state was more complicated, different things in the state would be saved as separate fields of the object. 
+```bash
+import { create } from 'zustand'
 
-The state of the store is changed with [actions](https://redux.js.org/basics/actions). Actions are objects, which have at least a field determining the <i>type</i> of the action. 
-Our application needs for example the following action: 
-
-```js
-{
-  type: 'INCREMENT'
-}
-```
-
-If there is data involved with the action, other fields can be declared as needed.  However, our counting app is so simple that the actions are fine with just the type field. 
-
-The impact of the action to the state of the application is defined using a [reducer](https://redux.js.org/basics/reducers). In practice, a reducer is a function which is given the current state and an action as parameters. It <i>returns</i> a new state. 
-
-Let's now define a reducer for our application: 
-
-```js
-const counterReducer = (state, action) => {
-  if (action.type === 'INCREMENT') {
-    return state + 1
-  } else if (action.type === 'DECREMENT') {
-    return state - 1
-  } else if (action.type === 'ZERO') {
-    return 0
-  }
-
-  return state
-}
-```
-
-The first parameter is the <i>state</i> in the store. Reducer returns a <i>new state</i> based on the actions type. 
-
-Let's change the code a bit. It is customary to use the [switch](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/switch) -command instead of ifs in a reducer. 
-
-Let's also define a [default value](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters) of 0 for the parameter <i>state</i>. Now the reducer works even if the store -state has not been primed yet. 
-
-```js
-const counterReducer = (state = 0, action) => {
-  switch (action.type) {
-    case 'INCREMENT':
-      return state + 1
-    case 'DECREMENT':
-      return state - 1
-    case 'ZERO':
-      return 0
-    default: // if none of the above matches, code comes here
-    return state
-  }
-}
-```
-
-Reducer is never supposed to be called directly from the applications code. Reducer is only given as a parameter to the _createStore_-function which creates the store: 
-
-```js
-import { createStore } from 'redux'
-
-const counterReducer = (state = 0, action) => {
-  // ...
-}
-
-const store = createStore(counterReducer)
-```
-
-The store now uses the reducer to handle <i>actions</i>, which are <i>dispatched</i> or 'sent' to the store with its [dispatch](https://redux.js.org/api/store#dispatchaction)-method.
-
-```js
-store.dispatch({type: 'INCREMENT'})
-```
-
-You can find out the state of the store using the method [getState](https://redux.js.org/api/store#getstate).
-
-For example the following code: 
-
-```js
-const store = createStore(counterReducer)
-console.log(store.getState())
-store.dispatch({type: 'INCREMENT'})
-store.dispatch({type: 'INCREMENT'})
-store.dispatch({type: 'INCREMENT'})
-console.log(store.getState())
-store.dispatch({type: 'ZERO'})
-store.dispatch({type: 'DECREMENT'})
-console.log(store.getState())
-```
-
-would print the following to the console
-
-<pre>
-0
-3
--1
-</pre>
-
-because at first the state of the store is 0. After three <i>INCREMENT</i>-actions the state is 3. In the end, after <i>ZERO</i> and <i>DECREMENT</i> actions, the state is -1.
-
-The third important method the store has is [subscribe](https://redux.js.org/api/store#subscribelistener), which is used to create callback functions the store calls when its state is changed.
-
-If, for example, we would add the following function to subscribe, <i>every change in the store</i> would be printed to the console.
-
-```js
-store.subscribe(() => {
-  const storeNow = store.getState()
-  console.log(storeNow)
-})
-```
-
-so the code
-
-```js
-const store = createStore(counterReducer)
-
-store.subscribe(() => {
-  const storeNow = store.getState()
-  console.log(storeNow)
-})
-
-store.dispatch({ type: 'INCREMENT' })
-store.dispatch({ type: 'INCREMENT' })
-store.dispatch({ type: 'INCREMENT' })
-store.dispatch({ type: 'ZERO' })
-store.dispatch({ type: 'DECREMENT' })
-```
-
-would cause the following to be printed
-
-<pre>
-1
-2
-3
-0
--1
-</pre>
-
-The code of our counter application is the following. All of the code has been written in the same file, so <i>store</i> is straight available for the React-code. We will get to know better ways to structure React/Redux-code later.
-
-```js
-import ReactDOM from 'react-dom'
-import { createStore } from 'redux'
-
-const counterReducer = (state = 0, action) => {
-  switch (action.type) {
-    case 'INCREMENT':
-      return state + 1
-    case 'DECREMENT':
-      return state - 1
-    case 'ZERO':
-      return 0
-    default:
-      return state
-  }
-}
-
-const store = createStore(counterReducer)
+const useCounterStore = create(set => ({
+  counter: 0,
+  increment: () => set(state => ({ counter: state.counter + 1 })),
+}))
 
 const App = () => {
+  const counter = useCounterStore(state => state.counter)
+  const increment = useCounterStore(state => state.increment)
+
   return (
     <div>
+      <div>{counter}</div>
       <div>
-        {store.getState()}
+        <button onClick={increment}>plus</button>
+        <button>minus</button>
+        <button>zero</button>
       </div>
-      <button 
-        onClick={e => store.dispatch({ type: 'INCREMENT' })}
-      >
-        plus
-      </button>
-      <button
-        onClick={e => store.dispatch({ type: 'DECREMENT' })}
-      >
-        minus
-      </button>
-      <button 
-        onClick={e => store.dispatch({ type: 'ZERO' })}
-      >
-        zero
-      </button>
-    </div>
-  )
-}
-
-const renderApp = () => {
-  ReactDOM.render(<App />, document.getElementById('root'))
-}
-
-renderApp()
-store.subscribe(renderApp)
-```
-
-There are a few notable things in the code. 
-<i>App</i> renders the value of the counter by asking it from the store with the method _store.getState()_. The actionhandlers of the buttons <i>dispatch</i> the right actions to the store. 
-
-When the state in the store is changed, React is not able to automatically rerender the application. Thus we have registered a function _renderApp_, which renders the whole app, to listen for changes in the store with the  _store.subscribe_ method. Note that we have to immediately call the _renderApp_ method. Without the call the first rendering of the app would never happen. 
-
-### Redux-notes
-
-Our aim is to modify our note application to use Redux for state management. However, let's first cover a few key concepts through a simplified note application. 
-
-The first version of our application is the following
-
-```js
-const noteReducer = (state = [], action) => {
-  if (action.type === 'NEW_NOTE') {
-    state.push(action.data)
-    return state
-  }
-
-  return state
-}
-
-const store = createStore(noteReducer)
-
-store.dispatch({
-  type: 'NEW_NOTE',
-  data: {
-    content: 'the app state is in redux store',
-    important: true,
-    id: 1
-  }
-})
-
-store.dispatch({
-  type: 'NEW_NOTE',
-  data: {
-    content: 'state changes are made with actions',
-    important: false,
-    id: 2
-  }
-})
-
-const App = () => {
-  return(
-    <div>
-      <ul>
-        {store.getState().map(note=>
-          <li key={note.id}>
-            {note.content} <strong>{note.important ? 'important' : ''}</strong>
-          </li>
-        )}
-        </ul>
+      
     </div>
   )
 }
 ```
 
-So far the application does not have the functionality for adding new notes, although it is possible to do so by dispatching <i>NEW\_NOTE</i> actions. 
-
-Now the actions have a type and a field <i>data</i>, which contains the note to be added:
-
-```js
-{
-  type: 'NEW_NOTE',
-  data: {
-    content: 'state changes are made with actions',
-    important: false,
-    id: 2
-  }
-}
-```
-
-### Pure functions, immutable
-
-The initial version of reducer is very simple:
-
-```js
-const noteReducer = (state = [], action) => {
-  if (action.type === 'NEW_NOTE') {
-    state.push(action.data)
-    return state
-  }
-
-  return state
-}
-```
-
-The state is now an Array. <i>NEW\_NOTE</i>- type actions cause a new note to be added to the state with the [push](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/push) method. 
-
-The application seems to be working, but the reducer we have declared is bad. It breaks the [basic assumption](https://redux.js.org/tutorials/essentials/part-1-overview-concepts#reducers) of Redux reducer that reducers must be [pure functions](https://en.wikipedia.org/wiki/Pure_function).
-
-Pure functions are such, that they <i>do not cause any side effects</i> and they must always return the same response when called with the same parameters. 
-
-We added a new note to the state with the method _state.push(action.data)_ which <i>changes</i> the state of the state-object. This is not allowed. The problem is easily solved by using the [concat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat) method, which creates a <i>new array</i>, which contains all the elements of the old array and the new element: 
-
-```js
-const noteReducer = (state = [], action) => {
-  if (action.type === 'NEW_NOTE') {
-    return state.concat(action.data)
-  }
-
-  return state
-}
-```
-
-A reducer state must be composed of [immutable](https://en.wikipedia.org/wiki/Immutable_object) objects. If there is a change in the state, the old object is not changed, but it is <i>replaced with a new, changed, object</i>. This is exactly what we did with the new reducer: the old array is replaced with the new. 
-
-Let's expand our reducer so that it can handle the change of a notes importance: 
-
-```js
-{
-  type: 'TOGGLE_IMPORTANCE',
-  data: {
-    id: 2
-  }
-}
-```
-
-Since we do not have any code which uses this functionality yet, we are expanding the reducer in the 'test driven' way.
-Let's start by creating a test for handling the action <i>NEW\_NOTE</i>.
-
-To make testing easier, we'll first move the reducer's code to its own module to file <i>src/reducers/noteReducer.js</i>. We'll also add the library [deep-freeze](https://github.com/substack/deep-freeze), which can be used to ensure that the reducer has been correctly defined as an immutable function. 
-Let's install the library as a development dependency
-
-```js
-npm install --save-dev deep-freeze
-```
-
-The test, which we define in file <i>src/reducers/noteReducer.test.js</i>, has the following content: 
-
-```js
-import noteReducer from './noteReducer'
-import deepFreeze from 'deep-freeze'
-
-describe('noteReducer', () => {
-  test('returns new state with action NEW_NOTE', () => {
-    const state = []
-    const action = {
-      type: 'NEW_NOTE',
-      data: {
-        content: 'the app state is in redux store',
-        important: true,
-        id: 1
-      }
-    }
-
-    deepFreeze(state)
-    const newState = noteReducer(state, action)
-
-    expect(newState).toHaveLength(1)
-    expect(newState).toContainEqual(action.data)
-  })
-})
-```
-
-The <i>deepFreeze(state)</i> command ensures that the reducer does not change the state of the store given to it as a parameter. If the reducer uses the _push_ command to manipulate the state, the test will not pass
-
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/2.png)
-
-Now we'll create a test for the <i>TOGGLE\_IMPORTANCE</i> action:
-
-```js
-test('returns new state with action TOGGLE_IMPORTANCE', () => {
-  const state = [
-    {
-      content: 'the app state is in redux store',
-      important: true,
-      id: 1
-    },
-    {
-      content: 'state changes are made with actions',
-      important: false,
-      id: 2
-    }]
-
-  const action = {
-    type: 'TOGGLE_IMPORTANCE',
-    data: {
-      id: 2
-    }
-  }
-
-  deepFreeze(state)
-  const newState = noteReducer(state, action)
-
-  expect(newState).toHaveLength(2)
-
-  expect(newState).toContainEqual(state[0])
-
-  expect(newState).toContainEqual({
-    content: 'state changes are made with actions',
-    important: true,
-    id: 2
-  })
-})
-```
-
-So the following action
-
-```js
-{
-  type: 'TOGGLE_IMPORTANCE',
-  data: {
-    id: 2
-  }
-}
-```
-
-has to change the importance of the note with the id 2.
-
-The reducer is expanded as follows
-
-```js
-const noteReducer = (state = [], action) => {
-  switch(action.type) {
-    case 'NEW_NOTE':
-      return state.concat(action.data)
-    case 'TOGGLE_IMPORTANCE': {
-      const id = action.data.id
-      const noteToChange = state.find(n => n.id === id)
-      const changedNote = { 
-        ...noteToChange, 
-        important: !noteToChange.important 
-      }
-      return state.map(note =>
-        note.id !== id ? note : changedNote 
-      )
-     }
-    default:
-      return state
-  }
-}
-```
-
-We create a copy of the note which importance has changed with the syntax [familiar from part 2](https://fullstackopen.com/en/part2/altering_data_in_server#changing-the-importance-of-notes), and replace the state with a new state containing all the notes which have not changed and the copy of the changed note <i>changedNote</i>.
-
-Let's recap what goes on in the code. First, we search for a specific note object, the importance of which we want to change: 
-
-```js
-const noteToChange = state.find(n => n.id === id)
-```
-
-then we create a new object, which is a <i>copy</i> of the original note, only the value of the <i>important</i> field has been changed to the opposite of what it was: 
-
-```js
-const changedNote = { 
-  ...noteToChange, 
-  important: !noteToChange.important 
-}
-```
-
-A new state is then returned. We create it by taking all of the notes from the old state except for the desired note, which we replace with its slightly altered copy: 
-
-```js
-state.map(note =>
-  note.id !== id ? note : changedNote 
-)
-```
-
-### Array spread syntax
-
-Because we now have quite good tests for the reducer, we can refactor the code safely. 
-
-Adding a new note creates the state it returns with Arrays _concat_-function. Let's take a look at how we can achieve the same by using the JavaScript [array spread](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_operator) -syntax:
-
-```js
-const noteReducer = (state = [], action) => {
-  switch(action.type) {
-    case 'NEW_NOTE':
-      return [...state, action.data]
-    case 'TOGGLE_IMPORTANCE':
-      // ...
-    default:
-    return state
-  }
-}
-```
-
-The spread -syntax works as follows. If we declare
-
-```js
-const numbers = [1, 2, 3]
-```
-
-<code>...numbers</code> breaks the array up into individual elements, which can be placed in another array.
-
-```js
-[...numbers, 4, 5]
-```
-
-and the result is an array `[1, 2, 3, 4, 5]`.
-
-If we would have placed the array to another array without the spread
-
-```js
-[numbers, 4, 5]
-```
-
-the result would have been `[ [1, 2, 3], 4, 5]`.
-
-When we take elements from an array by [destructuring](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment), a similar looking syntax is used to <i>gather</i> the rest of the elements: 
-
-```js
-const numbers = [1, 2, 3, 4, 5, 6]
-
-const [first, second, ...rest] = numbers
-
-console.log(first)     // prints 1
-console.log(second)   // prints 2
-console.log(rest)     // prints [3, 4, 5, 6]
-```
-
-<div class="tasks">
-
-### Exercises 6.1.-6.2.
-
-Let's make a simplified version of the unicafe-exercise from part 1. Let's handle the state management with Redux. 
-
-You can take the project from this repository https://github.com/fullstack-hy2020/unicafe-redux for the base of your project. 
-
-<i>Start by removing the git-configuration of the cloned repository, and by installing dependencies</i>
+The application starts by creating the <i>store</i>, i.e., the global state, using Zustand's [create](https://zustand.docs.pmnd.rs/reference/apis/create) function:
 
 ```bash
-cd unicafe-redux   // go to the directory of cloned repository
-rm -rf .git
-npm install
+import { create } from 'zustand'
+
+const useCounterStore = create(set => ({
+  counter: 0,
+  increment: () => set(state => ({ counter: state.counter + 1 })),
+}))
 ```
 
-#### 6.1: unicafe revisited, step1
-
-Before implementing the functionality of the UI, let's implement the functionality required by the store. 
-
-We have to save the number of each kind of feedback to the store, so the form of the state in the store is: 
+The function receives as a parameter a <i>function</i> that returns the state to be defined for the application. The parameter is thus the following:
 
 ```js
-{
-  good: 5,
-  ok: 4,
-  bad: 2
-}
-```
-
-The project has the following base for a reducer: 
-
-```js
-const initialState = {
-  good: 0,
-  ok: 0,
-  bad: 0
-}
-
-const counterReducer = (state = initialState, action) => {
-  console.log(action)
-  switch (action.type) {
-    case 'GOOD':
-      return state
-    case 'OK':
-      return state
-    case 'BAD':
-      return state
-    case 'ZERO':
-      return state
-  }
-  return state
-}
-
-export default counterReducer
-```
-
-and a base for its tests
-
-```js
-import deepFreeze from 'deep-freeze'
-import counterReducer from './reducer'
-
-describe('unicafe reducer', () => {
-  const initialState = {
-    good: 0,
-    ok: 0,
-    bad: 0
-  }
-
-  test('should return a proper initial state when called with undefined state', () => {
-    const state = {}
-    const action = {
-      type: 'DO_NOTHING'
-    }
-
-    const newState = counterReducer(undefined, action)
-    expect(newState).toEqual(initialState)
-  })
-
-  test('good is incremented', () => {
-    const action = {
-      type: 'GOOD'
-    }
-    const state = initialState
-
-    deepFreeze(state)
-    const newState = counterReducer(state, action)
-    expect(newState).toEqual({
-      good: 1,
-      ok: 0,
-      bad: 0
-    })
-  })
+set => ({
+  counter: 0,
+  increment: () => set(state => ({ counter: state.counter + 1 })),
 })
 ```
 
-**Implement the reducer and its tests.**
+The state thus has <i>counter</i> defined with a value of zero, and <i>increment</i> which is a function.
 
-In the tests, make sure that the reducer is an <i>immutable function</i> with the <i>deep-freeze</i>-library. 
-Ensure that the provided first test passes, because Redux expects that the reducer returns a sensible original state when it is called so that the first parameter <i>state</i>, which represents the previous state, is 
-<i>undefined</i>.
-
-Start by expanding the reducer so that both tests pass. Then add the rest of the tests, and finally the functionality which they are testing. 
-
-A good model for the reducer is the [redux-notes](https://fullstackopen.com/en/part6/flux_architecture_and_redux#pure-functions-immutable)
-example above. 
-
-#### 6.2: unicafe revisited, step2
-
-Now implement the actual functionality of the application. 
-
-Note that since all the code is in the file <i>index.js</i> and you might need to manually reload the page after each change since the automatic reloading of the browser content does not always work for that file!
-
-</div>
-
-### Uncontrolled form
-
-Let's add the functionality for adding new notes and changing their importance: 
+The application's components can access the values and functions defined in the state through the <i>useCounterStore</i> function defined using Zustand's <i>create</i>. The <i>App</i> component uses <i>selectors</i> to retrieve the <i>counter</i> value and the <i>increment</i> function from the state:
 
 ```js
-const generateId = () =>
-  Number((Math.random() * 1000000).toFixed(0))
-
 const App = () => {
-  const addNote = (event) => {
-    event.preventDefault()
-    const content = event.target.note.value
-    event.target.note.value = ''
-    store.dispatch({
-      type: 'NEW_NOTE',
-      data: {
-        content,
-        important: false,
-        id: generateId()
-      }
-    })
-  }
-
-  const toggleImportance = (id) => {
-    store.dispatch({
-      type: 'TOGGLE_IMPORTANCE',
-      data: { id }
-    })
-  }
+  // highlight-start
+  // using selector to pick right part of the store state
+  const counter = useCounterStore(state => state.counter)
+  const increment = useCounterStore(state => state.increment)
+  // highlight-end
 
   return (
     <div>
-      <form onSubmit={addNote}>
-        <input name="note" /> 
-        <button type="submit">add</button>
-      </form>
-      <ul>
-        {store.getState().map(note =>
-          <li
-            key={note.id} 
-            onClick={() => toggleImportance(note.id)}
-          >
-            {note.content} <strong>{note.important ? 'important' : ''}</strong>
-          </li>
-        )}
-      </ul>
+      <div>{counter}</div> // highlight-line
+      <div>
+        <button onClick={increment}>plus</button>  // highlight-line
+        <button>minus</button>
+        <button>zero</button>
+      </div>
+      
     </div>
   )
 }
 ```
 
-The implementation of both functionalities is straightforward. It is noteworthy that we <i>have not</i> bound the state of the form fields to the state of the <i>App</i> component like we have previously done. React calls this kind of form [uncontrolled](https://reactjs.org/docs/uncontrolled-components.html).
-
->Uncontrolled forms have certain limitations (for example, dynamic error messages or disabling the submit button based on input are not possible). However they are suitable for our current needs. 
-
-You can read more about uncontrolled forms [here](https://goshakkk.name/controlled-vs-uncontrolled-inputs-react/).
-
-The method handling adding new notes is simple, it just dispatches the action for adding notes: 
+The code stores counter value of the store into a variable as follows:
 
 ```js
-addNote = (event) => {
-  event.preventDefault()
-  const content = event.target.note.value  // highlight-line
-  event.target.note.value = ''
-  store.dispatch({
-    type: 'NEW_NOTE',
-    data: {
-      content,
-      important: false,
-      id: generateId()
-    }
-  })
+const counter = useCounterStore(state => state.counter)
+```
+
+A selector function <i>state => state.counter</i> is used, which determines what is returned from the store's contents. In the same way, the function stored in the store is retrieved into the variable <i>increment</i>.
+
+The state function <i>increment</i>, which was defined as follows, is given as the click handler for the "plus" button:
+
+```js
+const useCounterStore = create(set => ({
+  counter: 0,
+  increment: () => set(state => ({ counter: state.counter + 1 })), // highlight-line
+}))
+```
+
+Let's look at the function definition separately:
+
+```js
+() => set(state => ({ counter: state.counter + 1 }))
+```
+
+This is a function that calls the [set](https://zustand.docs.pmnd.rs/learn/guides/updating-state) function giving another function as a parameter. This function passed as a parameter defines how the state changes:
+
+```js
+state => ({ counter: state.counter + 1 })
+```
+
+which is shorthand for:
+
+```js
+state => {
+  return { counter: state.counter + 1 }
 }
 ```
 
-We can get the content of the new note straight from the form field. Because the field has a name, we can access the content via the event object <i>event.target.note.value</i>.  
+The function returns a new state, which it computes based on the old state that it can access using the parameter <i>state</i>. So if the old state is, for example:
 
 ```js
-<form onSubmit={addNote}>
-  <input name="note" /> // highlight-line
-  <button type="submit">add</button>
-</form>
-```
-
-A note's importance can be changed by clicking its name. The event handler is very simple: 
-
-```js
-toggleImportance = (id) => {
-  store.dispatch({
-    type: 'TOGGLE_IMPORTANCE',
-    data: { id }
-  })
+{
+  counter: 1,
+  increment: // function definition
 }
 ```
-### Action creators
 
-We begin to notice that, even in applications as simple as ours, using Redux can simplify the frontend code. However, we can do a lot better. 
-
-It is actually not necessary for React-components to know the Redux action types and forms. 
-Let's separate creating actions into their own functions: 
+the new state becomes:
 
 ```js
-const createNote = (content) => {
+{
+  counter: 2,
+  increment: // function definition
+}
+```
+
+The state always also contains the state-changing function <i>increment</i>. 
+
+The state transition function
+
+```js
+state => ({ counter: state.counter + 1 })
+```
+
+only affects the <i>counter</i> value in the state.
+
+Nothing would prevent changing the function in the state within the state transition function; for example, if we defined it as follows:
+
+```js
+state => {
   return {
-    type: 'NEW_NOTE',
-    data: {
-      content,
-      important: false,
-      id: generateId()
-    }
-  }
-}
-
-const toggleImportanceOf = (id) => {
-  return {
-    type: 'TOGGLE_IMPORTANCE',
-    data: { id }
+    counter: state.counter + 1 ,
+    increment: console.log('increment broken')
   }
 }
 ```
 
-Functions that create actions are called [action creators](https://redux.js.org/advanced/async-actions#synchronous-action-creators).
+the increment button would only work the first time; after that, pressing the button would only print to the console.
 
-The <i>App</i> component does not have to know anything about the inner representation of the actions anymore, it just gets the right action by calling the creator-function: 
-
-```js
-const App = () => {
-  const addNote = (event) => {
-    event.preventDefault()
-    const content = event.target.note.value
-    event.target.note.value = ''
-    store.dispatch(createNote(content)) // highlight-line
-    
-  }
-  
-  const toggleImportance = (id) => {
-    store.dispatch(toggleImportanceOf(id))// highlight-line
-  }
-
-  // ...
-}
-```
-
-### Forwarding Redux-Store to various components
-
-Aside from the reducer, our application is in one file. This is of course not sensible, and we should separate <i>App</i> into its own module. 
-
-Now the question is, how can the <i>App</i> access the store after the move? And more broadly, when a component is composed of many smaller components, there must be a way for all of the components to access the store. 
-There are multiple ways to share the redux-store with components. First we will look into the newest, and possibly the easiest way using the [hooks](https://react-redux.js.org/api/hooks)-api of the [react-redux](https://react-redux.js.org/) library.
-
-First we install react-redux
-
-```bash
-npm install react-redux
-```
-
-Next we move the _App_ component into its own file _App.js_. Let's see how this affects the rest of the application files.
-
-_index.js_ becomes:
+When the new state is set as:
 
 ```js
-import ReactDOM from 'react-dom'
-import { createStore } from 'redux'
-import { Provider } from 'react-redux' // highlight-line
-import App from './App'
-import noteReducer from './reducers/noteReducer'
-
-const store = createStore(noteReducer)
-
-ReactDOM.render(
-  <Provider store={store}>  // highlight-line
-    <App />
-  </Provider>,  // highlight-line
-  document.getElementById('root')
-)
+state => ({ counter: state.counter + 1 })
 ```
 
-Note, that the application is now defined as a child of a [Provider](https://react-redux.js.org/api/provider) -component provided by the react redux library.
-The application's store is given to the Provider as its attribute <i> 
-store</i>.
-
-Defining the action creators has been moved to the file <i>reducers/noteReducer.js</i> where the reducer is defined. File looks like this:
+only the value of the <i>counter</i> key in the state is updated; the new state is obtained by merging the old state with the value returned by the state-changing function. This is why the following state transition function:
 
 ```js
-const noteReducer = (state = [], action) => {
-  // ...
-}
-
-const generateId = () =>
-  Number((Math.random() * 1000000).toFixed(0))
-
-export const createNote = (content) => { // highlight-line
-  return {
-    type: 'NEW_NOTE',
-    data: {
-      content,
-      important: false,
-      id: generateId()
-    }
-  }
-}
-
-export const toggleImportanceOf = (id) => { // highlight-line
-  return {
-    type: 'TOGGLE_IMPORTANCE',
-    data: { id }
-  }
-}
-
-export default noteReducer
+state => ({})
 ```
 
-If the application has many components which need the store, the <i>App</i>-component must pass <i>store</i> as props to all of those components.
+does not affect the state at all.
 
-The module now has multiple [export](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/export) commands. 
-
-The reducer function is still returned with the <i>export default</i> command, so the reducer can be imported the usual way: 
+Let's complete the application for the remaining buttons as well:
 
 ```js
-import noteReducer from './reducers/noteReducer'
-```
-
-A module can have only <i>one default export</i>, but multiple "normal" exports
-
-```js
-export const createNote = (content) => {
-  // ...
-}
-
-export const toggleImportanceOf = (id) => { 
-  // ...
-}
-```
-
-Normally (not as defaults) exported functions can be imported with the curly brace syntax:
-
-```js
-import { createNote } from './../reducers/noteReducer'
-```
-
-Code for the <i>App</i> component
-
-```js
-import { createNote, toggleImportanceOf } from './reducers/noteReducer' // highlight-line
-import { useSelector, useDispatch } from 'react-redux'  // highlight-line
+const useCounterStore = create(set => ({
+  counter: 0,
+  increment: () => set(state => ({ counter: state.counter + 1 })),
+  decrement: () => set(state => ({ counter: state.counter - 1 })),
+  zero: () => set(() => ({ counter: 0 })),  
+}))
 
 const App = () => {
-  const dispatch = useDispatch()  // highlight-line
-  const notes = useSelector(state => state)  // highlight-line
-
-  const addNote = (event) => {
-    event.preventDefault()
-    const content = event.target.note.value
-    event.target.note.value = ''
-    dispatch(createNote(content))  // highlight-line
-  }
-
-  const toggleImportance = (id) => {
-    dispatch(toggleImportanceOf(id)) // highlight-line
-  }
+  const counter = useCounterStore(state => state.counter)
+  const increment = useCounterStore(state => state.increment)
+  const decrement = useCounterStore(state => state.decrement)
+  const zero = useCounterStore(state => state.zero)
 
   return (
     <div>
-      <form onSubmit={addNote}>
-        <input name="note" /> 
-        <button type="submit">add</button>
-      </form>
-      <ul>
-        {notes.map(note =>  // highlight-line
-          <li
-            key={note.id} 
-            onClick={() => toggleImportance(note.id)}
-          >
-            {note.content} <strong>{note.important ? 'important' : ''}</strong>
-          </li>
-        )}
-      </ul>
+      <div>{counter}</div>
+      <div>
+        <button onClick={increment}>plus</button>
+        <button onClick={decrement}>minus</button>
+        <button onClick={zero}>zero</button>
+      </div>
+      
+    </div>
+  )
+}
+```
+
+> #### Where do set and state come from?
+>
+> Where does <i>set</i> come from? It is a helper function provided by Zustand's <i>create</i> function, used to update the state. <i>create</i> calls the parameter function it receives and automatically passes <i>set</i> to it. You don't need to call or import it yourself; Zustand takes care of that.
+>
+> Where does <i>state</i> come from? When a function is given as a parameter to <i>set</i> (instead of a new state object directly), Zustand calls that function with the store's current state as its argument. This way, state-updating functions can access the old state to compute the new one.
+
+### Using the state from different components
+
+Let's refactor the application so that the store definition is moved to its own file <i>store.js</i>, and the view is split into multiple components, each defined in their own files.
+
+The contents of <i>store.js</i> are straightforward:
+
+```js
+export const useCounterStore = create(set => ({
+  counter: 0,
+  increment: () => set(state => ({ counter: state.counter + 1 })),
+  decrement: () => set(state => ({ counter: state.counter - 1 })),
+  zero: () => set(() => ({ counter: 0 })),  
+}))
+```
+
+The <i>App</i> component is simplified as follows:
+
+```js
+import Display from './Display'
+import Controls from './Controls'
+
+const App = () => {
+  return (
+    <div>
+      <Display />
+      <Controls />
     </div>
   )
 }
@@ -933,212 +271,565 @@ const App = () => {
 export default App
 ```
 
-There are a few things to note in the code. Previously the code dispatched actions by calling the dispatch method of the redux-store:
+What is noteworthy here is that the <i>App</i> component no longer passes state to its child components. In fact, the component does not touch the state in any way, the store definition has been fully separated outside the component.
+
+The component that renders the counter value is simple:
 
 ```js
-store.dispatch({
-  type: 'TOGGLE_IMPORTANCE',
-  data: { id }
-})
-```
+import { useCounterStore } from './store'
 
-Now it does it with the <i>dispatch</i>-function from the [useDispatch](https://react-redux.js.org/api/hooks#usedispatch) -hook.
-
-```js
-import { useSelector, useDispatch } from 'react-redux'  // highlight-line
-
-const App = () => {
-  const dispatch = useDispatch()  // highlight-line
-  // ...
-
-  const toggleImportance = (id) => {
-    dispatch(toggleImportanceOf(id)) // highlight-line
-  }
-
-  // ...
-}
-```
-
-The <i>useDispatch</i>-hook provides any React component access to the dispatch-function of the redux-store defined in <i>index.js</i>.
-This allows all components to make changes to the state of the redux-store.
-
-The component can access the notes stored in the store with the [useSelector](https://react-redux.js.org/api/hooks#useselector)-hook of the react-redux library.
-
-```js
-import { useSelector, useDispatch } from 'react-redux'  // highlight-line
-
-const App = () => {
-  // ...
-  const notes = useSelector(state => state)  // highlight-line
-  // ...
-}
-```
-
-<i>useSelector</i> receives a function as a parameter. The function either searches for or selects data from the redux-store. 
-Here we need all of the notes, so our selector function returns the whole state:
-
-```js
-state => state
-```
-
-which is a shorthand for
-
-```js
-(state) => {
-  return state
-}
-```
-
-Usually selector functions are a bit more interesting, and return only selected parts of the contents of the redux-store. 
-We could for example return only notes marked as important:
-
-```js
-const importantNotes = useSelector(state => state.filter(note => note.important))  
-```
-
-### More components
-
-Let's separate creating a new note into its own component.
-
-```js
-import { useDispatch } from 'react-redux' // highlight-line
-import { createNote } from '../reducers/noteReducer' // highlight-line
-
-const NewNote = (props) => {
-  const dispatch = useDispatch() // highlight-line
-
-  const addNote = (event) => {
-    event.preventDefault()
-    const content = event.target.note.value
-    event.target.note.value = ''
-    dispatch(createNote(content)) // highlight-line
-  }
+const Display = () => {
+  const counter = useCounterStore(state => state.counter)
 
   return (
-    <form onSubmit={addNote}>
-      <input name="note" />
-      <button type="submit">add</button>
-    </form>
+    <div>{counter}</div>
   )
 }
 
-export default NewNote
+export default Display
 ```
 
-Unlike in the React code we did without Redux, the event handler for changing the state of the app (which now lives in Redux) has been moved away from the <i>App</i> to a child component. The logic for changing the state in Redux is still neatly separated from the whole React part of the application. 
+The component accesses the counter value via the <i>useCounterStore</i> function that defines the store. This is convenient in many ways, for example, there is no need to pass the state to the component through props.
 
-We'll also separate the list of notes and displaying a single note into their own components (which will both be placed in the <i>Notes.js</i> file ):
-
-```js
-import { useDispatch, useSelector } from 'react-redux' // highlight-line
-import { toggleImportanceOf } from '../reducers/noteReducer' // highlight-line
-
-const Note = ({ note, handleClick }) => {
-  return(
-    <li onClick={handleClick}>
-      {note.content} 
-      <strong> {note.important ? 'important' : ''}</strong>
-    </li>
-  )
-}
-
-const Notes = () => {
-  const dispatch = useDispatch() // highlight-line
-  const notes = useSelector(state => state) // highlight-line
-
-  return(
-    <ul>
-      {notes.map(note =>
-        <Note
-          key={note.id}
-          note={note}
-          handleClick={() => 
-            dispatch(toggleImportanceOf(note.id))
-          }
-        />
-      )}
-    </ul>
-  )
-}
-
-export default Notes
-```
-
-The logic for changing the importance of a note is now in the component managing the list of notes. 
-
-There is not much code left in <i>App</i>:
+The component that defines the buttons looks like this:
 
 ```js
-const App = () => {
+import { useCounterStore } from './store'
+
+const Controls = () => {
+  const increment = useCounterStore(state => state.increment)
+  const decrement = useCounterStore(state => state.decrement)
+  const zero = useCounterStore(state => state.zero)
 
   return (
     <div>
-      <NewNote />
-      <Notes />
+      <button onClick={increment}>plus</button>
+      <button onClick={decrement}>minus</button>
+      <button onClick={zero}>zero</button>
+    </div>
+  )
+}
+
+export default Controls
+```
+
+The <i>useCounterStore</i> function takes a selector function as its parameter, which determines which part of the state to use. For example:
+
+```js
+  const increment = useCounterStore(state => state.increment)
+```
+
+Here the selector function <i>state => state.increment</i> picks the value of the <i>increment</i> key from the state — the function that increments the counter — and stores it in the variable <i>increment</i>.
+
+We could also access the entire state as follows:
+
+```js
+  const state = useCounterStore()
+  // does the same as useCounterStore(state => state), i.e., selects the entire state
+```
+
+We could then refer to the counter value and the functions using dot notation, i.e., <i>state.counter</i> and <i>state.increment</i>.
+
+A natural question arises: would it be possible to use multiple parts of the state via destructuring:
+
+```js
+import { useCounterStore } from './store'
+
+const Controls = () => {
+  const { increment, decrement, zero } = useCounterStore() // highlight-line
+
+  return (
+    <div>
+      <button onClick={increment}>plus</button>
+      <button onClick={decrement}>minus</button>
+      <button onClick={zero}>zero</button>
+    </div>
+  )
+}
+
+export default Controls
+```
+
+The solution works, but it has a significant drawback. Destructuring causes the <i>Controls</i> component to be re-rendered every time the counter value changes, even though the component only displays the buttons and not the value itself.
+
+The best practice in Zustand is therefore to select from the state exactly only those parts that are needed in the given component. A component re-renders only when the part of the state it has selected changes. When instead writing:
+
+```js
+  const increment = useCounterStore((state) => state.increment)
+  const decrement = useCounterStore((state) => state.decrement)
+  const zero = useCounterStore((state) => state.zero) 
+```
+
+the component no longer reacts to changes in the counter value, because it has not selected it from the state.
+
+### Reorganizing the state
+
+However, we can achieve quite a neat solution by reorganizing the state as follows:
+
+```js
+export const useCounterStore = create(set => ({
+  counter: 0,
+  actions: {
+    increment: () => set(state => ({ counter: state.counter + 1 })),
+    decrement: () => set(state => ({ counter: state.counter - 1 })),
+    zero: () => set(() => ({ counter: 0 })),
+  }  
+}))
+```
+
+The state-changing functions are now grouped under their own key <i>actions</i>, and they can be selected as a whole and destructured:
+
+```js
+const Controls = () => {
+  
+  const { increment, decrement, zero } = useCounterStore(state => state.actions)
+
+  return (
+    <div>
+      <button onClick={increment}>plus</button>
+      <button onClick={decrement}>minus</button>
+      <button onClick={zero}>zero</button>
     </div>
   )
 }
 ```
 
-<i>Note</i>, responsible for rendering a single note, is very simple, and is not aware that the event handler it gets as props dispatches an action. These kind of components are called [presentational](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) in React terminology. 
+Now no re-rendering occurs, since only the functions have been selected from the state, and they remain the same for the entire lifetime of the store.
 
-<i>Notes</i>, on the other hand, is a [container](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) component, as it contains some application logic: it defines what the event handlers of the <i>Note</i> components do and coordinates the configuration of <i>presentational</i> components, that is, the <i>Note</i>s.
+According to some [best practices](https://tkdodo.eu/blog/working-with-zustand#only-export-custom-hooks), it is not advisable to export the function defining the entire state for use throughout the application. Instead, smaller views that expose only the necessary parts of the state should be created from it. Let's modify <i>store.js</i> as follows:
 
-We will return to the presentational/container division later in this part. 
+```js
+import { create } from 'zustand'
 
-The code of the Redux application can be found on [Github](https://github.com/fullstack-hy2020/redux-notes/tree/part6-1), branch <i>part6-1</i>.
+const useCounterStore = create(set => ({
+  counter: 0,
+  actions: {
+    increment: () => set(state => ({ counter: state.counter + 1 })),
+    decrement: () => set(state => ({ counter: state.counter - 1 })),
+    zero: () => set(() => ({ counter: 0 })),
+  }  
+}))
+
+// the hook functions that are used elsewhere in app
+export const useCounter = () => useCounterStore(state => state.counter)
+export const useCounterControls = () => useCounterStore(state => state.actions)
+```
+
+Now, outside the module defining the state, the functions <i>useCounter</i> — which returns the counter value when called — and <i>useCounterControls</i> — which returns the functions that modify the counter value — are available. The usage changes slightly:
+
+```js
+import { useCounter } from './store' // highlight-line
+
+const Display = () => {
+  const counter = useCounter() // highlight-line
+
+  return (
+    <div>{counter}</div>
+  )
+}
+```
+
+```js
+import { useCounterControls } from './store' // highlight-line
+
+const Controls = () => {
+  const { increment, decrement, zero } = useCounterControls() // highlight-line
+
+  return (
+    <div>
+      <button onClick={increment}>plus</button>
+      <button onClick={decrement}>minus</button>
+      <button onClick={zero}>zero</button>
+    </div>
+  )
+}
+```
+
+When using the state this way, there is no longer a need to use selector functions, as their use is hidden inside the definition of the new helper functions.
+
+The more observant have noticed that the Zustand-related functions are named starting with the word <i>use</i>. The reason for this is that the function returned by Zustand's <i>create</i> function — in our example <i>useCounterStore</i> — is a React [custom hook](https://react.dev/learn/reusing-logic-with-custom-hooks) function. Our own helper functions <i>useCounter</i> and <i>useCounterControls</i> are also essentially custom hooks, because they hide the use of the custom hook <i>useCounterStore</i> inside them.
+
+Custom hooks come with a set of rules, for example, their names are expected to always start with <i>use</i>. The [rules of hooks](https://react.dev/warnings/invalid-hook-call-warning) covered in [Part 1](https://fullstackopen.com/en/part1/a_more_complex_state_debugging_react_apps#rules-of-hooks) also apply to custom hooks!
 
 <div class="tasks">
 
-### Exercises 6.3.-6.8.
+### Submission repository
 
-Let's make a new version of the anecdote voting application from part 1. Take the project from this repository https://github.com/fullstack-hy2020/redux-anecdotes to base your solution on.  
+Unlike in previous course parts, the exercises for this part are made in a separate repository.
 
-If you clone the project into an existing git-repository, <i>remove the git-configuration of the cloned application:</i> 
+So create now a new repository, inside of which you copy the contents of this repository https://github.com/fullstack-hy2020/fs-statemanagement
+
+All of the repository content (except the .git directory) must be copied to the root directory of your repository. So the content of your submission repository root should be exactly as follows:
 
 ```bash
-cd redux-anecdotes  // go to the cloned repository
-rm -rf .git
+.git 
+.github
+.gitignore
+unicafe
+unicafe-tests
+anecdotes
+anecdotes-tests
+query-anecdotes
+query-anecdotes-tests
 ```
 
-The application can be started as usual, but you have to install the dependencies first: 
+There are also automated tests for all the apps that are developed in the exercises of this part.
+
+**From 21st September it is mandatory to have passing tests for submissions**
+
+### Exercise 1
+
+#### 6.1: Unicafe revisited
+
+As the first exercise, you should now create a new version of the Unicafe exercise from Part 1. The application's state management should use Zustand.
+
+Implement the full original functionality of the application in the directory unicafe.
+
+Your application's appearance and functionality should be the same as in Part 1:
+
+![](/learn/fullstackopen/img/i-1-16e.webp)
+
+#### Bonus: Unicafe tests
+
+**From 21st September it is mandatory to have passing tests for submissions**
+
+The exercise repository https://github.com/fullstack-hy2020/fs-statemanagement contains tests for all the apps that are developed in the exercises of this part. Run the tests for the previous exercise locally now:
 
 ```bash
+cd unicafe-tests
 npm install
-npm start
+npx playwright install chromium
+npm test
 ```
 
-After completing these exercises, your application should look like this:
+All the tests should pass, if not, fix your code.
 
-![](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/6/3.png)
+The file .github/workflows/unicafe-tests.yaml defines a GitHub Actions workflow that runs the tests on GitHub when you push code there.
 
-#### 6.3: anecdotes, step1
+Enable the tests by modifying the file as follows:
 
-Implement the functionality for voting anecdotes. The amount of votes must be saved to a Redux-store.
+```bash
+name: Unicafe tests
 
-#### 6.4: anecdotes, step2
+on:
+  push:
+  // highlight-start
+    branches: [main] 
+      // highlight-end
+```
 
-Implement the functionality for adding new anecdotes. 
+Push your code to GitHub and make sure the tests pass:
 
-You can keep the form uncontrolled, like we did [earlier](https://fullstackopen.com/en/part6/flux_architecture_and_redux#uncontrolled-form).
+![](/learn/fullstackopen/img/i-6-tests1.webp)
 
-#### 6.5: anecdotes, step3
+</div>
 
-Make sure that the anecdotes are ordered by the number of votes. 
+### Zustand notes
 
-#### 6.6: anecdotes, step4
+Our goal is to make a Zustand-based version of the good old notes application.
 
-If you haven't done so already, separate the creation of action-objects to [action creator](https://read.reduxbook.com/markdown/part1/04-action-creators.html)-functions and place them in the <i>src/reducers/anecdoteReducer.js</i> file, so do like we have been doing since the chapter [action creators](https://fullstackopen.com/en/part6/flux_architecture_and_redux#action-creators).
+The first version of the application is the following. The <i>App</i> component:
 
-#### 6.7: anecdotes, step5
+```js
+import { useNotes } from './store'
 
-Separate the creation of new anecdotes into its own component called <i>AnecdoteForm</i>. Move all logic for creating a new anecdote into this new component. 
+const App = () => {
+  const notes = useNotes()
 
-#### 6.8: anecdotes, step6
+  return (
+    <div>
+      <ul>
+        {notes.map(note => (
+          <li key={note.id}>
+            {note.important ? <strong>{note.content}</strong> : note.content}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+export default App
+```
 
-Separate the rendering of the anecdote list into its own component called <i>AnecdoteList</i>. Move all logic related to voting for an anecdote to this new component. 
+Store is initially defined as follows:
 
-Now the <i>App</i> component should look like this: 
+```js
+import { create } from 'zustand'
+
+const useNoteStore = create(set => ({
+  notes: [
+    {
+      id: 1,
+      content: 'Zustand is less complex than Redux',
+      important: true,
+    },
+  ],
+}))
+
+export const useNotes = () => useNoteStore(state => state.notes)
+```
+
+For now, the application does not have the functionality to add new notes, and the store does not yet support it. The state has been initialized with one note already added so that we can verify the application can successfully render the state.
+
+### Pure functions and immutable objects
+
+The first attempt at an action that adds a note is the following:
+
+```js
+note => set(
+          state => {
+            state.notes.push(note)
+            return state
+          }
+        )
+```
+
+The function receives a note as a parameter and returns a state where a new note has been added to the old state <i>state</i>.
+
+Our attempt is, however, against the rules. Zustand's [documentation](https://zustand.docs.pmnd.rs/learn/guides/immutable-state-and-merging) states <i>Like with React's useState, we need to update state immutably</i>. As we know, <i>state.notes.push</i> mutates the state object, so the solution must be changed.
+
+The proper way is to use, for example, the [Array.concat](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/concat) function, which does not modify the existing state but creates a new copy of it with the new note added:
+
+```js
+note => set(
+          state => {
+            return { notes: state.notes.concat(note) }
+          }
+        )
+```
+
+The store definition now looks as follows:
+
+```js
+import { create } from 'zustand'
+
+const useNoteStore = create(set => ({
+  notes: [],
+  actions: {
+    add: note => set(
+      state => ({ notes: state.notes.concat(note) })
+    )
+  }
+}))
+
+export const useNotes = () => useNoteStore(state => state.notes)
+export const useNoteActions = () => useNoteStore(state => state.actions)
+```
+
+> #### Array spread syntax
+>
+> Another commonly seen way to do the same thing is to use the array [spread](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax) syntax:
+>
+> ```js
+> state => ({ notes: [...state.notes, note] })
+> ```
+>
+> Here, an array is formed by spreading each element of the <i>state.notes</i> array using spread syntax, and then appending the new note at the end. It is a matter of preference whether to use spread or the <i>concat</i> function.
+
+Technically speaking, state created with Zustand is [immutable](https://developer.mozilla.org/en-US/docs/Glossary/Immutable), and the action functions that modify the state must be [pure functions](https://en.wikipedia.org/wiki/Pure_function).
+
+Pure functions are those that <i>produce no side effects</i> and always return the same result when called with the same parameters.
+
+### Uncontrolled form
+
+Let's add the ability to create new notes to the application:
+
+```js
+import { useNotes, useNoteActions } from './store'
+
+const App = () => {
+  const notes = useNotes()
+  const { add } = useNoteActions() // highlight-line
+
+  const generateId = () => Number((Math.random() * 1000000).toFixed(0))  // highlight-line
+
+ // highlight-start
+  const addNote = (e) => {
+    e.preventDefault()
+    const content = e.target.note.value
+    add({ id: generateId(), content, important: false })
+    e.target.reset()
+  }
+   // highlight-end
+
+  return (
+    <div>
+     // highlight-start
+      <form onSubmit={addNote}>
+        <input name="note" />
+        <button type="submit">add</button>
+      </form>
+       // highlight-end
+      <ul>
+        {notes.map(note => (
+          <li key={note.id}>
+            {note.important ? <strong>{note.content}</strong> : note.content}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+```
+
+The implementation is fairly straightforward. What is noteworthy about adding a new note is that, unlike previous React-implemented forms, we have <i>not</i> bound the form field's value to the state of the <i>App</i> component. React calls such forms [uncontrolled](https://react.dev/learn/sharing-state-between-components#controlled-and-uncontrolled-components).
+
+> Uncontrolled forms have certain limitations. They do not allow, for example, providing validation messages on the fly, disabling the submit button based on content, and so on. However, they are suitable for our use case this time.
+You can read more about the topic [here](https://goshakkk.name/controlled-vs-uncontrolled-inputs-react/) if you wish.
+
+The form is very simple:
+
+```js
+<form onSubmit={addNote}>
+  <input name="note" />
+  <button type="submit">add</button>
+</form>
+```
+
+What is noteworthy about the form is that the input field has a name. This allows the handler function to access the field's value.
+
+The addition handler is also straightforward:
+
+```js
+  const addNote = (e) => {
+    e.preventDefault()
+    const content = e.target.note.value
+    add({ id: generateId(), content, important: false })
+    e.target.reset()
+  }
+```
+
+The content is retrieved from the form's text field using <i>e.target.note.value</i> into a variable, which is used as a parameter in the call to the note-adding function <i>add</i>.
+
+The last line, <i>e.target.reset()</i>, clears the form.
+
+The current code of the application is available in its entirety on [GitHub](https://github.com/fullstack-hy2020/zustand-notes/tree/part6-1), in the branch <i>part6-1</i>.
+
+### More components and functionality
+
+Let's split the application into more components. We'll separate the creation of a new note, the list of notes, and the display of a single note into their own components.
+
+The <i>App</i> component after the change is simple:
+
+```js
+const App = () => (
+  <div>
+    <NoteForm />
+    <NoteList />
+  </div>
+)
+```
+
+Note creation, i.e., <i>NoteForm</i>, doesn't contain anything dramatic, so the code is not shown here.
+
+The component responsible for listing notes, <i>NoteList</i>, looks like the following:
+
+```js
+import { useNotes } from './store'
+import Note from './Note'
+
+const NoteList = () => {
+  const notes = useNotes()
+
+  return (
+    <ul>
+      {notes.map(note => (
+        <Note key={note.id} note={note} />
+      ))}
+    </ul>
+  )
+}
+```
+
+The component fetches the list of notes from the store and creates a corresponding <i>Note</i> component for each, passing the note's data as props:
+
+```js
+const Note = ({ note }) => (
+  <li>
+    {note.important ? <strong>{note.content}</strong> : note.content}
+  </li>
+)
+```
+
+Let's also add the ability to toggle the importance of a note. The component after the change is the following:
+
+```js
+import { useNoteActions } from './store'
+
+const Note = ({ note }) => {
+  const { toggleImportance } = useNoteActions() // highlight-line
+
+  return (
+    <li>
+      {note.important ? <strong>{note.content}</strong> : note.content}
+      // highlight-start
+      <button onClick={() => toggleImportance(note.id)}>
+        {note.important ? 'make not important' : 'make important'}
+      </button>
+      // highlight-end
+    </li>
+  )
+}
+```
+
+The component destructures the importance-toggling function from the return value of <i>useNoteActions</i>, and calls it when the toggle button is clicked.
+
+The implementation of the importance-toggling function looks like the following:
+
+```js
+import { create } from 'zustand'
+
+const useNoteStore = create(set => ({
+  notes: [],
+  actions: {
+    add: note => set(
+      state => ({ notes: state.notes.concat(note) })
+    ),
+    // highlight-start
+    toggleImportance: id => set(
+      state => ({
+        notes: state.notes.map(note =>
+          note.id === id ? { ...note, important: !note.important } : note
+        )
+      })
+    )
+     // highlight-end
+  }
+}))
+
+```
+
+The function receives the id of the note to be modified as a parameter. The new state is formed from the old state using the <i>map</i> function such that all old notes are included, except for the note to be modified, for which a version is created where its importance is toggled:
+
+```js
+{ ...note, important: !note.important } 
+```
+
+The current code of the application is available in its entirety on [GitHub](https://github.com/fullstack-hy2020/zustand-notes/tree/part6-2), in the branch <i>part6-2</i>.
+
+<div class="tasks">
+
+### Exercises 6.2.-6.5.
+
+Let's implement a new version of the anecdote voting application from Part 1. 
+
+Use the project in the *anecdotes* directory of the submission repository as the base for your solution.
+
+#### 6.2: anecdotes, step1
+
+Implement the ability to vote for anecdotes. The number of votes must be stored in the Zustand store.
+
+#### 6.3: anecdotes, step2
+
+Add the ability to add new anecdotes to the application.
+
+You can keep the addition form [uncontrolled](https://fullstackopen.com/en/part6/flux_architecture_and_zustand#uncontrolled-form) as in the earlier example.
+
+#### 6.4: anecdotes, step3
+
+Separate the creation of a new anecdote into its own component called <i>AnecdoteForm</i> and separate the display of the anecdote list into its own component called <i>AnecdoteList</i>.
+
+After this exercise, the <i>App</i> component should look as follows:
 
 ```js
 import AnecdoteForm from './components/AnecdoteForm'
@@ -1148,12 +839,23 @@ const App = () => {
   return (
     <div>
       <h2>Anecdotes</h2>
-      <AnecdoteForm />
       <AnecdoteList />
+      <AnecdoteForm />
     </div>
   )
 }
 
 export default App
 ```
+
+#### 6.5: anecdotes, step4
+
+Ensure that the anecdotes are kept in descending order by number of votes.
+
+**NOTE** In this exercise it is advisable to use the [Array.toSorted](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted) function, which does not sort the original array but creates a sorted copy of it. This is because the Zustand state must not be mutated!
+
+When completing the previous exercises, the application should look like this:
+
+![The application renders anecdotes. Each anecdote also shows the number of votes it has received and a vote button](/learn/fullstackopen/img/i-6-u2.webp)
+
 </div>

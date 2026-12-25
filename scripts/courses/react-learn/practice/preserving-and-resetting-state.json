@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-same-pos",
+  "type": "choice",
+  "origin": "official",
+  "title": "切换 props",
+  "prompt": "下面代码中勾选框切换 `isFancy` 时，`Counter` 的计数会怎样？\n\n```js\n{isFancy ? <Counter isFancy={true} /> : <Counter isFancy={false} />}\n```",
+  "options": [
+   "保留，因为同一位置仍是同一种组件",
+   "清零，因为是两段不同的 JSX",
+   "翻倍，因为两个分支各算一次",
+   "报错，因为缺少 `key`"
+  ],
+  "answer": 0,
+  "explain": "React 按渲染树中的位置和类型决定是否保留 state，不看 JSX 写在哪个分支。"
+ },
+ {
+  "id": "q-key-reset",
+  "type": "choice",
+  "origin": "official",
+  "title": "用 key 重置",
+  "prompt": "聊天输入框在切换联系人后仍保留上一个人的草稿。最简单的修法是？",
+  "options": [
+   "写成 `<Chat key={to.id} contact={to} />`",
+   "把 `Chat` 组件定义移到父组件内部",
+   "在 `Chat` 里用普通变量代替 state",
+   "给外层 `div` 换一个 CSS 类名"
+  ],
+  "answer": 0,
+  "explain": "`key` 不同就视为不同组件，state 会重建。"
+ },
+ {
+  "id": "q-type-change",
+  "type": "choice",
+  "origin": "review",
+  "title": "类型改变",
+  "prompt": "同一位置原来是 `<div><Counter /></div>`，现在渲染 `<section><Counter /></section>`。`Counter` 的 state？",
+  "options": [
+   "被重置",
+   "保留",
+   "保留一半",
+   "与新的 `Counter` 合并"
+  ],
+  "answer": 0,
+  "explain": "父级元素类型变了，整个子树销毁重建。"
+ }
+]

@@ -62,7 +62,7 @@ app -> Clerk.Put/Get --RPC request--> server handler
 
 - **做什么**：在 `src/kvsrv1/lock/lock.go` 里实现 `Acquire` 和 `Release`。
 - **官方要求**：同一把锁同一时刻只能有一个客户端成功 Acquire，其他客户端必须等持有者 Release；锁按名字区分、互相独立。官方提示：每个锁客户端需要一个唯一标识，用 `kvtest.RandValue(8)` 生成随机串。
-- **建议思路**：把锁状态存进以锁名命名的 key。抢锁就是条件写：先 `Get` 读当前 (值, 版本)；若锁空闲（值是空标记、或 key 还不存在）就 `Put(key, 我的标识, 读到的版本)`——版本条件保证并发抢锁只有一个赢，输家收到 `rpc.ErrVersion`，回头重试。Release 由持有者带着当前版本写回「空」标记。谁持有、是否空闲，全部编码在值里，不靠任何本地变量。
+- **建议思路**：把锁状态存进以锁名命名的 key。抢锁就是条件写：先 `Get` 读当前 (值, 版本)；若锁空闲（值是空标记、或 key 还不存在）就 `Put(key, my identifier, the version you read)`——版本条件保证并发抢锁只有一个赢，输家收到 `rpc.ErrVersion`，回头重试。Release 由持有者带着当前版本写回「空」标记。谁持有、是否空闲，全部编码在值里，不靠任何本地变量。
 - **怎么自测**：`make RUN="-run Reliable" lock1`。官方提醒：没实现锁时前两个测试（单客户端）也会通过，真正检验互斥的是 `TestOneClientReliable` 与 `TestManyClientsReliable`。
 
 ### 第三部分：丢消息网络下的键值服务器

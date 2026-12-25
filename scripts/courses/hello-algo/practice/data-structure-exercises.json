@@ -1,0 +1,69 @@
+[
+ {
+  "id": "q-structure-road",
+  "type": "choice",
+  "origin": "official",
+  "title": "判断数据关系",
+  "prompt": "城市道路连接多个路口，一个路口能通往多个路口，路线还可能绕成环。最适合用哪类结构描述？",
+  "options": [
+   "网状结构",
+   "线性结构",
+   "树形结构"
+  ],
+  "answer": 0,
+  "explain": "元素之间是多对多且有环，是网状结构（图）。树形结构是分层的一对多关系，不允许成环。"
+ },
+ {
+  "id": "q-logical-order",
+  "type": "choice",
+  "origin": "official",
+  "title": "地址乱序的链式存储",
+  "prompt": "`A`、`B`、`C` 分别放在 20、7、31 号内存格中，`A` 记录 `B` 的位置，`B` 记录 `C` 的位置。表示的逻辑顺序是？",
+  "options": [
+   "A → B → C",
+   "B → A → C",
+   "C → A → B",
+   "无法确定顺序"
+  ],
+  "answer": 0,
+  "explain": "链式存储的逻辑顺序由节点间记录的连接决定，与内存编号大小无关。按编号排成 B、A、C 是错把地址当顺序。"
+ },
+ {
+  "id": "q-count-ones",
+  "type": "code",
+  "origin": "official",
+  "title": "统计二进制中的 1",
+  "prompt": "输入一个非负整数 `n`（`n < 2^32`），用位运算统计它的二进制表示中有几个 1。不要转成字符串。\n\n样例输入：\n\n```\n11\n```\n\n样例输出：\n\n```\n3\n```",
+  "lang": "python",
+  "starter": "def count_ones(n):\n    count = 0\n    # 用 n & 1 和 n >>= 1 逐位检查\n    return count\n\nprint(count_ones(int(input())))\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "11\n",
+    "stdout": "3\n"
+   },
+   {
+    "name": "n = 0",
+    "stdin": "0\n",
+    "stdout": "0\n"
+   },
+   {
+    "name": "只有一个 1",
+    "stdin": "1024\n",
+    "stdout": "1\n"
+   },
+   {
+    "name": "全是 1",
+    "stdin": "4294967295\n",
+    "stdout": "32\n"
+   },
+   {
+    "name": "一般情况",
+    "stdin": "2024\n",
+    "stdout": "7\n"
+   }
+  ],
+  "hint": "`while n:` 当 `n` 变成 0 时结束。",
+  "explain": "循环执行：`count += n & 1`，然后 `n >>= 1`，直到 `n` 为 0。也可以反复做 `n &= n - 1`，每次消掉最右边的一个 1，循环次数正好等于 1 的个数。"
+ }
+]

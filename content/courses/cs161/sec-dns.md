@@ -234,6 +234,6 @@ Kaminsky 攻击允许在路上攻击者竞速，直到其伪造响应先到达�
 - [2023 年夏季期末第 10 题：DNS 攻击发现](https://assets.cs161.org/exams/su23/su23final.pdf#page=18)
 - [2023 年春季期末第 10 题：不需要安全](https://assets.cs161.org/exams/sp23/sp23final.pdf#page=18)
 
-[^1]：A：MITM 和在路上攻击者可以读取 ID 字段。离路攻击者必须猜测 ID 字段。
-[^2]：查询 `a.edu-servers.net`，由于附加段中的记录，我们知道其位置。像之前一样查询 `eecs.berkeley.edu` 的 IP 地址。
-[^3]：A：没有，在路上攻击者可以看到源端口值。
+[^1]: A：MITM 和在路上攻击者可以读取 ID 字段。离路攻击者必须猜测 ID 字段。
+[^2]: 查询 `a.edu-servers.net`，由于附加段中的记录，我们知道其位置。像之前一样查询 `eecs.berkeley.edu` 的 IP 地址。
+[^3]: A：没有，在路上攻击者可以看到源端口值。

@@ -1,0 +1,47 @@
+[
+ {
+  "id": "q-which-state",
+  "type": "choice",
+  "origin": "official",
+  "title": "哪个该是 state",
+  "prompt": "一个可搜索的商品表格有这些数据：① 父组件传入的商品列表；② 搜索框里的文字；③ 「只看有货」复选框是否选中；④ 过滤后的商品列表。哪些应该是 state？",
+  "options": [
+   "②③",
+   "①④",
+   "②③④",
+   "①②③④"
+  ],
+  "answer": 0,
+  "explain": "商品列表通过 props 传入，不是 state；过滤后的列表能由列表、搜索词、复选框算出来。只有会随时间变化又算不出来的是 state。"
+ },
+ {
+  "id": "q-where-state",
+  "type": "choice",
+  "origin": "review",
+  "title": "state 放哪里",
+  "prompt": "`SearchBar` 要显示搜索词，`ProductTable` 要用它过滤。两者都是 `FilterableProductTable` 的子组件。搜索词的 state 应放在哪里？",
+  "options": [
+   "`FilterableProductTable` 里",
+   "`SearchBar` 里，表格直接读取它",
+   "`ProductTable` 里，搜索框直接读取它",
+   "两个子组件里各放一份，再靠事件处理函数手动让它们保持一致"
+  ],
+  "answer": 0,
+  "explain": "需要同一份数据的组件，把 state 放到它们最近的共同父组件，再用 props 传下去。兄弟组件之间不能直接读对方的 state。"
+ },
+ {
+  "id": "q-inverse",
+  "type": "choice",
+  "origin": "review",
+  "title": "子组件改父状态",
+  "prompt": "搜索词存在父组件里，子组件 `SearchBar` 的输入框要能修改它。正确做法是？",
+  "options": [
+   "父组件把 `setFilterText` 作为 prop 传下去，在 `onChange` 里调用",
+   "在子组件里直接给 `filterText` 这个 prop 赋新值",
+   "子组件自己再建一个同名 state，React 会自动同步到父组件",
+   "子组件通过 `document` 找到父组件并改它的变量"
+  ],
+  "answer": 0,
+  "explain": "数据向下传，修改请求靠回调向上传。props 是只读的，子组件自己的 state 也不会自动同步给父组件。"
+ }
+]

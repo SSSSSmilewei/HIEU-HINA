@@ -11,6 +11,8 @@ import type { Env } from "./env";
  *  - Server酱 Turbo（SERVERCHAN_KEY）
  */
 const THROTTLE_MS = 2 * 60_000;
+/** 推送渠道没反应时最多等这么久，不拖住触发通知的那个请求 */
+const SEND_TIMEOUT_MS = 8_000;
 
 export type NotifyKind = "pin" | "followup" | "submission" | "application" | "leave" | "test";
 
@@ -88,6 +90,7 @@ async function send(env: Env, summary: string, text: string, link?: string) {
         method: "POST",
         headers: { "content-type": "application/x-www-form-urlencoded" },
         body,
+        signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
       }).then(async (r) => {
         if (!r.ok) throw new Error(`Server酱 返回 ${r.status}: ${(await r.text()).slice(0, 200)}`);
       }),
@@ -104,6 +107,7 @@ async function postJson(url: string, body: unknown) {
     method: "POST",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
   });
   const text = await r.text();
   if (!r.ok) throw new Error(`推送失败 ${r.status}: ${text.slice(0, 200)}`);

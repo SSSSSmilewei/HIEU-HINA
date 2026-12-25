@@ -1,4 +1,4 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), October 2026 edition. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
 Now that we have established a good foundation for our project, it is time to start expanding it. In this section you can put to use all the React Native knowledge you have gained so far. Along with expanding our application we will cover some new areas, such as testing, and additional resources.
 
@@ -438,7 +438,7 @@ The view should have its own route. It would be a good idea to define the reposi
 
 The final version of the single repository view should look something like this:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/13.jpg)
+![Application preview](/learn/fullstackopen/img/i-10-13.webp)
 
 **Note** if the peer depencendy issues prevent installing the library, try the *--legacy-peer-deps* option:
 
@@ -505,7 +505,7 @@ export default SingleRepository;
 
 The final version of the repository's reviews list should look something like this:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/14.jpg)
+![Application preview](/learn/fullstackopen/img/i-10-14.webp)
 
 The date under the reviewer's username is the creation date of the review, which is in the <em>createdAt</em> field of the <em>Review</em> type. The date format should be user-friendly such as <i>day.month.year</i>. You can for example install the [date-fns](https://date-fns.org/) library and use the [format](https://date-fns.org/v2.28.0/docs/format) function for formatting the creation date.
 
@@ -541,7 +541,7 @@ The review form should be accessible through the app bar. Create a tab to the ap
 
 The final version of the review form should look something like this:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/15.jpg)
+![Application preview](/learn/fullstackopen/img/i-10-15.webp)
 
 This screenshot has been taken after invalid form submission to present what the form should look like in an invalid state.
 
@@ -561,7 +561,7 @@ The user should be able to access the sign-up form through the app bar by pressi
 
 The final version of the sign up form should look something like this:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/16.jpg)
+![Application preview](/learn/fullstackopen/img/i-10-16.webp)
 
 This screenshot has been taken after invalid form submission to present what the form should look like in an invalid state.
 
@@ -581,7 +581,7 @@ You can use for example [@react-native-picker/picker](https://docs.expo.io/versi
 
 The final version of the feature, depending on the selection component in use, should look something like this:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/17.jpg)
+![Application preview](/learn/fullstackopen/img/i-10-17.webp)
 
 #### Exercise 10.24: filtering the reviewed repositories list
 
@@ -634,13 +634,13 @@ export class RepositoryListContainer extends React.Component {
 
 The final version of the filtering feature should look something like this:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/18.jpg)
+![Application preview](/learn/fullstackopen/img/i-10-18.webp)
 
 #### Exercise 10.25: the user's reviews view
 
 Implement a feature which allows user to see their reviews. Once signed in, the user should be able to access this view by pressing a "My reviews" tab in the app bar. Here is what the review list view should roughly look like:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/20.jpg)
+![Application preview](/learn/fullstackopen/img/i-10-20.webp)
 
 Remember that you can fetch the authenticated user from the Apollo Server with the <em>me</em> query. This query returns a <em>User</em> type, which has a field <em>reviews</em>. If you have already implemented a reusable <em>me</em> query in your code, you can customize this query to fetch the <em>reviews</em> field conditionally. This can be done using GraphQL's [include](https://graphql.org/learn/queries/#directives) directive.
 
@@ -681,13 +681,13 @@ The <em>includeReviews</em> argument has a default value of <em>false</em>, beca
 
 Now that user can see their reviews, let's add some actions to the reviews. Under each review on the review list, there should be two buttons. One button is for viewing the review's repository. Pressing this button should take the user to the single repository view implemented in one of the earlier exercises. The other button is for deleting the review. Pressing this button should delete the review. Here is what the actions should roughly look like:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/21.jpg)
+![Application preview](/learn/fullstackopen/img/i-10-21.webp)
 
 Pressing the delete button should be followed by a confirmation alert. If the user confirms the deletion, the review is deleted. Otherwise, the deletion is discarded. You can implement the confirmation using the [Alert](https://reactnative.dev/docs/alert) module. Note that calling the <em>Alert.alert</em> method won't open any window in Expo web preview. Use either Expo mobile app or an emulator to see the what the alert window looks like.
 
 Here is the confirmation alert that should pop out once the user presses the delete button:
 
-![Application preview](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/10/22.jpg)
+![Application preview](/learn/fullstackopen/img/i-10-22.webp)
 
 You can delete a review using the <em>deleteReview</em> mutation. This mutation has a single argument, which is the id of the review to be deleted. After the mutation has been performed, the easiest way to update the review list's query is to call the [refetch](https://www.apollographql.com/docs/react/data/queries/#refetching) function.
 

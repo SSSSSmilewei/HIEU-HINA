@@ -1,0 +1,80 @@
+[
+ {
+  "id": "q-rnn",
+  "type": "choice",
+  "origin": "review",
+  "title": "RNN 慢在哪里",
+  "prompt": "本页认为 RNN 难以充分利用 GPU，根本原因是什么？",
+  "options": [
+   "每一步依赖上一步的结果，序列只能依次计算",
+   "RNN 的参数量远大于同期的其他网络",
+   "RNN 的每一层都必须做卷积运算",
+   "RNN 只能处理长度固定的图像输入"
+  ],
+  "answer": 0,
+  "explain": "RNN 参数量其实不算大，慢在序列依序计算、无法并行。"
+ },
+ {
+  "id": "q-fruit",
+  "type": "choice",
+  "origin": "review",
+  "title": "换一组权重",
+  "prompt": "沿用本页的水果字典 `{\"apple\": 10, \"banana\": 5, \"chair\": 2}`。如果 Query 给三个键的权重依次是 0.2、0.3、0.5，查到的值是多少？",
+  "options": [
+   "4.5",
+   "8",
+   "17",
+   "5.67"
+  ],
+  "answer": 0,
+  "explain": "0.2×10 + 0.3×5 + 0.5×2 = 2 + 1.5 + 1 = 4.5。注意力输出是 Value 按权重加权求和，不是直接相加，也不是简单平均。"
+ },
+ {
+  "id": "q-scale",
+  "type": "choice",
+  "origin": "review",
+  "title": "为什么除以根号 d_k",
+  "prompt": "缩放点积注意力在 Softmax 之前把 $QK^T$ 除以 $\\sqrt{d_k}$，目的是什么？",
+  "options": [
+   "避免维度大时点积差异过大，使梯度不稳定",
+   "让同一行的注意力分数在 Softmax 前就相加为 1",
+   "把 Key 的维度压缩到和 Value 相同",
+   "让权重可以取负值从而抑制无关词"
+  ],
+  "answer": 0,
+  "explain": "维度越大点积的幅度越大，Softmax 会变得很「尖」，梯度不稳定。和为 1 是 Softmax 本身完成的。"
+ },
+ {
+  "id": "q-code-attn",
+  "type": "code",
+  "origin": "review",
+  "title": "手写一次注意力查询",
+  "prompt": "给定 1 个查询向量、$n$ 个键向量和每个键对应的数值，按缩放点积注意力算出查询结果：分数是 `q·k / sqrt(d_k)`，对分数做 Softmax，再对数值加权求和。\n\n输入：第一行是查询向量（$d_k$ 个数），第二行是整数 $n$，接着 $n$ 行，每行先是 $d_k$ 个数（键向量），最后一个数是对应的值。输出结果，保留 4 位小数。\n\n样例输入：\n\n```text\n1 0\n2\n1 0 10\n0 1 0\n```\n\n样例输出：\n\n```text\n6.6976\n```",
+  "lang": "python",
+  "starter": "import math\n\nq = list(map(float, input().split()))\nn = int(input())\nkeys, values = [], []\nfor _ in range(n):\n    *k, v = map(float, input().split())\n    keys.append(k)\n    values.append(v)\n\n# 计算缩放点积分数、Softmax 权重，再加权求和\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "1 0\n2\n1 0 10\n0 1 0\n",
+    "stdout": "6.6976\n"
+   },
+   {
+    "name": "三个键",
+    "stdin": "1 1 1 1\n3\n1 0 0 0 4\n1 1 0 0 8\n0 0 0 0 2\n",
+    "stdout": "5.6533\n"
+   },
+   {
+    "name": "只有一个键",
+    "stdin": "3 -2\n1\n0.5 4 7\n",
+    "stdout": "7.0000\n"
+   },
+   {
+    "name": "分数相同",
+    "stdin": "0 0 0\n2\n1 2 3 1\n4 5 6 2\n",
+    "stdout": "1.5000\n"
+   }
+  ],
+  "hint": "先算每个键的分数 `sum(a*b for a, b in zip(q, k)) / math.sqrt(len(q))`，再用 `math.exp` 做归一化。",
+  "explain": "分数除以 `sqrt(d_k)` 后做 Softmax 得到权重，权重之和为 1，输出是值的加权平均。忘记缩放时样例会得到不同的数。"
+ }
+]

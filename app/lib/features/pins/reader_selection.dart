@@ -131,9 +131,10 @@ class ReaderSelectionController {
       final l = hits.last;
       // 起点块里选区从 f.s 起，终点块里到 l.e 止；中间的块整块都在选区里
       hint = page.blockStart(f.idx) + f.s;
-      a = anchorFromPageRange(page, hint, page.blockStart(l.idx) + l.e);
-      if (a != null && text.isNotEmpty && _strip(a.quote) != _strip(text)) {
-        a = null;
+      final to = page.blockStart(l.idx) + l.e;
+      final raw = anchorFromPageRange(page, hint, to, snap: false);
+      if (raw != null && (text.isEmpty || _strip(raw.quote) == _strip(text))) {
+        a = anchorFromPageRange(page, hint, to);
       }
     }
     if (a == null && text.isNotEmpty) {

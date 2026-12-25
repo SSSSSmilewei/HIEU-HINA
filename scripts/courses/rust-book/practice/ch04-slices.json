@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q-slice",
+  "type": "text",
+  "origin": "review",
+  "title": "字符串 slice",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let s = String::from(\"hello\");\n    println!(\"{}\", &s[2..]);\n}\n```",
+  "answer": [
+   "llo"
+  ],
+  "explain": "`&s[2..]` 从下标 2（第三个字节）取到末尾。"
+ },
+ {
+  "id": "q-slice-clear",
+  "type": "choice",
+  "origin": "review",
+  "title": "切片与修改",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let mut s = String::from(\"hello\");\n    let word = &s[0..2];\n    s.clear();\n    println!(\"{word}\");\n}\n```",
+  "options": [
+   "不能：`word` 还借用着 `s`，不能调用 `clear`",
+   "能，输出 he",
+   "能，`word` 随之变空，输出一个空字符串"
+  ],
+  "answer": 0,
+  "explain": "`clear` 需要可变借用，而切片 `word` 是仍在使用的不可变借用。C 里类似的下标失效要到运行时才发现。"
+ }
+]

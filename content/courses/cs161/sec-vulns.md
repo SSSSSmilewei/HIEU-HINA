@@ -397,6 +397,6 @@ C++ vtable 指针是_堆溢出_的经典示例。在 C++ 中，程序员可以�
 - <a href="https://assets.cs161.org/exams/su23/su23final.pdf#page=5">2023 年夏季期末考试第 4 题：最后一舞</a>
 </details>
 
-[^1]：你有时会看到它的变体，比如 pwned、0wned、ownzored 等。
+[^1]: 你有时会看到它的变体，比如 pwned、0wned、ownzored 等。
 
-[^2]：这些图受到 [“ASLR Smack & Laugh Reference”，作者 Tilo Müller](http://www.icir.org/matthias/cs161-sp13/aslr-bypass.pdf) 第 10 节的启发。
+[^2]: 这些图受到 [“ASLR Smack & Laugh Reference”，作者 Tilo Müller](http://www.icir.org/matthias/cs161-sp13/aslr-bypass.pdf) 第 10 节的启发。

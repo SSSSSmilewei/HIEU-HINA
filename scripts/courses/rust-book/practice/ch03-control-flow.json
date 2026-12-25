@@ -1,0 +1,38 @@
+[
+ {
+  "id": "q-if-bool",
+  "type": "choice",
+  "origin": "review",
+  "title": "条件类型",
+  "prompt": "下面的代码能编译吗？\n\n```rust\nfn main() {\n    let number = 3;\n    if number {\n        println!(\"yes\");\n    }\n}\n```",
+  "options": [
+   "不能：`if` 的条件必须是 `bool`",
+   "能，输出 yes",
+   "能，因为非零整数视为假，什么都不输出"
+  ],
+  "answer": 0,
+  "explain": "Rust 不把非零整数当作真，要写 `if number != 0`。"
+ },
+ {
+  "id": "q-loop-break",
+  "type": "text",
+  "origin": "review",
+  "title": "loop 的返回值",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    let mut counter = 0;\n    let result = loop {\n        counter += 1;\n        if counter == 10 {\n            break counter * 2;\n        }\n    };\n    println!(\"{result}\");\n}\n```",
+  "answer": [
+   "20"
+  ],
+  "explain": "`counter` 加到 10 时执行 `break counter * 2`，整个 `loop` 表达式的值是 20。"
+ },
+ {
+  "id": "q-range",
+  "type": "text",
+  "origin": "review",
+  "title": "区间循环",
+  "prompt": "下面的程序输出什么？（数字之间有空格）\n\n```rust\nfn main() {\n    for n in (1..4).rev() {\n        print!(\"{n} \");\n    }\n}\n```",
+  "answer": [
+   "3 2 1"
+  ],
+  "explain": "`1..4` 包含 1、2、3，不含 4；`.rev()` 倒序。"
+ }
+]

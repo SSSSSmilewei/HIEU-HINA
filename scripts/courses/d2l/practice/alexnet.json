@@ -1,0 +1,32 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "与 LeNet 相比",
+  "prompt": "下面哪一项是 AlexNet 相对 LeNet 的改变？",
+  "options": [
+   "用 ReLU 代替 sigmoid，并使用暂退法",
+   "去掉全部卷积层，只保留全连接层",
+   "用平均汇聚代替了所有最大汇聚",
+   "把网络层数从多层减为单层"
+  ],
+  "answer": 0,
+  "explain": "它更深更宽，用 ReLU、最大汇聚、暂退法和图像增广。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "历史条件",
+  "prompt": "早年深层网络难以成功，书中强调缺少的两样东西是什么？",
+  "options": [
+   "大规模数据和足够的硬件算力",
+   "可导的函数和矩阵乘法",
+   "编程语言和操作系统",
+   "损失函数和优化目标"
+  ],
+  "answer": 0,
+  "explain": "ImageNet 和 GPU 补上了这两个缺口。"
+ }
+]

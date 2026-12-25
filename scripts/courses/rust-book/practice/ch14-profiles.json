@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-opt",
+  "type": "choice",
+  "origin": "review",
+  "title": "优化级别",
+  "prompt": "默认情况下 `dev` 和 `release` 两种发布配置的 `opt-level` 分别是多少？",
+  "options": [
+   "0 和 3",
+   "3 和 0",
+   "1 和 2"
+  ],
+  "answer": 0,
+  "explain": "开发时要编译快，发布时要运行快。可以在 `Cargo.toml` 的 `[profile.*]` 里覆盖。"
+ }
+]

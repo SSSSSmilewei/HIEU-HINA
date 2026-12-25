@@ -1,4 +1,4 @@
-> This page is the official Chinese translation of the corresponding chapter of the Full Stack Open course material (© University of Helsinki, CC BY-NC-SA 3.0), reproduced as-is for non-commercial study within our school only; the English shown beside/below is the official English original of the same chapter.
+> Source: the official English text of Full Stack Open (© University of Helsinki, CC BY-NC-SA 3.0), October 2026 edition. The Chinese is an unofficial machine-assisted translation made for the HINA association, reviewed only in part, shared under the same licence for non-commercial study; copyright remains with the original authors.
 
 Let's go back to working with React.
 
@@ -357,7 +357,7 @@ const App = () => {
 
 It's easy to follow and track the calls made to the <i>App</i> component's render function:
 
-![screenshot of rendering log on dev tools](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/4e.png)
+![screenshot of rendering log on dev tools](/learn/fullstackopen/img/i-1-4e.webp)
 
 Was your browser console open? If it wasn't, then promise that this was the last time you need to be reminded about it.
 
@@ -469,7 +469,7 @@ What if we tried to define the event handlers in a simpler form?
 
 This would completely break our application:
 
-![screenshot of re-renders error](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/5c.png)
+![screenshot of re-renders error](/learn/fullstackopen/img/i-1-5c.webp)
 
 What's going on? An event handler is supposed to be either a <i>function</i> or a <i>function reference</i>, and when we write:
 
@@ -675,7 +675,7 @@ const App = () => {
 
 Let us now see what gets rendered to the console when the buttons plus, zero and minus are pressed:
 
-![browser showing console with rendering values highlighted](https://cdn.jsdelivr.net/gh/fullstack-hy2020/fullstack-hy2020.github.io@source/src/content/images/1/31.png)
+![browser showing console with rendering values highlighted](/learn/fullstackopen/img/i-1-31.webp)
 
 Do not ever try to guess what your code does. It is just better to use _console.log_ and <i>see with your own eyes</i> what it does.
 

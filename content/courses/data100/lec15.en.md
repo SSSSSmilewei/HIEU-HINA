@@ -89,7 +89,7 @@ The idea here is that if the model is more accurate, it will also (perhaps neces
 
 For now, let’s just talk about the technical part of this — accuracy. For you, the data scientist, this part might feel more comfortable. We can determine some metrics of success and frame a social problem as a data science problem. 
 
-> **tip — **Definitions:** Fairness and Transparency**
+> **tip — Definitions: Fairness and Transparency**
 > The definitions, as given by the Cook County Assessor's Office, are given below: <br>
 >
 > * Fairness: The ability of our pipeline to accurately assess property values, accounting for disparities in geography, information, etc. <br>

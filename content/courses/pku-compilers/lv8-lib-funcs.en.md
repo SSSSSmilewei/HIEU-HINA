@@ -45,7 +45,7 @@ fun @main(): i32 {
 }
 ```
 
-?> Note: `decl` requires specifying the parameter types in parentheses. Some library functions accept array parameters; you can consider the type of such parameters to be `*i32`, i.e., a pointer to `i32`. Lv9 will explain the specific reasons behind this.
+> **Note:** Note: `decl` requires specifying the parameter types in parentheses. Some library functions accept array parameters; you can consider the type of such parameters to be `*i32`, i.e., a pointer to `i32`. Lv9 will explain the specific reasons behind this.
 
 ## Target code generation
 

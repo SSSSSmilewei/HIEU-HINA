@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q-preorder-root",
+  "type": "choice",
+  "origin": "review",
+  "title": "找根节点",
+  "prompt": "前序 `[3, 9, 2, 1, 7]`、中序 `[9, 3, 1, 2, 7]`。右子树包含哪些节点？",
+  "options": [
+   "1、2、7",
+   "9 和 3",
+   "2、1",
+   "9、1、2、7"
+  ],
+  "answer": 0,
+  "explain": "前序首元素 3 是根；在中序里 3 右边的 `1、2、7` 就是右子树。"
+ },
+ {
+  "id": "q-build-postorder",
+  "type": "text",
+  "origin": "review",
+  "title": "求后序遍历",
+  "prompt": "某二叉树前序为 `A B D E C`，中序为 `D B E A C`。它的后序遍历是什么？（用空格分隔）",
+  "answer": [
+   "D E B C A"
+  ],
+  "explain": "根是 A，左子树中序 `D B E`（根 B，左 D 右 E），右子树只有 C。后序「左、右、根」得 `D E B C A`。"
+ }
+]

@@ -293,8 +293,8 @@ class _Option extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(
-                text.replaceAll('`', ''),
+              child: InlineMarkdown(
+                text,
                 style: TextStyle(fontSize: 15, height: 1.45, color: h.ink),
               ),
             ),

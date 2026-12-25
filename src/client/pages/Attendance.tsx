@@ -286,7 +286,7 @@ function MainPanel({
     const isEv = p.scene === "evening";
     return (
       <>
-        <StatusRow tag={<span className="tag tag-accent"><span className="live-dot" style={{ background: "var(--accent)", animation: "breathe 2s ease-in-out infinite" }} />{KIND_LABEL[p.scene]} · 学习中</span>} note={isEv && ev.requireCode ? "现场口令已开启" : "只需拍照"} />
+        <StatusRow tag={<span className="tag tag-accent"><span className="live-dot" style={{ background: "var(--accent)", animation: "breathe var(--m-loop-breathe) ease-in-out infinite" }} />{KIND_LABEL[p.scene]} · 学习中</span>} note={isEv && ev.requireCode ? "现场口令已开启" : "只需拍照"} />
         <Dial
           from={isEv ? evFrom : dayFrom}
           to={isEv ? evTo : dayTo}

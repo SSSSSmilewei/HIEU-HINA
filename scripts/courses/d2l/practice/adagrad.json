@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "origin": "review",
+  "title": "累积平方梯度",
+  "prompt": "某坐标前两步梯度是 3 和 4。AdaGrad 的状态 $s$ 是多少？",
+  "answer": [
+   "25"
+  ],
+  "explain": "$9+16=25$。更新时除以 $\\sqrt{s+\\epsilon}$。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "主要缺点",
+  "prompt": "AdaGrad 在深度学习中的一个问题是什么？",
+  "options": [
+   "累积量只增不减，学习率可能衰减过快",
+   "学习率随训练步数不断增大",
+   "所有坐标必须用同一学习率",
+   "无法处理稀疏特征"
+  ],
+  "answer": 0,
+  "explain": "它恰恰对稀疏特征有利；问题在于 $s$ 单调增长。"
+ }
+]

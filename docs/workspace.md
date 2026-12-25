@@ -121,19 +121,19 @@ JUDGE_TOKEN=至少16个字符的随机串 JUDGE_DATA_DIR=.local/judge-data npx -
 - [x] P1-4 等判题 120 秒 → 5 分钟（12-06）。
 - [x] P1-6 一半：插件退出登录时删本机 Git 凭据文件（12-06）。
 - [ ] P1-6 另一半：插件现在拿的是学员 Forgejo 账号本体密码（`vscode/src/extension.ts` 写 `globalStorage/git-credentials`，`src/worker/api/repos.ts`），改成只授权 Git 的令牌。
-- [ ] P1-3 隐藏用例的报错（stderr）原样返回（`judge/src/judge.ts` 组 `CaseResult` 处 `message: out.stderr.slice(-4000)`），能靠「把输入打印到 stderr 再抛异常」逐个套出隐藏输入；改成隐藏用例统一裁掉 `message`。测试数据移出公开仓库后这是仅存的泄漏通道。
-- [ ] P1-8 zod（约 236 KB）打进做题和题库的公共块：`src/shared/judge.ts`、`ojBank.ts` 顶部引了 zod，客户端只用常量和纯函数；照 `src/shared/light.ts` 的做法把 `VERDICT_TEXT`、`DIFFICULTY_TEXT`、`filterProblems` 等拆到不带 zod 的模块。
+- [x] P1-3 （已修，12-25 核对：`judge.ts` 两处组结果都对隐藏用例去掉 `message`）隐藏用例的报错（stderr）原样返回（`judge/src/judge.ts` 组 `CaseResult` 处 `message: out.stderr.slice(-4000)`），能靠「把输入打印到 stderr 再抛异常」逐个套出隐藏输入；改成隐藏用例统一裁掉 `message`。测试数据移出公开仓库后这是仅存的泄漏通道。
+- [x] P1-8 （已修，12-25 核对：zod 只在按需加载的 `package` 分块里，导入课程包时才下载）zod（约 236 KB）打进做题和题库的公共块：`src/shared/judge.ts`、`ojBank.ts` 顶部引了 zod，客户端只用常量和纯函数；照 `src/shared/light.ts` 的做法把 `VERDICT_TEXT`、`DIFFICULTY_TEXT`、`filterProblems` 等拆到不带 zod 的模块。
 
 **第二批（P2）**
-- `JudgeRequest` 的文件键不校验 `..`（`ExecRequest` 校验了，两处标准不一）。
-- 判题服务对沙箱的 fetch 没有超时；`Bun.serve` 没有兜底 try/catch（怪响应裸 500）。
-- go-judge 镜像用 `latest`、没开 `-auth-token`（现在靠只听本机兜底，接隧道后是裸露的）。
-- 队列没有优先级和上限，`/v1/run` 对游客开放（每分钟 20 次）会挤占提交。
+- [x] `JudgeRequest` 的文件键和 `ExecRequest` 用同一套路径校验（12-25）。
+- [x] 判题服务对沙箱的 fetch 有超时；`Bun.serve` 有兜底 `error`（12-25）。
+- （令牌已支持，设 `SANDBOX_TOKEN`；镜像版本还没核对）go-judge 镜像用 `latest`、没开 `-auth-token`（现在靠只听本机兜底，接隧道后是裸露的）。
+- [x] （已有：`MAX_QUEUE`、提交优先、取消即出队）队列没有优先级和上限，`/v1/run` 对游客开放（每分钟 20 次）会挤占提交。
 - 多文件 C / C++ / Java io 题判不了（只编译单个 main；`exec.ts` 却处理了子目录）。
 - ok 题整题 CPU 预算固定 5 × `timeMs`，用例多的作业会误判 TLE 且不指明哪条。
-- 插件 submit 的 pull 认证失败时不换凭据重试（clone、update 都有）；插件体积限制按 UTF-16 字符数算而不是字节（中文多的文件误报）。
-- Forgejo 重试队列的死信（`next_at = MAX_SAFE_INTEGER`）永久滞留，后台看不到。
-- 提交时在同一个请求里串行同步 Forgejo，慢隧道下会转圈几分钟；改成给总时间预算后入队。
+- [x] （12-25）插件 submit 的 pull 认证失败时不换凭据重试（clone、update 都有）；插件体积限制按 UTF-16 字符数算而不是字节（中文多的文件误报）。
+- [x] （12-25：试满 8 次后改成每天试一次，旧的死信自动拉回来）Forgejo 重试队列的死信（`next_at = MAX_SAFE_INTEGER`）永久滞留，后台看不到。
+- [x] （12-25：总共最多等 12 秒，超过就入队）提交时在同一个请求里串行同步 Forgejo，慢隧道下会转圈几分钟；改成给总时间预算后入队。
 - 做题工具栏缺「本次改动」「在 VSCode 中打开」；平台内没有「OJ 出题」入口（出题要改仓库重新部署）。
 - 项目闯关（textarea + Pyodide）和统一做题界面（Monaco + go-judge）两套界面并存，闯关没有 AI 求助。
 - `ide/Workspace.tsx` 849 行 17 个 useState；`pages/Repos.tsx` 961 行，`useIdeShell` / `TopBar` 被做题页共用，耦合；Repos 后退回白屏重载（裸 fetch 绕过 `useApi`）；OjBank / OjWorkspace 的加载和报错是全站唯一不用 `ErrorBox` / `Skeleton` 的地方。
@@ -143,6 +143,7 @@ JUDGE_TOKEN=至少16个字符的随机串 JUDGE_DATA_DIR=.local/judge-data npx -
 | 日期 | 改了什么 |
 | --- | --- |
 | 2026-12-24 | 做题页：返回按钮、换设备自动载入上次提交（`GET /api/oj/submissions` 加可选参数 `prefix`）、题面语言按钮有选中态；AI 未开放时的提示不再写配置项名称 |
+| 2026-12-25 | 评审第二批修了 6 条（见清单里打勾的）；插件改动只过了类型检查和构建，没在 VSCode 里实测 |
 | 2026-12-07 | 统一判题设计（负责人 12-07 指令，三门课向 CS61A lab01 样板对齐）：①JUnit 判题支持 `类名#方法名` 按官方测试方法筛（`HianaJUnitRunner.java` 用 `selectMethod`，schema 只做加法）；②新增判题方式 ctest（C 官方测试：学员代码 + 官方 test 文件一起 gcc 编译运行）和 venus（RISC-V 汇编：官方 Venus 模拟器，`judge/jars/venus.jar` 11.5 MB 进仓库，含官方调用约定检查器 `-cc`），语言表加 `riscv`；③判题数据缺失的防呆从 io 扩到 ctest。配套见 `learning.md` 变更记录 |
 | 2026-12-06 | 并入 `judge/README.md`（第 7 节）、插件说明要点（第 8 节）、故事 11.1 里属于本分支的评审遗留（第 9 节）、刷题线 10.2 的判题三件；记下「外部平台暂不动」 |
 | 2026-12-06 | 实现：学员仓库只收 AC；主页贡献图读 Forgejo；删 WakaTime；判题等待放大到 5 分钟；插件退出删凭据 |

@@ -68,7 +68,7 @@ and see a file named `plurality.c`. Executing `code plurality.c` should open the
 
 </details>
 
-<details markdown="1"><summary>Understand the code in `plurality.c`</summary>
+<details markdown="1"><summary>Understand the code in <code>plurality.c</code></summary>
 
 Whenever you’ll extend the functionality of existing code, it’s best to be sure you first understand it in its present state.
 
@@ -156,7 +156,7 @@ This part is up to you to complete! <strong>You should not modify anything else 
 
 Click the below toggles to read some advice!
 
-<details markdown="1"><summary>Complete the `vote` function</summary>
+<details markdown="1"><summary>Complete the <code>vote</code> function</summary>
 
 Next, complete the `vote` function.
 
@@ -191,7 +191,7 @@ We’ll leave the implementation in code, though, up to you!
 
 </details>
 
-<details markdown="1"><summary>Complete the `print_winner` function</summary>
+<details markdown="1"><summary>Complete the <code>print_winner</code> function</summary>
 
 Finally, complete the `print_winner` function.
 

@@ -1,0 +1,44 @@
+[
+ {
+  "id": "q-lorainit",
+  "type": "choice",
+  "origin": "review",
+  "title": "初始化之后的输出",
+  "prompt": "LoRA 中 $A$ 随机高斯初始化、$B$ 初始化为全零。刚开始训练时，模型的输出和原预训练模型相比如何？",
+  "options": [
+   "完全一致，因为 $BA$ 是零矩阵",
+   "完全随机，因为 $A$ 是随机的",
+   "是原输出的两倍",
+   "无法计算，$B$ 为零时梯度恒为零"
+  ],
+  "answer": 0,
+  "explain": "$\\Delta W = BA = 0$，训练从原模型的行为出发。"
+ },
+ {
+  "id": "q-loracount",
+  "type": "text",
+  "origin": "review",
+  "title": "可训练参数个数",
+  "prompt": "按 $\\Theta = 2 \\times L_{LoRA} \\times d_{model} \\times r$，$L_{LoRA}=64$、$d_{model}=4096$、$r=8$，$\\Theta$ 是多少？（只填数字）",
+  "answer": [
+   "4194304",
+   "4,194,304"
+  ],
+  "explain": "2 × 64 × 4096 × 8 = 4194304。"
+ },
+ {
+  "id": "q-prefix",
+  "type": "choice",
+  "origin": "review",
+  "title": "Prefix Tuning 的代价",
+  "prompt": "本页指出 Prefix Tuning 的一个固有缺陷是什么？",
+  "options": [
+   "virtual token 占掉了一部分可用序列长度",
+   "必须解冻并更新预训练模型的全部参数，显存开销和全量微调相同",
+   "只能用于图像任务",
+   "推理时需要两个大模型同时运行"
+  ],
+  "answer": 0,
+  "explain": "前缀越长，留给真实输入的长度越少。"
+ }
+]

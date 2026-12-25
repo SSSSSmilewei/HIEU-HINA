@@ -17,7 +17,7 @@ In the [previous chapter](/courses/cs61c/learn/lec16#learning-outcomes), we disc
 
 ![Labeled die photograph of a system-on-chip: major regions outlined for GPU, system cache, CPU clusters with L2 caches, neural engine, and DDR memory interfaces along the die edges.](/learn/cs61c/assets/sds-intro-apple-a14.webp)
 
-*Apple A14 Bionic Chip (sources: [Wikipedia](https://en.wikipedia.org/wiki/Apple_A14), [TechInsights](https://www.techinsights.com/blog/two-new-apple-socs-two-market-events-apple-a14-and-m1). fig-apple-a14 in [Intro to SDS](/courses/cs61c/learn/lec16#learning-outcomes).*
+*Apple A14 Bionic Chip (sources: [Wikipedia](https://en.wikipedia.org/wiki/Apple_A14), [TechInsights](https://www.techinsights.com/blog/two-new-apple-socs-two-market-events-apple-a14-and-m1). The figure above in [Intro to SDS](/courses/cs61c/learn/lec16#learning-outcomes).*
 
 Surrounding the inner part of the chip—the core—is a set of connections to the outside world. Usually these connect through some wires in the plastic or ceramic package to the printed circuit board (PCB). In the case of most computers this PCB would be the motherboard. Some of these connections go to the main memory and the system bus. A fair number of the pins are used to connect to the power supply. The power supply takes the 110 Volt AC from the wall socket (provided by PG&E) and converts it to low voltage DC (usually in the range of around 1 to 5 volts, depending on the particular chip used). The DC voltage is measured relative to ground potential (GND). Power connections to the chip from the power supply are of two types; GND, and DC Voltage (labeled "Vdd").
 
@@ -27,14 +27,14 @@ The energy provided by the power supply drives the operation of the processor. T
 
 Another special connection to the chip is the **clock input signal**[^sds-handout]. The clock signal is generated on the motherboard and sent to the chip, where it is distributed throughout the processor on internal wires.
 
-[^sds-handout]: These notes are adapted from Professor John Wawrzynek's notes: [SDS Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/sds.pdf).
+[^sds-handout]: These notes are adapted from Professor John Wawrzynek's notes: SDS Handout.
 
 > **Tip:** The clock signal is the **heartbeat of the system**.
 >
 > It controls the **timing** of the flow of electric charge (and thus **information**) through out the processor and off-chip to the memory and system bus.
 
 If we had a very small probe we could examine the signal on the clock wires, by looking at the voltage level on the wire.
-We would see a blur, because the clock signal is oscillating at a very high frequency (around **1 billion cycles/second or 1GHz**, these days). If we could record it for a brief instant and plot it out we would see something like fig-clock-waveform.
+We would see a blur, because the clock signal is oscillating at a very high frequency (around **1 billion cycles/second or 1GHz**, these days). If we could record it for a brief instant and plot it out we would see something like the figure below.
 
 ![Ideal square-wave clock waveform: alternating low and high plateaus with period T and sharp rising and falling edges.](/learn/cs61c/assets/sds-state-clock-waveform.webp)
 
@@ -52,15 +52,15 @@ For CS 61C, we will almost always measure the clock period from the rising-edge 
 
 ### Signals and Waveforms
 
-Similarly to the clock signal, we can look at other signals in the circuit. For instance, suppose we found an adder circuit. How would we know it's an adder circuit? We could put a recording probe at its input and observe a waveform[^sds-handout] like fig-adder-waveform.
+Similarly to the clock signal, we can look at other signals in the circuit. For instance, suppose we found an adder circuit. How would we know it's an adder circuit? We could put a recording probe at its input and observe a waveform[^sds-handout] like the figure below.
 
-[^sds-handout]: These notes are adapted from Professor John Wawrzynek's notes: [SDS Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/sds.pdf).
+[^sds-handout]: These notes are adapted from Professor John Wawrzynek's notes: SDS Handout.
 
 ![Top depicts a block representing adder circuit with many single bit inputs and many outputs. Bottom depicts a clock waveform, showing adder input bits holding stable levels between transitions and changing in relation to clock edges.](/learn/cs61c/assets/sds-state-adder-waveform.webp)
 
 *Waveform for signals in an adder circuit if recorded and plotted over time.*
 
-If we had two probes, we could look at two signals simultaneously. Imagine that we probe the two least significant bits of one of the inputs to the adder. Based on the recorded waveforms, displayed above the clock signal in fig-adder-waveform, we can make the following observations.
+If we had two probes, we could look at two signals simultaneously. Imagine that we probe the two least significant bits of one of the inputs to the adder. Based on the recorded waveforms, displayed above the clock signal in the figure above, we can make the following observations.
 
 1. Most of the time, the signals are in one of two positions: **low voltage** or **high voltage**.
 
@@ -84,7 +84,7 @@ If we had two probes, we could look at two signals simultaneously. Imagine that 
 
 #### Signal Wires
 
-Signal wires are often grouped together to transmit words of data, as shown in fig-sig-wires. This drawing shows a collection of 4 wires used to transmit a 4-bit word. The waveforms show how the signals on the wires might change over time. Lower-case letters are used to label the individual wires and signals. The corresponding upper-case letter is used to label the collection of wires (sometimes referred to as a *bus*). Drawing a single waveform that represents all the signals on the bus is difficult because, at any instant, each wire could have a different value. If we need to show the timing of the changes of the signals on a bus, we can draw a waveform like fig-sig-wires. Here, we draw the bus signal as simultaneously high and low voltage, and label each closed section with the value on the bus at that instant. In addition to the values on the bus, the timing of the changes is another important piece of information we can observe from waveforms like this.
+Signal wires are often grouped together to transmit words of data, as shown in the figure below. This drawing shows a collection of 4 wires used to transmit a 4-bit word. The waveforms show how the signals on the wires might change over time. Lower-case letters are used to label the individual wires and signals. The corresponding upper-case letter is used to label the collection of wires (sometimes referred to as a *bus*). Drawing a single waveform that represents all the signals on the bus is difficult because, at any instant, each wire could have a different value. If we need to show the timing of the changes of the signals on a bus, we can draw a waveform like the figure below. Here, we draw the bus signal as simultaneously high and low voltage, and label each closed section with the value on the bus at that instant. In addition to the values on the bus, the timing of the changes is another important piece of information we can observe from waveforms like this.
 
 ![Four individual signal waveforms for x3, x2, x1, and x0, plus a bus waveform drawn with crossed transition bands, labeling the 4-bit value held on the bus in each stable interval.](/learn/cs61c/assets/sds-state-signal-wires.webp)
 
@@ -100,7 +100,7 @@ Signal wires are often grouped together to transmit words of data, as shown in f
 
 ### Summary: Synchronous Digital System
 
-fig-general-model-sds shows the general model for our synchronous systems:
+The figure below shows the general model for our synchronous systems:
 
 ![Synchronous system sketch: combinational logic blocks interleaved with registers, optional feedback, and a clock distribution that connects only to register clock pins.](/learn/cs61c/assets/sds-state-general-model-sds.webp)
 
@@ -126,9 +126,9 @@ fig-general-model-sds shows the general model for our synchronous systems:
 
 >
 
-As we've seen in a [previous section](/courses/cs61c/learn/lec17#learning-outcomes-2), combinational logic circuits provide all the necessary functions needed to execute instructions, including all the arithmetic and logic operations, incrementing the program counter value, determining when to branch, calculating the new PC target values, etc, but they have no memory of their previous inputs or outputs. The **memory circuit**[^sds-handout] is an example of another type of circuit used to make processors that does remember its inputs. This memory circuit is used to implement the general purpose register, as shown in fig-reg-circuit.
+As we've seen in a [previous section](/courses/cs61c/learn/lec17#learning-outcomes-2), combinational logic circuits provide all the necessary functions needed to execute instructions, including all the arithmetic and logic operations, incrementing the program counter value, determining when to branch, calculating the new PC target values, etc, but they have no memory of their previous inputs or outputs. The **memory circuit**[^sds-handout] is an example of another type of circuit used to make processors that does remember its inputs. This memory circuit is used to implement the general purpose register, as shown in the figure below.
 
-[^sds-handout]: These notes are adapted from Professor John Wawrzynek's notes: [SDS Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/sds.pdf).
+[^sds-handout]: These notes are adapted from Professor John Wawrzynek's notes: SDS Handout.
 
 ![Register symbol with n-bit data input D, stored n-bit output Q, and LOAD control that determines when a new value is captured.](/learn/cs61c/assets/sds-state-register-circuit.webp)
 
@@ -138,7 +138,7 @@ As we've seen in a [previous section](/courses/cs61c/learn/lec17#learning-outcom
 
 Under the control of a special input, called **LOAD**, the register captures the value of the input signal and holds onto it indefinitely, or until another value is loaded. The value stored by the register appears at the output of the register (a very short time after it gets loaded). If the processor loads a value in a register at one point in time, it can come back later and read that same value back. Even if different values appear at the input to the register in the interim, the output value of the register will not change unless instructed to do so by signaling with the **LOAD** input. So, as long as the processor has control over the signaling of the **LOAD** input, it has total control over what gets saved and when.
 
-Often the system clock signal **CLK** (see [The Clock](#the-clock)), is used as the LOAD signal on a register, as shown in fig-clk-reg. This configuration means that, for this register, a new value is loaded on each clock cycle. This is a valuable configuration we will explore in a [future section](#use-a-register).
+Often the system clock signal **CLK** (see [The Clock](#the-clock)), is used as the LOAD signal on a register, as shown in the figure below. This configuration means that, for this register, a new value is loaded on each clock cycle. This is a valuable configuration we will explore in a [future section](#use-a-register).
 
 ![Clocked register, whose capture is determined by CLK instead of an explicit LOAD line, updating stored n-bit inputs to n-bit outputs on each active clock edge.](/learn/cs61c/assets/sds-state-clocked-register.webp)
 
@@ -146,9 +146,9 @@ Often the system clock signal **CLK** (see [The Clock](#the-clock)), is used as 
 
 ### What's inside a register? Flip-Flops
 
-As shown in fig-reg-comps, an `n`-bit wide register is nothing other than `n` instances of a simpler circuit[^state-handout].
+As shown in the figure below, an `n`-bit wide register is nothing other than `n` instances of a simpler circuit[^state-handout].
 
-[^state-handout]: These notes are adapted from Professor John Wawrzynek's notes: [State Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/state.pdf).
+[^state-handout]: These notes are adapted from Professor John Wawrzynek's notes: State Handout.
 
 ![n-bit register drawn as n parallel D flip-flops sharing a common clock and producing a bundled n-bit Q output.](/learn/cs61c/assets/sds-state-register-components.webp)
 
@@ -158,7 +158,7 @@ We call these simple circuits **flip-flops** (FF), which are 1-bit wide register
 
 #### Edge-Triggered D-Type Flip Flop
 
-The most common type of FF is called the **edge-triggered d-type flip flop**. Internally, each FF comprises around 10 transistors. The operation of the FF is illustrated as a waveform diagram in fig-ff-waveform. The figure shows the operation of a **positive** edge-triggered d-type flip-flop, one of two types of edge-triggered d-type flip-flops. The other type is a _negative_ edge-triggered d-type flip-flop—but for CS 61C, we will focus on positive edge flip-flops.
+The most common type of FF is called the **edge-triggered d-type flip flop**. Internally, each FF comprises around 10 transistors. The operation of the FF is illustrated as a waveform diagram in the figure below. The figure shows the operation of a **positive** edge-triggered d-type flip-flop, one of two types of edge-triggered d-type flip-flops. The other type is a _negative_ edge-triggered d-type flip-flop—but for CS 61C, we will focus on positive edge flip-flops.
 
 ![Clock, data d, and output q waveforms for a D flipflop, showing the output q being updated to match input d only after a rising clock edge.](/learn/cs61c/assets/sds-state-ff-waveform.webp)
 
@@ -183,13 +183,13 @@ For positive edge-triggered d-type FFs, on each positive (rising) clock edge, th
 
 #### FF Timing Diagram
 
-A detailed FF timing diagram for a positive edge-triggered d-type FF is shown in fig-ff-timing. Like combinational logic circuits, FFs cannot change their outputs instantaneously. Additionally, time is needed to transfer inputs internally. Therefore, the `d` input must be stable for a short amount of time before the rising clock edge (called the **setup time**) and remain stable for a short amount of time after the edge (called the **hold time**). Together, the setup and hold times create a time window when the `d` input cannot change. If it changes in this window, the FF will not reliably capture the new input. Note that, once the FF captures the new input in response to the rising clock edge, it also takes a small amount of time to transfer the new value to the output (called the **clk-to-q delay**)[^hold-time-clk-to-q].
+A detailed FF timing diagram for a positive edge-triggered d-type FF is shown in the figure below. Like combinational logic circuits, FFs cannot change their outputs instantaneously. Additionally, time is needed to transfer inputs internally. Therefore, the `d` input must be stable for a short amount of time before the rising clock edge (called the **setup time**) and remain stable for a short amount of time after the edge (called the **hold time**). Together, the setup and hold times create a time window when the `d` input cannot change. If it changes in this window, the FF will not reliably capture the new input. Note that, once the FF captures the new input in response to the rising clock edge, it also takes a small amount of time to transfer the new value to the output (called the **clk-to-q delay**)[^hold-time-clk-to-q].
 
 ![Annotated timing diagram focused on the CLK rising clock edge. The diagram labels intervals around the rising clock edge for setup time before the edge (A), hold time after the edge (B), and clk-to-q delay until output q is stable following the edge (C); d must stay stable across the setup-hold window.](/learn/cs61c/assets/sds-state-timing-diagram.webp)
 
 *Timing diagram of a positive edge-triggered d-type FF.*
 
-Looking at fig-ff-timing above:
+Looking at the figure above:
 
 * `A` illustrates the **setup time**.
 * `B` illustrates the **hold time**.
@@ -243,7 +243,7 @@ What should we put inside the sum block to achieve the desired function? Obvious
 
 #### Strawman: Unstable Circuit
 
-fig-accumulator-circuit-unstable is our first try:
+The figure below is our first try:
 
 ![Strawman adder with its sum output fed straight back to the adder input, lacking a register so the sum races and over-counts within one cycle.](/learn/cs61c/assets/sds-state-accumulator-circuit-unstable.webp)
 
@@ -256,7 +256,7 @@ This is clearly not the correct operation of "sum". The circuit is out of contro
 
 #### Use a Register
 
-The way to control the computation is to put a register in the **feedback path** (the connection from the output of the adder to its input), as shown in fig-accumulator-circuit-register.
+The way to control the computation is to put a register in the **feedback path** (the connection from the output of the adder to its input), as shown in the figure below.
 
 ![Adder circuit with a feedback path through a clocked register with reset, holding the partial sum stable between X updates.](/learn/cs61c/assets/sds-state-accumulator-circuit-register.webp)
 
@@ -274,28 +274,28 @@ The register holds the current value of $S$ while the next one is being formed. 
 
 #### Waveform diagram
 
-fig-accumulator-timing shows the waveforms demonstrating the **rough** operation of the [accumulator circuit](#use-a-register), for a few iterations. Results are generated nicely one at time. In this example, the register is used to hold up the transfer of data from
+The figure below shows the waveforms demonstrating the **rough** operation of the [accumulator circuit](#use-a-register), for a few iterations. Results are generated nicely one at time. In this example, the register is used to hold up the transfer of data from
 one place to another in the circuit.
 
-The output of the circuit is labeled $S_i$, and the output of the register is labeled $S_{i-1}$ to remind us that the register delays the signal for 1 cycle. So if the output of the circuit is holding the result of the i{sup}`th` iteration, then the register holds the result of the (i − 1){sup}`th` iteration.
+The output of the circuit is labeled $S_i$, and the output of the register is labeled $S_{i-1}$ to remind us that the register delays the signal for 1 cycle. So if the output of the circuit is holding the result of the i<sup>th</sup> iteration, then the register holds the result of the (i − 1)<sup>th</sup> iteration.
 
 ![Timing diagram with aligned waveforms for clock, input X, adder output S_i, and one-cycle-delayed register output S_i-1, showing one accumulation per period in this circuit.](/learn/cs61c/assets/sds-state-accumulator-timing.webp)
 
 *Rough timing diagram for accumulator, now with the waveform for the register output $S_{i-1}$.*
 
-> **Note:** Show explanation of fig-accumulator-timing
+> **Note:** Show explanation of the figure above
 >
 > Start by looking at the timing of the change on the output of the register $S_{i−1}$. This follows the positive-edge of the clock after a small delay (the clk-to-q time of the flip-flops used to implement the register). We assume that the input $X$ is applied at precisely the same time. The two values move through the adder together and after a small delay (the adder propagation delay $\tau_{add}$) a new result appears at the output of the adder, $S_i$. Then all is quiet until the rising edge of the clock. At that time the output value is transferred to the register and the whole process repeats.
 
 #### Different signal arrival times
 
-In practice $X_i$ may not necessarily arrive at the same time as the feedback value, $S_{i−1}$. The waveforms below in fig-accumulator-timing-realistic show $X$ arriving **a little bit later** than $S_{i−1}$.
+In practice $X_i$ may not necessarily arrive at the same time as the feedback value, $S_{i−1}$. The waveforms below in the figure below show $X$ arriving **a little bit later** than $S_{i−1}$.
 
 ![Similar accumulator timing diagram as the ideal case, but X switches slightly after S_i-1 so the adder output briefly becomes undefined while input is unstable, and then settles before the next sample edge.](/learn/cs61c/assets/sds-state-accumulator-timing-realistic.webp)
 
 *Even though $X_i$ and $S_{i-1}$ arrive at different times to the accumulator, the clock period is long enough that $S_i$ is stable before the next rising edge of the clock.*
 
-> **Note:** Show explanation of fig-accumulator-timing-realistic
+> **Note:** Show explanation of the figure above
 > When the register first captures $X_0$, for a small time period the $X$ input still has $X_0$, therefore
 > the adder begins to compute $X_0 + X_0$! However, this erroneous calculation is quickly aborted when the $X$ input changes to $X_1$. Unfortunately, the aborted computation will probably make it through the adder, creating a sort of instability at the output. However, the instability in $S_i$ has no effect on $S_{i−1}$, as it captures its value from $S_i$ before it goes bad.
 
@@ -314,11 +314,11 @@ At the same time, we seek to create high-bandwidth circuits, which produce many 
 
 > **Tip:** The maximum clock frequency is the inverse of the minimum clock period.
 >
-> $T$ is clock period (in seconds, or nanoseconds), and $f$ is clock frequency (in cycles/second, or s{sup}`-1`, or Hz, or GHz). 
+> $T$ is clock period (in seconds, or nanoseconds), and $f$ is clock frequency (in cycles/second, or s<sup>-1</sup>, or Hz, or GHz). 
 >
 > Relationship: $f = 1/T$.
 
-fig-critical-path shows a typical circuit.
+The figure below shows a typical circuit.
 
 ![Template register-to-register path: clk-to-q(blue arrow), combinational logic delay (pink arrow), and setup time (green arrow) budget show what factors in the path set the minimum clock period.](/learn/cs61c/assets/sds-state-critical-path.webp)
 
@@ -332,7 +332,7 @@ where clk-to-q delay and setup time are properties of the register (e.g., intern
 
 > **Tip:** Quick Check
 >
-> What is the maximum clock frequency for the circuit shown in fig-critical-path-practice?
+> What is the maximum clock frequency for the circuit shown in the figure below?
 >
 > * **A.** 5 GHz
 > * **B.** 200 MHz
@@ -352,7 +352,7 @@ where clk-to-q delay and setup time are properties of the register (e.g., intern
 >
 > * **B.** 200 MHz
 >
-> The critical path is highlighted in fig-critical-path-answer.
+> The critical path is highlighted in the figure below.
 >
 
 ![Same AND-chain circuit with the longest register-to-register critical path highlighted in yellow. This critical path passes through three of the four total AND gates.](/learn/cs61c/assets/sds-state-critical-path-answer.webp)
@@ -399,11 +399,11 @@ While rare[^hold-time-violation], this may occur if the _best-case_ delay betwee
 
 Finite State Machines (FSMs)[^state-handout] are a useful abstraction for many types of computing tasks. These show up in many areas of computer science and are often used in hardware design. As an example, for a hardware controlled cache in a processor design, a FSM would be used to control the set of actions associated with servicing loads and stores from the processor. It would go through a series of "states" as it responds to requests from the processor, as times needing to access main memory and put new data into the cache. We can imagine describing the cache behavior as an algorithm or program, and this algorithm would be implemented in hardware with a FSM!
 
-[^state-handout]: These notes are adapted from Professor John Wawrzynek's notes: [State Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/state.pdf).
+[^state-handout]: These notes are adapted from Professor John Wawrzynek's notes: State Handout.
 
 ### Finite State Machines
 
-A FSM has a set of **inputs**, a set of **outputs**, and a finite collection of **states**. At any point in time, the machine is in one of the states. Each state can have one or more arcs that takes the machine from the current state to a new state when certain input values appear. Output values are associated with arcs, meaning that when a machine leaves a state, it can change its output value, depending on which new state it is transitioning to and which input value was seen. FSM states are given unique names and, by convention, arcs are labeled with their associated input and output values as seen in fig-fsm.
+A FSM has a set of **inputs**, a set of **outputs**, and a finite collection of **states**. At any point in time, the machine is in one of the states. Each state can have one or more arcs that takes the machine from the current state to a new state when certain input values appear. Output values are associated with arcs, meaning that when a machine leaves a state, it can change its output value, depending on which new state it is transitioning to and which input value was seen. FSM states are given unique names and, by convention, arcs are labeled with their associated input and output values as seen in the figure below.
 
 ![Three-state bubble-and-arc diagram with bidirectional moves between states and a self-loop on the middle state.](/learn/cs61c/assets/sds-state-fsm.webp)
 
@@ -411,7 +411,7 @@ A FSM has a set of **inputs**, a set of **outputs**, and a finite collection of 
 
 > **Note:** What is a "self-loop"?
 >
-> Self-loops are FSM arcs that represent no change in state (see State 2 in fig-fsm). These arcs indicate that a certain input, associated with that arc, did not change the machine's current state. However, these self-loop arcs can still be associated with a change in output value.
+> Self-loops are FSM arcs that represent no change in state (see State 2 in the figure above). These arcs indicate that a certain input, associated with that arc, did not change the machine's current state. However, these self-loop arcs can still be associated with a change in output value.
 
 ### Example: Three One's
 
@@ -419,7 +419,7 @@ Given combinational logic circuits and registers, FSMs can be implemented in har
 
 #### Waveform Diagram
 
-In this circuit, we assume single bit values are applied one per cycle to the input of the FSM, as shown in the timing diagram in fig-three1s-timing. On the cycle when the third 1 of a string of three 1's appears at the input of the FSM, the machine's output changes to a 1 for one cycle. After, the output returns to 0 until the FSM detects another string of three 1's.
+In this circuit, we assume single bit values are applied one per cycle to the input of the FSM, as shown in the timing diagram in the figure below. On the cycle when the third 1 of a string of three 1's appears at the input of the FSM, the machine's output changes to a 1 for one cycle. After, the output returns to 0 until the FSM detects another string of three 1's.
 
 ![Timing diagram for input and output of a sequence detector FSM where the output asserts for one cycle when the third consecutive one arrives in the input.](/learn/cs61c/assets/sds-state-three1s-timing.webp)
 
@@ -439,7 +439,7 @@ In state `S1`, if the machine sees a `1`, the output still remains `0` and the m
 
 In state `S2`, if the machine sees another `1`, then the output is changed to a `1` and the machine resets, returning to state `S0`. If the machine is in state `S2` and it sees a `0`, then the output remains `0` and the machine resets, returning to state `S0`.
 
-Using the states and state transitions identified above, we can draw the FSM state diagram (fig-three1s-fsm) with labeled states and labeled transition arcs.
+Using the states and state transitions identified above, we can draw the FSM state diagram (see the figure below) with labeled states and labeled transition arcs.
 
 ![Finite state machine diagram with states S0, S1, and S2 counting run length of input ones, resetting on an input zero, and setting the output high for one cycle when leaving state S2.](/learn/cs61c/assets/sds-state-three1s-fsm.webp)
 
@@ -447,9 +447,9 @@ Using the states and state transitions identified above, we can draw the FSM sta
 
 #### Truth Table
 
-Using the FSM state diagram we drew above (fig-three1s-fsm), we can now construct a truth table for our example circuit. To map our state diagram to the truth table, we use the bit patterns `00`, `01`, and `10`, for states `S0`, `S1`, and `S2`, respectively.
+Using the FSM state diagram we drew above (see the figure above), we can now construct a truth table for our example circuit. To map our state diagram to the truth table, we use the bit patterns `00`, `01`, and `10`, for states `S0`, `S1`, and `S2`, respectively.
 
-The left half of the table shows the present state (PS), also called the current state, and the input value. The right half of the table shows the resulting next state (NS) and output value. tab-three1s-tt shows the truth table for our example sequence detecting circuit.
+The left half of the table shows the present state (PS), also called the current state, and the input value. The right half of the table shows the resulting next state (NS) and output value. The table below shows the truth table for our example sequence detecting circuit.
 
 | PS | INPUT | NS | OUTPUT |
 | :--- | :--- | :--- | :--- |
@@ -470,9 +470,9 @@ On each clock cycle, the machine:
 2. Transitions to a new state
 3. Produces a new output
 
-In order to do these steps, we need a register (fig-three1s-reg) to hold the current state of the machine. We assign a unique bit pattern, as in the truth table, for each of the states in the state diagram. The register can then keep track of which state the machine is currently in by holding the bit pattern corresponding to the particular state.
+In order to do these steps, we need a register (see the figure below) to hold the current state of the machine. We assign a unique bit pattern, as in the truth table, for each of the states in the state diagram. The register can then keep track of which state the machine is currently in by holding the bit pattern corresponding to the particular state.
 
-Next, we need to design a circuit that implements a function to map the input and present state to the next state and output, as outlined in the truth table in tab-three1s-tt. We can use a combinational logic circuit (fig-three1s-cl) since this circuit doesn't need to remember anything on its own.
+Next, we need to design a circuit that implements a function to map the input and present state to the next state and output, as outlined in the truth table in the table above. We can use a combinational logic circuit (see the figure below) since this circuit doesn't need to remember anything on its own.
 
 ![Present-state register block holding encoded state bits with clocked update for the sequence detector.](/learn/cs61c/assets/sds-state-three1s-register.webp)
 
@@ -482,7 +482,7 @@ Next, we need to design a circuit that implements a function to map the input an
 
 *2. CL design for PS/INPUT $\rightarrow$ NS/OUTPUT.*
 
-Recall that input bits are applied to the FSM one per clock cycle. Therefore, we want to force a state transition on each clock cycle and can put the combinational logic block in a loop with the state register as shown in fig-three1s-circuit.
+Recall that input bits are applied to the FSM one per clock cycle. Therefore, we want to force a state transition on each clock cycle and can put the combinational logic block in a loop with the state register as shown in the figure below.
 
 ![Closed-loop datapath where the state register feeds the next-state logic, and whose output loops back to the register inputs with a common clock.](/learn/cs61c/assets/sds-state-three1s-circuit.webp)
 
@@ -494,7 +494,7 @@ On each clock cycle, the combinational logic block looks at the present state an
 >
 > CL blocks contain the combinational logic needed to implement the circuit's truth table. In most cases, we use a collection of logic gates to implement any CL function. In CS 61C, we use these logic gates as the basic building blocks for our circuits!
 >
-> The CL for this example sequence detector circuit is shown in fig-three1s-cl-gates.
+> The CL for this example sequence detector circuit is shown in the figure below.
 >
 > See [Logic Gates](/courses/cs61c/learn/lec17#learning-outcomes) and [Boolean Algebra](/courses/cs61c/learn/lec17#learning-outcomes-1) for more details on the common gates and how to translate a truth table into combinational logic!
 >
@@ -522,29 +522,29 @@ On each clock cycle, the combinational logic block looks at the present state an
 
 In a [previous section](#use-a-register), we saw an example of where a register was needed to ensure correct circuit behavior. Now, we'll see how registers can also be used to increase the achievable clock frequency and, thus, improve the performance of the circuit through pipelining [^state-handout].
 
-[^state-handout]: These notes are adapted from Professor John Wawrzynek's notes: [State Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/state.pdf).
+[^state-handout]: These notes are adapted from Professor John Wawrzynek's notes: State Handout.
 
 ### Non-Pipelined Circuit
 
-Suppose we had the need to cascade two combinational logic circuits, an adder and a shifter. The idea of this circuit is that, when input values arrive, they are added together and then shifted by some amount. We can imagine that this circuit composition is part of a processor. fig-non-pipelined-adder illustrates this example circuit on the left and timing diagram on the right.
+Suppose we had the need to cascade two combinational logic circuits, an adder and a shifter. The idea of this circuit is that, when input values arrive, they are added together and then shifted by some amount. We can imagine that this circuit composition is part of a processor. The figure below illustrates this example circuit on the left and timing diagram on the right.
 
 ![On the left, a non-pipelined-adder, comprised of a register, adder logic, shifter, and a second register. On the right, timing diagrams showing the common clock and how input and shifter output values change to result in one full add-then-shift completed per clock cycle.](/learn/cs61c/assets/sds-state-non-pipelined-adder.webp)
 
 *Diagram of a *non-pipelined* add/shift circuit and the associated timing diagram.*
 
-We assume that the input values come from a register (shown in fig-non-pipelined-adder as one combined register block) and the output goes into a register. On each clock cycle, we simultaneously capture a new pair of input values in the input register and the previous result in the output register. The waveforms for the operation of this circuit are shown on the right in fig-non-pipelined-adder. There is a delay of one clock cycle from input (output of the input register) to output (output of the output register $R_{i-1}$).
+We assume that the input values come from a register (shown in the figure above as one combined register block) and the output goes into a register. On each clock cycle, we simultaneously capture a new pair of input values in the input register and the previous result in the output register. The waveforms for the operation of this circuit are shown on the right in the figure above. There is a delay of one clock cycle from input (output of the input register) to output (output of the output register $R_{i-1}$).
 
 ### Pipelined Circuit
 
 The maximum clock frequency (minimum clock period) is limited by the propagation delay of the add/shift operation. If we try to make the clock period too short, then the add/shift logic would not have sufficient time to generate its output. Consequently, the output register would capture an incorrect value.
 
-If we felt that the clock period for the correctly functioning circuit was too long, we could choose to split up the add/shift operation into two cycles, performing the *add* operation on the first cycle and the *shift* operation on the second cycle. We can implement this idea by introducing a new register between the two blocks, as shown on the left in fig-pipelined-adder.
+If we felt that the clock period for the correctly functioning circuit was too long, we could choose to split up the add/shift operation into two cycles, performing the *add* operation on the first cycle and the *shift* operation on the second cycle. We can implement this idea by introducing a new register between the two blocks, as shown on the left in the figure below.
 
 ![On the left, a pipelined-adder, comprised of a register, adder logic, additional pipeline register, shifter, and a third register. On the right, timing diagrams showing the common clock and how inputs and all intermediate output values change to result in a two-stage overlap so each stage works every cycle at a shorter period.](/learn/cs61c/assets/sds-state-pipelined-adder.webp)
 
 *Diagram of a *pipelined* add/shift circuit and the associated timing diagram.*
 
-On each clock cycle, data moves from the output of `reg1`, through the adder, to the input of `reg2`, or moves from the output of `reg2`, through the shifter, to the input of `reg3`. Since the data no longer needs to move through both blocks in a single clock cycle, the clock frequency can be increased. The waveforms for this pipelined add/shift operation are shown on the right in fig-pipelined-adder.
+On each clock cycle, data moves from the output of `reg1`, through the adder, to the input of `reg2`, or moves from the output of `reg2`, through the shifter, to the input of `reg3`. Since the data no longer needs to move through both blocks in a single clock cycle, the clock frequency can be increased. The waveforms for this pipelined add/shift operation are shown on the right in the figure above.
 
 > **Note:** Can this circuit take new input values on each clock cycle?
 >
@@ -571,30 +571,13 @@ $$
 
 Pipelining is a good transformation if you are evaluating on results/time, or **throughput**. If you are more interested in **latency** (or delay) for any one set of input values, then this transformation is less ideal.
 
-<!-- ## Visuals
-
-:::{figure} #fig-general-model-sds
-:width: 100%
-:alt: "Synchronous system sketch: combinational logic blocks interleaved with registers, optional feedback, and a clock distribution that connects only to register clock pins."
-
-General model for SDS. @fig-general-model-sds in [a previous section](#learning-outcomes).
-:::
-
-:::{figure} images/general-model-sds-pipeline.png
-:label: fig-general-model-pipeline
-:width: 100%
-:alt: "Same SDS structure with extra pipeline registers slicing long combinational paths to raise clock frequency."
-
-Example diagram of pipelined general SDS model.
-::: -->
-
 ## Summary
 
 ### And in Conclusion$\dots$
 
 A **finite state machine** is a type of simple automaton where the next state and output depend only on the current state and input. Each state is represented by a circle, and every proper finite state machine has a starting state, signified either with the label “Start” or a single arrow leading into it. Each transition between states is labeled [input]/[output].
 
-For example, fig-disc8-fsm below is a finite state machine with two states (0 and 1). It outputs 1 when the state
+For example, the figure below is a finite state machine with two states (0 and 1). It outputs 1 when the state
 changes, and 0 when the state stays the same.
 
 The machine starts in state 0. When the input is 0, it stays in its current state and outputs 0. When the input is 1, it switches to the other state and outputs 1. When in state 1, the machine behaves the same way: it stays in state 1 and outputs 0 when the
@@ -608,7 +591,7 @@ With combinational logic and registers, any FSM can be implemented in hardware!
 
 The input to the register has to be stable for a certain amount of time around the rising edge of the clock for the input to be sampled accurately. The amount of time before the rising edge the input must be stable is called the **setup time**, and the time after the rising edge the input must be stable is called the **hold time**. Hold time is generally included in clk-to-q delay, so clk-to-q time will usually be greater than or equal to hold time.
 
-Logically, the fact that clk-to-q ≥ hold time makes sense since it only takes clk-to-q seconds to copy the value over, so there’s no need to have the value fed into the register for any longer. Examine the register circuit in fig-reg-circuit-ex-disc8 and assume **setup** time of 2.5ps, **hold** time of 1.5ps, and a **clk-to-q** time of 1.5ps. The clock signal has a period of 13ps.
+Logically, the fact that clk-to-q ≥ hold time makes sense since it only takes clk-to-q seconds to copy the value over, so there’s no need to have the value fed into the register for any longer. Examine the register circuit in the figure below and assume **setup** time of 2.5ps, **hold** time of 1.5ps, and a **clk-to-q** time of 1.5ps. The clock signal has a period of 13ps.
 
 ![Register block diagram on the left beside a waveform timing diagram with clock, data, and output waves showing setup, hold, and clk-to-q times. The timing diagram also depicts a shaded unstable interval until after the clk-to-q time of the first rising clock edge (when the first output stabilizes).](/learn/cs61c/assets/sds-state-register_circuit_example.webp)
 
@@ -634,8 +617,8 @@ P&H A.3-A.6
 
 ### Additional References
 
-* [Intro to SDS Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/sds.pdf) - Clocks, Delay
-* [State Handout](https://github.com/61c-teach/course-notes/blob/main/content/resources/state.pdf) - Registers, FSMs
+* Intro to SDS Handout - Clocks, Delay
+* State Handout - Registers, FSMs
 
 ### Exercises
 

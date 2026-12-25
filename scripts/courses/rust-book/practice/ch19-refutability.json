@@ -1,0 +1,16 @@
+[
+ {
+  "id": "q-refutable",
+  "type": "choice",
+  "origin": "review",
+  "title": "可反驳模式",
+  "prompt": "`let Some(x) = value;`（没有 `else`）为什么编译失败？",
+  "options": [
+   "`let` 要求模式一定能匹配",
+   "`Some` 只能用在 `match` 里",
+   "`x` 没有标注类型"
+  ],
+  "answer": 0,
+  "explain": "`value` 可能是 `None`。改用 `if let` 或 `let ... else`。"
+ }
+]

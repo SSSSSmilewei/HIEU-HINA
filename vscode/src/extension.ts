@@ -439,7 +439,13 @@ async function submit() {
       const own = cred && ownRepo(p.repo.state.remotes.find((x) => x.name === "origin")?.fetchUrl ?? "", cred.base, cred.username);
       if (cred && own) await configureRepo(p.repo.rootUri.fsPath, cred, own);
       progress.report({ message: "拉取平台上的新提交…" });
-      await p.repo.pull();
+      await p.repo.pull().catch(async (e) => {
+        // 凭据过期（在别处换过 Git 密码）：重新取一次再拉；其他错误照常报
+        const text = `${(e as { gitErrorCode?: string }).gitErrorCode ?? ""} ${(e as { stderr?: string }).stderr ?? ""} ${(e as Error).message}`;
+        if (!own || !/AuthenticationFailed|Authentication failed|拒绝了|\b40[13]\b/i.test(text)) throw e;
+        await configureRepo(p.repo.rootUri.fsPath, await ensureCredential(p.api, true), own);
+        await p.repo.pull();
+      });
       progress.report({ message: "提交到本地仓库…" });
       await p.repo.add(p.files.map((f) => vscode.Uri.joinPath(p.repo.rootUri, ...f.repoPath.split("/")).fsPath));
       await p.repo.status();
@@ -527,14 +533,15 @@ async function execOnServer(arg?: vscode.Uri) {
 
     const read = async (u: vscode.Uri) => new TextDecoder().decode(await vscode.workspace.fs.readFile(u));
     const files: Record<string, string> = { [mainName]: await read(uri) };
-    let bytes = files[mainName]!.length;
+    const sizeOf = (t: string) => new TextEncoder().encode(t).length; // 按字节算，一个汉字是 3 字节
+    let bytes = sizeOf(files[mainName]!);
     for (const [name, type] of await vscode.workspace.fs.readDirectory(dir)) {
       if (type !== vscode.FileType.File || name === mainName || !companionFile(lang, name)) continue;
       if (Object.keys(files).length >= EXEC_MAX_FILES) break;
       const text = await read(vscode.Uri.joinPath(dir, name));
-      if (bytes + text.length > EXEC_MAX_BYTES) continue;
+      if (bytes + sizeOf(text) > EXEC_MAX_BYTES) continue;
       files[name] = text;
-      bytes += text.length;
+      bytes += sizeOf(text);
     }
     let stdin = "";
     let inputName: string | null = null;

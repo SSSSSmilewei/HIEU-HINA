@@ -68,7 +68,7 @@ The big idea in this first lecture is:
 * The [ASCII](https://en.wikipedia.org/wiki/ASCII) standard is an expanded 8-bit representation that can represent uppercase, lowercase, and punctuation as used in standard American English.
 * The [Unicode](http://www.unicode.com) standard represents all the world's symbols and languages, including emojis. There are 8-bit, 16-bit, and 32-bit versions of Unicode.
 
-**Colors**: HTML color codes are 24-bit (3-byte) representations. fig-hex-colors shows the HTML color code for [California Gold](https://brand.berkeley.edu/visual-identity/colors/), `0xFDB515`. You will read more about hexadecimal and binary in the [next section](#learning-outcomes-1).
+**Colors**: HTML color codes are 24-bit (3-byte) representations. The figure below shows the HTML color code for [California Gold](https://brand.berkeley.edu/visual-identity/colors/), `0xFDB515`. You will read more about hexadecimal and binary in the [next section](#learning-outcomes-1).
 
 ![A diagram features a horizontal gold abstraction line separating the word Numeral at the top from the word Number at the bottom. This visual layout reinforces the caption by positioning numerals as the symbolic representations above the line and numbers as the underlying abstract concepts below it.](/learn/cs61c/assets/number-rep-hex-colors.webp)
 
@@ -170,7 +170,7 @@ Let's discuss the idea of formally representing a **number** with many possible 
 
 *Numerals (and therefore digits) are representations of numbers.*
 
-fig-every-base-is-base-10 is a motivating (and humorous) example. An alien and an astronaut are discussing how to represent the number of rocks in a pile.
+The figure below is a motivating (and humorous) example. An alien and an astronaut are discussing how to represent the number of rocks in a pile.
 
 ![An astronaut talking to an alien with 2 fingers per hand and there are 4 rocks on the ground. Alien says 'There are 10 rocks.' Astronaut says 'Oh, you must be using base 4. See, I use base 10.' Alien says 'No. I use base 10. What is base 4?' Caption reads 'Every base is base 10'](/learn/cs61c/assets/number-rep-every-base-is-base-10.webp)
 
@@ -182,7 +182,7 @@ The alien, the astronaut, and the pile of rocks use three different representati
 
 While there are an infinite number of bases with which to represent numbers, we discuss three that will be the most useful to us, as computer scientists: **decimal**, **binary**, and **hexadecimal** representations.
 
-tab-dec-hex-bin probably makes little sense to you at the moment, but we present it first so you can make some educated guesses.
+The table below probably makes little sense to you at the moment, but we present it first so you can make some educated guesses.
 
 | System | \# Digits | Digits |
 | :--- | :-: | :--- |
@@ -343,7 +343,7 @@ Here is one attempt at describing the algorithm to convert a number `val` into i
         * If no, put `0` and keep going.
 * Stop this process once `val` hits zero.
 
-The point of this example is to teach you some tricks for converting between bases. Some students find the algorithmic description above more understandable than the mathematical description in eq-unsigned-rep. If the latter makes more sense to you, then go for it.
+The point of this example is to teach you some tricks for converting between bases. Some students find the algorithmic description above more understandable than the mathematical description in the equation above. If the latter makes more sense to you, then go for it.
 
 #### Decimal $\rightarrow$ Hexadecimal
 
@@ -769,8 +769,6 @@ $$
 \end{align}
 $$
 
-<!--TODO: there is a pedagogically simpler way to think about this. We discuss later (as in, copy over the formula from precheck summary).-->
-
 #### Two’s Complement: Flip sign
 
 Hardware to convert positive to negative (& vice versa) is simple.
@@ -784,13 +782,13 @@ Hardware to convert positive to negative (& vice versa) is simple.
 
 At home: Prove algorithm is equivalent to formula!
 
-The intuition comes from a "number wheel" representation of our binary odometer (Figure fig-twos-complement-number-wheel). This wheel also helps us identify where integer overflow occurs:
+The intuition comes from a "number wheel" representation of our binary odometer (see the figure below). This wheel also helps us identify where integer overflow occurs:
 
 ![A horizontal number line and a circular number wheel visually represent the continuity and overflow points of 4-bit two's complement integers. Yellow warning triangles mark the critical boundary between the maximum positive value 0111 and the minimum negative value 1000 to indicate where arithmetic overflow occurs.](/learn/cs61c/assets/number-rep-twos-complement-number-wheel.webp)
 
 *Top: A number line indicating where integer overflow occurs. Bottom: A number "wheel" indicating the same integer overflow location.*
 
-In fig-twos-complement-number-wheel, 0 through 7 stays the same as it has for every representation. But then it jumps to $-8$. That cool top-level term ($-8$) pulls all negative numbers down by **one** so there is no overlap at zero.
+In the figure above, 0 through 7 stays the same as it has for every representation. But then it jumps to $-8$. That cool top-level term ($-8$) pulls all negative numbers down by **one** so there is no overlap at zero.
 
 #### Two’s Complement: C standard (as of 2025)
 
@@ -817,13 +815,13 @@ Example: $N = 4$ with bias $(2^{N-1} - 1)$
 * 4-bit integer representation
 * Bias: $(2^{4-1} - 1) = 7$
 
-Here are some diagrams in case they are useful. fig-bias-encoding-number-line represents a bias encoding where $N = 4$ and bias $ = 7$. The odometer just does the right thing; it counts up through zero with nothing strange happening.
+Here are some diagrams in case they are useful. The figure below represents a bias encoding where $N = 4$ and bias $ = 7$. The odometer just does the right thing; it counts up through zero with nothing strange happening.
 
 ![A blue horizontal number line displays 4-bit binary values and their corresponding decimal equivalents from -7 (for 0000) to 8 (for 1111) to illustrate bias encoding. A single gold arrow points to the right to indicate that the decimal values increase monotonically as the binary sequence increments from 0000 to 1111.](/learn/cs61c/assets/number-rep-bias-encoding-number-line.webp)
 
 *"Binary odometer" for 4-bit bias-encoded integers, with bias 7.*
 
-You may also find the **number wheel** useful for seeing where overflow happens, and how integers increase with respect to binary incrementing. See fig-bias-encoding-number-wheel.
+You may also find the **number wheel** useful for seeing where overflow happens, and how integers increase with respect to binary incrementing. See the figure below.
 
 ![A circular number wheel visually represents a 4-bit bias-encoded integer. Values inside and outside the wheel represent the numbers and bit representations, respectively; the wheel has tickmarks going from -7 (0000) to 1 (1000) to 8 (1111).](/learn/cs61c/assets/number-rep-bias-encoding-number-wheel.webp)
 
@@ -850,9 +848,6 @@ We really like biased encoding for some specific applications we'll see later in
   * Numbers have infinite digits, but computers have finite precision. This can lead to arithmetic errors. More later!
 
 Meta takeaway: We make design decisions to make the **hardware simple**. We threw out **sign magnitude** and **ones' complement** because the hardware would be hard. But here's a secret: it's the same hardware for mathematics on **unsigned and two's complement numbers**. The only difference is how you calculate overflow.
-
-<!--For you to consider:
-How could we represent -12.75?-->
 
 ### Textbook Readings
 
@@ -882,12 +877,7 @@ Check your knowledge!
 <details>
 <summary>Solution (official)</summary>
 
-
 A bit is the smallest unit of digital information and it can be either 0 or 1. There are 4 bits in a nibble and 8 bits in a byte.
-
-
-
-<!--See: [Lecture 2 Slide 13](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g2af3b38b3e2_1_154#slide=id.g2af3b38b3e2_1_154)-->
 
 </details>
 
@@ -898,12 +888,7 @@ A bit is the smallest unit of digital information and it can be either 0 or 1. T
 <details>
 <summary>Solution (official)</summary>
 
-
 When the result of an arithmetic operation is outside the range of what is representable by given number of bits.
-
-
-
-<!--See: [Lecture 2 Slide 26](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g2af3b38b3e2_1_186#slide=id.g2af3b38b3e2_1_186)-->
 
 </details>
 
@@ -914,16 +899,11 @@ When the result of an arithmetic operation is outside the range of what is repre
 <details>
 <summary>Solution (official)</summary>
 
-
 * **Unsigned**: $[0, 2^n-1]$
 * **Sign-Magnitude**: $[-(2^{n-1} - 1), 2^{n-1} - 1]$
 * **One's complement**: $[-(2^{n-1} - 1), 2^{n-1} - 1]$
 * **Two's complement**: $[-2^{n-1}, 2^{n-1} - 1]$
 * **Bias**: $[0-$bias$, 2^n-1-$bias$]$
-
-
-
-<!--See:  [Lecture 2](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g32e4dda2ba9_0_123#slide=id.g32e4dda2ba9_0_123)-->
 
 </details>
 
@@ -939,10 +919,6 @@ When the result of an arithmetic operation is outside the range of what is repre
 * **One's complement**: 2
 * **Two's complement**: 1
 * **Bias**: 1 or 0 (depending on bias)
-
-
-
-<!--See: [Lecture 2](https://docs.google.com/presentation/d/1dmCk2fZz-P8VedzAXnVmJiYPKszVka5NKmTuLJ6hqZc/edit?slide=id.g32e4dda2ba9_0_123#slide=id.g32e4dda2ba9_0_123)-->
 
 </details>
 

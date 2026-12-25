@@ -1,0 +1,29 @@
+[
+ {
+  "id": "q-patch",
+  "type": "choice",
+  "origin": "review",
+  "title": "部分暂存",
+  "prompt": "一个文件里改了两处无关内容，只想把其中一处放进这次提交，用什么？",
+  "options": [
+   "`git add -A`",
+   "`git add -p`",
+   "`git commit -a`"
+  ],
+  "answer": 1,
+  "explain": "`-p`（`--patch`）逐块询问是否暂存。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-interactive",
+  "type": "text",
+  "origin": "review",
+  "title": "交互模式",
+  "prompt": "写出进入交互式暂存菜单的 `git add` 命令。",
+  "answer": [
+   "git add -i",
+   "git add --interactive"
+  ],
+  "explain": "交互模式可以查看状态、挑选文件、按块暂存。"
+ }
+]

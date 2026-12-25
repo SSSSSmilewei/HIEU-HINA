@@ -1,0 +1,57 @@
+[
+ {
+  "id": "q1",
+  "type": "text",
+  "origin": "review",
+  "title": "交并比",
+  "prompt": "两个 $2\\times2$ 的框，水平方向重叠一半（重叠区 $1\\times2$）。IoU 是多少？（分数或两位小数）",
+  "answer": [
+   "1/3",
+   "0.33"
+  ],
+  "explain": "交 2，并 $4+4-2=6$。"
+ },
+ {
+  "id": "q2",
+  "type": "choice",
+  "origin": "review",
+  "title": "非极大值抑制",
+  "prompt": "非极大值抑制做什么？",
+  "options": [
+   "删去与高分框高度重叠的同类框",
+   "把所有框合并成整张图",
+   "挑出置信度最低的那个框并且只保留它",
+   "增加更多形状的锚框"
+  ],
+  "answer": 0,
+  "explain": "避免同一目标输出多个框。"
+ },
+ {
+  "id": "q3",
+  "type": "code",
+  "lang": "python",
+  "origin": "review",
+  "title": "计算 IoU",
+  "prompt": "每个框用 `x1 y1 x2 y2`（左上角、右下角）表示。两行输入两个框，输出它们的交并比，保留 4 位小数。\n\n样例输入：\n\n```text\n0 0 2 2\n1 0 3 2\n```\n\n输出：`0.3333`",
+  "starter": "a = list(map(float, input().split()))\nb = list(map(float, input().split()))\n# 计算 IoU\n",
+  "hint": "交集的宽是 min(右) - max(左)，小于 0 时按 0 算。",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "0 0 2 2\n1 0 3 2\n",
+    "stdout": "0.3333\n"
+   },
+   {
+    "name": "不相交",
+    "stdin": "0 0 1 1\n2 2 3 3\n",
+    "stdout": "0.0000\n"
+   },
+   {
+    "name": "包含",
+    "stdin": "0 0 4 4\n1 1 3 3\n",
+    "stdout": "0.2500\n"
+   }
+  ],
+  "explain": "并集等于两框面积之和减去交集。宽或高算出负数时必须截成 0，否则不相交的框会得到错误的交集。"
+ }
+]

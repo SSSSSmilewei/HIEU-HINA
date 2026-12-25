@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-two-contexts",
+  "type": "choice",
+  "origin": "official",
+  "title": "两个 context",
+  "prompt": "把 reducer 和 context 结合时，本课的做法是向下提供什么？",
+  "options": [
+   "两个 context：一个放 `tasks`，一个放 `dispatch`",
+   "一个 context，只放 `useReducer` 这个 Hook 本身",
+   "不用 context，只把 reducer 导出到各文件直接调用",
+   "每个子组件各自调用一次 `useReducer`"
+  ],
+  "answer": 0,
+  "explain": "在 provider 里调用一次 `useReducer`，分别下发状态和派发函数。各自调用 `useReducer` 会得到彼此独立的状态。"
+ }
+]

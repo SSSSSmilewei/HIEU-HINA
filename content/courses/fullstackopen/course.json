@@ -13,10 +13,10 @@
   "language": "JavaScript, TypeScript, React, Node.js, GraphQL",
   "prerequisites": "具备良好的编程技能、基本的网络编程和数据库知识，并且了解使用 Git 这个版本控制系统的基础知识。",
   "difficulty": 3,
-  "hours": "约 126 小时",
+  "hours": "约 125 小时",
   "summary": "本课程是介绍如何使用 JavaScript 开发现代Web应用程序。 课程的重点是使用 ReactJS 构建单页面应用程序（SPA），并使用由 Node.js 构建 REST API。该课程还包含介绍 GraphQL 的部分，这是 REST API 的现代替代方案。",
   "tags": [],
-  "license": "教材正文为 Full Stack Open 官方内容（© University of Helsinki，CC BY-NC-SA 3.0），官方中文翻译与官方英文原文均按原样收录，仅供校内非商业学习交流；导览与练习题 © 海纳协会。",
+  "license": "教材正文为 Full Stack Open 官方英文教材（© University of Helsinki，CC BY-NC-SA 3.0，见官方内容仓库的 LICENSE）；中文为海纳协会机器辅助翻译的非官方译文，按同一协议共享，仅供非商业学习；配图来自官方内容仓库（转为 WebP）；导览与练习题 © 海纳协会。",
   "intro": {
     "community": "## 课程简介\n\n本课程是介绍如何使用 JavaScript 开发现代Web应用程序。 课程的重点是使用 ReactJS 构建单页面应用程序（SPA），并使用由 Node.js 构建 REST API。该课程还包含介绍 GraphQL 的部分，这是 REST API 的现代替代方案。\n\n课程还包括测试、配置和环境管理，以及使用 MongoDB 来存储应用的数据。\n\n## 课程资源\n\n- 课程网站：<https://fullstackopen.com/zh/>\n- 课程作业：参见课程网站\n- 课程 Discord 群组：<https://study.cs.helsinki.fi/discord/join/fullstack/>\n- 课程 Telegram 群组：<https://t.me/fullstackcourse/>\n",
     "communitySource": {
@@ -56,7 +56,7 @@
     {
       "id": "start",
       "title": "开始之前",
-      "summary": "官方双语课程怎么在站内学、练习怎么做、证书怎么拿，先看这一页。",
+      "summary": "双语课程怎么在站内学、练习怎么做、证书怎么拿，先看这一页。",
       "items": [
         {
           "id": "guide",
@@ -136,10 +136,10 @@
               "type": "choice",
               "prompt": "官方正文「Course material」一节讲到教材应该怎么读。下列哪种学法符合官方建议？",
               "options": [
-                "先把 14 个部分全部通读一遍，再从头做练习",
-                "一个部分（part）一个部分按顺序学，前一部分的练习做得足够多再进下一部分",
                 "挑自己感兴趣的章节，跳着学",
-                "只做练习，教材可以不看"
+                "一个部分（part）一个部分按顺序学，前一部分的练习做得足够多再进下一部分",
+                "只做练习，教材可以不看",
+                "先把 14 个部分全部通读一遍，再从头做练习"
               ],
               "answer": 1,
               "explain": "官方要求按顺序一个部分一个部分地学（掌握学习法，Mastery Learning）：教材按顺序读，前一章节的练习做到足够多再进入下一章节。",
@@ -210,12 +210,12 @@
               "type": "choice",
               "prompt": "官方正文「HTTP GET」一节。关于服务器对 GET 请求的响应，下列说法正确的是？",
               "options": [
-                "服务器可以根据请求动态生成响应，同一 URL 两次 GET 的结果可能不同",
-                "GET 请求不能带参数",
                 "GET 只能用来请求 HTML 文件",
-                "同一个 URL 连续发两次 GET，返回的内容一定相同"
+                "同一个 URL 连续发两次 GET，返回的内容一定相同",
+                "服务器可以根据请求动态生成响应，同一 URL 两次 GET 的结果可能不同",
+                "GET 请求不能带参数"
               ],
-              "answer": 0,
+              "answer": 2,
               "explain": "GET 请求可以返回任何类型的内容，也可以动态生成（如根据查询参数），所以同一 URL 两次请求可能得到不同的响应；URL 的查询字符串就是 GET 常用的参数方式。",
               "origin": "official"
             }
@@ -259,8 +259,8 @@
               "prompt": "官方正文「key 属性」一节。React 渲染数组时给每个元素加 key 属性，作用是什么？",
               "options": [
                 "让 React 识别每个元素的身份，重新渲染时正确复用和更新 DOM",
-                "决定列表项在页面上的显示顺序",
                 "纯装饰属性，加不加都一样",
+                "决定列表项在页面上的显示顺序",
                 "把列表项的主键传给后端数据库"
               ],
               "answer": 0,
@@ -351,8 +351,8 @@
               "options": [
                 "直接改数组再 setState 之外什么都不用做，界面会立刻更新",
                 "不要直接修改 state，要用 setState（useState 返回的函数）传入新的对象或数组",
-                "每次渲染时 state 都会被重置为初始值",
-                "state 只能存数字和字符串"
+                "state 只能存数字和字符串",
+                "每次渲染时 state 都会被重置为初始值"
               ],
               "answer": 1,
               "explain": "直接修改 state（比如 state.push(...)）不会触发重新渲染；必须生成新的对象/数组再调用 setState，React 才会更新界面。",
@@ -626,8 +626,8 @@
               "prompt": "官方正文「REST」一节用 HTTP 动词对应资源操作。REST 风格里删除一个资源（比如删除一条笔记）应该用哪个 HTTP 方法？",
               "options": [
                 "GET",
-                "PUT",
                 "POST",
+                "PUT",
                 "DELETE"
               ],
               "answer": 3,
@@ -689,10 +689,10 @@
               "type": "choice",
               "prompt": "官方正文「同源策略和 CORS」一节。浏览器判断两个地址「同源」，要求哪些部分完全一致？",
               "options": [
-                "域名、路径、端口",
+                "IP 地址、协议、路径",
                 "协议、域名、端口",
-                "协议、域名、路径",
-                "IP 地址、协议、路径"
+                "域名、路径、端口",
+                "协议、域名、路径"
               ],
               "answer": 1,
               "explain": "同源 = 协议（如 https）+ 域名 + 端口三者都相同；路径不同不算跨域。跨源请求默认被浏览器拦截，要靠 CORS 头放行。",
@@ -789,12 +789,12 @@
               "type": "choice",
               "prompt": "官方正文这一部分给后端补测试。单元测试和集成测试的区别是？",
               "options": [
-                "集成测试不需要写断言",
                 "没有区别，只是两个叫法",
                 "单元测试只测一个最小单元（单个函数/模块），集成测试测多个模块协作的整体行为",
+                "集成测试不需要写断言",
                 "单元测试必须连接真实数据库"
               ],
-              "answer": 2,
+              "answer": 1,
               "explain": "单元测试隔离地测最小单元；集成测试把多个模块接在一起测（比如用 supertest 直接打 Express 路由），两者在后端测试里都要写。",
               "origin": "review"
             }
@@ -831,11 +831,11 @@
               "prompt": "官方正文「async/await」一节。await 关键字只能用在哪种函数里？",
               "options": [
                 "任意普通函数",
-                "async 函数",
                 "箭头函数",
+                "async 函数",
                 "回调函数"
               ],
-              "answer": 1,
+              "answer": 2,
               "explain": "await 必须在 async 函数体里用（顶层 await 需要专门的 ESM 环境，课程代码里都是 async 函数）。",
               "origin": "official"
             }
@@ -897,12 +897,12 @@
               "type": "choice",
               "prompt": "官方正文「Problems of Token-based authentication」一节。基于令牌（JWT）认证有一个固有问题，是？",
               "options": [
-                "令牌必须存进数据库才能校验",
                 "令牌里不能带任何自定义数据",
+                "服务器签发的令牌在到期前很难作废，因为校验是无状态的、服务器端不存会话",
                 "令牌无法通过 HTTP 头发送",
-                "服务器签发的令牌在到期前很难作废，因为校验是无状态的、服务器端不存会话"
+                "令牌必须存进数据库才能校验"
               ],
-              "answer": 3,
+              "answer": 1,
               "explain": "JWT 自带签名、服务器不查库就能验，代价是「发出去就收不回」：令牌到期或用户改密码前，旧令牌仍然有效。",
               "origin": "official"
             }
@@ -912,8 +912,8 @@
     },
     {
       "id": "part-5",
-      "title": "Part 5：React 测试与登录",
-      "summary": "我们回到前端：学习测试 React 代码的不同方式，并实现基于令牌的认证，让用户可以登录我们的应用。",
+      "title": "Part 5：React 测试、登录与路由",
+      "summary": "我们回到前端：实现基于令牌的登录，学习测试 React 代码的不同方式，并用 React Router 和 UI 库完善应用的界面。",
       "items": [
         {
           "id": "fso-5a",
@@ -1009,12 +1009,12 @@
               "type": "choice",
               "prompt": "官方正文讲 React Testing Library 的查询函数。找不到元素时，queryBy* 和 getBy* 的行为差别是？",
               "options": [
+                "两个都抛异常",
                 "两个都返回 null",
                 "queryBy* 返回 null，getBy* 抛异常",
-                "getBy* 返回 null，queryBy* 抛异常",
-                "两个都抛异常"
+                "getBy* 返回 null，queryBy* 抛异常"
               ],
-              "answer": 1,
+              "answer": 2,
               "explain": "getBy* 找不到就报错（适合断言「必须存在」），queryBy* 找不到返回 null（适合断言「不该出现」）。",
               "origin": "official"
             },
@@ -1023,12 +1023,12 @@
               "type": "choice",
               "prompt": "这一部分从组件测试讲到 Playwright。端到端（E2E）测试和单元测试最大的差别是？",
               "options": [
-                "E2E 只能跑在后端",
-                "E2E 不需要任何测试环境",
                 "E2E 只能测一个函数",
-                "E2E 借助真实浏览器操作整个应用，从用户视角验证完整流程"
+                "E2E 借助真实浏览器操作整个应用，从用户视角验证完整流程",
+                "E2E 只能跑在后端",
+                "E2E 不需要任何测试环境"
               ],
-              "answer": 3,
+              "answer": 1,
               "explain": "E2E 测试像真实用户一样点按钮、填表单、看结果，覆盖前端到后端到数据库的整条链路，代价是更慢、更脆。",
               "origin": "review"
             }
@@ -1063,12 +1063,12 @@
         {
           "id": "fso-5e",
           "kind": "reading",
-          "title": "5e Cypress 端到端测试",
-          "periods": 2,
+          "title": "5e React Router 与 UI 库",
+          "periods": 3,
           "pages": [
             {
               "id": "fso-5e",
-              "title": "Cypress 端到端测试"
+              "title": "React Router 与 UI 库"
             }
           ],
           "videos": [],
@@ -1084,24 +1084,40 @@
               "url": "https://fullstackopen.com/en/part5"
             }
           ],
-          "practice": []
+          "practice": [
+            {
+              "id": "fso-p5e-1",
+              "type": "choice",
+              "title": "读取路径参数",
+              "prompt": "React Router 中，路由写成 `/notes/:id`。在匹配到的组件里读取这个 `id`，用哪个 Hook？",
+              "options": [
+                "`useNavigate`",
+                "`useLocation`",
+                "`useParams`",
+                "`useState`"
+              ],
+              "answer": 2,
+              "explain": "`useParams()` 返回路径参数组成的对象。`useNavigate` 用来在代码里跳转，`useLocation` 给出当前地址，`useState` 只管组件自己的状态。",
+              "origin": "review"
+            }
+          ]
         }
       ]
     },
     {
       "id": "part-6",
-      "title": "Part 6：Redux 状态管理",
-      "summary": "应用变大后，状态管理应该移出 React 组件。这一部分介绍目前最流行的 React 应用状态管理方案 Redux。",
+      "title": "Part 6：状态管理",
+      "summary": "应用变大后，状态管理应该移出 React 组件。这一部分介绍 Zustand、TanStack Query 和 Context；旧版的 Redux 教材保留在最后一章供查阅。",
       "items": [
         {
           "id": "fso-6a",
           "kind": "reading",
-          "title": "6a Flux 架构与 Redux",
+          "title": "6a Flux 架构与 Zustand",
           "periods": 3,
           "pages": [
             {
               "id": "fso-6a",
-              "title": "Flux 架构与 Redux"
+              "title": "Flux 架构与 Zustand"
             }
           ],
           "videos": [],
@@ -1121,51 +1137,58 @@
             {
               "id": "fso-p6a-1",
               "type": "choice",
-              "prompt": "官方正文讲 Redux 的 action。一个 action 对象必须携带什么字段，来说明「发生了什么」？",
+              "title": "选择器的作用",
+              "prompt": "Zustand 中 `const counter = useCounterStore(state => state.counter)`。传进去的函数起什么作用？",
               "options": [
-                "store",
-                "payload",
-                "type",
-                "dispatch"
+                "在组件卸载时清空 store",
+                "把 `counter` 发送到后端保存",
+                "给 `counter` 设置初始值",
+                "决定从 store 中取出并返回哪一部分"
               ],
-              "answer": 2,
-              "explain": "action 是描述事件的普通对象，必须带 type 字段（常写成 'notes/createNote' 这样的字符串），reducer 靠它决定怎么更新状态。",
-              "origin": "official"
+              "answer": 3,
+              "explain": "这个函数叫选择器，决定组件使用 store 的哪一部分。初始值是在 `create` 里给出的，选择器既不改状态也不和服务器通信。",
+              "origin": "review"
             },
             {
               "id": "fso-p6a-2",
               "type": "code",
               "lang": "javascript",
-              "title": "统计出现最多的单词",
-              "prompt": "从标准输入逐行读入单词，直到 `readLine()` 返回 `null`。输出出现次数最多的单词、一个空格、它的出现次数（题目保证没有并列）。对象计数是这一章反复用到的套路。",
-              "starter": "const counts = {};\nlet word = readLine();\n// 先统计每个单词出现次数，再找出最多的\n",
+              "title": "模拟计数器动作",
+              "prompt": "模拟一个计数器 store。从标准输入逐行读入动作名（`increment`、`decrement` 或 `zero`），直到 `readLine()` 返回 `null`，最后输出计数器的值（初始为 0）。要求像 Zustand 的 `set` 那样，每个动作返回新的状态对象，不直接修改旧对象。\n\n样例输入三行 `increment`、`increment`、`decrement`，输出 `1`。",
+              "starter": "let state = { counter: 0 };\nconst actions = {\n  // increment、decrement、zero：接收旧状态，返回新状态\n};\nlet name = readLine();\n// 逐行执行动作，最后输出 state.counter\n",
               "tests": [
                 {
-                  "name": "苹果三连",
-                  "stdin": "apple\nbanana\napple\ncherry\nbanana\napple\n",
-                  "stdout": "apple 3"
+                  "name": "加两次减一次",
+                  "stdin": "increment\nincrement\ndecrement\n",
+                  "stdout": "1"
                 },
                 {
-                  "name": "两个单词",
-                  "stdin": "x\nx\ny\n",
-                  "stdout": "x 2"
+                  "name": "清零后再加",
+                  "stdin": "increment\nincrement\nzero\nincrement\n",
+                  "stdout": "1"
+                },
+                {
+                  "name": "没有动作",
+                  "stdin": "",
+                  "stdout": "0"
                 }
               ],
-              "solution": "const counts = {};\nlet word = readLine();\nwhile (word !== null) {\n  counts[word] = (counts[word] || 0) + 1;\n  word = readLine();\n}\nlet best = null;\nfor (const k in counts) {\n  if (best === null || counts[k] > counts[best]) best = k;\n}\nconsole.log(best + \" \" + counts[best]);\n",
-              "hint": "counts[w] = (counts[w] || 0) + 1 做计数；for...in 遍历对象找最大值。",
-              "origin": "review"
+              "solution": "let state = { counter: 0 };\nconst actions = {\n  increment: (s) => ({ counter: s.counter + 1 }),\n  decrement: (s) => ({ counter: s.counter - 1 }),\n  zero: () => ({ counter: 0 }),\n};\nlet name = readLine();\nwhile (name !== null) {\n  state = actions[name](state);\n  name = readLine();\n}\nconsole.log(state.counter);\n",
+              "hint": "state = actions[name](state)；返回对象字面量要加圆括号。",
+              "origin": "review",
+              "explain": "每个动作根据旧状态算出一个新对象。常见错误是写 `state.counter++`（直接改旧对象），或箭头函数返回对象时漏了圆括号。"
             }
           ]
         },
         {
           "id": "fso-6b",
           "kind": "reading",
-          "title": "6b Redux Toolkit 进阶",
+          "title": "6b Zustand 进阶与测试",
           "periods": 3,
           "pages": [
             {
               "id": "fso-6b",
-              "title": "Redux Toolkit 进阶"
+              "title": "Zustand 进阶与测试"
             }
           ],
           "videos": [],
@@ -1185,28 +1208,29 @@
             {
               "id": "fso-p6b-1",
               "type": "choice",
-              "prompt": "官方正文强调 reducer 必须是纯函数。这对实现有什么要求？",
+              "title": "向数组添加笔记",
+              "prompt": "Zustand 的动作里要把 `note` 加进 `state.notes`。哪种写法符合正文要求的「不直接修改状态」？",
               "options": [
-                "可以直接修改传入的 state 再返回它",
-                "必须写进单独的文件",
-                "不能有副作用、不能直接改动参数，必须返回新的状态对象",
-                "必须发起网络请求取最新数据"
+                "`set(state => ({ notes: state.notes.push(note) }))`",
+                "`set(state => { state.notes.push(note) })`",
+                "`set(state => ({ notes: state.notes.concat(note) }))`",
+                "`set(state => ({ notes: note }))`"
               ],
               "answer": 2,
-              "explain": "纯函数 = 同样的输入必产生同样的输出，且没有副作用。reducer 里不能改参数、不能做 IO，要用展开语法等生成新对象/数组。",
-              "origin": "official"
+              "explain": "`concat` 返回一个新数组。`push` 会改动原数组，而且返回的是新长度而不是数组；直接把 `note` 赋给 `notes` 会丢掉原有笔记。",
+              "origin": "review"
             }
           ]
         },
         {
           "id": "fso-6c",
           "kind": "reading",
-          "title": "6c 异步操作与 redux-thunk",
+          "title": "6c TanStack Query 与 Context",
           "periods": 3,
           "pages": [
             {
               "id": "fso-6c",
-              "title": "异步操作与 redux-thunk"
+              "title": "TanStack Query 与 Context"
             }
           ],
           "videos": [],
@@ -1227,12 +1251,12 @@
         {
           "id": "fso-6d",
           "kind": "reading",
-          "title": "6d React Query 数据管理",
+          "title": "6d Redux（旧版教材，已移出主线）",
           "periods": 3,
           "pages": [
             {
               "id": "fso-6d",
-              "title": "React Query 数据管理"
+              "title": "Redux（旧版教材，已移出主线）"
             }
           ],
           "videos": [],
@@ -1248,24 +1272,25 @@
               "url": "https://fullstackopen.com/en/part6"
             }
           ],
-          "practice": []
+          "practice": [],
+          "optional": true
         }
       ]
     },
     {
       "id": "part-7",
-      "title": "Part 7：路由、样式与打包",
-      "summary": "这一部分涉及几个主题：React Router 与应用导航、更多添加 CSS 样式的办法、Webpack 打包原理，以及钩子函数与自定义 Hook。",
+      "title": "Part 7：Hook、打包与扩展专题",
+      "summary": "这一部分涉及几个主题：React 的更多 Hook 与自定义 Hook、打包工具 Vite 和 esbuild、类组件等扩展话题，以及继续完善 BlogList 应用的练习。",
       "items": [
         {
           "id": "fso-7a",
           "kind": "reading",
-          "title": "7a React Router 路由",
+          "title": "7a React Hook 进阶",
           "periods": 3,
           "pages": [
             {
               "id": "fso-7a",
-              "title": "React Router 路由"
+              "title": "React Hook 进阶"
             }
           ],
           "videos": [],
@@ -1285,28 +1310,44 @@
             {
               "id": "fso-p7a-1",
               "type": "choice",
-              "prompt": "官方正文「Parameterized route」一节：路由写成 /notes/:id。在组件里读取这个 id 参数用哪个 Hook？",
+              "title": "缓存函数",
+              "prompt": "一个函数作为 prop 传给了用 `React.memo` 包装的子组件。想让依赖不变时每次渲染拿到同一个函数对象，应该用什么？",
               "options": [
-                "useNavigate",
-                "useLocation",
-                "useParams",
-                "useRoute"
+                "`useState`",
+                "`useParams`",
+                "`useEffect`",
+                "`useCallback`"
+              ],
+              "answer": 3,
+              "explain": "`useCallback` 缓存函数本身；否则每次渲染都生成新函数，`React.memo` 的比较就会失败。`useEffect` 用来执行副作用，不返回缓存的函数。",
+              "origin": "review"
+            },
+            {
+              "id": "fso-p7a-2",
+              "type": "choice",
+              "title": "自定义 Hook 命名",
+              "prompt": "自定义 Hook 的命名约定是什么？",
+              "options": [
+                "名字以 `Hook` 结尾",
+                "名字全部大写",
+                "名字以 `use` 开头",
+                "名字首字母大写，和组件一样"
               ],
               "answer": 2,
-              "explain": "useParams() 返回路径参数对象，比如 { id: '3' }；useNavigate 是跳转、useLocation 是当前地址信息。",
-              "origin": "official"
+              "explain": "自定义 Hook 以 `use` 开头（如 `useCounter`），React 和 lint 工具靠这个约定检查 Hook 规则。首字母大写是组件的约定。",
+              "origin": "review"
             }
           ]
         },
         {
           "id": "fso-7b",
           "kind": "reading",
-          "title": "7b 自定义 Hook",
+          "title": "7b 打包工具：Vite 与 esbuild",
           "periods": 3,
           "pages": [
             {
               "id": "fso-7b",
-              "title": "自定义 Hook"
+              "title": "打包工具：Vite 与 esbuild"
             }
           ],
           "videos": [],
@@ -1326,28 +1367,29 @@
             {
               "id": "fso-p7b-1",
               "type": "choice",
-              "prompt": "官方正文「Custom hooks」一节。自定义 Hook 的命名约定是什么？",
+              "title": "开发模式与生产模式",
+              "prompt": "关于 Vite，下面哪句话符合正文？",
               "options": [
-                "名字首字母必须大写（像组件那样）",
-                "随便起名，没有约定",
-                "名字必须以 hook 结尾",
-                "名字必须以 use 开头"
+                "开发和生产都先把全部代码打成一个文件",
+                "开发时打包，生产时直接发布原始源文件",
+                "开发和生产都完全不做打包",
+                "开发时按原生 ES 模块提供源文件，生产构建时才打包"
               ],
               "answer": 3,
-              "explain": "自定义 Hook 必须 use 开头（如 useNotes），靠这条约定让 React 的 Hook 规则和 lint 工具认出它。",
-              "origin": "official"
+              "explain": "`npm run dev` 不打包应用代码（第三方依赖会预打包），所以启动很快；`npm run build` 才打包、压缩出部署用的文件。",
+              "origin": "review"
             }
           ]
         },
         {
           "id": "fso-7c",
           "kind": "reading",
-          "title": "7c UI 组件库",
+          "title": "7c 类组件与其他专题",
           "periods": 2,
           "pages": [
             {
               "id": "fso-7c",
-              "title": "UI 组件库"
+              "title": "类组件与其他专题"
             }
           ],
           "videos": [],
@@ -1368,64 +1410,12 @@
         {
           "id": "fso-7d",
           "kind": "reading",
-          "title": "7d Webpack 与打包",
-          "periods": 3,
+          "title": "7d 扩展 BlogList 练习",
+          "periods": 2,
           "pages": [
             {
               "id": "fso-7d",
-              "title": "Webpack 与打包"
-            }
-          ],
-          "videos": [],
-          "links": [
-            {
-              "kind": "website",
-              "label": "官方中文页",
-              "url": "https://fullstackopen.com/zh/part7"
-            },
-            {
-              "kind": "website",
-              "label": "官方英文页",
-              "url": "https://fullstackopen.com/en/part7"
-            }
-          ],
-          "practice": []
-        },
-        {
-          "id": "fso-7e",
-          "kind": "reading",
-          "title": "7e 类组件与虚拟 DOM",
-          "periods": 2,
-          "pages": [
-            {
-              "id": "fso-7e",
-              "title": "类组件与虚拟 DOM"
-            }
-          ],
-          "videos": [],
-          "links": [
-            {
-              "kind": "website",
-              "label": "官方中文页",
-              "url": "https://fullstackopen.com/zh/part7"
-            },
-            {
-              "kind": "website",
-              "label": "官方英文页",
-              "url": "https://fullstackopen.com/en/part7"
-            }
-          ],
-          "practice": []
-        },
-        {
-          "id": "fso-7f",
-          "kind": "reading",
-          "title": "7f 综合练习 7.9–7.21",
-          "periods": 2,
-          "pages": [
-            {
-              "id": "fso-7f",
-              "title": "综合练习 7.9–7.21"
+              "title": "扩展 BlogList 练习"
             }
           ],
           "videos": [],
@@ -1491,11 +1481,11 @@
               "prompt": "官方正文说 GraphQL 是「REST 的现代替代方案」。与 REST 相比，GraphQL 的一个主要特点是？",
               "options": [
                 "只能配合 Python 后端",
-                "必须使用 MongoDB 存数据",
                 "客户端用一种查询语言精确描述要什么数据，通常整张图只暴露一个端点",
-                "不支持嵌套数据的查询"
+                "不支持嵌套数据的查询",
+                "必须使用 MongoDB 存数据"
               ],
-              "answer": 2,
+              "answer": 1,
               "explain": "GraphQL 把 API 建模成一张图，客户端在查询里写清要哪些字段（可以嵌套），一个端点（如 /graphql）搞定所有读写，避免 REST 的欠取/过取。",
               "origin": "official"
             }
@@ -1531,12 +1521,12 @@
               "type": "choice",
               "prompt": "官方正文「Doing mutations」「Updating the cache」讲过：Apollo Client 里执行 mutation 之后，让界面显示最新数据的办法是？",
               "options": [
+                "只能手动刷新浏览器",
                 "在 mutation 里用 refetchQueries 或直接更新缓存，让 Apollo 重新渲染界面",
                 "缓存会自动全部失效，什么都不用做",
-                "必须重启服务器",
-                "只能手动刷新浏览器"
+                "必须重启服务器"
               ],
-              "answer": 0,
+              "answer": 1,
               "explain": "Apollo Client 靠本地缓存驱动界面。mutation 不会自动刷新相关查询，要 refetchQueries 重取，或用 cache.updateQuery 直接改缓存。",
               "origin": "official"
             }
@@ -1657,10 +1647,10 @@
               "type": "choice",
               "prompt": "官方正文「Main principle」的第一句就讲了 TypeScript 和 JavaScript 的关系。下列说法正确的是？",
               "options": [
-                "TypeScript 只能用在后端",
-                "TypeScript 是 JavaScript 的类型化超集，最终编译成普通 JavaScript 运行",
                 "TypeScript 是和 JavaScript 完全无关的另一门语言",
-                "TypeScript 是 JavaScript 的一个旧版本"
+                "TypeScript 是 JavaScript 的类型化超集，最终编译成普通 JavaScript 运行",
+                "TypeScript 是 JavaScript 的一个旧版本",
+                "TypeScript 只能用在后端"
               ],
               "answer": 1,
               "explain": "TS = JS + 类型系统（超集），浏览器不直接跑 TS，编译（transpile）成普通 JS 后运行，任何 JS 都是合法的 TS。",
@@ -1671,12 +1661,12 @@
               "type": "choice",
               "prompt": "官方正文有一节「What does TypeScript not fix?」。TypeScript 帮不上忙的典型场景是？",
               "options": [
-                "运行时才拿到的外部数据（用户输入、接口返回）实际类型和标注不符",
                 "调用函数时传错参数类型",
-                "重构时批量重命名出漏",
-                "读错对象上不存在的属性名"
+                "读错对象上不存在的属性名",
+                "运行时才拿到的外部数据（用户输入、接口返回）实际类型和标注不符",
+                "重构时批量重命名出漏"
               ],
-              "answer": 0,
+              "answer": 2,
               "explain": "TS 只在编译期起作用；来自外部的数据运行时才到，类型标注管不住它们，需要额外的运行时校验。",
               "origin": "official"
             }
@@ -1770,6 +1760,32 @@
             }
           ],
           "practice": []
+        },
+        {
+          "id": "fso-9e",
+          "kind": "reading",
+          "title": "9e 在现有代码库上工作",
+          "periods": 3,
+          "pages": [
+            {
+              "id": "fso-9e",
+              "title": "在现有代码库上工作"
+            }
+          ],
+          "videos": [],
+          "links": [
+            {
+              "kind": "website",
+              "label": "官方中文页",
+              "url": "https://fullstackopen.com/zh/part9"
+            },
+            {
+              "kind": "website",
+              "label": "官方英文页",
+              "url": "https://fullstackopen.com/en/part9"
+            }
+          ],
+          "practice": []
         }
       ]
     },
@@ -1808,12 +1824,12 @@
               "type": "choice",
               "prompt": "官方正文「About this part」讲 React Native 和浏览器里 React 的关系。React Native 最大的特点是？",
               "options": [
-                "渲染目标是手机的原生 UI 组件，而不是 HTML DOM",
                 "它用的不是 JavaScript",
+                "渲染目标是手机的原生 UI 组件，而不是 HTML DOM",
                 "它不能用 React Hook",
                 "它必须配一个 Node.js 后端"
               ],
-              "answer": 0,
+              "answer": 1,
               "explain": "React Native 用 React 的思维和 JS 写界面，但渲染成 iOS/Android 原生控件；核心组件是 View、Text 等，不是 div、p。",
               "origin": "official"
             }
@@ -1849,12 +1865,12 @@
               "type": "choice",
               "prompt": "官方正文「Core components」一节。React Native 里渲染可能很长的列表，优先用哪个组件？",
               "options": [
-                "ScrollView 里塞一整列 View",
-                "<table>",
                 "用 <ul> 配 map",
-                "FlatList"
+                "FlatList",
+                "<table>",
+                "ScrollView 里塞一整列 View"
               ],
-              "answer": 3,
+              "answer": 1,
               "explain": "FlatList 惰性渲染、只挂屏幕附近的条目；ScrollView 会把全部内容都挂载，长列表会把内存拖垮。",
               "origin": "official"
             }
@@ -1949,12 +1965,12 @@
               "type": "choice",
               "prompt": "官方正文「What is CI?」一节。持续集成（CI）的核心做法是？",
               "options": [
-                "每次提交代码都自动构建并跑测试，问题尽早暴露、尽早修复",
                 "每次发布前手动打包上传",
+                "每次提交代码都自动构建并跑测试，问题尽早暴露、尽早修复",
                 "只在发布日统一构建一次",
                 "把审批流程打印在纸上签字"
               ],
-              "answer": 0,
+              "answer": 1,
               "explain": "CI 让「提交 → 构建 → 测试」自动化、高频化，坏了马上知道，而不是攒到上线前才发现。",
               "origin": "official"
             }
@@ -2002,12 +2018,12 @@
               "type": "choice",
               "prompt": "官方正文「Keep the main branch protected」一节。给 main 分支加保护规则的目的是？",
               "options": [
-                "防止没过检查（测试、评审）的提交直接进 main",
                 "让任何人都看不到仓库代码",
-                "自动生成提交信息",
-                "加快构建速度"
+                "防止没过检查（测试、评审）的提交直接进 main",
+                "加快构建速度",
+                "自动生成提交信息"
               ],
-              "answer": 0,
+              "answer": 1,
               "explain": "分支保护让 main 永远处于可发布状态：改动走 PR、CI 全绿才能合并，坏代码进不了主干。",
               "origin": "official"
             }
@@ -2128,12 +2144,12 @@
               "type": "choice",
               "prompt": "官方正文讲容器与虚拟机的对比。容器和虚拟机相比的特点是？",
               "options": [
-                "只能运行在 Windows 上",
                 "更重、启动更慢",
                 "与宿主机共享内核，体量小、启动快",
+                "只能运行在 Windows 上",
                 "不提供任何隔离"
               ],
-              "answer": 2,
+              "answer": 1,
               "explain": "容器是进程级的隔离，共用宿主机内核，所以比整台虚拟机轻得多、秒级启动；隔离靠 namespace/cgroup。",
               "origin": "official"
             }
@@ -2179,12 +2195,12 @@
               "type": "choice",
               "prompt": "官方正文「Using docker-compose」一节。docker-compose 适合做什么？",
               "options": [
+                "用一个 YAML 文件一次定义并启动多个容器（比如前端 + 后端 + 数据库）",
                 "替代 Git 管理源代码",
                 "只能给前端项目打包",
-                "在手机上运行 Docker",
-                "用一个 YAML 文件一次定义并启动多个容器（比如前端 + 后端 + 数据库）"
+                "在手机上运行 Docker"
               ],
-              "answer": 3,
+              "answer": 0,
               "explain": "compose 用一个配置文件描述一组容器（镜像、端口、网络、依赖），一条命令全部拉起，是本地开发和单机部署的常用方案。",
               "origin": "official"
             }
@@ -2254,9 +2270,9 @@
               "prompt": "官方正文讲关系型数据库的表结构。关系型数据库里把两张表关联起来，靠的是什么机制？",
               "options": [
                 "外键（foreign key）",
-                "数组下标",
+                "内存指针",
                 "文件名相同",
-                "内存指针"
+                "数组下标"
               ],
               "answer": 0,
               "explain": "一张表存另一张表的主键作为外键，用 JOIN 沿着外键把两张表的行连起来，这就是「关系」的含义。",
@@ -2268,11 +2284,11 @@
               "prompt": "官方正文第一节的标题是「文档数据库的优势与劣势」。它说 NoSQL 文档数据库在十多年前流行起来的背景是？",
               "options": [
                 "关系型数据库当时不能存字符串",
-                "文档数据库完全不需要索引",
+                "互联网规模扩张给关系型数据库带来了伸缩性难题，文档数据库在横向扩展上更轻松",
                 "SQL 语言当时才刚被发明",
-                "互联网规模扩张给关系型数据库带来了伸缩性难题，文档数据库在横向扩展上更轻松"
+                "文档数据库完全不需要索引"
               ],
-              "answer": 3,
+              "answer": 1,
               "explain": "正文回顾：互联网扩张使关系型数据库遇到扩展瓶颈，NoSQL 借无固定 schema 和分片式扩展占了上风；后来关系型数据库又吸收了 NoSQL 的优点重新流行，这正是 Part 13 学 PostgreSQL 的理由。",
               "origin": "official"
             }
@@ -2335,11 +2351,11 @@
               "prompt": "官方正文「Migrations」一节。Sequelize 里 migration（迁移）的作用是？",
               "options": [
                 "把服务器从一台机器搬到另一台",
-                "把用户数据备份到网盘",
                 "用代码记录并版本化管理数据库表结构的变更，可以逐步执行（up）和回滚（down）",
+                "把用户数据备份到网盘",
                 "把 JavaScript 编译成机器码"
               ],
-              "answer": 2,
+              "answer": 1,
               "explain": "迁移把建表、加列这类结构变更写成有版本号的可重放脚本，多人协作和生产升级时数据库结构才不会漂移。",
               "origin": "official"
             }

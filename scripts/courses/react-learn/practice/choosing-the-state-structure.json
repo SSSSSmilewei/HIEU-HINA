@@ -1,0 +1,60 @@
+[
+ {
+  "id": "q-selected",
+  "type": "choice",
+  "origin": "official",
+  "title": "选中项怎么存",
+  "prompt": "`items` 是 state，还要记录当前选中哪一项（项目标题可能被编辑）。最合适的做法是？",
+  "options": [
+   "只存 `selectedId`，渲染时用它在 `items` 里查找",
+   "存 `selectedItem` 对象的一份拷贝",
+   "同时存 `selectedItem` 和 `selectedId` 两份，编辑时记得把两份一起改掉",
+   "把 `selected: true` 之外的整个列表再复制一份"
+  ],
+  "answer": 0,
+  "explain": "存对象会和 `items` 里的数据重复，编辑标题后选中项仍是旧的。"
+ },
+ {
+  "id": "q-mirror",
+  "type": "choice",
+  "origin": "official",
+  "title": "把 prop 存进 state",
+  "prompt": "`const [color, setColor] = useState(messageColor);`，之后父组件把 `messageColor` 从蓝改为红，`color` 是什么？",
+  "options": [
+   "仍然是蓝",
+   "变为红",
+   "变为 `undefined`",
+   "在蓝和红之间交替"
+  ],
+  "answer": 0,
+  "explain": "`useState` 的参数只在第一次渲染时使用。想跟随 prop 就直接用 prop。"
+ },
+ {
+  "id": "q-normalize",
+  "type": "code",
+  "lang": "javascript",
+  "origin": "review",
+  "title": "扁平化后删除节点",
+  "prompt": "地点树以扁平对象保存：`{ id: { title, childIds } }`。实现 `removeChild(plan, parentId, childId)`：返回**新对象**，从父节点的 `childIds` 中去掉 `childId`，并删除该子节点的条目（不必处理更深的后代）。原对象不能被修改。\n\n输入三行：`plan` 的 JSON、父 id、子 id。输出两行：新对象和原对象的 JSON。\n\n样例输入：\n\n```\n{\"0\":{\"title\":\"根\",\"childIds\":[1,2]},\"1\":{\"title\":\"甲\",\"childIds\":[]},\"2\":{\"title\":\"乙\",\"childIds\":[]}}\n0\n1\n```\n\n输出：\n\n```\n{\"0\":{\"title\":\"根\",\"childIds\":[2]},\"2\":{\"title\":\"乙\",\"childIds\":[]}}\n{\"0\":{\"title\":\"根\",\"childIds\":[1,2]},\"1\":{\"title\":\"甲\",\"childIds\":[]},\"2\":{\"title\":\"乙\",\"childIds\":[]}}\n```",
+  "starter": "function removeChild(plan, parentId, childId) {\n  // 在这里实现\n  return plan;\n}\n\nconst plan = JSON.parse(readLine());\nconst parentId = Number(readLine());\nconst childId = Number(readLine());\nconsole.log(JSON.stringify(removeChild(plan, parentId, childId)));\nconsole.log(JSON.stringify(plan));\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "{\"0\":{\"title\":\"根\",\"childIds\":[1,2]},\"1\":{\"title\":\"甲\",\"childIds\":[]},\"2\":{\"title\":\"乙\",\"childIds\":[]}}\n0\n1\n",
+    "stdout": "{\"0\":{\"title\":\"根\",\"childIds\":[2]},\"2\":{\"title\":\"乙\",\"childIds\":[]}}\n{\"0\":{\"title\":\"根\",\"childIds\":[1,2]},\"1\":{\"title\":\"甲\",\"childIds\":[]},\"2\":{\"title\":\"乙\",\"childIds\":[]}}"
+   },
+   {
+    "name": "非根父节点",
+    "stdin": "{\"0\":{\"title\":\"R\",\"childIds\":[1]},\"1\":{\"title\":\"A\",\"childIds\":[3]},\"3\":{\"title\":\"C\",\"childIds\":[]}}\n1\n3\n",
+    "stdout": "{\"0\":{\"title\":\"R\",\"childIds\":[1]},\"1\":{\"title\":\"A\",\"childIds\":[]}}\n{\"0\":{\"title\":\"R\",\"childIds\":[1]},\"1\":{\"title\":\"A\",\"childIds\":[3]},\"3\":{\"title\":\"C\",\"childIds\":[]}}"
+   },
+   {
+    "name": "唯一子节点",
+    "stdin": "{\"0\":{\"title\":\"R\",\"childIds\":[5]},\"5\":{\"title\":\"Z\",\"childIds\":[]}}\n0\n5\n",
+    "stdout": "{\"0\":{\"title\":\"R\",\"childIds\":[]}}\n{\"0\":{\"title\":\"R\",\"childIds\":[5]},\"5\":{\"title\":\"Z\",\"childIds\":[]}}"
+   }
+  ],
+  "hint": "先复制 `plan`，再替换父节点对象（`childIds` 用 `filter`），最后 `delete` 副本上的子节点。",
+  "explain": "扁平结构下删除只需改父节点的 id 列表和一个条目，不必层层复制嵌套对象。"
+ }
+]

@@ -1,0 +1,17 @@
+[
+ {
+  "id": "q-autoload",
+  "type": "choice",
+  "origin": "review",
+  "title": "AutoLoad",
+  "prompt": "把 `api_client.gd` 设为 AutoLoad 单例是为了什么？",
+  "options": [
+   "任何场景脚本都能访问同一个接口客户端",
+   "让请求不经过网络就返回结果",
+   "让脚本只在编辑器里运行",
+   "使对话框自动隐藏"
+  ],
+  "answer": 0,
+  "explain": "单例常用于全局服务。请求仍然是异步的，结果通过信号返回。"
+ }
+]

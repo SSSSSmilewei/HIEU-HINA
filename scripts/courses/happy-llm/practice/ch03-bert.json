@@ -1,0 +1,63 @@
+[
+ {
+  "id": "q-mlm15",
+  "type": "choice",
+  "origin": "review",
+  "title": "遮蔽的比例",
+  "prompt": "BERT 从语料中选出 15% 的 token 做 MLM。按 80% / 10% / 10% 的划分，1000 个 token 里大约有多少个会被换成 `<MASK>`？",
+  "options": [
+   "120",
+   "150",
+   "800",
+   "15"
+  ],
+  "answer": 0,
+  "explain": "先取 15% 得 150 个，其中 80% 换成 `<MASK>`，即 120 个；另外各约 15 个被随机替换和保持原样。",
+  "keepOrder": true
+ },
+ {
+  "id": "q-nsp",
+  "type": "choice",
+  "origin": "review",
+  "title": "NSP 判断什么",
+  "prompt": "NSP 预训练任务让模型判断什么？",
+  "options": [
+   "给定的两个句子在原文中是否前后相连",
+   "句子里被遮住的词是哪一个",
+   "句子表达的情感是积极还是消极",
+   "下一个 token 在词表中的编号"
+  ],
+  "answer": 0,
+  "explain": "NSP 是句级任务，输出「是 / 不是连续上下文」。猜遮住的词是 MLM。"
+ },
+ {
+  "id": "q-cls",
+  "type": "choice",
+  "origin": "review",
+  "title": "做文本分类取哪个向量",
+  "prompt": "用 BERT 做句子级分类时，通常把哪个位置的输出送进分类头？",
+  "options": [
+   "序列开头的 `<CLS>` 对应的向量",
+   "最后一个被 `<MASK>` 的位置",
+   "每个 token 各自单独输出一个类别",
+   "词表中编号最小的那个词向量"
+  ],
+  "answer": 0,
+  "explain": "`<CLS>` 代表整句的语义表征，NSP 预训练时也用它做分类。"
+ },
+ {
+  "id": "q-posemb",
+  "type": "choice",
+  "origin": "review",
+  "title": "BERT 的位置信息",
+  "prompt": "原始 BERT 怎样给模型位置信息？",
+  "options": [
+   "为每个位置学习一个向量，与词嵌入、句段嵌入相加",
+   "用固定的正弦余弦函数计算，不参与训练",
+   "在计算点积前旋转 Query 和 Key 向量",
+   "完全依靠双向 LSTM 的递归顺序"
+  ],
+  "answer": 0,
+  "explain": "BERT 用可学习的位置嵌入。正弦余弦是第二章的示例，旋转 Query 和 Key 是 RoPE。"
+ }
+]

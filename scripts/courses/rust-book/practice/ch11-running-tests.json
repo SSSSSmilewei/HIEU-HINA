@@ -1,0 +1,44 @@
+[
+ {
+  "id": "q-nocapture",
+  "type": "choice",
+  "origin": "review",
+  "title": "测试里的输出",
+  "prompt": "通过的测试里 `println!` 的内容默认看不到。想显示它，运行哪条命令？",
+  "options": [
+   "`cargo test -- --show-output`",
+   "`cargo test --verbose-test`",
+   "`cargo run -- test`"
+  ],
+  "answer": 0,
+  "explain": "`--` 之后的参数传给测试程序本身。"
+ },
+ {
+  "id": "q-serial",
+  "type": "choice",
+  "origin": "review",
+  "title": "串行运行",
+  "prompt": "几个测试读写同一个文件，偶尔失败。哪种办法直接有效？",
+  "options": [
+   "`cargo test -- --test-threads=1`",
+   "改用 `cargo test --release` 做优化构建",
+   "给测试函数加 `pub`"
+  ],
+  "answer": 0,
+  "explain": "测试默认在多个线程里并行运行，共享状态会互相干扰。"
+ },
+ {
+  "id": "q-ignore",
+  "type": "choice",
+  "origin": "review",
+  "title": "忽略测试",
+  "prompt": "标了 `#[ignore]` 的测试，怎样单独运行？",
+  "options": [
+   "`cargo test -- --ignored`",
+   "`cargo test --all-files`",
+   "删掉属性才能运行"
+  ],
+  "answer": 0,
+  "explain": "默认跳过它们，`--ignored` 只运行这些。"
+ }
+]

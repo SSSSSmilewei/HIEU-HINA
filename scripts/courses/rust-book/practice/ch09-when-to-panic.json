@@ -1,0 +1,30 @@
+[
+ {
+  "id": "q-validate",
+  "type": "choice",
+  "origin": "review",
+  "title": "用类型保证合法",
+  "prompt": "让 `Guess::new(value)` 在值超出 1–100 时 panic，且字段设为私有，主要好处是什么？",
+  "options": [
+   "拿到 `Guess` 的代码可以放心它在范围内",
+   "数值运算速度会比直接使用 `i32` 更快一些",
+   "超出范围时会自动截断"
+  ],
+  "answer": 0,
+  "explain": "私有字段保证只能经过 `new` 创建，检查集中在一处。"
+ },
+ {
+  "id": "q-unwrap-ok",
+  "type": "choice",
+  "origin": "review",
+  "title": "可以 unwrap 的时候",
+  "prompt": "哪种情况用 `unwrap` / `expect` 比较合理？",
+  "options": [
+   "写示例、原型或测试，出错就该立刻暴露",
+   "处理用户随手输入的内容",
+   "编写给别人用的库时遇到了可以恢复的错误"
+  ],
+  "answer": 0,
+  "explain": "原型和测试里 panic 可以接受；库应该把可恢复错误交给调用者决定。"
+ }
+]

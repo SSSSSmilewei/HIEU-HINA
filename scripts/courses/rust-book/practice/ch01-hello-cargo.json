@@ -1,0 +1,41 @@
+[
+ {
+  "id": "q-check",
+  "type": "choice",
+  "origin": "review",
+  "title": "只检查不生成",
+  "prompt": "只想尽快确认代码能不能通过编译，不需要可执行文件，用哪个命令？",
+  "options": [
+   "`cargo check`",
+   "`cargo build --release`",
+   "`cargo run`"
+  ],
+  "answer": 0,
+  "explain": "`cargo check` 只做检查，不生成可执行文件，通常快得多。"
+ },
+ {
+  "id": "q-release",
+  "type": "choice",
+  "origin": "review",
+  "title": "发布构建",
+  "prompt": "`cargo build --release` 生成的可执行文件放在哪里？",
+  "options": [
+   "`target/release/`",
+   "`target/debug/release/`",
+   "项目根目录"
+  ],
+  "answer": 0,
+  "explain": "默认构建放在 `target/debug/`，带 `--release` 的开启优化，放在 `target/release/`。"
+ },
+ {
+  "id": "q-toml",
+  "type": "text",
+  "origin": "review",
+  "title": "配置文件名",
+  "prompt": "Cargo 项目用哪个文件记录包名、版本和依赖？",
+  "answer": [
+   "Cargo.toml"
+  ],
+  "explain": "依赖写在 `Cargo.toml`；`Cargo.lock` 记录实际锁定的版本，一般不手改。"
+ }
+]

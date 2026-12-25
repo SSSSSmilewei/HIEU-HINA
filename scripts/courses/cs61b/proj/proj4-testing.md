@@ -83,7 +83,7 @@ public void testHyponymsSimple(){
 
 我们为这个任务提供了一份简短的单元测试文件：`tests/TestOneWordK0Hyponyms.java`。
 
-这个文件对应 k = 0 时查询单个单词的 hyponym 的测试。
+这个文件对应 `k = 0` 时查询单个单词的 hyponym 的测试。
 
 这份测试文件并不全面！实际上，它只包含一个基本测试。你应该往这个文件里补充更多单元测试。
 
@@ -93,7 +93,7 @@ public void testHyponymsSimple(){
 
 我们为这个任务提供了一份简短的单元测试文件：`tests/TestMultiWordK0Hyponyms.java`。
 
-这个文件对应 k=0 时查询多个单词（例如 `gallery, bowl`）的 hyponym 的测试。
+这个文件对应 `k=0` 时查询多个单词（例如 `gallery, bowl`）的 hyponym 的测试。
 
 这份测试文件并不全面！实际上，它只包含一个基本测试。你应该往这个文件里补充更多单元测试。
 

@@ -3,8 +3,7 @@
  * 只换样式不换结构：页面和组件和液态玻璃共用，这里先把语义变量（--bg、--ink、--accent…）接到 --md-*（md-palettes.css），
  * 再覆盖组件的形状、层次和动效。没有毛玻璃；层次靠表面色深浅，阴影只给浮动按钮、菜单和对话框，深色模式不用阴影。
  *
- * 动效：位置和大小用弹簧（--md-spring，阻尼 0.8，越过终点约 1.5%；小东西用 --md-spring-fast，阻尼 0.6），
- * 颜色和透明度用不回弹的 --md-ease。系统要求「减少动态效果」时一律直接切换。
+ * 动效：位置和大小用弹簧（--m-spring），小东西用 --m-spring-fast，颜色和透明度用不回弹的 --m-std，全部定义在 motion.css。系统要求「减少动态效果」时一律直接切换。
  */
 
 /*
@@ -21,12 +20,6 @@
 }
 
 :root[data-skin="material"] {
-  /* 旧名字留作别名，指向 motion.css 里的 Material 3 标准弹簧（几乎不回弹）；以前的 --md-spring-fast 回弹 9%，太晃 */
-  --md-spring: var(--m-spring);
-  --md-spring-fast: var(--m-spring-fast);
-  --md-ease: cubic-bezier(0.2, 0, 0, 1);
-  --md-ease-out: cubic-bezier(0.3, 0, 0.8, 0.15);
-
   /* 状态层：悬停 8%、聚焦 10%、按下 10%、拖动 16% */
   --md-state-hover: 8%;
   --md-state-focus: 10%;
@@ -44,18 +37,18 @@
   --md-shape-2xl: 48px;
   --md-shape-full: 999px;
 
-  --ease: var(--md-ease);
-  --spring: var(--md-spring);
-  --t-fast: 160ms;
-  --t-mid: 240ms;
-  --t-slow: 480ms;
+  --ease: var(--m-std);
+  --spring: var(--m-spring);
+  --t-fast: var(--m-short);
+  --t-mid: var(--m-medium);
+  --t-slow: var(--m-page);
 
   --r-cell: 4px;
   --r-xs: var(--md-shape-sm);
   --r-sm: var(--md-shape-md);
   --r-ctl: var(--md-shape-md);
   --r-btn: var(--md-shape-lg-up);
-  --r-card: 24px;
+  --r-card: var(--md-shape-lg);
   --r-panel: var(--md-shape-xl);
   --r-hero: var(--md-shape-xl);
 
@@ -71,8 +64,9 @@
   font-stretch: 112%;
 }
 
-/* 语义变量接到 Material 颜色角色。.md-force-dark 子树要重新声明一次，变量才会取到深色的值 */
-:root[data-skin="material"],
+/* 语义变量接到 Material 颜色角色。.md-force-dark 子树要重新声明一次，变量才会取到深色的值。
+   多写两个 :root 是为了压过 palettes.css 里 :root[data-palette]:not(…)[data-mode] 的优先级，否则非默认配色会用回玻璃皮肤的颜色 */
+:root[data-skin="material"]:root:root,
 :root[data-skin="material"] .md-force-dark {
   --bg: var(--md-surface);
   --surface: var(--md-surface-container-low);
@@ -136,7 +130,7 @@
   --n3: color-mix(in srgb, var(--md-inverse-primary) 76%, var(--md-inverse-surface));
   --n4: var(--md-inverse-primary);
 }
-:root[data-skin="material"][data-mode="dark"],
+:root[data-skin="material"][data-mode="dark"]:root:root,
 :root[data-skin="material"] .md-force-dark {
   --night: var(--md-surface-container-high);
   --night-ink: var(--md-on-surface);
@@ -207,8 +201,8 @@
   font-size: var(--fs-sm);
   font-weight: 500;
   transition:
-    background-color 200ms var(--md-ease),
-    color 200ms var(--md-ease);
+    background-color var(--m-medium) var(--m-std),
+    color var(--m-medium) var(--m-std);
 }
 :root[data-skin="material"] .nav-item:hover {
   background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), transparent);
@@ -226,7 +220,7 @@
   background: var(--md-secondary-container);
   box-shadow: none;
   transform: translateY(calc(var(--i) * 52px));
-  transition: transform 560ms var(--md-spring);
+  transition: transform var(--m-spring-d) var(--m-spring);
 }
 :root[data-skin="material"] .me-card {
   border-radius: var(--md-shape-xl);
@@ -254,7 +248,7 @@
     padding: calc(12px + env(safe-area-inset-top)) 0 calc(12px + env(safe-area-inset-bottom));
   }
   :root[data-skin="material"] .sidebar[data-open] {
-    transition: transform 480ms var(--md-spring);
+    transition: transform var(--m-spring-d) var(--m-spring);
   }
 }
 
@@ -284,12 +278,12 @@
   letter-spacing: 0.1px;
   position: relative;
   transition:
-    border-radius 420ms var(--md-spring-fast),
-    transform 420ms var(--md-spring-fast),
-    background-color 200ms var(--md-ease),
-    color 200ms var(--md-ease),
-    box-shadow 200ms var(--md-ease),
-    opacity 200ms var(--md-ease);
+    border-radius var(--m-spring-fast-d) var(--m-spring-fast),
+    transform var(--m-spring-fast-d) var(--m-spring-fast),
+    background-color var(--m-medium) var(--m-std),
+    color var(--m-medium) var(--m-std),
+    box-shadow var(--m-medium) var(--m-std),
+    opacity var(--m-medium) var(--m-std);
 }
 /* 状态层用内阴影叠一层当前文字色，不占伪元素 */
 :root[data-skin="material"] .btn:hover:not(:disabled),
@@ -373,9 +367,9 @@
   background: var(--md-surface-container-high);
   color: var(--md-on-surface-variant);
   transition:
-    border-radius 420ms var(--md-spring-fast),
-    transform 420ms var(--md-spring-fast),
-    box-shadow 200ms var(--md-ease);
+    border-radius var(--m-spring-fast-d) var(--m-spring-fast),
+    transform var(--m-spring-fast-d) var(--m-spring-fast),
+    box-shadow var(--m-medium) var(--m-std);
 }
 :root[data-skin="material"] .icon-btn:active {
   transform: none;
@@ -434,10 +428,10 @@
   color: var(--md-on-surface-variant);
   font-weight: 500;
   transition:
-    border-radius 420ms var(--md-spring-fast),
-    background-color 200ms var(--md-ease),
-    color 200ms var(--md-ease),
-    box-shadow 200ms var(--md-ease);
+    border-radius var(--m-spring-fast-d) var(--m-spring-fast),
+    background-color var(--m-medium) var(--m-std),
+    color var(--m-medium) var(--m-std),
+    box-shadow var(--m-medium) var(--m-std);
 }
 :root[data-skin="material"] .chip[aria-pressed="true"] {
   border-color: transparent;
@@ -477,7 +471,7 @@
 }
 :root[data-skin="material"] .bar > i {
   background: var(--md-primary);
-  transition: width 640ms var(--md-spring);
+  transition: width var(--m-spring-d) var(--m-spring);
 }
 
 /* ---------- 输入框：填充式 ---------- */
@@ -490,9 +484,9 @@
   background: var(--md-surface-container-highest);
   color: var(--md-on-surface);
   transition:
-    border-color 200ms var(--md-ease),
-    box-shadow 200ms var(--md-ease),
-    background-color 200ms var(--md-ease);
+    border-color var(--m-medium) var(--m-std),
+    box-shadow var(--m-medium) var(--m-std),
+    background-color var(--m-medium) var(--m-std);
 }
 :root[data-skin="material"] .input:hover {
   background: color-mix(in srgb, var(--md-on-surface) var(--md-state-hover), var(--md-surface-container-highest));
@@ -517,8 +511,8 @@
   border: 2px solid var(--md-outline);
   background: var(--md-surface-container-highest);
   transition:
-    background-color 200ms var(--md-ease),
-    border-color 200ms var(--md-ease);
+    background-color var(--m-medium) var(--m-std),
+    border-color var(--m-medium) var(--m-std);
 }
 :root[data-skin="material"] .switch::after {
   top: 6px;
@@ -529,12 +523,12 @@
   background: var(--md-outline);
   box-shadow: none;
   transition:
-    transform 420ms var(--md-spring-fast),
-    width 420ms var(--md-spring-fast),
-    height 420ms var(--md-spring-fast),
-    top 420ms var(--md-spring-fast),
-    left 420ms var(--md-spring-fast),
-    background-color 200ms var(--md-ease);
+    transform var(--m-spring-fast-d) var(--m-spring-fast),
+    width var(--m-spring-fast-d) var(--m-spring-fast),
+    height var(--m-spring-fast-d) var(--m-spring-fast),
+    top var(--m-spring-fast-d) var(--m-spring-fast),
+    left var(--m-spring-fast-d) var(--m-spring-fast),
+    background-color var(--m-medium) var(--m-std);
 }
 :root[data-skin="material"] .switch:active::after {
   top: 2px;
@@ -578,7 +572,7 @@
   box-shadow:
     0 2px 6px rgba(0, 0, 0, 0.15),
     0 1px 2px rgba(0, 0, 0, 0.3);
-  animation: toast-in 480ms var(--md-spring) both;
+  animation: toast-in var(--m-spring-d) var(--m-spring) both;
 }
 :root[data-skin="material"] .toast-error {
   background: var(--md-error-container);
@@ -593,16 +587,29 @@
   box-shadow:
     0 8px 12px 6px rgba(0, 0, 0, 0.15),
     0 4px 4px rgba(0, 0, 0, 0.3);
-  animation: sheet-in 560ms var(--md-spring) both;
+  animation: sheet-in var(--m-spring-d) var(--m-spring) both;
 }
 :root[data-skin="material"][data-mode="dark"] .dialog,
 :root[data-skin="material"][data-mode="dark"] .toast {
   box-shadow: none;
 }
-@media (max-width: 899px) {
+@media (max-width: 599px) {
   :root[data-skin="material"] .dialog {
     border-radius: var(--md-shape-xl) var(--md-shape-xl) 0 0;
-    animation: sheet-up 520ms var(--md-spring) both;
+    animation: sheet-up var(--m-spring-d) var(--m-spring) both;
+  }
+}
+
+/* 上面的进场写在 .dialog、.toast 上，优先级比 ui.css 的 .leaving 高，离场要再写一次 */
+:root[data-skin="material"] .toast.leaving {
+  animation: fade-out var(--m-medium) var(--m-acc) both;
+}
+:root[data-skin="material"] .scrim.leaving .dialog {
+  animation: sheet-out var(--m-medium) var(--m-acc) both;
+}
+@media (max-width: 599px) {
+  :root[data-skin="material"] .scrim.leaving .dialog {
+    animation: sheet-down var(--m-medium) var(--m-acc) both;
   }
 }
 
@@ -645,11 +652,11 @@
   display: inline-block;
   flex-shrink: 0;
   color: var(--md-primary, var(--accent));
-  animation: md-loader-spin 1.6s linear infinite;
+  animation: md-loader-spin var(--m-loop-loader) linear infinite;
 }
 .md-loader path {
   fill: currentColor;
-  animation: md-morph 2.4s cubic-bezier(0.2, 0, 0, 1) infinite;
+  animation: md-morph var(--m-loop-pulse) var(--m-std) infinite;
 }
 @media (prefers-reduced-motion: reduce) {
   .md-loader path {
@@ -678,9 +685,9 @@
     0 1px 3px rgba(0, 0, 0, 0.15),
     0 4px 8px 3px rgba(0, 0, 0, 0.1);
   transition:
-    border-radius 420ms var(--md-spring-fast),
-    transform 420ms var(--md-spring-fast),
-    box-shadow 200ms var(--md-ease);
+    border-radius var(--m-spring-fast-d) var(--m-spring-fast),
+    transform var(--m-spring-fast-d) var(--m-spring-fast),
+    box-shadow var(--m-medium) var(--m-std);
 }
 :root[data-skin="material"][data-mode="dark"] .nav-fab {
   box-shadow: none;
@@ -786,9 +793,9 @@
   background: var(--md-outline);
   transform: translate(-50%, -50%);
   transition:
-    background-color 200ms var(--md-ease),
-    width 420ms var(--md-spring-fast),
-    height 420ms var(--md-spring-fast);
+    background-color var(--m-medium) var(--m-std),
+    width var(--m-spring-fast-d) var(--m-spring-fast),
+    height var(--m-spring-fast-d) var(--m-spring-fast);
 }
 :root[data-skin="material"] .ide-split-x::after {
   width: 4px;
@@ -820,9 +827,9 @@
   background: transparent;
   font-weight: 600;
   transition:
-    border-radius 420ms var(--md-spring-fast),
-    transform 420ms var(--md-spring-fast),
-    background-color 200ms var(--md-ease);
+    border-radius var(--m-spring-fast-d) var(--m-spring-fast),
+    transform var(--m-spring-fast-d) var(--m-spring-fast),
+    background-color var(--m-medium) var(--m-std);
 }
 :root[data-skin="material"] .ide-btn:active:not(:disabled) {
   transform: none;
@@ -845,7 +852,7 @@
   min-height: 236px;
   padding: 32px 40px;
   border: 0;
-  border-radius: 40px;
+  border-radius: var(--md-shape-lg);
   box-shadow: none;
   background: var(--md-primary-container);
   color: var(--md-on-primary-container);
@@ -893,7 +900,7 @@
   width: 270px;
   height: 270px;
   margin-top: -135px;
-  animation: md-loader-spin 40s linear infinite;
+  animation: md-loader-spin var(--m-loop-deco) linear infinite;
 }
 :root[data-skin="material"] .bento-deco-a path {
   fill: var(--md-tertiary);
@@ -913,11 +920,11 @@
 }
 :root[data-skin="material"] .bento-card {
   border: 0;
-  border-radius: var(--md-shape-xl);
+  border-radius: var(--md-shape-lg);
   background: var(--md-surface-container-low);
 }
 :root[data-skin="material"] .bento-oj {
-  border-radius: 48px 20px 48px 20px;
+  border-radius: var(--md-shape-lg);
   background: var(--md-tertiary-container);
   color: var(--md-on-tertiary-container);
 }

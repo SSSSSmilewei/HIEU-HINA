@@ -1,0 +1,65 @@
+[
+ {
+  "id": "q-temp",
+  "type": "choice",
+  "origin": "review",
+  "title": "温度调低",
+  "prompt": "把 `temperature` 从 1.2 调到 0.1，输出通常会怎样变化？",
+  "options": [
+   "概率分布更陡，结果更确定、重复性更高",
+   "概率分布更平，结果更发散、更有想象力",
+   "候选词的数量变成 1，但概率保持不变",
+   "每次回答的长度缩短到原来的十分之一"
+  ],
+  "answer": 0,
+  "explain": "温度低时高概率词的权重被进一步放大。温度影响分布形状，不直接改变长度。"
+ },
+ {
+  "id": "q-fewshot",
+  "type": "choice",
+  "origin": "review",
+  "title": "零样本还是少样本",
+  "prompt": "提示词里先给出三条「评论 → 情感」的例子，再让模型判断第四条。这叫什么？",
+  "options": [
+   "少样本提示",
+   "零样本提示",
+   "单样本提示",
+   "指令调优"
+  ],
+  "answer": 0,
+  "explain": "提供多个示例是少样本；一个是单样本；不给示例是零样本。指令调优是训练阶段的微调，不是写提示词。"
+ },
+ {
+  "id": "c-topp",
+  "type": "code",
+  "origin": "review",
+  "title": "Top-p 截断",
+  "prompt": "第一行是阈值 $p$，第二行是若干个概率（和为 1）。按概率从大到小累加，直到累积和首次达到或超过 $p$，输出保留下来的候选个数。累加时允许 `1e-9` 的浮点误差。\n\n样例：`0.8` 与 `0.5 0.3 0.1 0.1`，输出 `2`。",
+  "lang": "python",
+  "starter": "p = float(input())\nprobs = [float(x) for x in input().split()]\nprint(len(probs))\n",
+  "tests": [
+   {
+    "name": "样例",
+    "stdin": "0.8\n0.5 0.3 0.1 0.1\n",
+    "stdout": "2\n"
+   },
+   {
+    "name": "需排序",
+    "stdin": "0.7\n0.1 0.6 0.3\n",
+    "stdout": "2\n"
+   },
+   {
+    "name": "只要一个",
+    "stdin": "0.4\n0.2 0.5 0.3\n",
+    "stdout": "1\n"
+   },
+   {
+    "name": "全部",
+    "stdin": "1.0\n0.25 0.25 0.25 0.25\n",
+    "stdout": "4\n"
+   }
+  ],
+  "hint": "先 `sorted(..., reverse=True)`。",
+  "explain": "Top-p 的候选数随分布形状变化，这是它和固定个数的 Top-k 的区别。"
+ }
+]

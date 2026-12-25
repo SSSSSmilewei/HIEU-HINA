@@ -161,7 +161,7 @@ which takes the image at `images/yard.bmp`, and generates a new image called `ou
 
 </details>
 
-<details markdown="1"><summary>Implement `grayscale`</summary>
+<details markdown="1"><summary>Implement <code>grayscale</code></summary>
 
 One common filter is the “grayscale” filter, where we take an image and want to convert it to black-and-white. How does that work?
 
@@ -208,7 +208,7 @@ Once you’ve averaged the pixel’s red, green, and blue values into a resultin
 
 </details>
 
-<details markdown="1"><summary>Implement `sepia`</summary>
+<details markdown="1"><summary>Implement <code>sepia</code></summary>
 
 Most image editing programs support a “sepia” filter, which gives images an old-timey feel by making the whole image look a bit reddish-brown.
 
@@ -250,7 +250,7 @@ How might a function that returns the lesser of two integers come in handy while
 
 </details>
 
-<details markdown="1"><summary>Implement `reflect`</summary>
+<details markdown="1"><summary>Implement <code>reflect</code></summary>
 
 Some filters might also move pixels around. Reflecting an image, for example, is a filter where the resulting image is what you would get by placing the original image in front of a mirror.
 
@@ -279,7 +279,7 @@ And now’s a good time to think about your nested `for` loops. The outer `for` 
 
 </details>
 
-<details markdown="1"><summary>Implement `blur`</summary>
+<details markdown="1"><summary>Implement <code>blur</code></summary>
 
 There are a number of ways to create the effect of blurring or softening an image. For this problem, we’ll use the “box blur,” which works by taking each pixel and, for each color value, giving it a new value by averaging the color values of neighboring pixels.
 

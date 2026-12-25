@@ -27,14 +27,6 @@
 
 C 代码，供你参考：
 
-<!-- :::{figure} images/matmul-row-major.png
-:label: fig-matmul-row-major
-:alt: "Matrix memory-layout illustration showing row-major storage order for A, B, and C matrices in memory. The top rectangle shows the wide Nx8 matrix with elements labeled 1 through 16. The bottom rectangle shows the Nx8 elements of the matrix laid out in contiguous space in memory where the matrix is stored."
-
-Assume that all matrices are stored in **row-major order**.
-:::
- -->
-
 > 此处官方笔记嵌入了另一节的内容（#code-igemm-simple），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/caches-iii/>
 
 ### 架构细节
@@ -54,15 +46,6 @@ Assume that all matrices are stored in **row-major order**.
 假设缓存一开始为空。
 
 假设我们首先计算 $C_{00}$，它是 $A$ 的第零行（从零开始索引）与 $B$ 的第零列（从零开始索引）的点积。
-
-<!-- ::::{figure}
-:label: anim-matmul-00
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/caches-iii/pptx/matmul-00.pptx
-:width: 100%
-:title: "C[0][0] Memory Access Pattern"
-:::
-Computing $C_00$ as vector multiplication of the zero-th row of $A$ and the zero-th column of $B$. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 官方讲座视频（YouTube）：《逐步演示 C[0][0] 内存访问模式的幻灯片。》<https://docs.google.com/presentation/d/e/2PACX-1vTAFRr4VJ6o2brFhpjCS_edmdWM0j2cKViq6OjTX1XqDhRJWYa68FU07IyZw2oG6g/pubembed?start=false&loop=false>
 
@@ -177,15 +160,6 @@ Computing $C_00$ as vector multiplication of the zero-th row of $A$ and the zero
 * B 的第 $3$ 行
 
 接下来，假设我们计算了 $C_{01}$，它是 $A$ 的第零行（从零开始索引）与 $B$ 的第一列（从零开始索引）的点积。
-
-<!-- ::::{figure}
-:label: anim-matmul-ij
-:::{iframe} https://view.officeapps.live.com/op/embed.aspx?src=https://github.com/61c-teach/course-notes/raw/refs/heads/main/content/caches-iii/pptx/matmul-00.pptx
-:width: 100%
-:title: "C[i][j] Memory Access Pattern"
-:::
-Computing $C_{ij}$ as vector multiplication of the i-th row of $A$ and the j-th column of $B$. Use the menu bar to trace through the animation or download a copy of the PDF/PPTX file.
-:::: -->
 
 > 🎥 官方讲座视频（YouTube）：《逐步演示 C[i][j] 内存访问模式的幻灯片。》<https://docs.google.com/presentation/d/e/2PACX-1vRWBkNhA5huAtKWqxfxruNlEUAqXRxVDGHzjT88Ov3ZJnfrupfQsbNZHSyXOyS3SQ/pubembed?start=false&loop=false>
 
@@ -324,13 +298,13 @@ Computing $C_{ij}$ as vector multiplication of the i-th row of $A$ and the j-th 
 
 摘自 P&H 4.4，针对方阵（N×N）：
 
-> 如果缓存能容纳一个 N×N 矩阵和一行 N 个元素，那么至少 `A` 的第 `i` 行和整个矩阵 `B` 可以留在缓存中。少于这个容量时，`B` 和 `C` 都可能发生缺失。在最坏情况下，对于 N{sup}`3` 次操作，将访问 2 N{sup}`3`+ N{sup}`2` 个内存字。
+> 如果缓存能容纳一个 N×N 矩阵和一行 N 个元素，那么至少 `A` 的第 `i` 行和整个矩阵 `B` 可以留在缓存中。少于这个容量时，`B` 和 `C` 都可能发生缺失。在最坏情况下，对于 N<sup>3</sup> 次操作，将访问 2 N<sup>3</sup>+ N<sup>2</sup> 个内存字。
 
 ### 方法 2：带转置的缓存分块
 
 一个观察是，最好只加载 `B` 的 _列_ 中的 8 个元素，而不加载后续矩阵乘法所需的其他列中的元素。
 
-一种缓存分块技术可以在矩阵乘法前对 B 进行**转置**。$B$ 的转置写作 $B^T$，其定义为对所有索引 $j$ 和 $k$ 都有 $B^T_{jk} = B_{kj}$，如图 fig-matmul-transpose 所示。
+一种缓存分块技术可以在矩阵乘法前对 B 进行**转置**。$B$ 的转置写作 $B^T$，其定义为对所有索引 $j$ 和 $k$ 都有 $B^T_{jk} = B_{kj}$，如下图所示。
 
 ![矩阵转置示意图，说明在乘法中使用 B 的转置来改善连续内存访问。左侧矩形显示原始高矩阵 B，其中第 1 列被高亮，元素 0 和 4 被进一步高亮。右侧矩形显示 B 的转置，其中相同元素被高亮，但现在位于它们新的转置位置。两个矩形之间的箭头表示在 B 与其转置之间变换的能力。](/learn/cs61c/assets/caches-iii-matmul-transpose.webp)
 
@@ -353,13 +327,13 @@ C[i][j] = sum;
 * `B_T` 仍然是一个按行主序存储的矩阵。然而，现在我们的原始矩阵 $B$ 实际上按列主序存储。
 * 通过上述优化，我们避免了反复替换并从主存中取回相同数据。相反，我们以每次两次内存访问的方式加载 `B` 的每一列。
 
-转置相当慢；它还需要 N{sup}`2` 的开销才能完成，并会触发与我们在原始计算中观察到的相同类型的缓存缺失。我们只是把糟糕的缓存性能从矩阵乘法转移到了程序的另一部分。
+转置相当慢；它还需要 N<sup>2</sup> 的开销才能完成，并会触发与我们在原始计算中观察到的相同类型的缓存缺失。我们只是把糟糕的缓存性能从矩阵乘法转移到了程序的另一部分。
 
 ### 方法 3：带子矩阵计算（分块）的缓存分块
 
 我们的第二种缓存分块方法观察到，矩阵乘法可以分段计算。$C$ 的一个**子矩阵**（即**分块**）可以通过将 $A$ 和 $B$ 的不同子矩阵相乘后求和来计算。
 
-anim-matmul-block-2 展示了**分块因子**（即 `BLOCKSIZE`）为 2 的缓存分块。我们计算 $C$ 的 2x2 分块，其元素为 $C_{ij}$，其中 $i \in {0, 1}$ 和 $j \in {0, 1}$。这个分块可以计算为四次子矩阵乘法。
+下方动画展示了**分块因子**（即 `BLOCKSIZE`）为 2 的缓存分块。我们计算 $C$ 的 2x2 分块，其元素为 $C_{ij}$，其中 $i \in {0, 1}$ 和 $j \in {0, 1}$。这个分块可以计算为四次子矩阵乘法。
 
 > 🎥 官方讲座视频（YouTube）：《展示使用 C[i][j] 内存访问模式的缓存分块的幻灯片。》<https://docs.google.com/presentation/d/e/2PACX-1vQU5B3-twc1_pBY024sp72KsxJ6O8tieO_QwOYPj4VgLt7--ONJ0BbG-Lj1CDwdoQ/pubembed?start=false&loop=false>
 
@@ -428,7 +402,7 @@ anim-matmul-block-2 展示了**分块因子**（即 `BLOCKSIZE`）为 2 的缓�
 
 来自 P&H 4.4，对于方阵（N×N）：
 
-> 仅考虑容量缺失时，访问的内存字总数为 2 N{sup}`3`/`BLOCKSIZE` + N{sup}`2`。这一总数大约提升了 `BLOCKSIZE` 倍。
+> 仅考虑容量缺失时，访问的内存字总数为 2 N<sup>3</sup>/`BLOCKSIZE` + N<sup>2</sup>。这一总数大约提升了 `BLOCKSIZE` 倍。
 
 分块利用了空间局部性和时间局部性的组合：
 

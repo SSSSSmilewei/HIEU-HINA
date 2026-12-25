@@ -1,0 +1,27 @@
+[
+ {
+  "id": "q-envvar",
+  "type": "choice",
+  "origin": "review",
+  "title": "读环境变量",
+  "prompt": "`env::var(\"IGNORE_CASE\").is_ok()` 为 `true` 说明什么？",
+  "options": [
+   "这个环境变量设置了（值是合法字符串）",
+   "这个环境变量的值恰好是字符串 `true`",
+   "它的值不为 0"
+  ],
+  "answer": 0,
+  "explain": "只检查是否设置，值是什么都算。"
+ },
+ {
+  "id": "q-lower",
+  "type": "text",
+  "origin": "review",
+  "title": "大小写",
+  "prompt": "下面的程序输出什么？\n\n```rust\nfn main() {\n    println!(\"{}\", \"Trust me.\".to_lowercase().contains(&\"rUsT\".to_lowercase()));\n}\n```",
+  "answer": [
+   "true"
+  ],
+  "explain": "两边都转成小写后再比较，就实现了不区分大小写的查找。"
+ }
+]

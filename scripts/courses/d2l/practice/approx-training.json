@@ -1,0 +1,28 @@
+[
+ {
+  "id": "q1",
+  "type": "choice",
+  "origin": "review",
+  "title": "为什么近似",
+  "prompt": "负采样和分层 softmax 要解决什么问题？",
+  "options": [
+   "完整 softmax 要对整个词表求和，代价高",
+   "词表太小导致无法计算梯度",
+   "句子长度超过了显存",
+   "词向量无法进行点积"
+  ],
+  "answer": 0,
+  "explain": "词表常有几十万词。"
+ },
+ {
+  "id": "q2",
+  "type": "text",
+  "origin": "review",
+  "title": "树高",
+  "prompt": "词表有 1024 个词，用完全二叉树做分层 softmax，从根到叶要做多少次二分决策？",
+  "answer": [
+   "10"
+  ],
+  "explain": "$\\log_2 1024=10$。"
+ }
+]
