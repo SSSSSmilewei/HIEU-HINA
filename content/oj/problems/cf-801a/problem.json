@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-801a",
-  "title": "Vicious Keyboard",
+  "title": "恶毒的键盘",
+  "titleEn": "Vicious Keyboard",
   "kind": "io",
   "languages": [
     "c",

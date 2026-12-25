@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1162a",
-  "title": "Zoning Restrictions Again",
+  "title": "又见分区限制",
+  "titleEn": "Zoning Restrictions Again",
   "kind": "io",
   "languages": [
     "c",

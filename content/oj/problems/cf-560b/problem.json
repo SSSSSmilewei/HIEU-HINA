@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-560b",
-  "title": "Gerald is into Art",
+  "title": "Gerald 迷上了艺术",
+  "titleEn": "Gerald is into Art",
   "kind": "io",
   "languages": [
     "c",

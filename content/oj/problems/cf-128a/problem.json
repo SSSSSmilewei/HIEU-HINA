@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-128a",
-  "title": "Statues",
+  "title": "雕像",
+  "titleEn": "Statues",
   "kind": "io",
   "languages": [
     "c",

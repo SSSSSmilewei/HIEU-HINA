@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-919b",
-  "title": "Perfect Number",
+  "title": "完美数",
+  "titleEn": "Perfect Number",
   "kind": "io",
   "languages": [
     "c",

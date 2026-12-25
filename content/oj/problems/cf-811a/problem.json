@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-811a",
-  "title": "Vladik and Courtesy",
+  "title": "Vladik 与礼貌",
+  "titleEn": "Vladik and Courtesy",
   "kind": "io",
   "languages": [
     "c",

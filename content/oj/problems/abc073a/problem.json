@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc073a",
-  "title": "September 9",
+  "title": "九月九日",
+  "titleEn": "September 9",
   "kind": "io",
   "languages": [
     "c",
@@ -573,6 +574,6 @@
   "tags": [
     "implementation"
   ],
-  "statementEn": "It is September 9 in Japan now.\n\nYou are given a $two-digit$ integer N. Answer the question: Is 9 contained in the decimal notation of N?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nIf 9 is contained in the decimal notation of N, print `Yes`; if not, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n29\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n72\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n91\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* 10≤N≤99\n",
+  "statementEn": "It is September 9 in Japan now.\n\nYou are given a two-digit integer N. Answer the question: Is 9 contained in the decimal notation of N?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nIf 9 is contained in the decimal notation of N, print `Yes`; if not, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n29\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n72\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n91\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* 10≤N≤99\n",
   "rating": 600
 }

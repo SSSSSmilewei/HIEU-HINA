@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc076b",
-  "title": "Addition and Multiplication",
+  "title": "加法与乘法",
+  "titleEn": "Addition and Multiplication",
   "kind": "io",
   "languages": [
     "c",

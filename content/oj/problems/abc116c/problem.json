@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc116c",
-  "title": "Grand Garden",
+  "title": "盛大花园",
+  "titleEn": "Grand Garden",
   "kind": "io",
   "languages": [
     "c",

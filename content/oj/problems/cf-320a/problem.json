@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-320a",
-  "title": "Magic Numbers",
+  "title": "魔法数",
+  "titleEn": "Magic Numbers",
   "kind": "io",
   "languages": [
     "c",

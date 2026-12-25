@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc042a",
-  "title": "Iroha and Haiku (ABC Edition)",
+  "title": "伊吕波与俳句（ABC 版）",
+  "titleEn": "Iroha and Haiku (ABC Edition)",
   "kind": "io",
   "languages": [
     "c",
@@ -568,6 +569,6 @@
   "tags": [
     "implementation"
   ],
-  "statementEn": "Iroha loves Haiku. Haiku is a short form of Japanese poetry. A Haiku consists of three phrases with 5, 7 and 5 syllables, in this order.\n\nTo create a Haiku, Iroha has come up with three different phrases. These phrases have A, B and C syllables, respectively. Determine whether she can construct a Haiku by using each of the phrases once, in some order.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nA B C\n\n### Output\n\nIf it is possible to construct a Haiku by using each of the phrases once, print `YES` ($case-sensitive)$. Otherwise, print `NO`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 5 7\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n7 7 5\n\nOutput:\nNO\n```\n\n### Note\n\n## Constraints\n\n* 1≦A,B,C≦10\n",
+  "statementEn": "Iroha loves Haiku. Haiku is a short form of Japanese poetry. A Haiku consists of three phrases with 5, 7 and 5 syllables, in this order.\n\nTo create a Haiku, Iroha has come up with three different phrases. These phrases have A, B and C syllables, respectively. Determine whether she can construct a Haiku by using each of the phrases once, in some order.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nA B C\n\n### Output\n\nIf it is possible to construct a Haiku by using each of the phrases once, print `YES` (case-sensitive). Otherwise, print `NO`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 5 7\n\nOutput:\nYES\n```\n\n**Example 2**\n\n```text\nInput:\n7 7 5\n\nOutput:\nNO\n```\n\n### Note\n\n## Constraints\n\n* 1≦A,B,C≦10\n",
   "rating": 600
 }

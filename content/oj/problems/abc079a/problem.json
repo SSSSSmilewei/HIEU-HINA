@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc079a",
-  "title": "Good Integer",
+  "title": "好整数",
+  "titleEn": "Good Integer",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "implementation",
     "strings"
   ],
-  "statementEn": "We call a $4-digit$ integer with three or more consecutive same digits, such as 1118, good.\n\nYou are given a $4-digit$ integer N. Answer the question: Is N good?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nIf N is good, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1118\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n7777\n\nOutput:\nYes\n```\n\n**Example 3**\n\n```text\nInput:\n1234\n\nOutput:\nNo\n```\n\n### Note\n\n## Constraints\n\n* 1000 ≤ N ≤ 9999\n* N is an integer.\n",
+  "statementEn": "We call a 4-digit integer with three or more consecutive same digits, such as 1118, good.\n\nYou are given a 4-digit integer N. Answer the question: Is N good?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nIf N is good, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1118\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n7777\n\nOutput:\nYes\n```\n\n**Example 3**\n\n```text\nInput:\n1234\n\nOutput:\nNo\n```\n\n### Note\n\n## Constraints\n\n* 1000 ≤ N ≤ 9999\n* N is an integer.\n",
   "rating": 600
 }

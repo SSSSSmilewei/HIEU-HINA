@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-172b",
-  "title": "Pseudorandom Sequence Period",
+  "title": "伪随机序列的周期",
+  "titleEn": "Pseudorandom Sequence Period",
   "kind": "io",
   "languages": [
     "c",

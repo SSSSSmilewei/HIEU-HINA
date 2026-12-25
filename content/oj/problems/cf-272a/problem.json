@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-272a",
-  "title": "Dima and Friends",
+  "title": "Dima 与朋友",
+  "titleEn": "Dima and Friends",
   "kind": "io",
   "languages": [
     "c",

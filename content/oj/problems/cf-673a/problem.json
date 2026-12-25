@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-673a",
-  "title": "Bear and Game",
+  "title": "熊与比赛",
+  "titleEn": "Bear and Game",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-669a",
-  "title": "Little Artem and Presents",
+  "title": "小阿尔乔姆与礼物",
+  "titleEn": "Little Artem and Presents",
   "kind": "io",
   "languages": [
     "c",

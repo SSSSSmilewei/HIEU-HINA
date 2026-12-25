@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc067b",
-  "title": "Snake Toy",
+  "title": "蛇形玩具",
+  "titleEn": "Snake Toy",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "sortings",
     "greedy"
   ],
-  "statementEn": "Snuke has N sticks. The length of the $i-th$ stick is l_i.\n\nSnuke is making a snake toy by joining K of the sticks together.\n\nThe length of the toy is represented by the sum of the individual sticks that compose it. Find the maximum possible length of the toy.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN K\nl_1 l_2 l_3 ... l_{N}\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 3\n1 2 3 4 5\n\nOutput:\n12\n```\n\n**Example 2**\n\n```text\nInput:\n15 14\n50 26 27 21 41 7 42 35 7 5 5 36 39 1 45\n\nOutput:\n386\n```\n\n### Note\n\n### Constraints\n\n* $1 \\leq K \\leq N \\leq 50$\n* $1 \\leq l_i \\leq 50$\n* l_i is an integer.\n",
+  "statementEn": "Snuke has N sticks. The length of the i-th stick is $l_i$.\n\nSnuke is making a snake toy by joining K of the sticks together.\n\nThe length of the toy is represented by the sum of the individual sticks that compose it. Find the maximum possible length of the toy.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN K\nl_1 l_2 l_3 ... l_{N}\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5 3\n1 2 3 4 5\n\nOutput:\n12\n```\n\n**Example 2**\n\n```text\nInput:\n15 14\n50 26 27 21 41 7 42 35 7 5 5 36 39 1 45\n\nOutput:\n386\n```\n\n### Note\n\n### Constraints\n\n* $1 \\leq K \\leq N \\leq 50$\n* $1 \\leq l_i \\leq 50$\n* l_i is an integer.\n",
   "rating": 600
 }

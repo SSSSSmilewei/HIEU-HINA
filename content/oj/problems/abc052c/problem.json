@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc052c",
-  "title": "Factors of Factorial",
+  "title": "阶乘的约数",
+  "titleEn": "Factors of Factorial",
   "kind": "io",
   "languages": [
     "c",

@@ -46,7 +46,7 @@ export function AiPanel({ problem, files, result, submission, loggedIn }: { prob
 
   if (!loggedIn) return <div className="ide-muted ide-pad">登录后可以请 AI 助教给提示、回答问题、评阅提交。</div>;
   if (enabled === null) return <div className="ide-muted ide-pad">加载中…</div>;
-  if (!enabled) return <div className="ide-muted ide-pad">平台还没有接入 AI。管理员在 Worker 设置里填写 AI_API_KEY 后即可使用。</div>;
+  if (!enabled) return <div className="ide-muted ide-pad">AI 助教暂未开放。遇到问题可以先看题目下方的提示，或到对应的讲义页发起讨论。</div>;
 
   const run = async (kind: Entry["kind"]) => {
     if (busy) return;

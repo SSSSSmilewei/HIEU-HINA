@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-343a",
-  "title": "Rational Resistance",
+  "title": "有理电阻",
+  "titleEn": "Rational Resistance",
   "kind": "io",
   "languages": [
     "c",

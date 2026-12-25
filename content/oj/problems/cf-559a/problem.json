@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-559a",
-  "title": "Gerald's Hexagon",
+  "title": "Gerald 的六边形",
+  "titleEn": "Gerald's Hexagon",
   "kind": "io",
   "languages": [
     "c",

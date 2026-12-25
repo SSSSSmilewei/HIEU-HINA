@@ -98,6 +98,8 @@ export interface Notice {
   entryCount: number;
   joined: boolean;
   /** 当前账号是否已确认阅读（游客恒为 false） */
+  /** 登录后弹窗、要每个人点「我已阅读」 */
+  mustConfirm: boolean;
   confirmed: boolean;
 }
 

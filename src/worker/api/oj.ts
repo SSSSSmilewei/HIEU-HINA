@@ -183,7 +183,12 @@ export function ojRoutes(api: Router) {
   api.get("/api/oj/submissions", async (c) => {
     const uid = memberId(c);
     const problem = c.url.searchParams.get("problem");
-    const rows = problem
+    // 一份作业里所有题的提交（prefix 如 cs61a/lab01/），换设备时恢复代码用
+    const prefix = c.url.searchParams.get("prefix");
+    if (prefix && !/^[a-z0-9_/-]{1,120}$/.test(prefix)) throw new HttpError(400, "prefix 不对");
+    const rows = prefix
+      ? await c.env.DB.prepare("SELECT * FROM oj_submissions WHERE user_id = ? AND substr(problem, 1, ?) = ? ORDER BY created_at DESC LIMIT ?").bind(uid, prefix.length, prefix, LIST_LIMIT).all<SubmissionRow>()
+      : problem
       ? await c.env.DB.prepare("SELECT * FROM oj_submissions WHERE user_id = ? AND problem = ? ORDER BY created_at DESC LIMIT ?").bind(uid, problem, LIST_LIMIT).all<SubmissionRow>()
       : await c.env.DB.prepare("SELECT * FROM oj_submissions WHERE user_id = ? ORDER BY created_at DESC LIMIT ?").bind(uid, LIST_LIMIT).all<SubmissionRow>();
     return json({ submissions: rows.results.map(brief) });

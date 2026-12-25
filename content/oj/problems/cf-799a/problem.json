@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-799a",
-  "title": "Carrot Cakes",
+  "title": "胡萝卜蛋糕",
+  "titleEn": "Carrot Cakes",
   "kind": "io",
   "languages": [
     "c",

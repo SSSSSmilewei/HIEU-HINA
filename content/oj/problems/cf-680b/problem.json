@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-680b",
-  "title": "Bear and Finding Criminals",
+  "title": "熊与寻找罪犯",
+  "titleEn": "Bear and Finding Criminals",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-146b",
-  "title": "Lucky Mask",
+  "title": "幸运掩码",
+  "titleEn": "Lucky Mask",
   "kind": "io",
   "languages": [
     "c",

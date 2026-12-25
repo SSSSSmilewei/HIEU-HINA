@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-922c",
-  "title": "Cave Painting",
+  "title": "洞穴壁画",
+  "titleEn": "Cave Painting",
   "kind": "io",
   "languages": [
     "c",

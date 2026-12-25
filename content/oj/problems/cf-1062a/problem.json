@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1062a",
-  "title": "A Prank",
+  "title": "恶作剧",
+  "titleEn": "A Prank",
   "kind": "io",
   "languages": [
     "c",

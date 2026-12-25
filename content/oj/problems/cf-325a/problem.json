@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-325a",
-  "title": "Square and Rectangles",
+  "title": "正方形与矩形",
+  "titleEn": "Square and Rectangles",
   "kind": "io",
   "languages": [
     "c",

@@ -19,7 +19,7 @@ To make a better computer and to run our applications faster, we have spent a go
 
 Pipelining was the primary way people tried to increase processor performance from the 90s up to the early 2000s, where we kept building deeper and deeper pipelines and simultaneously used that to crank up the clock frequencies. However, as every processor generation came out, the power requirements kept shooting up—unsustainable, really (see the figure below). Eventually, Moore's Law also tapered off.
 
-![Projected power-density-over-time trend chart from multicore-era analysis spanning 1970 through 2010. The plot includes labeled comparisons to other thermal references, including a hot plate, a nuclear reactor rocket nozzle, and the surface of the sun.](https://notes.cs61c.org/content/parallel-performance/images/power-density-prediction.png)
+![Projected power-density-over-time trend chart from multicore-era analysis spanning 1970 through 2010. The plot includes labeled comparisons to other thermal references, including a hot plate, a nuclear reactor rocket nozzle, and the surface of the sun.](/learn/cs61c/assets/parallel-performance-power-density-prediction.webp)
 
 *Power-Density prediction plot. Source: S. Borkar, Intel, circa 2000.*
 
@@ -70,7 +70,7 @@ Amdahl's Law tells us that overall improvement to program execution time is not 
 
 The execution time of a third of a program can be accelerated by a factor of 2, due to some enhancement (e.g., multithreading and multicore).
 
-![Two rectangles compare program execution time with and without enhancement using Amdahl's Law. In the top rectangle, one-third of the original program is highlighted as the fraction that can be optimized with parallel programming. In the bottom rectangle, that portion is shown with a two-times speedup, resulting in a shorter total execution time.](https://notes.cs61c.org/content/parallel-performance/images/amdahl-ex01.png)
+![Two rectangles compare program execution time with and without enhancement using Amdahl's Law. In the top rectangle, one-third of the original program is highlighted as the fraction that can be optimized with parallel programming. In the bottom rectangle, that portion is shown with a two-times speedup, resulting in a shorter total execution time.](/learn/cs61c/assets/parallel-performance-amdahl-ex01.webp)
 
 *The execution time of a third of a program can be accelerated by a factor of 2 due to some enhancement.*
 
@@ -91,7 +91,7 @@ Because parallelism is another type of program optimization, performance gains _
 > If we are looking to write a program that gets a **10x speedup** from this parallel architecture, what fraction S of the program can be sequential?
 >
 
-![Amdahl's Law equation showing speedup with enhancement as the inverse of the sum of the serial fraction and the parallel fraction divided by the improvement factor. The equation expresses total program speedup given a parallelizable fraction and a specified parallel speedup.](https://notes.cs61c.org/content/parallel-performance/images/amdahl-ex02.png)
+![Amdahl's Law equation showing speedup with enhancement as the inverse of the sum of the serial fraction and the parallel fraction divided by the improvement factor. The equation expresses total program speedup given a parallelizable fraction and a specified parallel speedup.](/learn/cs61c/assets/parallel-performance-amdahl-ex02.webp)
 
 *Assuming a program can be optimized with parallelism, the sequential fraction of program is $s = (1 - \text{fract}_{\text{optimized}})$.*
 
@@ -106,7 +106,7 @@ Because parallelism is another type of program optimization, performance gains _
 >
 > **D.** 9%.
 >
-> One approach is to plug in choices until we exceed the desired 10x speedup with enhancement. We discuss this further [below](#sec-amdahl-quick-check-sol-02)
+> One approach is to plug in choices until we exceed the desired 10x speedup with enhancement. We discuss this further [below](#parallelism-theoretical-limitations)
 >
 
 ### Parallelism: Theoretical limitations
@@ -115,7 +115,7 @@ Applications can almost **never** be completely parallelized; some code will alw
 
 As an analogy, consider the figure below, where we collaborate with an infinitely large set of classmates to write a project report. In parallel, each classmate can do research and update a shared document, thanks to cloud technologies. However, even as the set of classmates approaches infinity, some fraction of the project will inevitably need to run sequentially before and after the large bulk of parallelization, e.g., to coordinate the parallel work itself, or to check for consistencies and print the report. These sequential parts may also increase and eventually outweigh any performance gains in parallelization.
 
-![Process-flow analogy for Amdahl’s limits: a single sequential prelude box leads to three parallel swimlanes where different workers fetch or update files simultaneously, each lane labeled with a distinct employee name; curved arrows show concurrent progress. The three lanes reconverge into a final sequential box representing reporting or integration work that cannot overlap, underscoring that parallel segments still leave serial bookends.](https://notes.cs61c.org/content/parallel-performance/images/parallel-analogy.png)
+![Process-flow analogy for Amdahl’s limits: a single sequential prelude box leads to three parallel swimlanes where different workers fetch or update files simultaneously, each lane labeled with a distinct employee name; curved arrows show concurrent progress. The three lanes reconverge into a final sequential box representing reporting or integration work that cannot overlap, underscoring that parallel segments still leave serial bookends.](/learn/cs61c/assets/parallel-performance-parallel-analogy.webp)
 
 *Reasonable assumption: Even with parallelization, some fraction of a program will need to run sequentially, e.g., to coordinate the parallel work itself.*
 
@@ -134,18 +134,18 @@ This theoretical limit is illustrated in the figure below.
 
 [^energy]: Energy would also be a HUGE limitation here...!
 
-![Amdahl’s Law plot of achievable speedup versus processor count for different serial fractions. The plot shows the trend line for programs with 50% parallel portion, 75% parallel portion, 90% parallel portion, and 95% parallel portion.](https://notes.cs61c.org/content/parallel-performance/images/amdahl-plot.png)
+![Amdahl’s Law plot of achievable speedup versus processor count for different serial fractions. The plot shows the trend line for programs with 50% parallel portion, 75% parallel portion, 90% parallel portion, and 95% parallel portion.](/learn/cs61c/assets/parallel-performance-amdahl-plot.webp)
 
 *Plot of Amdahl’s Law: Speedup vs. Number of Processors.*
 
-> **Note:** Show Answer to [Quick Check](#sec-amdahl-quick-check), continued
+> **Note:** Show Answer to [Quick Check](#amdahls-law-examples), continued
 >
 > If we take a vertical line at 128 processors, we see that a 90% parallelizable program (e.g., 10% sequential) achieves less than a 10x speedup, whereas a 95% parallelizable program (e.g., 5% sequential) achieves more than a 16x speedup.
 >
 
-![Annotated Amdahl speedup vs. number of processors plot highlighting that all trend lines begin to reach a steady state asymptotic limit in speedup from non-parallelizable program portions once they reach 128 processors.](https://notes.cs61c.org/content/parallel-performance/images/amdahl-plot-annotated.png)
+![Annotated Amdahl speedup vs. number of processors plot highlighting that all trend lines begin to reach a steady state asymptotic limit in speedup from non-parallelizable program portions once they reach 128 processors.](/learn/cs61c/assets/parallel-performance-amdahl-plot-annotated.webp)
 
-*Consider the speedup described in the [Quick Check](#sec-amdahl-quick-check).*
+*Consider the speedup described in the [Quick Check](#amdahls-law-examples).*
 
 >
 > Option **D** (9% sequential, or 91% parallel) is something in-between.
@@ -268,13 +268,13 @@ We can use the `inline` keyword to explicitly request function inlining from the
 
 ### Cache blocking
 
-Recall from our discussion of [caches](#sec-cache-terminology) the concept of **spatial and temporal locality**: Accessing adjacent or recent memory will be on average faster than accessing nonadjacent memory. In general, we would like to minimize cache misses and perform as much computation on spatially and temporally local data as possible–_before_ cache blocks need to be replaced by main memory.
+Recall from our discussion of [caches](/courses/cs61c/learn/lec27#learning-outcomes) the concept of **spatial and temporal locality**: Accessing adjacent or recent memory will be on average faster than accessing nonadjacent memory. In general, we would like to minimize cache misses and perform as much computation on spatially and temporally local data as possible–_before_ cache blocks need to be replaced by main memory.
 
 To do so, we leverage the idea of **cache blocking**. Cache blocking is a program optimization that is critical for the programmer to do, because the compiler (`gcc`) does not know the intentions of our program—just the instructions themselves.
 
 > **Note:** Review cache blocking
 >
-> Review [cache blocking](#sec-cache-blocking).
+> Review [cache blocking](/courses/cs61c/learn/lec29#learning-outcomes).
 
 ### `gcc` Optimization Flags
 
@@ -366,9 +366,9 @@ We therefore encourage the following best practices:
 
 >
 
-How might we begin evaluating performance? Remember from our discussion of the [iron law of processor performance](#sec-iron-law) that in order to evaluate performance, we must determine a **program benchmark.** Over the next few lectures, we will evaluate different optimizations of a core benchmark to many engineering, data, and image processing tasks today: **matrix multiplication.**
+How might we begin evaluating performance? Remember from our discussion of the [iron law of processor performance](/courses/cs61c/learn/lec23#learning-outcomes-3) that in order to evaluate performance, we must determine a **program benchmark.** Over the next few lectures, we will evaluate different optimizations of a core benchmark to many engineering, data, and image processing tasks today: **matrix multiplication.**
 
-![Machine-learning style matrix multiplication diagram showing sequential layers of a neural network from inputs to outputs where, at each layer, there are input weights and either matrix matrix or matrix vector multiplication.](https://notes.cs61c.org/content/parallel-performance/images/matmul-ml.png)
+![Machine-learning style matrix multiplication diagram showing sequential layers of a neural network from inputs to outputs where, at each layer, there are input weights and either matrix matrix or matrix vector multiplication.](/learn/cs61c/assets/parallel-performance-matmul-ml.webp)
 
 *A machine learning application is shown. There are many matrix-matrix and matrix-vector multiplications, e.g., in each layer of a multi-layer neural network. Matrix multiplication is also core to tasks in other domains, e.g., image filtering and noise reduction.*
 
@@ -378,13 +378,13 @@ Matrix multiplication is defined as $C = AB$ for matrices $A$, $B$, and $C$. If 
 
 To compute each element of the resulting matrix $C$, we take the **dot product** of a row of $A$ and a column of $B$. The **dot product** of two vectors is the sum of the element-wise product of the two vectors. The figure below shows how we can compute the zero-th row, zero-th column element of $C$, $C_{00}$, by multiplying element-wise the (zero-indexed) zero-th row of $A$ and zero-th column of $B$, then summing everything together.
 
-![Visualization with three matrix rectangles, composed of smaller square representing individual elements. The first rectangle shows a wide matrix A with row 0 highlighted. The middle matrix shows a tall matrix B with the column 0 highlighted. The resulting right matrix is a square matrix with the 0,0 element highlighted, depicting how the dot product of row 0 of A and column 0 of B results in element 0,0 of C.](https://notes.cs61c.org/content/parallel-performance/images/matmul-00.png)
+![Visualization with three matrix rectangles, composed of smaller square representing individual elements. The first rectangle shows a wide matrix A with row 0 highlighted. The middle matrix shows a tall matrix B with the column 0 highlighted. The resulting right matrix is a square matrix with the 0,0 element highlighted, depicting how the dot product of row 0 of A and column 0 of B results in element 0,0 of C.](/learn/cs61c/assets/parallel-performance-matmul-00.webp)
 
 *Compute $C_{00}$ by taking the dot product of row $0$ of $A$ and column $0$ of $B$.*
 
 Similarly, to compute $C_{01}$, we can multiply element-wise the zero-th row of $A$ and first column of $B$, then sum everything together, as in the figure below.
 
-![General visualization of computing Cij in a result matrix by dot product of row i of matrix A with column j of matrix B. The visual again shows three rectangles with highlighted row, column, and resulting element to depict the matrix multiplication.](https://notes.cs61c.org/content/parallel-performance/images/matmul-ij.png)
+![General visualization of computing Cij in a result matrix by dot product of row i of matrix A with column j of matrix B. The visual again shows three rectangles with highlighted row, column, and resulting element to depict the matrix multiplication.](/learn/cs61c/assets/parallel-performance-matmul-ij.webp)
 
 *Compute $C_{ij}$ by taking the dot product of row $i$ of $A$ and column $j$ of $B$.*
 
@@ -437,9 +437,9 @@ matrix_d_t *dgemm(matrix_d_t *A, matrix_d_t *B) {
 
 ```
 
-The figure below shows the innermost loop of the [DGEMM code](#code-dgemm) to compute $C_{ij}$, where $i = j = 0$.
+The figure below shows the innermost loop of the [DGEMM code](#the-dgemm-code-benchmark) to compute $C_{ij}$, where $i = j = 0$.
 
-![Three matrix diagram showing DGEMM nested-loop structure and index mapping over i, j, and k dimensions. Multiplication of row 0 in matrix A with column 0 of matrix B results in element 0,0 in matrix C.](https://notes.cs61c.org/content/parallel-performance/images/dgemm.png)
+![Three matrix diagram showing DGEMM nested-loop structure and index mapping over i, j, and k dimensions. Multiplication of row 0 in matrix A with column 0 of matrix B results in element 0,0 in matrix C.](/learn/cs61c/assets/parallel-performance-dgemm.webp)
 
 *DGEMM for $8 \times 8$ square matrices A and B. $C_{00}$ is computed as the dot product of row `i = 0` of A and column `j = 0` of B.*
 
@@ -447,7 +447,7 @@ The figure below shows the innermost loop of the [DGEMM code](#code-dgemm) to co
 
 The P&H textbook assumes that all matrices are square, where `N` specifies both row and column dimensions. For those less familiar with matrix multiplication, reducing to this one value may make it hard to picture matrix multiplication, even if it makes our code simpler.
 
-For the purposes of our course demo, we will assume DGEMM works on a struct that stores the row and column dimensions along with our matrix data. as shown [below](#card-dgemm-helper). All matrices are **pointers** to **heap-allocated** structs; these are allocated and freed with `init_mat_d` and `free_mat_d`.
+For the purposes of our course demo, we will assume DGEMM works on a struct that stores the row and column dimensions along with our matrix data. as shown [below](#matrix-dimensions). All matrices are **pointers** to **heap-allocated** structs; these are allocated and freed with `init_mat_d` and `free_mat_d`.
 
 DGEMM Helpers
 
@@ -487,11 +487,11 @@ Assume that matrices $A$, $B$, and $C$ are stored as `A`, `B`, and `C`. In the c
 
 In the figure below, each element of `A[i]` is the $i$-th row of matrix $A$; furthermore, the zero-th element of the $i+1$-th row immediately follows the last element of the $i$-th row, as shown in the figure below.
 
-![Matrix memory-layout illustration showing row-major storage order for A, B, and C matrices in memory. The top rectangle shows the wide Nx8 matrix with elements labeled 1 through 16. The bottom rectangle shows the Nx8 elements of the matrix laid out in contiguous space in memory where the matrix is stored.](https://notes.cs61c.org/content/parallel-performance/images/matmul-row-major.png)
+![Matrix memory-layout illustration showing row-major storage order for A, B, and C matrices in memory. The top rectangle shows the wide Nx8 matrix with elements labeled 1 through 16. The bottom rectangle shows the Nx8 elements of the matrix laid out in contiguous space in memory where the matrix is stored.](/learn/cs61c/assets/parallel-performance-matmul-row-major.webp)
 
 *Assume that all matrices are stored in **row-major order**.*
 
-We revisit the inner loop of the [DGEMM benchmark code](#code-dgemm). Flip between the two tabs to see how to compute $C_{ij}$, the element of $C$ in row `i` and column `j` if we assume all matrices are stored in row-major order.
+We revisit the inner loop of the [DGEMM benchmark code](#the-dgemm-code-benchmark). Flip between the two tabs to see how to compute $C_{ij}$, the element of $C$ in row `i` and column `j` if we assume all matrices are stored in row-major order.
 
 **[Row-major]**
 
@@ -528,7 +528,7 @@ C[i][j] = sum;
 * Compare sequential optimizations on matrix multiplication: loop unrolling, the `register` keyword, and transposing matrices.
 * Compare performance using different `gcc` optimization flags: `-O0`, `-O2`, `-O3`.
 
-Review the DGEMM (Double GEneral Matrix Multiplication) algorithm in an [earlier section](#sec-dgemm).
+Review the DGEMM (Double GEneral Matrix Multiplication) algorithm in an [earlier section](#learning-outcomes-2).
 
 > The official notes here embed content from another section (#card-dgemm); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/parallel-performance/>
 
@@ -550,13 +550,13 @@ Review the DGEMM (Double GEneral Matrix Multiplication) algorithm in an [earlier
 >
 
 **GCC Options**: For now, unless otherwise stated, all C benchmarks are compiled with **no optimization flags** turned on in `gcc` by passing in the option `O0`. 
-We discuss `gcc` optimization flags in a [later section](#sec-dgemm-sequential).
+We discuss `gcc` optimization flags in a [later section](#learning-outcomes-1).
 
 ```bash
 gcc -g3 -std=c11 -Wall -O0 matmul.c run_matmul.c -o run_matmul
 ```
 
-**Timing**: For non-threaded programs (no [OpenMP](#sec-openmp)[^openmp-timing]), we use the clock from the C standard library `<time.h>`. The `CLOCKS_PER_SEC` name[^time-h] is used to convert the value returned by the clock() function into seconds.
+**Timing**: For non-threaded programs (no [OpenMP](/courses/cs61c/learn/lec32#learning-outcomes-2)[^openmp-timing]), we use the clock from the C standard library `<time.h>`. The `CLOCKS_PER_SEC` name[^time-h] is used to convert the value returned by the clock() function into seconds.
 
 [^time-h]: See the [UNIX specification](https://pubs.opengroup.org/onlinepubs/7908799/xsh/time.h.html) of `<time.h>` for more information on `CLOCKS_PER_SEC` and `clock()`.
 
@@ -575,7 +575,7 @@ int main() {
 }
 ```
 
-[^openmp-timing]: For timing multi-threaded programs, see a [later section](#sec-dgemm-mimd).
+[^openmp-timing]: For timing multi-threaded programs, see a [later section](/courses/cs61c/learn/lec32#learning-outcomes-3).
 
 **Machine**: The demos in **this section** run on the **shared** course hive machines.  Intel(R) Core(TM) [i7-8700T](https://www.intel.com/content/www/us/en/products/sku/129948/intel-core-i78700t-processor-12m-cache-up-to-4-00-ghz/specifications.html) Processor. 6 cores (2 threads per core) and cache size 12MiB.
 
@@ -650,7 +650,7 @@ The table below shows the FLOPS (and megaflops, and gigaflops) of a standard Pyt
 
 ### DGEMM 2: C vs. Python
 
-The analogous Python code to the the [C DGEMM benchmark](#code-dgemm):
+The analogous Python code to the the [C DGEMM benchmark](#the-dgemm-code-benchmark):
 
 DGEMM: Python
 
@@ -705,7 +705,7 @@ NumPy accelerates matrix multiplication by leveraging parallelism and cache bloc
 
 ### DGEMM 4: The `register` keyword
 
-We update our [C dgemm benchmark from before](#card-dgemm) to use registers for the innermost loop variable `k`, the pointer to elements in matrices `A` and `B`, and the `sum` value that will eventually be written to the corresponding element of matrix `C`.
+We update our [C dgemm benchmark from before](#the-dgemm-code-benchmark) to use registers for the innermost loop variable `k`, the pointer to elements in matrices `A` and `B`, and the `sum` value that will eventually be written to the corresponding element of matrix `C`.
 
 **[DGEMM with Registers]**
 
@@ -833,16 +833,16 @@ This performance speedup may be less than you expected. Understandably, the matr
 
 ### DGEMM 6: GCC optimizations
 
-We run [original DGEMM](#code-dgemm), [`register` DGEMM](#code-dgemm-reg), [transpose DGEMM](#code-dgemm-reg-transpose) with different `gcc` optimization flags and report the results in the table below.
+We run [original DGEMM](#the-dgemm-code-benchmark), [`register` DGEMM](#dgemm-4-the-register-keyword), [transpose DGEMM](#dgemm-5-cache-blocking-with-matrix-transpose) with different `gcc` optimization flags and report the results in the table below.
 
 *DGEMM/matrix multiplication runtime (in seconds) with different optimization flags.*
 
 |  |  |  |  |  |
 |---|---|---|---|---|
 | Program | `-O0` | `-O1` | `-O2` | `-O3` |
-| [DGEMM](#code-dgemm) (original) | 0.768672 | 0.193948 | 0.197389 | 0.193935 |
-| [DGEMM with registers](#code-dgemm-reg) | 0.277462 | 0.191474 | 0.191921 | 0.126439 |
-| [DGEMM transpose](#code-dgemm-reg-transpose) (and registers) | 0.204523 | 0.132441 | 0.132383 | 0.126460 |
+| [DGEMM](#the-dgemm-code-benchmark) (original) | 0.768672 | 0.193948 | 0.197389 | 0.193935 |
+| [DGEMM with registers](#dgemm-4-the-register-keyword) | 0.277462 | 0.191474 | 0.191921 | 0.126439 |
+| [DGEMM transpose](#dgemm-5-cache-blocking-with-matrix-transpose) (and registers) | 0.204523 | 0.132441 | 0.132383 | 0.126460 |
 
 Why doesn't loop unrolling produce (`-O3`) produce wildly faster code? In our current code, it is entirely possible that unrolling is limited because our outer loop is **too large** (the size of N). To enhance code for loop unrolling, we could introduce a fourth nested loop (that iterates for `UNROLL` iterations), then let `gcc` optimize that.[^dgemm-unroll]
 

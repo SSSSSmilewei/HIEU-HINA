@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc153a",
-  "title": "Serval vs Monster",
+  "title": "薮猫对战怪物",
+  "titleEn": "Serval vs Monster",
   "kind": "io",
   "languages": [
     "c",

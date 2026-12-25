@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-670a",
-  "title": "Holidays",
+  "title": "假期",
+  "titleEn": "Holidays",
   "kind": "io",
   "languages": [
     "c",

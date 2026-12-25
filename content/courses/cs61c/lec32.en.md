@@ -20,7 +20,7 @@
 
 >
 
-One of the goals of this course is to teach you how to program a computer well enough to increase performance. We recommend reviewing the [Iron Law of Processor Performance](#sec-iron-law), which identifies the different components to reducing program execution time:
+One of the goals of this course is to teach you how to program a computer well enough to increase performance. We recommend reviewing the [Iron Law of Processor Performance](/courses/cs61c/learn/lec23#learning-outcomes-3), which identifies the different components to reducing program execution time:
 
 > Here the official notes embed content from another section (#eq-iron-law); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/parallel-tlp/>
 
@@ -29,15 +29,15 @@ To improve performance, we could design our architecture as follows:
 1. **Increase clock rate**, $f_s$, thereby reducing the time per cycle. If you were a computer engineer building a system, the first thing you might do to increase performance is change the "heart rate" by turning the crank on the clock speed.
 
     For today's technology, we've reached the practical maximum—about 5GHz for general-purpose computers. We have essentially stopped there because of power dissipation and the **power wall**, i.e., we simply cannot keep these chips cool enough to go much faster. See the figure below.
-1. **Lower CPI**, or cycles per instruction. Since we cannot increase the speed at which we complete single instructions, we look at completing multiple instructions in the same cycle. We have briefly discussed **instruction-level parallelism**[^ilp]; in this unit, we have also introduced [SIMD architectures](#sec-simd), where one instruction operates on multiple streams of data. SIMD can be seen as one way of completing multiple instructions in one cycle.
+1. **Lower CPI**, or cycles per instruction. Since we cannot increase the speed at which we complete single instructions, we look at completing multiple instructions in the same cycle. We have briefly discussed **instruction-level parallelism**[^ilp]; in this unit, we have also introduced [SIMD architectures](/courses/cs61c/learn/lec31#learning-outcomes-1), where one instruction operates on multiple streams of data. SIMD can be seen as one way of completing multiple instructions in one cycle.
 
-1. **Perform multiple tasks simultaneously**. Beyond the iron law, we could leverage **multiple CPUs** to execute related or unrelated tasks (see [below](#sec-task-plp)).
+1. **Perform multiple tasks simultaneously**. Beyond the iron law, we could leverage **multiple CPUs** to execute related or unrelated tasks (see [below](#multicore-processor-use-cases)).
 
 1. **Do all of the above**: High clock frequency, SIMD, and multiple parallel tasks.
 
-[^ilp]: ILP architectures: [Superscalar processors](#sec-superscalar) have CPI < 1. Pipelining will not increase CPI but will drastically increase clock speed.
+[^ilp]: ILP architectures: [Superscalar processors](/courses/cs61c/learn/lec23#learning-outcomes-4) have CPI < 1. Pipelining will not increase CPI but will drastically increase clock speed.
 
-![Multi-line time-series chart titled 50 Years of Microprocessor Data comparing transistor counts, single-thread performance, clock frequency, and core counts over decades, sourced from Karl Rupp microprocessor trend data.](https://notes.cs61c.org/content/parallel-tlp/images/moores-multicore.png)
+![Multi-line time-series chart titled 50 Years of Microprocessor Data comparing transistor counts, single-thread performance, clock frequency, and core counts over decades, sourced from Karl Rupp microprocessor trend data.](/learn/cs61c/assets/parallel-tlp-moores-multicore.webp)
 
 *50 Years of Microprocessor Data. Source: [Karl Rupp: 42 Years of Microprocessor Trend Data](https://www.karlrupp.net/2018/02/42-years-of-microprocessor-trend-data/), 2018. [GitHub source](https://github.com/karlrupp/microprocessor-trend-data/tree/master/50yrs).*
 
@@ -69,23 +69,23 @@ There are two common uses of a multicore processor:
 
 There are two components to a **multicore execution model** (sometimes known as the multiprocessor execution model):
 
-1. Each processor (core) executes a **stream of instructions**, or **thread**, independently from other processors (cores). We discuss threads in [a later section](#sec-threads).
+1. Each processor (core) executes a **stream of instructions**, or **thread**, independently from other processors (cores). We discuss threads in [a later section](#learning-outcomes-1).
 
     * Each core has its own datapath: PC, registers, ALU, etc.
     * Each core has its own set of higher-level caches: L1 and L2 caches.
-1. **Shared memory model**: All processors (cores) access the same shared memory. We discuss cache coherency in a [later section](#sec-cache-coherency).
+1. **Shared memory model**: All processors (cores) access the same shared memory. We discuss cache coherency in a [later section](/courses/cs61c/learn/lec33#learning-outcomes-1).
 
     * All cores share primary memory (DRAM) and sometimes the L3 cache.
     * Advantages: Processors (cores) can coordinate and communicate by storing to/loading from common locations in shared memory.  There can also be just one DRAM unit on the chip.
-    * Disadvantages: Communication between processors must use the slower DRAM medium; recalling our [latency analogy](#fig-3-locality), this bottleneck is like "going to Sacramento" on each inter-core communication. Synchronization between cores[^synchronization] enforces some serialization of execution, and [Amdahl's Law](#sec-amdahls-law) will eventually be the downfall of any multicore performance gain.
+    * Disadvantages: Communication between processors must use the slower DRAM medium; recalling our [latency analogy](/courses/cs61c/learn/lec09#registers), this bottleneck is like "going to Sacramento" on each inter-core communication. Synchronization between cores[^synchronization] enforces some serialization of execution, and [Amdahl's Law](/courses/cs61c/learn/lec30#learning-outcomes) will eventually be the downfall of any multicore performance gain.
 
-[^synchronization]: Synchronization is when multiple threads of execution (often on different cores)try to coordinate how to read/write to the same spot at the same time. As we will see in a [later section](#sec-data-race), synchronization enforces some serialization of execution.
+[^synchronization]: Synchronization is when multiple threads of execution (often on different cores)try to coordinate how to read/write to the same spot at the same time. As we will see in a [later section](/courses/cs61c/learn/lec33#data-race), synchronization enforces some serialization of execution.
 
-[^multicore-terminology]: (Pedantic footnote) A microprocessor is a processor on a single integrated circuit. A multiprocessor is the described execution model [above](#sec-multiprocessor). A **multicore processor** should therefore really be called a "multiprocessor microprocessor", but nowadays most people use the former as the the latter has naming redundancy. Why is multiprocessor terminology so confusing? Because many related ideas for parallel processing were pursued concurrently, and all of them are now used.
+[^multicore-terminology]: (Pedantic footnote) A microprocessor is a processor on a single integrated circuit. A multiprocessor is the described execution model [above](#multicore-execution-model). A **multicore processor** should therefore really be called a "multiprocessor microprocessor", but nowadays most people use the former as the the latter has naming redundancy. Why is multiprocessor terminology so confusing? Because many related ideas for parallel processing were pursued concurrently, and all of them are now used.
 
 This model is illustrated in the figure below. Processor 0 and Processor 1 are the two cores in this two-core multicore processor.
 
-![Closer view of a multicore processor floorplan: two or more labeled cores, private L1 caches, shared last-level cache or system agent, and clock or power domains as simplified boxes. Inter-core communication paths illustrate hardware threads sharing silicon versus separate chips.](https://notes.cs61c.org/content/parallel-tlp/images/multicore-model.png)
+![Closer view of a multicore processor floorplan: two or more labeled cores, private L1 caches, shared last-level cache or system agent, and clock or power domains as simplified boxes. Inter-core communication paths illustrate hardware threads sharing silicon versus separate chips.](/learn/cs61c/assets/parallel-tlp-multicore-model.webp)
 
 *The multicore processor execution model enforces a shared memory model.*
 
@@ -95,7 +95,7 @@ This model is illustrated in the figure below. Processor 0 and Processor 1 are t
 > * The two cores access the same memory (i.e., we do not double the memory hardware requirement).[^vm] This is the **shared memory model.**
 > * The two cores also access the same I/O interface.
 >
-> [^vm]:  We did not illustrate caches in the figure above, but each core would have its own L1 and L2 caches. We discuss [virtual memory](#sec-virtual-memory) in a later section.
+> [^vm]:  We did not illustrate caches in the figure above, but each core would have its own L1 and L2 caches. We discuss [virtual memory](/courses/cs61c/learn/lec36#learning-outcomes) in a later section.
 
 This chapter explores design of a multicore system:
 
@@ -112,9 +112,9 @@ hw.perflevel1.physicalcpu: 6
 hw.physicalcpu: 10
 ```
 
-1. How do different processors (cores) share data? Via a shared-memory multiprocessor, as discussed [above](#sec-multiprocessor).
+1. How do different processors (cores) share data? Via a shared-memory multiprocessor, as discussed [above](#multicore-execution-model).
 
-1. How do different processors coordinate/communicate? We will discuss this more when we cover [synchronization](#sec-locks). At a high-level:
+1. How do different processors coordinate/communicate? We will discuss this more when we cover [synchronization](/courses/cs61c/learn/lec33#learning-outcomes-2). At a high-level:
 
     * Shared variables in memory and load/store instructions
     * Coordinated access to shared data through synchronization primitives (e.g., locks) that restrict access to one processor at a time
@@ -129,7 +129,7 @@ Historically, **parallel computing systems** primarily referred to **distributed
 
 [^savio]: Read about the [Savio supercomputer](https://research-it.berkeley.edu/services-projects/high-performance-computing-savio) at UC Berkeley.
 
-![Wide interior photograph of a Google data center aisle with rows of server racks, cable trays, and overhead lighting in Council Bluffs, Iowa.](https://notes.cs61c.org/content/parallel-tlp/images/datacenter-google.jpg)
+![Wide interior photograph of a Google data center aisle with rows of server racks, cable trays, and overhead lighting in Council Bluffs, Iowa.](/learn/cs61c/assets/parallel-tlp-datacenter-google.webp)
 
 *Google Datacenter, in Council Bluffs, Iowa. [Google Europe Blog 2012](https://europe.googleblog.com/2012/10/googles-data-centres-inside-look.html), [Data Center Photo Gallery](https://datacenters.google/discover-more/photo-gallery/).*
 
@@ -164,7 +164,7 @@ Each thread maintains state as shown in the figure below:
 * Value of its own program counter (PC)
 * Shared memory (heap, global variables) with other threads
 
-![Side-by-side process diagrams: left process box encloses one thread of execution with a single stack and register context; right process box encloses several threads each with its own stack pointer region but shared code and heap segments. Annotations highlight what is duplicated versus shared.](https://notes.cs61c.org/content/parallel-tlp/images/single-v-multi-thread.png)
+![Side-by-side process diagrams: left process box encloses one thread of execution with a single stack and register context; right process box encloses several threads each with its own stack pointer region but shared code and heap segments. Annotations highlight what is duplicated versus shared.](/learn/cs61c/assets/parallel-tlp-single-v-multi-thread.webp)
 
 *Single-threaded process vs. multi-threaded process.*
 
@@ -172,7 +172,7 @@ Each thread maintains state as shown in the figure below:
 
 We assume that multi-threaded processes run using the **fork-join model** in the figure below:
 
-![Fork-join timeline: a main thread proceeds serially, then a fork point fans out into several parallel child segments that execute concurrently, each with its own labeled interval, before a join barrier resynchronizes all paths back to a single continuation on the main thread. Vertical synchronization lines mark fork and join events.](https://notes.cs61c.org/content/parallel-tlp/images/fork-join-model.png)
+![Fork-join timeline: a main thread proceeds serially, then a fork point fans out into several parallel child segments that execute concurrently, each with its own labeled interval, before a join barrier resynchronizes all paths back to a single continuation on the main thread. Vertical synchronization lines mark fork and join events.](/learn/cs61c/assets/parallel-tlp-fork-join-model.webp)
 
 *Fork-join model over time with multiple parallel tasks off the main thread. **Top**: Parallel Task I is composed of concurrent threads A, B, C; Task II is composed of A, B, C, and D; Task III is composed of A, B. **Bottom**: Main Thread forks into the three threads for Parallel Task I, then joins, then forks into the four threads for Parallel Task II, then joins, then forks into the two threads for Parallel Task III, then joins and finishes execution.*
 
@@ -184,7 +184,7 @@ We assume that multi-threaded processes run using the **fork-join model** in the
 >
 > A thread is simply a single stream of instructions that must be executed sequentially to perform some task. Up until now, we have effectively called this a "program" or "process." Given the above definition, it is therefore possible to execute a multi-threaded program on **both multi-core and single-core architectures.**
 >
-> Revisiting our terminology from an [earlier section](#sec-flynns-taxonomy):
+> Revisiting our terminology from an [earlier section](/courses/cs61c/learn/lec31#learning-outcomes):
 >
 
 > The official notes embed another section here (#tab-hw-sw-parallelism); not duplicated on this site—see the original notes: <https://notes.cs61c.org/content/parallel-tlp/>
@@ -215,13 +215,13 @@ We are so sorry,[^note-terminology] but we will introduce one more set of terms 
 * Each core provides one (or more) **hardware threads** that actively execute instructions.
 * An **active thread** is a software thread that is currently mapped to a hardware thread and executing. All software threads that are not active wait until they are able to execute.
 
-[^note-terminology]: From an [earlier section](#sec-flynns-taxonomy): "Because of the abrupt shift in processor design towards parallelism, there are a LOT of closely related terms when it comes to parallelism."
+[^note-terminology]: From an [earlier section](/courses/cs61c/learn/lec31#learning-outcomes): "Because of the abrupt shift in processor design towards parallelism, there are a LOT of closely related terms when it comes to parallelism."
 
 A special program called the **Operating System** "multiplexes"[^multiplex] multiple software threads onto the available hardware threads. With the OS's help, a single-core CPU can "concurrently" execute many threads by time-sharing the processor between the threads, as shown in the figure below.
 
-[^multiplex]: To **multiplex** means to combine multiple channels into one shared channel (e.g., [MUX](#sec-mux)). In this case, think of multiplexing as a way that multiple software threads can "time share" the same hardware thread.
+[^multiplex]: To **multiplex** means to combine multiple channels into one shared channel (e.g., [MUX](/courses/cs61c/learn/lec19#learning-outcomes)). In this case, think of multiplexing as a way that multiple software threads can "time share" the same hardware thread.
 
-![Stacked timeline comparing one process containing a single thread against another process expanded into multiple threads of control. Vertical time lines show program counters advancing; the multithreaded version duplicates instruction pointer tracks or shows concurrent bursts inside one address space.](https://notes.cs61c.org/content/parallel-tlp/images/process-v-time-threads.png)
+![Stacked timeline comparing one process containing a single thread against another process expanded into multiple threads of control. Vertical time lines show program counters advancing; the multithreaded version duplicates instruction pointer tracks or shows concurrent bursts inside one address space.](/learn/cs61c/assets/parallel-tlp-process-v-time-threads.webp)
 
 *Process over time when executing multiple threads on a single-core CPU.*
 
@@ -244,9 +244,9 @@ To switch to a different thread in the process, the OS does the following:
 1. Removes the old software thread from the hardware thread by interrupting its execution. Save the old software thread's state, e.g., register values (including PC value) and stack pointer to memory. Because threads in the same process share memory, we keep any memory tables.[^vm]
 1. Start executing a different software thread. Load its state into the hardware thread's registers (including the thread's PC value). Then, run the hardware thread by reading the value of the PC (which is the address of the next instruction of the newly active thread).
 
-[^vm]: We use the term "memory tables" colloquially here to refer to all extra information to speed up memory access needed for this particular process. We mean caches and [virtual memory page tables](#sec-virtual-memory).
+[^vm]: We use the term "memory tables" colloquially here to refer to all extra information to speed up memory access needed for this particular process. We mean caches and [virtual memory page tables](/courses/cs61c/learn/lec36#learning-outcomes).
 
-The OS can also perform context switches to multiplex different processes. We leave the description of process context switches to a [later section](#sec-context-switch-process)
+The OS can also perform context switches to multiplex different processes. We leave the description of process context switches to a [later section](/courses/cs61c/learn/lec36#process-context-switches)
 
 ### Hardware Multithreading
 
@@ -289,7 +289,7 @@ Vendor ID:                GenuineIntel
 
 Briefly—the hardware multithreading model is in the figure below. Here, each core can run multiple threads at the same time. The two hardware threads share resources like the cache, the ALU unit, etc., but have separate state (PC, registers, etc.) This design leverages "Moore's Law" because transistors are aplenty.
 
-![Block diagram of a core exposing multiple hardware thread contexts with separate PCs and register files while sharing execution units and caches, illustrating simultaneous multithreading or hyper-threading style overlap.](https://notes.cs61c.org/content/parallel-tlp/images/hardware-multithreading.png)
+![Block diagram of a core exposing multiple hardware thread contexts with separate PCs and register files while sharing execution units and caches, illustrating simultaneous multithreading or hyper-threading style overlap.](/learn/cs61c/assets/parallel-tlp-hardware-multithreading.webp)
 
 *Hardware multithreading: multiple threads *active* in the same processor.*
 
@@ -315,7 +315,7 @@ Hardware multithreading reduces the overhead of a context switch. When the activ
 
 >
 
-**OpenMP** stands for "Open Multi-Processing" and is an API[^api] with language extensions for C, C++, and Fortran. OpenMP enables **multi-threaded, shared memory parallelism** with the [fork-join model](#fig-fork-join).
+**OpenMP** stands for "Open Multi-Processing" and is an API[^api] with language extensions for C, C++, and Fortran. OpenMP enables **multi-threaded, shared memory parallelism** with the [fork-join model](https://notes.cs61c.org/content/parallel-I/parallel-I-multithreading#fig-fork-join).
 
 [^api]: Application Programming Interface
 
@@ -324,7 +324,7 @@ OpenMP is a portable, standardized API supported on many compilers, including GC
 * Include the `<omp.h>` library in your C code: `#include <omp.h>`
 * Provide an additional flag to your `gcc` compiler: `gcc -fopenmp foo.c`
 
-In C, OpenMP uses compiler directives called **pragmas**. Pragmas are a [C preprocessor mechanism](#sec-preprocessor) provided for language extension.[^pragmas] OpenMP uses this mechanism because compilers that don't recognize a pragma are supposed to ignore them, meaning that C code with embedded OpenMP pragmas can still feasibly compile and run on a sequential computer.
+In C, OpenMP uses compiler directives called **pragmas**. Pragmas are a [C preprocessor mechanism](/courses/cs61c/learn/lec03#c-preprocessor-macros-define) provided for language extension.[^pragmas] OpenMP uses this mechanism because compilers that don't recognize a pragma are supposed to ignore them, meaning that C code with embedded OpenMP pragmas can still feasibly compile and run on a sequential computer.
 
 [^pragmas]: Commonly implemented pragmas not covered in this course: structure packing, symbol aliasing, floating point exception modes.
 
@@ -377,13 +377,13 @@ In the above code, the main thread forks into a team of parallel subthreads. Eac
 
 #### Parallel region
 
-A **parallel region** is a code section executed in parallel and is delineated by the `parallel` construct. In the [above code](#code-hello-world-openmp), the parallel region spans Lines 6 to 14.
+A **parallel region** is a code section executed in parallel and is delineated by the `parallel` construct. In the [above code](#openmp-hello-world), the parallel region spans Lines 6 to 14.
 
 #### OpenMP Thread
 
 OpenMP creates as many **software threads** as specified in the environment variable `OMP_NUM_THREADS`. During execution, each OpenMP (software) thread is multiplexed onto the available hardware threads.
 
-To specify the number of threads, use `omp_set_num_threads(x);` outside the parallel region. Otherwise, by default, the number of OpenMP threads is set to the maximum number of hardware threads on the machine. We saw [earlier](#code-hive-lscpu) that the course hive machines have 12 hardware threads.
+To specify the number of threads, use `omp_set_num_threads(x);` outside the parallel region. Otherwise, by default, the number of OpenMP threads is set to the maximum number of hardware threads on the machine. We saw [earlier](#hardware-multithreading) that the course hive machines have 12 hardware threads.
 
 | OpenMP Intrinsic | Description |
 | :--- | :--- |
@@ -391,14 +391,14 @@ To specify the number of threads, use `omp_set_num_threads(x);` outside the para
 | `num_th = omp_get_num_threads();` | Get number of threads. |
 | `tid = omp_get_thread_num();` | Get Thread ID number. |
 
-It is certainly possible to specify more OpenMP threads than hardware threads. There are likely other concurrent tasks running on the same machine. If your OpenMP parallel regions has significant I/O or memory accesses, multiplexing is somewhat inevitable. Be wary of too much context switching on a shared machine: during peak times, timing OpenMP programs may inadvertently measure shared machine workload, and not the benchmark target. Read more about OpenMP timing when we build our [OpenMP DGEMM benchmark](#sec-dgemm-benchmark-mimd)
+It is certainly possible to specify more OpenMP threads than hardware threads. There are likely other concurrent tasks running on the same machine. If your OpenMP parallel regions has significant I/O or memory accesses, multiplexing is somewhat inevitable. Be wary of too much context switching on a shared machine: during peak times, timing OpenMP programs may inadvertently measure shared machine workload, and not the benchmark target. Read more about OpenMP timing when we build our [OpenMP DGEMM benchmark](#learning-outcomes-3)
 
 #### Shared and Private Variables
 
 OpenMP has both shared and private variables.
 
 * **Shared variables**, where all threads read/write the same variable. Shared variables are those declared outside of the parallel region, heap-allocated variables, and static variables.
-* **Private variables**, where each thread has its own copy of the variable. Private variables are those declared inside the parallel region; they will be allocated to the thread's own stack frame (review thread state in [this section](#sec-thread-state)).
+* **Private variables**, where each thread has its own copy of the variable. Private variables are those declared inside the parallel region; they will be allocated to the thread's own stack frame (review thread state in [this section](#thread-state)).
 
 ```c
   int var1, var2;
@@ -416,7 +416,7 @@ OpenMP has both shared and private variables.
 
 ### OpenMP Worksharing with `for`
 
-In our [hello world example](#code-hello-world-openmp), the parallel region work was replicated across all OpenMP threads. In practice, we may want to write multi-threaded programs for **worksharing**, where we _split/partition_ and _distribute_ the work across OpenMP threads.
+In our [hello world example](#openmp-hello-world), the parallel region work was replicated across all OpenMP threads. In practice, we may want to write multi-threaded programs for **worksharing**, where we _split/partition_ and _distribute_ the work across OpenMP threads.
 
 The OpenMP `for` construct can be associated with a parallel region's `for` loop within a parallel region. Given this construct, the run-time system determines which chunk of loop iterations to assign to each thread. At a high-level, the code
 
@@ -442,7 +442,7 @@ The above example of the `#pragma omp parallel for` directive is sufficient for 
 * `#pragma omp parallel` declares a parallel region
 * `#pragma omp for` declares a worksharing for-loop within a parallel region
 
-If a parallel region is one giant `for` loop, we can combine the two declarations with `#pragma omp parallel for`. For those curious, check out the [related example](#sec-openmp-for-ex).
+If a parallel region is one giant `for` loop, we can combine the two declarations with `#pragma omp parallel for`. For those curious, check out the [related example](#example-3-more-on-the-for-directive).
 
 ### Beyond OpenMP
 
@@ -517,9 +517,9 @@ This section is the final and largest step in our incremental performance journe
 
 Before continuing, we recommend reviewing:
 
-* [DGEMM benchmark](#sec-dgemm-benchmark)
-* [Performance optimizations](#sec-dgemm-sisd) on a sequential program
-* [DGEMM on a SIMD architecture](#sec-dgemm-simd)
+* [DGEMM benchmark](/courses/cs61c/learn/lec30#demo-information)
+* [Performance optimizations](/courses/cs61c/learn/lec30#learning-outcomes-3) on a sequential program
+* [DGEMM on a SIMD architecture](/courses/cs61c/learn/lec31#learning-outcomes-2)
 
 > The official notes here embed content from another section (#fig-dgemm), which is not reproduced on this site; see the original course notes: <https://notes.cs61c.org/content/parallel-tlp/>
 
@@ -560,7 +560,7 @@ int main() {
 
 ### DGEMM 11: OpenMP DGEMM
 
-In the [below code](#code-dgemm-openmp), line 5 is the single insertion that makes this code run on multiple processors. Line 5, `#pragma omp parallel for`, is an OpenMP pragma  that tells the compiler to use multiple threads in the outermost loop. The resulting compiled program spreads the work of the outermost loop across the 12 threads on the course hive machines. For a 512 x 512 matrix multiplication, each thread then processes about 42 iterations of the loop.
+In the [below code](#dgemm-11-openmp-dgemm), line 5 is the single insertion that makes this code run on multiple processors. Line 5, `#pragma omp parallel for`, is an OpenMP pragma  that tells the compiler to use multiple threads in the outermost loop. The resulting compiled program spreads the work of the outermost loop across the 12 threads on the course hive machines. For a 512 x 512 matrix multiplication, each thread then processes about 42 iterations of the loop.
 
 **[DGEMM, MIMD]**
 
@@ -601,11 +601,11 @@ openmp:            0.131526 seconds
 
 ### DGEMM 12: OpenMP Tiled SIMD DGEMM
 
-This is our final program optimization. Recall what we said [earlier](#sec-flynns-taxonomy):
+This is our final program optimization. Recall what we said [earlier](/courses/cs61c/learn/lec31#learning-outcomes):
 
 > The official notes here embed content from another section (#sec-spmd); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/parallel-tlp/>
 
-The [below code](#code-dgemm-openmp-simd-tile) combines our core optimizations:
+The [below code](#dgemm-12-openmp-tiled-simd-dgemm) combines our core optimizations:
 
 * Use Intel Intrinsics to leverage SIMD for floating point operations.
 * Use cache blocking to tile computation of multiple elements of C simultaneously.
@@ -674,11 +674,11 @@ Again, let's compile using different `gcc` optimization flags in the table below
 |  |  |  |  |  |
 |---|---|---|---|---|
 | Program | `-O0` | `-O1` | `-O2` | `-O3` |
-| [DGEMM](#code-dgemm) (original) | 0.768672 | 0.197168 | 0.197538 | 0.193889 |
-| [DGEMM, naive SIMD](#code-dgemm-simd-naive) | 0.416584 | 0.048405 | 0.049970 | 0.049045 |
-| [DGEMM tile SIMD](#code-dgemm-simd-tile) | 0.356344 | 0.033386 | 0.035177 | 0.037030 |
-| [DGEMM, threaded](#code-dgemm-openmp) | 0.131526 | 0.050824 | 0.039006 | 0.046711 |
-| [DGEMM, threaded, tile SIMD](#code-dgemm-openmp-simd-tile) | 0.069595 | 0.012494 | 0.012640 | 0.013847 |
+| [DGEMM](/courses/cs61c/learn/lec30#the-dgemm-code-benchmark) (original) | 0.768672 | 0.197168 | 0.197538 | 0.193889 |
+| [DGEMM, naive SIMD](/courses/cs61c/learn/lec31#dgemm-simd-code) | 0.416584 | 0.048405 | 0.049970 | 0.049045 |
+| [DGEMM tile SIMD](/courses/cs61c/learn/lec31#dgemm-simd-code) | 0.356344 | 0.033386 | 0.035177 | 0.037030 |
+| [DGEMM, threaded](#dgemm-11-openmp-dgemm) | 0.131526 | 0.050824 | 0.039006 | 0.046711 |
+| [DGEMM, threaded, tile SIMD](#dgemm-12-openmp-tiled-simd-dgemm) | 0.069595 | 0.012494 | 0.012640 | 0.013847 |
 
 ## OpenMP Examples
 
@@ -798,7 +798,7 @@ int main(void) {
 }
 ```
 
-Problem: Each thread needs access to the shared variable `sum`. But multiple threads updating `sum` concurrently causes a [data race](#sec-data-race-overall)!
+Problem: Each thread needs access to the shared variable `sum`. But multiple threads updating `sum` concurrently causes a [data race](/courses/cs61c/learn/lec33#learning-outcomes)!
 
 **[Parallelize 2]**
 
@@ -909,7 +909,7 @@ This example is adapted from the OpenMP "Hands On Tutorial" from SC08.[^openmp-s
 
 ### Example 3: More on the `for` Directive
 
-This section expands on the OpenMP directive `for` described in an [earlier section](#sec-openmp-for). Consider the below program, which uses a loop to assign elements of a giant heap-allocated array:
+This section expands on the OpenMP directive `for` described in an [earlier section](#openmp-worksharing-with-for). Consider the below program, which uses a loop to assign elements of a giant heap-allocated array:
 
 ```c
 #define LENGTH (1 << 27)

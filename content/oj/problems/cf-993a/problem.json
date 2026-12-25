@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-993a",
-  "title": "Two Squares",
+  "title": "两个正方形",
+  "titleEn": "Two Squares",
   "kind": "io",
   "languages": [
     "c",

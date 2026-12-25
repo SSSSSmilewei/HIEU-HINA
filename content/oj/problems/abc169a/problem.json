@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc169a",
-  "title": "Multiplication 1",
+  "title": "乘法 1",
+  "titleEn": "Multiplication 1",
   "kind": "io",
   "languages": [
     "c",

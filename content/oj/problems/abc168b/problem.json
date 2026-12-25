@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc168b",
-  "title": "... (Triple Dots)",
+  "title": "...（三个点）",
+  "titleEn": "... (Triple Dots)",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "strings",
     "implementation"
   ],
-  "statementEn": "We have a string S consisting of lowercase English letters.\n\nIf the length of S is at most K, print S without change.\n\nIf the length of S exceeds K, extract the first K characters in S, append `...` to the end of them, and print the result.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nK\nS\n\n### Output\n\nPrint a string as stated in Problem Statement.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n7\nnikoandsolstice\n\nOutput:\nnikoand...\n```\n\n**Example 2**\n\n```text\nInput:\n40\nferelibenterhominesidquodvoluntcredunt\n\nOutput:\nferelibenterhominesidquodvoluntcredunt\n```\n\n### Note\n\n### Constraints\n\n* K is an integer between 1 and $100 (inclusive)$.\n* S is a string consisting of lowercase English letters.\n* The length of S is between 1 and $100 (inclusive)$.\n",
+  "statementEn": "We have a string S consisting of lowercase English letters.\n\nIf the length of S is at most K, print S without change.\n\nIf the length of S exceeds K, extract the first K characters in S, append `...` to the end of them, and print the result.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nK\nS\n\n### Output\n\nPrint a string as stated in Problem Statement.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n7\nnikoandsolstice\n\nOutput:\nnikoand...\n```\n\n**Example 2**\n\n```text\nInput:\n40\nferelibenterhominesidquodvoluntcredunt\n\nOutput:\nferelibenterhominesidquodvoluntcredunt\n```\n\n### Note\n\n### Constraints\n\n* K is an integer between 1 and 100 (inclusive).\n* S is a string consisting of lowercase English letters.\n* The length of S is between 1 and 100 (inclusive).\n",
   "rating": 500
 }

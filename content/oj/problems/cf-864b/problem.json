@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-864b",
-  "title": "Polycarp and Letters",
+  "title": "Polycarp 与字母",
+  "titleEn": "Polycarp and Letters",
   "kind": "io",
   "languages": [
     "c",

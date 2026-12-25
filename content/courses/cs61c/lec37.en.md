@@ -16,11 +16,11 @@
 
 ### Virtual Memory System Design
 
-Recall that when we introduced caches in an [earlier section](#sec-cache-terminology), we extensively discussed design tradeoffs. Physical memory is just another layer of the memory hierarchy—where now, memory is a "cache" for disk. We therefore revisit the design questions below, now for our virtual memory system:
+Recall that when we introduced caches in an [earlier section](/courses/cs61c/learn/lec27#learning-outcomes), we extensively discussed design tradeoffs. Physical memory is just another layer of the memory hierarchy—where now, memory is a "cache" for disk. We therefore revisit the design questions below, now for our virtual memory system:
 
 > **Note:** Virtual Memory design policies
 >
-> We update the [cache design questions](#sec-cache-design-policy) below with the terminology for virtual memory.
+> We update the [cache design questions](/courses/cs61c/learn/lec27#four-memory-hierarchy-questions) below with the terminology for virtual memory.
 >
 > 1. **Placement policy**: Where can a <del>block</del> _page_ be placed in <del>the cache</del> _memory_? Which <del>cache entry</del> _physical page number_ can this <del>block</del> _page_ be associated with?
 > 1. **Identification**: How is a <del>block</del> _page_ found if it is in <del>the cache</del> _memory_? <del>Identification is closely tied with placement policy.</del>
@@ -38,9 +38,9 @@ Recall that when we introduced caches in an [earlier section](#sec-cache-termino
 >
 > Review design tradeoffs for caches:
 >
-> * [Associativity](#sec-cache-associativity) (placement policy)
-> * [Replacement policy](#tab-cache-replacement)
-> * [Write policy](#tab-cache-write)
+> * [Associativity](/courses/cs61c/learn/lec27#associativity-a-discussion) (placement policy)
+> * [Replacement policy](/courses/cs61c/learn/lec27#replacement-policy)
+> * [Write policy](/courses/cs61c/learn/lec27#write-policy)
 >
 > Then, expand the explanations below.
 >
@@ -48,7 +48,7 @@ Recall that when we introduced caches in an [earlier section](#sec-cache-termino
 > **Note:** Page Placement Policy
 > Most virtual memory systems opt for minimizing this cost and thus allow pages to be placed _anywhere_ in main memory.
 >
-> Using the terminology of [cache associativity](#sec-cache-associativity), this page placement strategy is fully associative. The cost of this policy is minimal compared to the cost of a page fault because (1) disk access dominates the penalty of time, and (2) the placement algorithm is determined in software, not hardware (see the ["memory manager"](#sec-memory-manager)).
+> Using the terminology of [cache associativity](/courses/cs61c/learn/lec27#associativity-a-discussion), this page placement strategy is fully associative. The cost of this policy is minimal compared to the cost of a page fault because (1) disk access dominates the penalty of time, and (2) the placement algorithm is determined in software, not hardware (see the ["memory manager"](/courses/cs61c/learn/lec36#learning-outcomes-2)).
 >
 
 > **Note:** Page Identification
@@ -67,7 +67,7 @@ Recall that when we introduced caches in an [earlier section](#sec-cache-termino
 
 ### Page Table Details
 
-In this section, we expand on the brief description of the page table from an [earlier section](#sec-vm-address-translation) on address translation:
+In this section, we expand on the brief description of the page table from an [earlier section](/courses/cs61c/learn/lec36#learning-outcomes-1) on address translation:
 
 > **Note:** Page Tables, in Brief
 >
@@ -78,11 +78,11 @@ In this section, we expand on the brief description of the page table from an [e
 >
 > In this course, the number of entries in a process's page table is equivalent to the total number of virtual pages for the process.[^hierarchical-pt]
 >
-> [^hierarchical-pt]: We assume a single-level page table hierarchy in this course. In practice, multi-level (hierarchical) page tables are used to reduce the size of the page table. Read more in the [extra section](#sec-hierarchical-page-table).
+> [^hierarchical-pt]: We assume a single-level page table hierarchy in this course. In practice, multi-level (hierarchical) page tables are used to reduce the size of the page table. Read more in the [extra section](#hierarchical-page-tables).
 
 Consider the page table layout in the figure below. The page table is effectively "one giant array" with **one entry per virtual page number**. A **valid** entry means that the page is in memory, and each valid entry has a physical page number that can be used to construct a physical address on memory access. Each entry also has status bits, which we discuss below.
 
-![](https://notes.cs61c.org/content/vm/images/page-table.png)
+![](/learn/cs61c/assets/vm-page-table.webp)
 
 *Each process has a page table.*
 
@@ -99,7 +99,7 @@ Consider the page table layout in the figure below. The page table is effectivel
 >
 > **False**. A page table is a lookup table, **not** a cache.
 >
-> Recall from an [earlier section](#sec-memory-hierarchy) that caches contain **copies of a subset of data** from a lower layer of the memory hierarchy. A page table does not satisfy this definition for multiple reasons.
+> Recall from an [earlier section](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-memory-hierarchy) that caches contain **copies of a subset of data** from a lower layer of the memory hierarchy. A page table does not satisfy this definition for multiple reasons.
 >
 > * An entry in the page table contains an **address** translation; it does **not** contain (program) data.
 > * There is one entry in the page table for every single virtual page number. The page table is the set of possible translations itself; it is not a strict subset.
@@ -125,21 +125,21 @@ Consider the page table layout in the figure below. The page table is effectivel
 >
 > The size of a page table can be quite costly. In our previous example, a 1 MiB page table would occupy 64 pages of size 16 KiB—even if the process is just starting out and no data pages have been loaded!
 >
-> In practice, **multi-level (hierarchical) page tables** are used to reduce the size of the page table. Read more in the [extra section](#sec-hierarchical-page-table).
+> In practice, **multi-level (hierarchical) page tables** are used to reduce the size of the page table. Read more in the [extra section](#hierarchical-page-tables).
 
 ### Implementing Protection with Virtual Memory
 
 Each running process has a dedicated page table. In the figure below, there are three processes that are currently running (either currently running on the processor, or waiting to be run and completed). Each process has a separate page table, and each valid page table entry maps a virtual page from the process to a physical page in memory.
 
-![](https://notes.cs61c.org/content/vm/images/page-table-process-share.png)
+![](/learn/cs61c/assets/vm-page-table-process-share.webp)
 
-*Three processes each have a page table, where valid entries in the page table map to different pages in physical memory. Processes can share physical pages using a [write protection](#sec-vm-write-protection) mechanism.*
+*Three processes each have a page table, where valid entries in the page table map to different pages in physical memory. Processes can share physical pages using a [write protection](#write-protection-bit) mechanism.*
 
 Remember that a key motivation for virtual memory is to allow **safe** sharing of a single main memory by multiple processes. We highlight key mechanisms of memory protection:[^wiki]
 
-1. The flexible placement policy of virtual memory systems means that physical pages allocated to a process do not have to be allocated in order on memory. The mapping is intentionally determined by the "memory manager" (i.e., [OS](#sec-memory-manager)), which organizes page tables so that all virtual pages that should _not_ be shared between processes are mapped to disjoint physical pages.
-1. We also see in the figure above that some processes can share physical pages. The [write protection bit](#sec-vm-write-protection) (write access bit) in page table entries can enable limited sharing of data between two processes.
-1. Portions of physical memory can be marked as _protected_ address space, accessible only by the supervisor mode of the [OS](#sec-memory-manager). Page tables are placed in this protected address space to ensure that user processes cannot modify any page tables (including its own).
+1. The flexible placement policy of virtual memory systems means that physical pages allocated to a process do not have to be allocated in order on memory. The mapping is intentionally determined by the "memory manager" (i.e., [OS](/courses/cs61c/learn/lec36#learning-outcomes-2)), which organizes page tables so that all virtual pages that should _not_ be shared between processes are mapped to disjoint physical pages.
+1. We also see in the figure above that some processes can share physical pages. The [write protection bit](#write-protection-bit) (write access bit) in page table entries can enable limited sharing of data between two processes.
+1. Portions of physical memory can be marked as _protected_ address space, accessible only by the supervisor mode of the [OS](/courses/cs61c/learn/lec36#learning-outcomes-2). Page tables are placed in this protected address space to ensure that user processes cannot modify any page tables (including its own).
 
 [^wiki]: Read more about memory protection on [Wikipedia](https://en.wikipedia.org/wiki/Memory_protection).
 
@@ -159,7 +159,7 @@ Page table status bits (1) implement various choices in virtual memory design, a
 Page table entries track a **valid bit** to indicate if the page is in memory (DRAM) or only on disk. On each memory access, first check if page table entry is valid.
 
 * If the valid bit is **set** (on), then the page is in memory. The entry's physical page number can be read and used in address translation.
-* If the valid bit is **not set** (off), then the page is on disk. A [page fault exception](#sec-memory-manager) is triggered. After some time, the page is copied from disk into memory. Because the page is now in physical memory, the corresponding page table entry (for the page's virtual page number) is updated with the physical page number and valid bit set.
+* If the valid bit is **not set** (off), then the page is on disk. A [page fault exception](/courses/cs61c/learn/lec36#learning-outcomes-2) is triggered. After some time, the page is copied from disk into memory. Because the page is now in physical memory, the corresponding page table entry (for the page's virtual page number) is updated with the physical page number and valid bit set.
 
 #### Dirty Bit
 
@@ -168,7 +168,7 @@ Virtual systems implement a write-back policy, and most do so by tracking a dirt
 * If the dirty bit is **set**, write the outgoing page back to disk.
 * If the dirty bit is **not set**, do not perform a disk write.
 
-In a [demand paging](#sec-demand-paging) system, newly created page tables have all valid bits unset (off).
+In a [demand paging](/courses/cs61c/learn/lec36#demand-paging) system, newly created page tables have all valid bits unset (off).
 
 #### Write Protection Bit
 
@@ -178,7 +178,7 @@ An example is shown in the figure above. The first entry in the orange page tabl
 
 The **write protection bit**, also known as **write access bit**, can protect a page from being written. This enables processes to share information in a limited way. From P&H 5.7: "To allow another process, say, P1, to read a page owned by process P2, P2 would ask the OS to create a page table entry for a virtual page in P1's address space that points to the same physical page that P2 wants to share. The OS could use the write protection bit to prevent P1 from writing the data, if that was P2's wish." Common write-protection applications are library code, system data, etc.
 
-If a process violates the write protection policy by attempting to write to a protected page, an OS exception is triggered. Read more about the "memory manager" in [this section](#sec-memory-manager).
+If a process violates the write protection policy by attempting to write to a protected page, an OS exception is triggered. Read more about the "memory manager" in [this section](/courses/cs61c/learn/lec36#learning-outcomes-2).
 
 ### Hierarchical Page Tables
 
@@ -216,7 +216,7 @@ If a process violates the write protection policy by attempting to write to a pr
 
 >
 
-Consider the [address translation](#block-address-translation) discussed in an [earlier section](#sec-vm-address-translation). If we have a 1-MiB page table and a 128-KiB L1 cache, the page table must be stored in memory, not in the cache.
+Consider the [address translation](/courses/cs61c/learn/lec36#learning-outcomes-1) discussed in an [earlier section](/courses/cs61c/learn/lec36#learning-outcomes-1). If we have a 1-MiB page table and a 128-KiB L1 cache, the page table must be stored in memory, not in the cache.
 
 > **Note:** Accessing the memory hierarchy
 >
@@ -235,7 +235,7 @@ At present, we must perform a **page table walk**, meaning we must access the pa
 
 [^page-table-walk]: The "walk" terminology makes more sense with hierarchical page tables, where multiple levels of page tables are accessed on each address translation. Hierarchical page tables are out of scope for this course.
 
-![](https://notes.cs61c.org/content/vm/images/page-table-process-access.png)
+![](/learn/cs61c/assets/vm-page-table-process-access.webp)
 
 *In address translation, there can be two access to memory on every load or store instruction.*
 
@@ -244,7 +244,7 @@ To minimize performance penalty, we have two options for speed-up that leverage 
 1. **Address translation**: Use a cache for frequently or recently used page table entries.
 1. **Data access**: Copy blocks from main memory to the cache.
 
-To address the latter, see our unit on [caches](#sec-cache-terminology) and our [next section](#sec-pipt). To address the former, in this section we introduce the **translation lookaside buffer**.
+To address the latter, see our unit on [caches](/courses/cs61c/learn/lec27#learning-outcomes) and our [next section](#learning-outcomes-2). To address the former, in this section we introduce the **translation lookaside buffer**.
 
 ### The Translation Lookaside Buffer
 
@@ -252,7 +252,7 @@ The **translation lookaside buffer** (TLB), or **translation buffer**,  caches a
 
 As shown in the figure below, the TLB stores a subset of address translations for the current process's page table. The TLB leverages locality and stores recently accessed translations.
 
-![](https://notes.cs61c.org/content/vm/images/tlb-page-table.png)
+![](/learn/cs61c/assets/vm-tlb-page-table.webp)
 
 *The Translation Lookaside Buffer (TLB) stores a subset of address translations.*
 
@@ -275,14 +275,14 @@ $$
 If the TLB "hits," then no page table walk occurs, meaning we avoid accessing memory on address translation. Common TLB design:
 
 * 32-128 entries
-* [Fully associative](#sec-fully-associative-policy), [^tlb-tio] which increases TLB reach by minimizing conflicting entries.
+* [Fully associative](/courses/cs61c/learn/lec27#placement-policy), [^tlb-tio] which increases TLB reach by minimizing conflicting entries.
 * FIFO or random replacement policy
 
 [^tlb-tio]: In this course, we will assume that the TLB is fully associative. However, in practice, some TLB designs are set associative. In these cases, a Virtual Page Number is split into a TLB tag and a TLB index: the latter is used to determine the index of set; the former is used to determine a matching way within the set. This low-associativity TLB design can support other optimizations in address translation; see P&H _Computer Architecture_ and later courses for details.
 
 > **Note:** One TLB per core
 >
-> There is just one TLB per core ("the" TLB), but there is one page table per process. Recall that multiple processes can run concurrently via OS [context switches](#sec-context-switch). How can the TLB be efficiently used by different processes?
+> There is just one TLB per core ("the" TLB), but there is one page table per process. Recall that multiple processes can run concurrently via OS [context switches](/courses/cs61c/learn/lec32#the-os-thread-context-switch). How can the TLB be efficiently used by different processes?
 >
 > **Simple**: When the OS performs a context switch to run a different process, the OS flushes all of the TLB by invalidating its entries. This approach keeps the TLB hardware simple. However, after a context switch, the currently running process will need to repopulate the TLB, which will incur misses due to address translation.
 >
@@ -294,7 +294,7 @@ We have now introduced one type of "cache" into our virtual memory system: the T
 
 Let us focus on the performance of the address translation by considering the toy scenario in the figure below. Note that there is **no memory cache**, i.e., all data accesses must go to memory.
 
-![](https://notes.cs61c.org/content/vm/images/tlb-case0-setup.png)
+![](/learn/cs61c/assets/vm-tlb-case0-setup.webp)
 
 *Memory hierarchy layout for this scenario. The page tables and a subset of pages for both processes (firefox and intellij) are stored in memory. Other pages are on disk. There is a TLB. There is no memory cache.*
 
@@ -313,9 +313,9 @@ Let us compare three cases for translating the requested virtual address.[^tlb-c
 
 1. The requested VPN is in the TLB (e.g., it was recently accessed), so we retrieve the PPN from the TLB entry and translate the resulting physical address.
 
-Address translation accesses just the TLB and is close to instant, [on the order](#fig-3-locality) of a clock cycle.
+Address translation accesses just the TLB and is close to instant, [on the order](/courses/cs61c/learn/lec09#registers) of a clock cycle.
 
-![](https://notes.cs61c.org/content/vm/images/tlb-case1-tlb-hit.png)
+![](/learn/cs61c/assets/vm-tlb-case1-tlb-hit.webp)
 
 *Case 1 is the best-case scenario: A TLB hit. Because the corresponding physical page is available in the TLB, no memory access is needed for address translation.*
 
@@ -325,13 +325,13 @@ Address translation accesses just the TLB and is close to instant, [on the order
 1. The page table entry for VPN 4 is accessed; it is valid, so we retrieve the PPN from the page table entry and translate the resulting physical address.
 1. Before moving to the data access step, update the TLB. The page table entry for VPN 4 is inserted into the TLB (replacing an older entry) and marked with the current process PID.
 
-Address translation accesses the TLB and memory and therefore takes [on the order](#fig-3-locality) of a hundred clock cycles.
+Address translation accesses the TLB and memory and therefore takes [on the order](/courses/cs61c/learn/lec09#registers) of a hundred clock cycles.
 
-![](https://notes.cs61c.org/content/vm/images/tlb-case2-tlb-miss.png)
+![](/learn/cs61c/assets/vm-tlb-case2-tlb-miss.webp)
 
 *Case 2 is a slightly worse scenario: A TLB miss. However, because the physical page is in memory, the page table entry is valid. Access to main memory is needed for address translation.*
 
-![](https://notes.cs61c.org/content/vm/images/tlb-case2-pt-walk.png)
+![](/learn/cs61c/assets/vm-tlb-case2-pt-walk.webp)
 
 *Case 2: Before moving to the data access step, update the TLB with the most recent translation (this one).*
 
@@ -346,13 +346,13 @@ Address translation accesses the TLB and memory and therefore takes [on the orde
 
 [^detail]: Imagine that during the context switch, the other process does not update any pages in the TLB. This is unlikely, but our toy scenario is contrived for simplicity.
 
-Address translation accesses the TLB, memory, and disk and therefore takes [on the order](#fig-3-locality) of a thousand clock cycles.
+Address translation accesses the TLB, memory, and disk and therefore takes [on the order](/courses/cs61c/learn/lec09#registers) of a thousand clock cycles.
 
-![](https://notes.cs61c.org/content/vm/images/tlb-case3-page-fault.png)
+![](/learn/cs61c/assets/vm-tlb-case3-page-fault.webp)
 
 *Case 3 is the worst-case scenario: A page fault. The physical page is not in memory, the page table walk does not yield a valid page table entry, and disk access is needed for address translation.*
 
-![](https://notes.cs61c.org/content/vm/images/tlb-case3-update.png)
+![](/learn/cs61c/assets/vm-tlb-case3-update.webp)
 
 *Case 3: When the disk is copied in from memory, the corresponding page table entry will be updated with the translation. Before moving to the data access step, update the TLB with the most recent translation (this one).*
 
@@ -390,7 +390,7 @@ Finally, let's put it all together by including memory caches to speed up data a
 
 We are finally, _finally_ ready to consider access to the full memory hierarchy. How does this memory hierarchy improve performance?
 
-![](https://notes.cs61c.org/content/vm/images/memory-hierarchy-full.png)
+![](/learn/cs61c/assets/vm-memory-hierarchy-full.webp)
 
 *The full memory hierarchy. Now, we consider access to memory caches, main memory (primary storage), and disk (secondary storage).*
 
@@ -400,16 +400,16 @@ Virtual memory and caches are tricky to work with together because they do not u
 
 To compare virtual memory to caches, let us consider a horizontal view of the memory hierarchy shown in the figure below.
 
-![](https://notes.cs61c.org/content/vm/images/memory-hierarchy-horizontal.png)
+![](/learn/cs61c/assets/vm-memory-hierarchy-horizontal.webp)
 
 *Layers of the hierarchy on the left are closer to the CPU and access is faster; as we move right, modules get further from the CPU and access is much slower.*
 
 **Terminology: Memory units**. Blocks, pages, words, bytes are all units in the memory hierarchy.  In the figure above:
 
-* **Caches** copy _blocks_ (or lines) from main memory. On [modern systems](#block-cache-size), blocks are 64B or 128B.
-* **Memory** is organized into _pages_. These pages are copied from disk. On [modern](#code-hive-memory) [systems](#code-m4-memory), pages are 4-16 KiB.
+* **Caches** copy _blocks_ (or lines) from main memory. On [modern systems](/courses/cs61c/learn/lec27#key-cache-terminology), blocks are 64B or 128B.
+* **Memory** is organized into _pages_. These pages are copied from disk. On [modern](/courses/cs61c/learn/lec36#paged-memory) [systems](/courses/cs61c/learn/lec36#paged-memory), pages are 4-16 KiB.
 
-**Copies of data**. Remember what we learned when we first explored other layers of the memory hierarchy in a [previous section](#sec-memory-hierarchy-copy):
+**Copies of data**. Remember what we learned when we first explored other layers of the memory hierarchy in a [previous section](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-memory-hierarchy-copy):
 
 > Here the official notes embed content from another section (#sec-memory-hierarchy-copy); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/vm/>
 
@@ -417,13 +417,13 @@ To compare virtual memory to caches, let us consider a horizontal view of the me
 * **Main memory** is a "quick"-access copy of data on disk.
 * In the figure below, 
 
-![](https://notes.cs61c.org/content/vm/images/memory-hierarchy-copy.png)
+![](/learn/cs61c/assets/vm-memory-hierarchy-copy.webp)
 
 *The 🙂 data in the L1 cache is also available in a block of the L2 cache, on a physical page of main memory, and on a disk page.*
 
-Recall from an [earlier section](#sec-page-table), page tables **do not have data**; they help translate addresses and facilitate [demand paging](#sec-demand-paging). 
+Recall from an [earlier section](#learning-outcomes), page tables **do not have data**; they help translate addresses and facilitate [demand paging](/courses/cs61c/learn/lec36#demand-paging). 
 
-![](https://notes.cs61c.org/content/vm/images/memory-hierarchy-pt.png)
+![](/learn/cs61c/assets/vm-memory-hierarchy-pt.webp)
 
 *With demand paging, pages on disk are loaded into memory only when needed by the process. The location of each page is tracked by status bits the page table—here, the valid bit in each page table entry, combined with the physical page number (if the valid bit is set).*
 
@@ -448,7 +448,7 @@ We would love to put everything together: memory caches, TLB, page tables, disks
 * When should we translate virtual addresses?
 * On a memory reference, what should we access first?
 
-![](https://notes.cs61c.org/content/vm/images/pipt-cloud.png)
+![](/learn/cs61c/assets/vm-pipt-cloud.webp)
 
 *Putting it all together: what is the order in which we access things? This scenario assumes one layer of caches.*
 
@@ -456,7 +456,7 @@ Other more complicated designs exist, but in this class we assume **physically i
 
 [^tlb-tio]: In low-associativity TLBs, the virtual page number is split into the TLB tag and the TLB index; then, the TLB is indexed by this "virtual index."
 
-![](https://notes.cs61c.org/content/vm/images/pipt.png)
+![](/learn/cs61c/assets/vm-pipt.webp)
 
 *Physically indexed, physically tagged caches.*
 
@@ -465,7 +465,7 @@ A PIPT cache design determines the order of access as shown in the figure below:
 1. **Address translation**: First translate virtual address to physical address.
 2. **Data access**: Use the physical address to access the data in the memory hierarchy.
 
-![](https://notes.cs61c.org/content/vm/images/pipt-full.png)
+![](/learn/cs61c/assets/vm-pipt-full.webp)
 
 *With PIPT caches, address translation happens first. This memory scenario assumes one layer of caches.*
 
@@ -500,7 +500,7 @@ A PIPT cache design determines the order of access as shown in the figure below:
 
 > **Note:** Review AMAT
 >
-> Review our section on [Average Memory Access Time](#sec-amat).
+> Review our section on [Average Memory Access Time](/courses/cs61c/learn/lec26#average-memory-access-time).
 >
 
 At a high-level, see the table below.

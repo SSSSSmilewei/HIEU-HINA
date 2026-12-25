@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-900b",
-  "title": "Position in Fraction",
+  "title": "分数中的位置",
+  "titleEn": "Position in Fraction",
   "kind": "io",
   "languages": [
     "c",

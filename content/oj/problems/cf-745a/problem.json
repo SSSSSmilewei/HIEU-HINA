@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-745a",
-  "title": "Hongcow Learns the Cyclic Shift",
+  "title": "Hongcow 学习循环移位",
+  "titleEn": "Hongcow Learns the Cyclic Shift",
   "kind": "io",
   "languages": [
     "c",

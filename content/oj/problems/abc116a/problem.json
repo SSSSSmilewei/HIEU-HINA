@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc116a",
-  "title": "Right Triangle",
+  "title": "直角三角形",
+  "titleEn": "Right Triangle",
   "kind": "io",
   "languages": [
     "c",

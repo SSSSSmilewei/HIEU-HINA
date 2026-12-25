@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-798a",
-  "title": "Mike and palindrome",
+  "title": "Mike 与回文",
+  "titleEn": "Mike and palindrome",
   "kind": "io",
   "languages": [
     "c",

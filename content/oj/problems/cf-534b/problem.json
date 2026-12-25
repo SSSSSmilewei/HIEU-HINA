@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-534b",
-  "title": "Covered Path",
+  "title": "走过的路程",
+  "titleEn": "Covered Path",
   "kind": "io",
   "languages": [
     "c",

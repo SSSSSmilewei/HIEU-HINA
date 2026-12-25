@@ -20,7 +20,7 @@
 
 >
 
-本课程的目标之一是教你如何编写计算机程序以提升性能。我们建议复习[处理器性能铁律](#sec-iron-law)，它指出了缩短程序执行时间的各个组成部分：
+本课程的目标之一是教你如何编写计算机程序以提升性能。我们建议复习[处理器性能铁律](/courses/cs61c/learn/lec23#学习成果-2)，它指出了缩短程序执行时间的各个组成部分：
 
 > 此处官方笔记嵌入了另一节的内容（#eq-iron-law），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/parallel-tlp/>
 
@@ -29,15 +29,15 @@
 1. **提高时钟频率**，$f_s$，从而减少每周期时间。如果你是一名构建系统的计算机工程师，为了提高性能，你首先可能做的就是通过转动时钟速度的曲柄来改变“心率”。
 
     对于当今的技术，我们已经达到了实际最大值——通用计算机约为 5GHz。由于功耗和**功耗墙**，我们基本上已经停在那里，也就是说，我们根本无法让这些芯片保持足够低的温度以大幅提升速度。见下图。
-1. **降低 CPI**，即每条指令的周期数。由于我们无法提高完成单条指令的速度，我们转而关注在同一周期内完成多条指令。我们已经简要讨论了**指令级并行**[^ilp]；在本单元中，我们还介绍了 [SIMD 架构](#sec-simd)，其中一条指令操作多个数据流。SIMD 可以看作在一个周期内完成多条指令的一种方式。
+1. **降低 CPI**，即每条指令的周期数。由于我们无法提高完成单条指令的速度，我们转而关注在同一周期内完成多条指令。我们已经简要讨论了**指令级并行**[^ilp]；在本单元中，我们还介绍了 [SIMD 架构](/courses/cs61c/learn/lec31#学习成果-1)，其中一条指令操作多个数据流。SIMD 可以看作在一个周期内完成多条指令的一种方式。
 
-1. **同时执行多个任务**。在铁律之外，我们还可以利用**多个 CPU** 来执行相关或不相关的任务（见[下文](#sec-task-plp)）。
+1. **同时执行多个任务**。在铁律之外，我们还可以利用**多个 CPU** 来执行相关或不相关的任务（见[下文](#多核处理器的使用场景)）。
 
 1. **完成上述所有措施**：高时钟频率、SIMD 和多个并行任务。
 
-[^ilp]: ILP 架构：[超标量处理器](#sec-superscalar) 的 CPI < 1。流水线不会提高 CPI，但会大幅提高时钟频率。
+[^ilp]: ILP 架构：[超标量处理器](/courses/cs61c/learn/lec23#学习成果-3) 的 CPI < 1。流水线不会提高 CPI，但会大幅提高时钟频率。
 
-![标题为 50 Years of Microprocessor Data 的多线时间序列图，比较数十年间的晶体管数量、单线程性能、时钟频率和核心数量，数据来源于 Karl Rupp 微处理器趋势数据。](https://notes.cs61c.org/content/parallel-tlp/images/moores-multicore.png)
+![标题为 50 Years of Microprocessor Data 的多线时间序列图，比较数十年间的晶体管数量、单线程性能、时钟频率和核心数量，数据来源于 Karl Rupp 微处理器趋势数据。](/learn/cs61c/assets/parallel-tlp-moores-multicore.webp)
 
 *50 Years of Microprocessor Data。来源：[Karl Rupp: 42 Years of Microprocessor Trend Data](https://www.karlrupp.net/2018/02/42-years-of-microprocessor-trend-data/)，2018。[GitHub 源码](https://github.com/karlrupp/microprocessor-trend-data/tree/master/50yrs)。*
 
@@ -69,23 +69,23 @@
 
 **多核执行模型**（有时称为多处理器执行模型）有两个组成部分：
 
-1. 每个处理器（核心）都独立于其他处理器（核心）执行一个**指令流**，即**线程**。我们将在[后面的章节](#sec-threads)中讨论线程。
+1. 每个处理器（核心）都独立于其他处理器（核心）执行一个**指令流**，即**线程**。我们将在[后面的章节](#学习成果)中讨论线程。
 
     * 每个核心都有自己的数据通路：PC、寄存器、ALU 等。
     * 每个核心都有自己的一组更高层级的缓存：L1 缓存和 L2 缓存。
-1. **共享内存模型**：所有处理器（核心）都访问同一块共享内存。我们将在[后面的章节](#sec-cache-coherency)中讨论缓存一致性。
+1. **共享内存模型**：所有处理器（核心）都访问同一块共享内存。我们将在[后面的章节](/courses/cs61c/learn/lec33#学习成果)中讨论缓存一致性。
 
     * 所有核心共享主存（DRAM），有时也共享 L3 缓存。
     * 优点：处理器（核心）可以通过向共享内存中的公共位置存储/从其中加载来进行协调和通信。芯片上也可以只有一个 DRAM 单元。
-    * 缺点：处理器之间的通信必须使用较慢的 DRAM 介质；回想我们的[延迟类比](#fig-3-locality)，这个瓶颈就像每次核心间通信都要“去萨克拉门托”。核心之间的同步[^synchronization]会强制某种执行串行化，而[阿姆达尔定律](#sec-amdahls-law)最终会成为任何多核性能提升的绊脚石。
+    * 缺点：处理器之间的通信必须使用较慢的 DRAM 介质；回想我们的[延迟类比](/courses/cs61c/learn/lec09#寄存器)，这个瓶颈就像每次核心间通信都要“去萨克拉门托”。核心之间的同步[^synchronization]会强制某种执行串行化，而[阿姆达尔定律](/courses/cs61c/learn/lec30#学习成果)最终会成为任何多核性能提升的绊脚石。
 
-[^synchronization]: 同步是指多个执行线程（通常位于不同核心上）尝试协调如何在同一时间读写同一位置。正如我们将在[后面的章节](#sec-data-race)中看到的，同步会强制某种执行串行化。
+[^synchronization]: 同步是指多个执行线程（通常位于不同核心上）尝试协调如何在同一时间读写同一位置。正如我们将在[后面的章节](/courses/cs61c/learn/lec33#数据竞争)中看到的，同步会强制某种执行串行化。
 
-[^multicore-terminology]:（学究式脚注）微处理器是单个集成电路上的处理器。多处理器就是[上面](#sec-multiprocessor)描述的执行模型。因此，**多核处理器**实际上应该被称为“多处理器微处理器”，但如今大多数人使用前者，因为后者存在命名冗余。为什么多处理器术语如此令人困惑？因为许多相关的并行处理思想是同时被探索的，而且它们现在都在使用。
+[^multicore-terminology]:（学究式脚注）微处理器是单个集成电路上的处理器。多处理器就是[上面](#多核执行模型)描述的执行模型。因此，**多核处理器**实际上应该被称为“多处理器微处理器”，但如今大多数人使用前者，因为后者存在命名冗余。为什么多处理器术语如此令人困惑？因为许多相关的并行处理思想是同时被探索的，而且它们现在都在使用。
 
 该模型如下图所示。处理器 0 和处理器 1 是这个双核多核处理器中的两个核心。
 
-![多核处理器平面图的近视图：两个或更多带标签的核心、私有的 L1 缓存、共享的末级缓存或系统代理，以及作为简化方框的时钟域或电源域。核心间通信路径展示了共享硅片的硬件线程与独立芯片的对比。](https://notes.cs61c.org/content/parallel-tlp/images/multicore-model.png)
+![多核处理器平面图的近视图：两个或更多带标签的核心、私有的 L1 缓存、共享的末级缓存或系统代理，以及作为简化方框的时钟域或电源域。核心间通信路径展示了共享硅片的硬件线程与独立芯片的对比。](/learn/cs61c/assets/parallel-tlp-multicore-model.webp)
 
 *多核处理器执行模型强制采用共享内存模型。*
 
@@ -95,7 +95,7 @@
 > * 两个核心访问同一内存（即，我们不会将内存硬件需求翻倍）。[^vm] 这就是**共享内存模型。**
 > * 两个核心还访问相同的 I/O 接口。
 >
-> [^vm]:  我们在图中没有展示缓存，但每个核心都会有自己的 L1 和 L2 缓存。我们将在后续章节讨论 [虚拟内存](#sec-virtual-memory)。
+> [^vm]:  我们在图中没有展示缓存，但每个核心都会有自己的 L1 和 L2 缓存。我们将在后续章节讨论 [虚拟内存](/courses/cs61c/learn/lec36#学习目标)。
 
 本章探讨多核系统的设计：
 
@@ -112,9 +112,9 @@ hw.perflevel1.physicalcpu: 6
 hw.physicalcpu: 10
 ```
 
-1. 不同的处理器（核心）如何共享数据？通过[上文](#sec-multiprocessor)讨论过的共享内存多处理器。
+1. 不同的处理器（核心）如何共享数据？通过[上文](#多核执行模型)讨论过的共享内存多处理器。
 
-1. 不同的处理器如何协调和通信？我们将在讲到[同步](#sec-locks)时进一步讨论。从高层来看：
+1. 不同的处理器如何协调和通信？我们将在讲到[同步](/courses/cs61c/learn/lec33#学习成果-1)时进一步讨论。从高层来看：
 
     * 内存中的共享变量以及 load/store 指令
     * 通过同步原语（例如锁）协调对共享数据的访问，这些原语限制同一时刻只有一个处理器能够访问
@@ -129,7 +129,7 @@ hw.physicalcpu: 10
 
 [^savio]: 可阅读有关加州大学伯克利分校 [Savio 超级计算机](https://research-it.berkeley.edu/services-projects/high-performance-computing-savio)的介绍。
 
-![Google 位于艾奥瓦州康瑟尔布拉夫斯的数据中心走道广角内景照片，可见成排的服务器机架、线缆桥架和顶部照明。](https://notes.cs61c.org/content/parallel-tlp/images/datacenter-google.jpg)
+![Google 位于艾奥瓦州康瑟尔布拉夫斯的数据中心走道广角内景照片，可见成排的服务器机架、线缆桥架和顶部照明。](/learn/cs61c/assets/parallel-tlp-datacenter-google.webp)
 
 *位于艾奥瓦州康瑟尔布拉夫斯的 Google 数据中心。[Google Europe Blog 2012](https://europe.googleblog.com/2012/10/googles-data-centres-inside-look.html)，[Data Center Photo Gallery](https://datacenters.google/discover-more/photo-gallery/)。*
 
@@ -164,7 +164,7 @@ hw.physicalcpu: 10
 * 自己的程序计数器（PC）值
 * 与其他线程共享的内存（堆、全局变量）
 
-![并排的两幅进程示意图：左侧进程框内是一个执行线程，只有一个栈和一套寄存器上下文；右侧进程框内是多个线程，各自有独立的栈指针区域，但共享代码段和堆段。标注突出了哪些内容是每个线程各有一份、哪些是共享的。](https://notes.cs61c.org/content/parallel-tlp/images/single-v-multi-thread.png)
+![并排的两幅进程示意图：左侧进程框内是一个执行线程，只有一个栈和一套寄存器上下文；右侧进程框内是多个线程，各自有独立的栈指针区域，但共享代码段和堆段。标注突出了哪些内容是每个线程各有一份、哪些是共享的。](/learn/cs61c/assets/parallel-tlp-single-v-multi-thread.webp)
 
 *单线程进程与多线程进程。*
 
@@ -172,7 +172,7 @@ hw.physicalcpu: 10
 
 我们假设多线程进程按下图所示的 **fork-join 模型**运行：
 
-![Fork-join 时间线：主线程先串行执行，随后在 fork 点分出若干并发执行的子线程段，每段都标有各自的时间区间；在 join 屏障处所有路径重新同步，汇合回主线程上的单一后续执行流。竖直的同步线标出了 fork 和 join 事件。](https://notes.cs61c.org/content/parallel-tlp/images/fork-join-model.png)
+![Fork-join 时间线：主线程先串行执行，随后在 fork 点分出若干并发执行的子线程段，每段都标有各自的时间区间；在 join 屏障处所有路径重新同步，汇合回主线程上的单一后续执行流。竖直的同步线标出了 fork 和 join 事件。](/learn/cs61c/assets/parallel-tlp-fork-join-model.webp)
 
 *随时间推移的 fork-join 模型，主线程上分出多个并行任务。**上图**：并行任务 I 由并发线程 A、B、C 组成；任务 II 由 A、B、C、D 组成；任务 III 由 A、B 组成。**下图**：主线程 fork 出并行任务 I 的三个线程，然后 join；再 fork 出并行任务 II 的四个线程，然后 join；再 fork 出并行任务 III 的两个线程，然后 join 并结束执行。*
 
@@ -184,7 +184,7 @@ hw.physicalcpu: 10
 >
 > 线程不过是为完成某项任务而必须顺序执行的单一指令流。到目前为止，我们实际上一直把它称作“程序”或“进程”。根据上述定义，多线程程序**在多核和单核架构上都可以**执行。
 >
-> 回顾[前面章节](#sec-flynns-taxonomy)中的术语：
+> 回顾[前面章节](/courses/cs61c/learn/lec31#学习成果)中的术语：
 >
 
 > 此处官方笔记嵌入了另一节的内容（#tab-hw-sw-parallelism），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/parallel-tlp/>
@@ -214,13 +214,13 @@ hw.physicalcpu: 10
 * 每个核心提供一个（或多个）实际执行指令的**硬件线程**。
 * **活动线程**是当前被映射到某个硬件线程上并正在执行的软件线程。所有非活动的软件线程都要等待，直到能够执行。
 
-[^note-terminology]: 引自[前面的章节](#sec-flynns-taxonomy)：“由于处理器设计突然转向并行，与并行性相关的术语有**很多**，而且彼此关系密切。”
+[^note-terminology]: 引自[前面的章节](/courses/cs61c/learn/lec31#学习成果)：“由于处理器设计突然转向并行，与并行性相关的术语有**很多**，而且彼此关系密切。”
 
 一个称为**操作系统**的特殊程序会把多个软件线程“多路复用”（multiplex）[^multiplex] 到可用的硬件线程上。在操作系统的帮助下，单核 CPU 可以让多个线程分时使用处理器，从而“并发”地执行许多线程，如下图所示。
 
-[^multiplex]: **多路复用**（multiplex）指把多个通道合并到一个共享通道上（例如 [MUX](#sec-mux)）。在这里，可以把多路复用理解为让多个软件线程“分时共享”同一个硬件线程的一种方式。
+[^multiplex]: **多路复用**（multiplex）指把多个通道合并到一个共享通道上（例如 [MUX](/courses/cs61c/learn/lec19#学习成果)）。在这里，可以把多路复用理解为让多个软件线程“分时共享”同一个硬件线程的一种方式。
 
-![堆叠时间线，对比只含一个线程的进程与展开为多个控制线程的进程。竖直的时间线表示程序计数器在前进；多线程版本复制了指令指针轨迹，或表现出同一地址空间内的并发执行片段。](https://notes.cs61c.org/content/parallel-tlp/images/process-v-time-threads.png)
+![堆叠时间线，对比只含一个线程的进程与展开为多个控制线程的进程。竖直的时间线表示程序计数器在前进；多线程版本复制了指令指针轨迹，或表现出同一地址空间内的并发执行片段。](/learn/cs61c/assets/parallel-tlp-process-v-time-threads.webp)
 
 *单核 CPU 上执行多个线程时，进程随时间推移的情况。*
 
@@ -243,9 +243,9 @@ hw.physicalcpu: 10
 1. 中断旧软件线程的执行，将它从硬件线程上移下来。把旧软件线程的状态（例如寄存器值（包括 PC 值）和栈指针）保存到内存中。由于同一进程中的线程共享内存，内存相关的各种表可以保留。[^vm]
 1. 开始执行另一个软件线程。把它的状态（包括该线程的 PC 值）装入硬件线程的寄存器。然后读取 PC 的值（即新的活动线程下一条指令的地址），让硬件线程开始运行。
 
-[^vm]: 这里的“内存相关的各种表”是口语化的说法，指为加快该进程的内存访问所需的全部附加信息，也就是缓存和[虚拟内存页表](#sec-virtual-memory)。
+[^vm]: 这里的“内存相关的各种表”是口语化的说法，指为加快该进程的内存访问所需的全部附加信息，也就是缓存和[虚拟内存页表](/courses/cs61c/learn/lec36#学习目标)。
 
-操作系统也可以通过上下文切换来多路复用不同的进程。进程上下文切换的内容留到[后面的章节](#sec-context-switch-process)介绍。
+操作系统也可以通过上下文切换来多路复用不同的进程。进程上下文切换的内容留到[后面的章节](/courses/cs61c/learn/lec36#进程上下文切换)介绍。
 
 ### 硬件多线程
 
@@ -288,7 +288,7 @@ Vendor ID:                GenuineIntel
 
 硬件多线程的模型简要地画在下图中。在这里，每个核心可以同时运行多个线程。这两个硬件线程共享缓存、ALU 单元等资源，但拥有各自独立的状态（PC、寄存器等）。这种设计利用了“摩尔定律”带来的充裕晶体管数量。
 
-![一个核心对外呈现多个硬件线程上下文的框图，各线程上下文拥有独立的 PC 和寄存器堆，同时共享执行单元与缓存，用以说明同时多线程或超线程式的重叠执行。](https://notes.cs61c.org/content/parallel-tlp/images/hardware-multithreading.png)
+![一个核心对外呈现多个硬件线程上下文的框图，各线程上下文拥有独立的 PC 和寄存器堆，同时共享执行单元与缓存，用以说明同时多线程或超线程式的重叠执行。](/learn/cs61c/assets/parallel-tlp-hardware-multithreading.webp)
 
 *硬件多线程：多个线程在同一处理器中同时处于 *活跃* 状态。*
 
@@ -314,7 +314,7 @@ Vendor ID:                GenuineIntel
 
 >
 
-**OpenMP** 代表“Open Multi-Processing”，是一个 API[^api]，为 C、C++ 和 Fortran 提供语言扩展。OpenMP 通过 [fork-join 模型](#fig-fork-join) 实现**多线程、共享内存并行**。
+**OpenMP** 代表“Open Multi-Processing”，是一个 API[^api]，为 C、C++ 和 Fortran 提供语言扩展。OpenMP 通过 [fork-join 模型](https://notes.cs61c.org/content/parallel-I/parallel-I-multithreading#fig-fork-join) 实现**多线程、共享内存并行**。
 
 [^api]: 应用程序编程接口
 
@@ -323,7 +323,7 @@ OpenMP 是一个可移植、标准化的 API，受许多编译器支持，包括
 * 在你的 C 代码中包含 `<omp.h>` 库：`#include <omp.h>`
 * 向你的 `gcc` 编译器提供一个额外标志：`gcc -fopenmp foo.c`
 
-在 C 中，OpenMP 使用称为 **pragmas** 的编译器指令。Pragmas 是一种为语言扩展而提供的 [C 预处理器机制](#sec-preprocessor)。[^pragmas] OpenMP 使用这种机制，因为不认识某个 pragma 的编译器应当忽略它们，这意味着带有内嵌 OpenMP pragmas 的 C 代码仍然可以在顺序计算机上可行地编译和运行。
+在 C 中，OpenMP 使用称为 **pragmas** 的编译器指令。Pragmas 是一种为语言扩展而提供的 [C 预处理器机制](/courses/cs61c/learn/lec03#c-预处理器宏define)。[^pragmas] OpenMP 使用这种机制，因为不认识某个 pragma 的编译器应当忽略它们，这意味着带有内嵌 OpenMP pragmas 的 C 代码仍然可以在顺序计算机上可行地编译和运行。
 
 [^pragmas]: 本课程未涵盖的常见已实现 pragmas：结构体打包、符号别名、浮点异常模式。
 
@@ -376,13 +376,13 @@ Hello World from thread = 6
 
 #### 并行区域
 
-**并行区域**是一段并行执行的代码段，由 `parallel` 构造划定。在[上面的代码](#code-hello-world-openmp)中，并行区域跨越第 6 行至第 14 行。
+**并行区域**是一段并行执行的代码段，由 `parallel` 构造划定。在[上面的代码](#openmp-hello-world)中，并行区域跨越第 6 行至第 14 行。
 
 #### OpenMP 线程
 
 OpenMP 会创建与环境变量 `OMP_NUM_THREADS` 中指定数量相同的**软件线程**。在执行期间，每个 OpenMP（软件）线程会被多路复用到可用的硬件线程上。
 
-要指定线程数，请在并行区域外使用 `omp_set_num_threads(x);`。否则，默认情况下，OpenMP 线程数会被设置为该机器上硬件线程的最大数量。我们[之前](#code-hive-lscpu)看到，课程 hive 机器有 12 个硬件线程。
+要指定线程数，请在并行区域外使用 `omp_set_num_threads(x);`。否则，默认情况下，OpenMP 线程数会被设置为该机器上硬件线程的最大数量。我们[之前](#硬件多线程)看到，课程 hive 机器有 12 个硬件线程。
 
 | OpenMP 内建函数 | 描述 |
 | :--- | :--- |
@@ -390,14 +390,14 @@ OpenMP 会创建与环境变量 `OMP_NUM_THREADS` 中指定数量相同的**软�
 | `num_th = omp_get_num_threads();` | 获取线程数。 |
 | `tid = omp_get_thread_num();` | 获取线程 ID 号。 |
 
-完全可能指定比硬件线程更多的 OpenMP 线程。同一台机器上很可能还运行着其他并发任务。如果你的 OpenMP 并行区域有大量 I/O 或内存访问，多路复用在一定程度上不可避免。要警惕共享机器上过多的上下文切换：在高峰时段，对 OpenMP 程序进行计时可能会无意中测量共享机器的工作负载，而不是基准测试目标。当我们构建 [OpenMP DGEMM 基准测试](#sec-dgemm-benchmark-mimd) 时，可进一步阅读有关 OpenMP 计时的内容。
+完全可能指定比硬件线程更多的 OpenMP 线程。同一台机器上很可能还运行着其他并发任务。如果你的 OpenMP 并行区域有大量 I/O 或内存访问，多路复用在一定程度上不可避免。要警惕共享机器上过多的上下文切换：在高峰时段，对 OpenMP 程序进行计时可能会无意中测量共享机器的工作负载，而不是基准测试目标。当我们构建 [OpenMP DGEMM 基准测试](#学习成果-2) 时，可进一步阅读有关 OpenMP 计时的内容。
 
 #### 共享变量与私有变量
 
 OpenMP 既有共享变量，也有私有变量。
 
 * **共享变量**，即所有线程读/写同一个变量。共享变量是在并行区域之外声明的变量、堆分配的变量以及静态变量。
-* **私有变量**，即每个线程都有自己的变量副本。私有变量是在并行区域内部声明的变量；它们将被分配到该线程自己的栈帧中（复习 [本节](#sec-thread-state) 中的线程状态）。
+* **私有变量**，即每个线程都有自己的变量副本。私有变量是在并行区域内部声明的变量；它们将被分配到该线程自己的栈帧中（复习 [本节](#线程状态) 中的线程状态）。
 
 ```c
   int var1, var2;
@@ -415,7 +415,7 @@ OpenMP 既有共享变量，也有私有变量。
 
 ### 使用 `for` 的 OpenMP 工作共享
 
-在我们的 [hello world 示例](#code-hello-world-openmp) 中，并行区域的工作被复制到所有 OpenMP 线程上。在实践中，我们可能希望编写用于**工作共享**的多线程程序，其中我们将工作 _拆分/划分_ 并 _分发_ 到各个 OpenMP 线程上。
+在我们的 [hello world 示例](#openmp-hello-world) 中，并行区域的工作被复制到所有 OpenMP 线程上。在实践中，我们可能希望编写用于**工作共享**的多线程程序，其中我们将工作 _拆分/划分_ 并 _分发_ 到各个 OpenMP 线程上。
 
 OpenMP `for` 构造可以与并行区域中的 `for` 循环相关联。给定该构造，运行时系统决定将哪一块循环迭代分配给每个线程。从高层来看，代码
 
@@ -441,7 +441,7 @@ for (int i=0; i<100; i++) {
 * `#pragma omp parallel` 声明一个并行区域
 * `#pragma omp for` 在并行区域内声明一个工作共享 for 循环
 
-如果一个并行区域就是一个巨大的 `for` 循环，我们可以用 `#pragma omp parallel for` 将这两个声明合并起来。有兴趣的话，可以查看[相关示例](#sec-openmp-for-ex)。
+如果一个并行区域就是一个巨大的 `for` 循环，我们可以用 `#pragma omp parallel for` 将这两个声明合并起来。有兴趣的话，可以查看[相关示例](#示例-3进一步了解-for-指令)。
 
 ### OpenMP 之外
 
@@ -516,9 +516,9 @@ for (int i=0; i<100; i++) {
 
 在继续之前，我们建议复习：
 
-* [DGEMM 基准测试](#sec-dgemm-benchmark)
-* 串行程序上的[性能优化](#sec-dgemm-sisd)
-* [SIMD 架构上的 DGEMM](#sec-dgemm-simd)
+* [DGEMM 基准测试](/courses/cs61c/learn/lec30#演示信息)
+* 串行程序上的[性能优化](/courses/cs61c/learn/lec30#学习成果-3)
+* [SIMD 架构上的 DGEMM](/courses/cs61c/learn/lec31#学习成果-2)
 
 > 此处官方笔记嵌入了另一节的内容（#fig-dgemm），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/parallel-tlp/>
 
@@ -559,7 +559,7 @@ int main() {
 
 ### DGEMM 11：OpenMP DGEMM
 
-在[下方代码](#code-dgemm-openmp)中，第 5 行是使这段代码能在多个处理器上运行的唯一插入内容。第 5 行 `#pragma omp parallel for` 是一个 OpenMP pragma，告诉编译器在最外层循环中使用多个线程。编译得到的程序将最外层循环的工作分配到课程 hive 机器上的 12 个线程上。对于 512 x 512 的矩阵乘法，每个线程随后处理该循环的大约 42 次迭代。
+在[下方代码](#dgemm-11openmp-dgemm)中，第 5 行是使这段代码能在多个处理器上运行的唯一插入内容。第 5 行 `#pragma omp parallel for` 是一个 OpenMP pragma，告诉编译器在最外层循环中使用多个线程。编译得到的程序将最外层循环的工作分配到课程 hive 机器上的 12 个线程上。对于 512 x 512 的矩阵乘法，每个线程随后处理该循环的大约 42 次迭代。
 
 **【DGEMM，MIMD】**
 
@@ -600,11 +600,11 @@ openmp:            0.131526 seconds
 
 ### DGEMM 12：OpenMP 分块 SIMD DGEMM
 
-这是我们的最终程序优化。回想一下我们[之前](#sec-flynns-taxonomy)说过的话：
+这是我们的最终程序优化。回想一下我们[之前](/courses/cs61c/learn/lec31#学习成果)说过的话：
 
 > 此处官方笔记嵌入了另一节的内容（#sec-spmd），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/parallel-tlp/>
 
-[下面的代码](#code-dgemm-openmp-simd-tile)结合了我们的核心优化：
+[下面的代码](#dgemm-12openmp-分块-simd-dgemm)结合了我们的核心优化：
 
 * 使用 Intel Intrinsics 利用 SIMD 进行浮点运算。
 * 使用缓存分块，将 C 的多个元素的计算分块并同时进行。
@@ -673,11 +673,11 @@ openmp,simd,tiled: 0.069595 seconds
 |  |  |  |  |  |
 |---|---|---|---|---|
 | 程序 | `-O0` | `-O1` | `-O2` | `-O3` |
-| [DGEMM](#code-dgemm)（原始） | 0.768672 | 0.197168 | 0.197538 | 0.193889 |
-| [DGEMM，朴素 SIMD](#code-dgemm-simd-naive) | 0.416584 | 0.048405 | 0.049970 | 0.049045 |
-| [DGEMM 分块 SIMD](#code-dgemm-simd-tile) | 0.356344 | 0.033386 | 0.035177 | 0.037030 |
-| [DGEMM，多线程](#code-dgemm-openmp) | 0.131526 | 0.050824 | 0.039006 | 0.046711 |
-| [DGEMM，多线程，分块 SIMD](#code-dgemm-openmp-simd-tile) | 0.069595 | 0.012494 | 0.012640 | 0.013847 |
+| [DGEMM](/courses/cs61c/learn/lec30#dgemm-代码基准测试)（原始） | 0.768672 | 0.197168 | 0.197538 | 0.193889 |
+| [DGEMM，朴素 SIMD](/courses/cs61c/learn/lec31#dgemm-simd-代码) | 0.416584 | 0.048405 | 0.049970 | 0.049045 |
+| [DGEMM 分块 SIMD](/courses/cs61c/learn/lec31#dgemm-simd-代码) | 0.356344 | 0.033386 | 0.035177 | 0.037030 |
+| [DGEMM，多线程](#dgemm-11openmp-dgemm) | 0.131526 | 0.050824 | 0.039006 | 0.046711 |
+| [DGEMM，多线程，分块 SIMD](#dgemm-12openmp-分块-simd-dgemm) | 0.069595 | 0.012494 | 0.012640 | 0.013847 |
 
 ## OpenMP 示例
 
@@ -797,7 +797,7 @@ int main(void) {
 }
 ```
 
-问题：每个线程都需要访问共享变量 `sum`。但多个线程并发更新 `sum` 会导致 [数据竞争](#sec-data-race-overall)！
+问题：每个线程都需要访问共享变量 `sum`。但多个线程并发更新 `sum` 会导致 [数据竞争](/courses/cs61c/learn/lec33#学习目标)！
 
 **【并行化 2】**
 
@@ -908,7 +908,7 @@ pi = 3.141592653590
 
 ### 示例 3：进一步了解 `for` 指令
 
-本节进一步阐述在[前面的小节](#sec-openmp-for)中描述的 OpenMP 指令 `for`。请考虑下面的程序，它使用一个循环来为巨大的堆分配数组的各元素赋值：
+本节进一步阐述在[前面的小节](#使用-for-的-openmp-工作共享)中描述的 OpenMP 指令 `for`。请考虑下面的程序，它使用一个循环来为巨大的堆分配数组的各元素赋值：
 
 ```c
 #define LENGTH (1 << 27)

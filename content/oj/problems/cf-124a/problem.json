@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-124a",
-  "title": "The number of positions",
+  "title": "位置数",
+  "titleEn": "The number of positions",
   "kind": "io",
   "languages": [
     "c",

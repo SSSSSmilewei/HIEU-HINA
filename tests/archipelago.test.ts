@@ -139,7 +139,7 @@ describe("算法群岛：大世界海图", () => {
     });
   }
 
-  test("横屏按 module.id 绑定地理气候：冰原在北、沙丘在南；航路每岛至少两条", () => {
+  test("横屏按 module.id 绑定地理气候：冰原在北、沙丘在南；航路按学习顺序把 1 到 9 连起来", () => {
     const ids = MODULES.map((m) => m.id);
     const L = archipelagoLayout(
       MODULES.map((m) => m.problems.length),
@@ -148,9 +148,7 @@ describe("算法群岛：大世界海图", () => {
     );
     expect(L.spots[ids.indexOf("binary-search")]!.y).toBeLessThan(250);
     expect(L.spots[ids.indexOf("greedy")]!.y).toBeGreaterThan(750);
-    const deg = new Array(9).fill(0);
-    for (const [a, b] of L.routes) (deg[a]++, deg[b]++);
-    expect(Math.min(...deg)).toBeGreaterThanOrEqual(2);
+    expect(L.routes).toEqual(Array.from({ length: 8 }, (_, i) => [i, i + 1]));
   });
 
   test("航路从岛外沿出发，不穿过两端的岛心", () => {

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc123c",
-  "title": "Five Transportations",
+  "title": "五种交通工具",
+  "titleEn": "Five Transportations",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "math",
     "implementation"
   ],
-  "statementEn": "In 2028 and after a continuous growth, AtCoder Inc. finally built an empire with six $cities (City$ 1, 2, 3, 4, 5, $6)$!\n\nThere are five means of transport in this empire:\n\n* Train: travels from City 1 to 2 in one minute. A train can occupy at most A people.\n* Bus: travels from City 2 to 3 in one minute. A bus can occupy at most B people.\n* Taxi: travels from City 3 to 4 in one minute. A taxi can occupy at most C people.\n* Airplane: travels from City 4 to 5 in one minute. An airplane can occupy at most D people.\n* Ship: travels from City 5 to 6 in one minute. A ship can occupy at most E people.\n\nFor each of them, one vehicle leaves the city at each integer $time (time$ 0, 1, 2, ...).\n\nThere is a group of N people at City 1, and they all want to go to City 6.\nAt least how long does it take for all of them to reach there? You can ignore the time needed to transfer.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nA\nB\nC\nD\nE\n\n### Output\n\nPrint the minimum time required for all of the people to reach City 6, in minutes.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n3\n2\n4\n3\n5\n\nOutput:\n7\n```\n\n**Example 2**\n\n```text\nInput:\n10\n123\n123\n123\n123\n123\n\nOutput:\n5\n```\n\n**Example 3**\n\n```text\nInput:\n10000000007\n2\n3\n5\n7\n11\n\nOutput:\n5000000008\n```\n\n### Note\n\n### Constraints\n\n* $1 \\leq N$, A, B, C, D, $E \\leq 10^{15}$\n* All values in input are integers.\n",
+  "statementEn": "In 2028 and after a continuous growth, AtCoder Inc. finally built an empire with six cities (City 1, 2, 3, 4, 5, 6)!\n\nThere are five means of transport in this empire:\n\n* Train: travels from City 1 to 2 in one minute. A train can occupy at most A people.\n* Bus: travels from City 2 to 3 in one minute. A bus can occupy at most B people.\n* Taxi: travels from City 3 to 4 in one minute. A taxi can occupy at most C people.\n* Airplane: travels from City 4 to 5 in one minute. An airplane can occupy at most D people.\n* Ship: travels from City 5 to 6 in one minute. A ship can occupy at most E people.\n\nFor each of them, one vehicle leaves the city at each integer time (time 0, 1, 2, ...).\n\nThere is a group of N people at City 1, and they all want to go to City 6.\nAt least how long does it take for all of them to reach there? You can ignore the time needed to transfer.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nA\nB\nC\nD\nE\n\n### Output\n\nPrint the minimum time required for all of the people to reach City 6, in minutes.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n3\n2\n4\n3\n5\n\nOutput:\n7\n```\n\n**Example 2**\n\n```text\nInput:\n10\n123\n123\n123\n123\n123\n\nOutput:\n5\n```\n\n**Example 3**\n\n```text\nInput:\n10000000007\n2\n3\n5\n7\n11\n\nOutput:\n5000000008\n```\n\n### Note\n\n### Constraints\n\n* $1 \\leq N$, A, B, C, D, $E \\leq 10^{15}$\n* All values in input are integers.\n",
   "rating": 1000
 }

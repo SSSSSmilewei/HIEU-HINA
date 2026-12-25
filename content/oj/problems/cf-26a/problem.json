@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-26a",
-  "title": "Almost Prime",
+  "title": "几乎是质数",
+  "titleEn": "Almost Prime",
   "kind": "io",
   "languages": [
     "c",

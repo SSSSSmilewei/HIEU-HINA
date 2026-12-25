@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-870a",
-  "title": "Search for Pretty Integers",
+  "title": "寻找漂亮整数",
+  "titleEn": "Search for Pretty Integers",
   "kind": "io",
   "languages": [
     "c",

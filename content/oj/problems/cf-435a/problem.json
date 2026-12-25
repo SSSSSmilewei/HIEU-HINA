@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-435a",
-  "title": "Queue on Bus Stop",
+  "title": "公交站的队列",
+  "titleEn": "Queue on Bus Stop",
   "kind": "io",
   "languages": [
     "c",

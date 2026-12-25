@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1084a",
-  "title": "The Fair Nut and Elevator",
+  "title": "公平的 Nut 与电梯",
+  "titleEn": "The Fair Nut and Elevator",
   "kind": "io",
   "languages": [
     "c",

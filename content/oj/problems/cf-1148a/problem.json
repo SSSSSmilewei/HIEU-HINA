@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1148a",
-  "title": "Another One Bites The Dust",
+  "title": "又一个倒下了",
+  "titleEn": "Another One Bites The Dust",
   "kind": "io",
   "languages": [
     "c",

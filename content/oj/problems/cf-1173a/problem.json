@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1173a",
-  "title": "Nauuo and Votes",
+  "title": "Nauuo 与投票",
+  "titleEn": "Nauuo and Votes",
   "kind": "io",
   "languages": [
     "c",

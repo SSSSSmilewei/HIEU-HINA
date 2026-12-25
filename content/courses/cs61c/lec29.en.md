@@ -7,11 +7,11 @@
 * Write programs that leverage understanding of the underlying cache design.
 * Define cache blocking.
 
-We have seen in a [previous section](#sec-cache-optimizations) how as computer architects, we can reduce cache misses by increasing the capacity of our cache. However, as programmers, we often may not have control over the hardware of our computer. It is not trivial to swap out the cache. Instead, we must assume that we have some fixed hardware architecture, then see how we can rewrite our programmer to maximize use of the hardware.
+We have seen in a [previous section](/courses/cs61c/learn/lec28#learning-outcomes-1) how as computer architects, we can reduce cache misses by increasing the capacity of our cache. However, as programmers, we often may not have control over the hardware of our computer. It is not trivial to swap out the cache. Instead, we must assume that we have some fixed hardware architecture, then see how we can rewrite our programmer to maximize use of the hardware.
 
 **Cache blocking** is a programmer technique that rearranges data accesses to make better use of the data brought into the cache and reduce cache misses.
 
-In this section, we consider one specific program benchmark: [matrix multiplication](#sec-dgemm). After trying an initial naive implementation, we show how knowing the underlying design of our cache can actually improve how we write programs.
+In this section, we consider one specific program benchmark: [matrix multiplication](/courses/cs61c/learn/lec30#learning-outcomes-2). After trying an initial naive implementation, we show how knowing the underlying design of our cache can actually improve how we write programs.
 
 ### Matrix Multiplication (DGEMM)
 
@@ -21,7 +21,7 @@ In this example, we will consider multiplying matrix $A$ (4 rows $\times$ 8 colu
 [^int-notation]: Using proper mathematical notation, where $\mathbb{Z}$ is the set of all integers: $A \in \mathbb{Z}^{n \times d}, B \in \mathbb{Z}^{d \times m}, C \in \mathbb{Z}^{n \times m}$. In our example, $n = m = 4, d = 8$.
 
 > **Note:** Matrix Multiplication details
-> Review [this section](#sec-dgemm) that describes the row-major order matrix multiplication benchmark in this section.
+> Review [this section](/courses/cs61c/learn/lec30#learning-outcomes-2) that describes the row-major order matrix multiplication benchmark in this section.
 
 Assume that matrices $A$, $B$, and $C$ are stored in **row-major order** as `int A[]`, `int B[]`, and `int C[]`.
 
@@ -306,7 +306,7 @@ One observation is that it would be much better to load in just the 8 elements i
 
 A cache blocking technique could **transpose** B before matrix multiplication. The transpose of $B$ is written as $B^T$ and is defined where $B^T_{jk} = B_{kj}$ for all indices $j$ and $k$, as shown in the figure below.
 
-![Matrix transpose diagram illustrating B transpose used to improve contiguous-memory access in multiplication. The left rectangle shows the original tall matrix B with column 1 highlighted, and elements 0 and 4 highlighted further. The right rectangle shows B transpose with the same elements highlighted, but now in their new transpose locations. An arrow between the two rectangles shows the ability to transform between B and B transpose.](https://notes.cs61c.org/content/caches-iii/images/matmul-transpose.png)
+![Matrix transpose diagram illustrating B transpose used to improve contiguous-memory access in multiplication. The left rectangle shows the original tall matrix B with column 1 highlighted, and elements 0 and 4 highlighted further. The right rectangle shows B transpose with the same elements highlighted, but now in their new transpose locations. An arrow between the two rectangles shows the ability to transform between B and B transpose.](/learn/cs61c/assets/caches-iii-matmul-transpose.webp)
 
 *$B^T$ is the matrix transpose of $B$*
 
@@ -390,9 +390,9 @@ The animation below illustrates cache blocking with a **blocking factor** or `BL
 
 See the following two sections:
 
-* [Approach 1](#sec-dgemm-sisd): Naive DGEMM
-* [Approach 2](#sec-dgemm-sisd): DGEMM Transpose
-* [Approach 3](#sec-dgemm-simd): DGEMM Tiled (with SIMD)
+* [Approach 1](/courses/cs61c/learn/lec30#learning-outcomes-3): Naive DGEMM
+* [Approach 2](/courses/cs61c/learn/lec30#learning-outcomes-3): DGEMM Transpose
+* [Approach 3](/courses/cs61c/learn/lec31#learning-outcomes-2): DGEMM Tiled (with SIMD)
 
 A tiled approach to matrix multiplication is much more efficient when we can leverage parallelism in hardware.
 

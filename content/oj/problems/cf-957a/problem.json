@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-957a",
-  "title": "Tritonic Iridescence",
+  "title": "三色虹彩",
+  "titleEn": "Tritonic Iridescence",
   "kind": "io",
   "languages": [
     "c",

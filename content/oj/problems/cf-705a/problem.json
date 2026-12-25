@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-705a",
-  "title": "Hulk",
+  "title": "浩克",
+  "titleEn": "Hulk",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc069c",
-  "title": "4-adjacent",
+  "title": "4 相邻",
+  "titleEn": "4-adjacent",
   "kind": "io",
   "languages": [
     "c",
@@ -584,6 +585,6 @@
     "math",
     "constructive"
   ],
-  "statementEn": "We have a sequence of length N, $a = (a_1$, a_2, ..., $a_N)$. Each a_i is a positive integer.\n\nSnuke's objective is to permute the element in a so that the following condition is satisfied:\n\n* For each 1 ≤ i ≤ $N - 1$, the product of a_i and $a_{i + 1}$ is a multiple of 4.\n\n\n\nDetermine whether Snuke can achieve his objective.\n\nConstraints\n\n* 2 ≤ N ≤ 10^5\n* a_i is an integer.\n* 1 ≤ a_i ≤ 10^9\n\nInput\n\nInput is given from Standard Input in the following format:\n\n\nN\na_1 a_2 ... a_N\n\n\nOutput\n\nIf Snuke can achieve his objective, print `Yes`; otherwise, print `No`.\n\nExamples\n\nInput\n\n3\n1 10 100\n\n\nOutput\n\nYes\n\n\nInput\n\n4\n1 2 3 4\n\n\nOutput\n\nNo\n\n\nInput\n\n3\n1 4 1\n\n\nOutput\n\nYes\n\n\nInput\n\n2\n1 1\n\n\nOutput\n\nNo\n\n\nInput\n\n6\n2 7 1 8 2 8\n\n\nOutput\n\nYes",
+  "statementEn": "We have a sequence of length $N, a = (a_1, a_2, ..., a_N)$. Each $a_i$ is a positive integer.\n\nSnuke's objective is to permute the element in a so that the following condition is satisfied:\n\n* For each 1 ≤ i ≤ $N - 1$, the product of a_i and $a_{i + 1}$ is a multiple of 4.\n\n\n\nDetermine whether Snuke can achieve his objective.\n\nConstraints\n\n* 2 ≤ N ≤ 10^5\n* a_i is an integer.\n* 1 ≤ a_i ≤ 10^9\n\nInput\n\nInput is given from Standard Input in the following format:\n\n\nN\na_1 a_2 ... a_N\n\n\nOutput\n\nIf Snuke can achieve his objective, print `Yes`; otherwise, print `No`.\n\nExamples\n\nInput\n\n3\n1 10 100\n\n\nOutput\n\nYes\n\n\nInput\n\n4\n1 2 3 4\n\n\nOutput\n\nNo\n\n\nInput\n\n3\n1 4 1\n\n\nOutput\n\nYes\n\n\nInput\n\n2\n1 1\n\n\nOutput\n\nNo\n\n\nInput\n\n6\n2 7 1 8 2 8\n\n\nOutput\n\nYes",
   "rating": 1000
 }

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-59a",
-  "title": "Word",
+  "title": "单词",
+  "titleEn": "Word",
   "kind": "io",
   "languages": [
     "c",

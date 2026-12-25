@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1204b",
-  "title": "Mislove Has Lost an Array",
+  "title": "Mislove 丢失了数组",
+  "titleEn": "Mislove Has Lost an Array",
   "kind": "io",
   "languages": [
     "c",

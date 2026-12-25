@@ -18,7 +18,7 @@
 
 目前，请把所有内存想象成一个从零开始的、非常非常大且无限大的数组，如下图所示。
 
-![内存被画成一个很长的按字节寻址的数组，地址从左到右递增。图中显示变量 x 从地址 0x100 开始占用四个字节，值为 0x12345678；字符数组 c 从地址 0x104 开始保存 b、y、e 和空字符终止符；指针 p 从内存地址 0x108 开始存储地址 0x00000100。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/c-mem-byte-array.png)
+![内存被画成一个很长的按字节寻址的数组，地址从左到右递增。图中显示变量 x 从地址 0x100 开始占用四个字节，值为 0x12345678；字符数组 c 从地址 0x104 开始保存 b、y、e 和空字符终止符；指针 p 从内存地址 0x108 开始存储地址 0x00000100。](/learn/cs61c/assets/c-pointers-arrays-strings-c-mem-byte-array.webp)
 
 *将内存视为一个单一巨大数组的一种视图，其中每个字节都有一个地址。*
 
@@ -28,7 +28,7 @@
 
 变量名通常可以指代内存位置——具体来说，是内存块。在上图中，变量 `x` 是（比如说）一个无符号 32 位整数。变量 `x` 的值为 `0x12345678`。按照惯例，它的**地址**是内存块中 _第一个_ 字节的地址，也称为该块的**最低**地址。图中，`x` 的地址是 `0x00000100`。[^endianness]
 
-[^endianness]: `x` 的哪个字节存储在最低地址？取决于你的体系结构。请在[另一节](#sec-endianness)中阅读有关字节序的内容。
+[^endianness]: `x` 的哪个字节存储在最低地址？取决于你的体系结构。请在[另一节](/courses/cs61c/learn/lec06#学习成果-1)中阅读有关字节序的内容。
 
 在本章中，我们将介绍三个关系非常密切的概念，它们能让我们更深入地理解内存在底层是如何工作的：**指针**、**数组**和 **C 字符串**。这些概念各有其优点和陷阱。让我们开始吧！
 
@@ -42,7 +42,7 @@
 
 在下图中，指针 `p`“指向”`x`。但 C 中的一切底层都是位，这_实际上_意味着 p 是一个存储 `x` 地址的变量，或者 `0x00000100`。虽然 `x` 是（例如）一个占用 32 位的无符号整数，但 `p` 的值是 `x` 的**最低**字节的地址。
 
-![同样的按字节寻址的内存布局，其中有一条从指针 p 指向变量 x 的蓝色箭头。该图表示 p 存储 x 的起始地址 0x00000100。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/c-mem-byte-array-ptr.png)
+![同样的按字节寻址的内存布局，其中有一条从指针 p 指向变量 x 的蓝色箭头。该图表示 p 存储 x 的起始地址 0x00000100。](/learn/cs61c/assets/c-pointers-arrays-strings-c-mem-byte-array-ptr.webp)
 
 *指针 `p`“指向”`x`在内存中的位置。见蓝色箭头。*
 
@@ -88,7 +88,7 @@ printf("p points to %d\n", *p);
 *p = 5;
 ```
 
-#### [第 1-2 行](#code-ptr-syntax)：指针声明
+#### [第 1-2 行](#指针语法)：指针声明
 
 要声明指针，请使用以下语法：
 
@@ -98,11 +98,11 @@ int *p;
 
 这一行告诉编译器，变量 `p` 是一个 `int` 的地址。与所有 C 变量一样，未初始化的变量包含垃圾值，如下图中的问号所示。
 
-![声明后的初始状态：指针变量 p 位于地址 0x100，但保存着未初始化的未知值，而地址 0x104 处的整数 x 被设置为 3。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/ptr-syntax-line1.png)
+![声明后的初始状态：指针变量 p 位于地址 0x100，但保存着未初始化的未知值，而地址 0x104 处的整数 x 被设置为 3。](/learn/cs61c/assets/c-pointers-arrays-strings-ptr-syntax-line1.webp)
 
 *声明一个指针变量。*
 
-#### [第 3 行](#code-ptr-syntax)：取地址运算符 `&`
+#### [第 3 行](#指针语法)：取地址运算符 `&`
 
 要获取任何变量的地址，请使用以下语法：
 
@@ -114,11 +114,11 @@ p = &x;
 
 在下图中，有两个视觉线索展示了这一赋值。首先，有一条蓝色箭头从变量 `p` 的方框出发，指向变量 `x` 的方框。其次，由于图中的箭头并不能特别好地转换为位，`p` 的值已更新为 `x` 的地址，或者说 `0x104`。
 
-![在赋值 p = &x 之后，指针 p 存储地址 0x104 并指向 x。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/ptr-syntax-line3.png)
+![在赋值 p = &x 之后，指针 p 存储地址 0x104 并指向 x。](/learn/cs61c/assets/c-pointers-arrays-strings-ptr-syntax-line3.webp)
 
 *将 `p` 设置为指向 `x`。*
 
-#### [第 4 行](#code-ptr-syntax)：解引用运算符，`*`
+#### [第 4 行](#指针语法)：解引用运算符，`*`
 
 考虑下一行：
 
@@ -128,9 +128,9 @@ printf("p points to %d\n", *p);
 
 我们还没有详细讨论格式字符串。简而言之，`%d` 在格式字符串中标记一个整数占位符。随后 `printf` 将第一个参数解释为整数并放入该占位符，然后将更新后的字符串打印到 stdout。
 
-星号（`*`）([also](#deref-two-ways))是**解引用运算符**。通俗地说，解引用意味着我们沿着指针找到它指向的值。如下图所示，解引用 `p` 会得到 `0x104` 处的整数值，即整数 `3`。
+星号（`*`）([also](#第-5-行解引用并赋值))是**解引用运算符**。通俗地说，解引用意味着我们沿着指针找到它指向的值。如下图所示，解引用 `p` 会得到 `0x104` 处的整数值，即整数 `3`。
 
-![指针 p 和 x 之间的一条黑色箭头表明，对 p 解引用会沿着地址 0x104 找到整数 x，并读取值 3。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/ptr-syntax-line4.png)
+![指针 p 和 x 之间的一条黑色箭头表明，对 p 解引用会沿着地址 0x104 找到整数 x，并读取值 3。](/learn/cs61c/assets/c-pointers-arrays-strings-ptr-syntax-line4.webp)
 
 *跟随指针 `p`，即访问 `p` 所指向的值。*
 
@@ -140,7 +140,7 @@ printf("p points to %d\n", *p);
 p points to 3
 ```
 
-#### [第 5 行](#code-ptr-syntax)：解引用并赋值
+#### [第 5 行](#指针语法)：解引用并赋值
 
 最后一行：
 
@@ -150,7 +150,7 @@ p points to 3
 
 这种语法也使用星号 `*` 来解引用。这里，由于它位于赋值语句的左侧（`=`），C 会将第 5 行解释为 **设置** `p` 所指向的值。如下图所示，这会将 `0x104` 处的值更新为整数 `5`。
 
-![x 的新值展示了通过指针更新进行赋值：*p = 5 将 x 从 3 覆盖为 5，而 p 仍存储 0x104。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/ptr-syntax-line5.png)
+![x 的新值展示了通过指针更新进行赋值：*p = 5 将 x 从 3 覆盖为 5，而 p 仍存储 0x104。](/learn/cs61c/assets/c-pointers-arrays-strings-ptr-syntax-line5.webp)
 
 *更新 `p` 所指向的值。*
 
@@ -188,7 +188,7 @@ int main() {
 > * 第 6 行，返回后：`y` 处的值仍然是 `3`。
 >
 
-![按值传递示例，显示变量 x 和 y 的矩形，其中局部参数 x 从 3 变为 4，但调用方变量 y 仍为 3。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/pass-by-value.png)
+![按值传递示例，显示变量 x 和 y 的矩形，其中局部参数 x 从 3 变为 4，但调用方变量 y 仍为 3。](/learn/cs61c/assets/c-pointers-arrays-strings-pass-by-value.webp)
 
 *`y` 未被更新。*
 
@@ -216,7 +216,7 @@ int main() {
 > * 第 6 行，返回后：`y` 处的值现在被更新为 `4`。这是因为 `y` 位于内存地址 `0x100`，而 `add_one` 子程序更新了内存中该地址处的值。
 >
 
-![按指针传递示例，其中 p 存储 y 的地址 0x100，通过 p 写入会将 y 从 3 更新为 4。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/pass-by-value-ptr.png)
+![按指针传递示例，其中 p 存储 y 的地址 0x100，通过 p 写入会将 y 从 3 更新为 4。](/learn/cs61c/assets/c-pointers-arrays-strings-pass-by-value-ptr.webp)
 
 *`y` 在 `add_one` 函数内部被更新。*
 
@@ -228,7 +228,7 @@ int main() {
 
 如今，计算机比早期计算机快数十万倍，编译器也高效得多。话虽如此，指针对于理解底层系统代码，以及其他语言中“按引用传递”对象范式的实现，仍然极其有用。
 
-虽然指针通常能让代码更简洁、更紧凑，但它们往往是 C 中最大的单一 bug 来源。要小心！它们最常出现在[管理动态内存](#sec-heap)时，并导致悬空引用和内存泄漏。为什么？因为指针让你能够访问内存中的值，_即使你本不该有权访问_。
+虽然指针通常能让代码更简洁、更紧凑，但它们往往是 C 中最大的单一 bug 来源。要小心！它们最常出现在[管理动态内存](/courses/cs61c/learn/lec05#学习成果-1)时，并导致悬空引用和内存泄漏。为什么？因为指针让你能够访问内存中的值，_即使你本不该有权访问_。
 
 #### 垃圾地址
 
@@ -236,7 +236,7 @@ int main() {
 
 下图中的示例展示了一段可以编译的代码（尽管会有一些警告）。在这种情况下，`ptr` 被分配到本应被解释为 `int *` 的空间，或被解释为具有 `int` 的地址。声明时那里无论是什么字节，随后都会被解释为用于存储值 `5` 的地址。你的程序随后会表现出未定义行为。太离谱了！
 
-![带有未初始化的 int 指针 ptr 和语句 *ptr = 5 的代码草图，旁边是 ptr 的未知位框以及指向未知位置的箭头。该图说明了通过垃圾地址写入所导致的未定义行为。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/garbage-addresses.png)
+![带有未初始化的 int 指针 ptr 和语句 *ptr = 5 的代码草图，旁边是 ptr 的未知位框以及指向未知位置的箭头。该图说明了通过垃圾地址写入所导致的未定义行为。](/learn/cs61c/assets/c-pointers-arrays-strings-garbage-addresses.webp)
 
 *存储在 `ptr` 处的字节被解释为某个 `int` 的地址。这段代码可能会更新内存中随机位置的 `5`。*
 
@@ -262,9 +262,9 @@ struct llist *foo_ptr;
 
 声明指针的类型决定了**解引用运算符**（`*`）如何工作，即当我们“跟随”指针时要读/写多少字节。
 
-通常一个指针只能指向一种类型。在[未来的章节](#sec-generics)中，我们讨论 `void *` 指针，这是一种可以指向任何内容的**泛型指针**。在本课程中，我们会谨慎地少量使用泛型指针，以帮助避免程序 bug……安全问题……以及其他事情……话虽如此，在使用 C 标准库（`stdlib`）中的内存管理函数时，我们会遇到泛型指针。
+通常一个指针只能指向一种类型。在[未来的章节](#学习目标)中，我们讨论 `void *` 指针，这是一种可以指向任何内容的**泛型指针**。在本课程中，我们会谨慎地少量使用泛型指针，以帮助避免程序 bug……安全问题……以及其他事情……话虽如此，在使用 C 标准库（`stdlib`）中的内存管理函数时，我们会遇到泛型指针。
 
-我们也可以有指向函数的指针，我们会在[未来的章节](#sec-generics)中讨论。现在，如果你对语法感到好奇：
+我们也可以有指向函数的指针，我们会在[未来的章节](#学习目标)中讨论。现在，如果你对语法感到好奇：
 
 ```c
 int (*fn) (void *, void *) = &foo;
@@ -277,7 +277,7 @@ int (*fn) (void *, void *) = &foo;
 
 无论指针类型如何，指向全零地址的指针都是特殊的。这就是 `NULL` 指针，类似于 Python 的 `None` 或 Java 的 `null`。
 
-![使用 NULL 初始化指针：char 指针 p 存储全零地址 0x00000000。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/null.png)
+![使用 NULL 初始化指针：char 指针 p 存储全零地址 0x00000000。](/learn/cs61c/assets/c-pointers-arrays-strings-null.webp)
 
 *编译器将 `NULL` 解析为全零地址，即所有位均为 0 的地址。*
 
@@ -302,7 +302,7 @@ if(q) { /* q is not a null pointer */ }
 
 * `pointer - n` 从 `ptr` 中存储的内存地址中减去 `n*sizeof(*ptr)` 个字节。
 
-指针算术对于使用[方括号索引](#sec-array-indexing)访问数组元素特别有用。
+指针算术对于使用[方括号索引](#数组索引使用指针运算)访问数组元素特别有用。
 
 注意，不能将两个指针相加（把两个地址相加是什么意思？？），但可以将两个指针相减[^pointer-subtraction]。
 
@@ -353,7 +353,7 @@ ptr1 = ptr2;
 
 >
 
-![ptr1 = ptr2 之前的结构体指针初始状态：ptr2 存储 0x100，并指向一个字段为 x = 3 和 y = 4 的结构体，而 ptr1 的值未指定。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/struct-pointers-q.png)
+![ptr1 = ptr2 之前的结构体指针初始状态：ptr2 存储 0x100，并指向一个字段为 x = 3 和 y = 4 的结构体，而 ptr1 的值未指定。](/learn/cs61c/assets/c-pointers-arrays-strings-struct-pointers-q.webp)
 
 *执行 `ptr1 = ptr2;` 行之前的初始状态*
 
@@ -364,7 +364,7 @@ ptr1 = ptr2;
 > 状态更新为下图。通俗地说，指针 `ptr1` 和 `ptr2` 现在指向内存中地址 `0x100` 处的同一个结构体。
 >
 
-![执行 ptr1 = ptr2 后的状态：ptr1 和 ptr2 都存储 0x100，并指向同一个结构体，其字段 x = 3、y = 4。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/struct-pointers-choiceb.png)
+![执行 ptr1 = ptr2 后的状态：ptr1 和 ptr2 都存储 0x100，并指向同一个结构体，其字段 x = 3、y = 4。](/learn/cs61c/assets/c-pointers-arrays-strings-struct-pointers-choiceb.webp)
 
 *执行 `ptr1 = ptr2;` 这一行后的状态*
 
@@ -396,9 +396,9 @@ int main() {
 }
 ```
 
-![在失败的单指针版本中调用 increment_ptr 之前的内存布局：arr 保存 50、60 和 70，位于内存地址 0x120 的指针 q 存储 0x100，指向 arr[0]。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/array-indexing.png)
+![在失败的单指针版本中调用 increment_ptr 之前的内存布局：arr 保存 50、60 和 70，位于内存地址 0x120 的指针 q 存储 0x100，指向 arr[0]。](/learn/cs61c/assets/c-pointers-arrays-strings-array-indexing.webp)
 
-*在下方代码中执行第 10 行之前的内存布局。我们会在[本章后面](#sec-array)讨论数组。*
+*在下方代码中执行第 10 行之前的内存布局。我们会在[本章后面](#学习成果-1)讨论数组。*
 
 打印输出：`*q is 50`
 
@@ -423,7 +423,7 @@ int main() {
 }
 ```
 
-![双图句柄示例：调用期间，双重指针 h 存储指针 q 的地址 0x120，而 q 指向 arr[0]（值为 50）。在指针 q 从 0x100 更新为 0x104 后，q 现在指向 arr[1]（值为 60）。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/pointer-handles-success.png)
+![双图句柄示例：调用期间，双重指针 h 存储指针 q 的地址 0x120，而 q 指向 arr[0]（值为 50）。在指针 q 从 0x100 更新为 0x104 后，q 现在指向 arr[1]（值为 60）。](/learn/cs61c/assets/c-pointers-arrays-strings-pointer-handles-success.webp)
 
 *上方代码：内存布局（上）在 `increment_ptr` 调用期间，（下）在返回到 `main` 之后。*
 
@@ -495,7 +495,7 @@ arr2[0]; // 795
 
 还有另一种访问数组元素的方法吗？有，否则我们之前就不会说得那么隐晦了。
 
-C 数组的方括号索引就是我们所说的“语法糖”——意思是，它为了人类可读性而存在，但 C 编译器会将其转换为两个操作：[指针运算](#sec-pointer-arithmetic)，随后是**解引用**：
+C 数组的方括号索引就是我们所说的“语法糖”——意思是，它为了人类可读性而存在，但 C 编译器会将其转换为两个操作：[指针运算](#指针算术)，随后是**解引用**：
 
 表达式 `arr[i]` **等价于**表达式 `*(arr+i)`。后者将数组名 `arr` 视为指针，递增它，然后解引用。
 
@@ -517,7 +517,7 @@ int main () {
 }
 ```
 
-![指针 q 和数组 arr 的内存布局，其中 arr 在 0x100、0x104 和 0x108 处的连续字中分别包含 50、60 和 70。指针 q 存储 0x100，因此 q[0] 和 *q 读取 50，q[1] 和 *(q+1) 读取 60，而 q[-1] 指向前一个未知字。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/array-indexing.png)
+![指针 q 和数组 arr 的内存布局，其中 arr 在 0x100、0x104 和 0x108 处的连续字中分别包含 50、60 和 70。指针 q 存储 0x100，因此 q[0] 和 *q 读取 50，q[1] 和 *(q+1) 读取 60，而 q[-1] 指向前一个未知字。](/learn/cs61c/assets/c-pointers-arrays-strings-array-indexing.webp)
 
 *上方代码的内存布局。*
 
@@ -568,7 +568,7 @@ printf("*a:%d, a:%x, &a:%x\n", *a, a, &a);
 *a:3, a:10c, &a:10c
 ```
 
-![指针 p 和 q、标量 x 以及数组 a 的内存布局，展示了 printf 示例中使用的地址。它说明 p 和 q 是拥有各自地址的指针变量，而 a 命名一个连续内存块，其第一个元素在 0x10c 处被设为 3，第二个元素在 0x110 处被设为 2。](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/array-addressing.png)
+![指针 p 和 q、标量 x 以及数组 a 的内存布局，展示了 printf 示例中使用的地址。它说明 p 和 q 是拥有各自地址的指针变量，而 a 命名一个连续内存块，其第一个元素在 0x10c 处被设为 3，第二个元素在 0x110 处被设为 2。](/learn/cs61c/assets/c-pointers-arrays-strings-array-addressing.webp)
 
 *上方代码的内存布局。*
 
@@ -576,7 +576,7 @@ printf("*a:%d, a:%x, &a:%x\n", *a, a, &a);
 
 > **注**：显示解释
 >
-> * 我们在[上一节](#foot-multiple-declarations)中讨论了多重声明。
+> * 我们在[上一节](#结构体指针语法)中讨论了多重声明。
 >
 > [^multiple-declarations]: 你可能注意到，第 8 行通过把 `*` 分别紧挨着 `ptr1` 和 `ptr2` 放置来声明两个指针。我们没有讨论它，但单声明 `coord_t* ptr1;` 也是有效的。大多数现代 C 程序员尽可能避免在一行中声明多个变量。但在遗留 C 应用程序中你会经常看到这种做法。在 [Reddit](https://www.reddit.com/r/cpp/comments/vm8bwm/how_do_you_declare_pointer_variables/) 上阅读更多。
 >
@@ -709,7 +709,7 @@ for(i = 0; i <= N; ++i) {
 
 > **注意**：提醒 4
 >
-> 始终传入数组长度。参见[数组退化](#sec-array-decay)。
+> 始终传入数组长度。参见[数组退化](#数组名在函数中退化)。
 
 ## C 字符串
 
@@ -732,7 +732,7 @@ for(i = 0; i <= N; ++i) {
 char my_str[] = {'e', 'x', 'a', 'm', 'p', 'l', 'e', '\0'};
 ```
 
-在栈上声明一个 8 字节的 `char` 数组，然后用 8 个指定的 `char` 初始化该数组。在[另一节](#sec-stack) 中阅读关于栈的内容。
+在栈上声明一个 8 字节的 `char` 数组，然后用 8 个指定的 `char` 初始化该数组。在[另一节](/courses/cs61c/learn/lec05#学习成果) 中阅读关于栈的内容。
 
 如果使用双引号（`"`）创建字符串，空终止符会被隐式添加，因此不应自行添加它。例如以下代码
 
@@ -814,10 +814,10 @@ char my_str[] = "hello";
 
 > **注**：解释
 >
-> 为什么第一个字符串不可变，而第二个字符串可变？答案是[内存布局](#sec-mem-layout)。第一个字符串存储在内存的只读数据段[^rodata]中，而第二个字符串存储在栈上。
+> 为什么第一个字符串不可变，而第二个字符串可变？答案是[内存布局](#学习目标)。第一个字符串存储在内存的只读数据段[^rodata]中，而第二个字符串存储在栈上。
 >
 
-[^rodata]: 字符串字面量位于只读数据段中，本课程不讨论这一点。当我们讨论[内存布局](#sec-mem-layout)时，可在脚注中了解更多。
+[^rodata]: 字符串字面量位于只读数据段中，本课程不讨论这一点。当我们讨论[内存布局](#学习目标)时，可在脚注中了解更多。
 
 ## 总结
 
@@ -832,7 +832,7 @@ char my_str[] = "hello";
 * 字符串是以空终止符结尾的字符数组。长度是字符数，但内存需要多 1 个来存放 \0
 * **注意**：高效的代价是程序员要承担更多开销。“C 给了你很多额外的绳子，别用它把自己吊死！”
 
-[^huge-caveat]: 数组和指针之间最大的区别归结于它们在内存中的位置；这一区别导致了你在本章中看到的许多细节。请参阅[下一章](#sec-mem-layout)，了解一个总体性的内存布局框架，它将帮助你理解这一区别。
+[^huge-caveat]: 数组和指针之间最大的区别归结于它们在内存中的位置；这一区别导致了你在本章中看到的许多细节。请参阅[下一章](#学习目标)，了解一个总体性的内存布局框架，它将帮助你理解这一区别。
 
 ### 教材阅读
 

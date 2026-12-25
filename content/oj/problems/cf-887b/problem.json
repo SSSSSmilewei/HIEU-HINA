@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-887b",
-  "title": "Cubes for Masha",
+  "title": "给 Masha 的骰子",
+  "titleEn": "Cubes for Masha",
   "kind": "io",
   "languages": [
     "c",

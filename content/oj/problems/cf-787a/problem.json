@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-787a",
-  "title": "The Monster",
+  "title": "怪物",
+  "titleEn": "The Monster",
   "kind": "io",
   "languages": [
     "c",

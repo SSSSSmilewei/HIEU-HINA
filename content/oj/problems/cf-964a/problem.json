@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-964a",
-  "title": "Splits",
+  "title": "分裂",
+  "titleEn": "Splits",
   "kind": "io",
   "languages": [
     "c",

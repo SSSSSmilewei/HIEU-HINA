@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-75a",
-  "title": "Life Without Zeros",
+  "title": "没有零的生活",
+  "titleEn": "Life Without Zeros",
   "kind": "io",
   "languages": [
     "c",

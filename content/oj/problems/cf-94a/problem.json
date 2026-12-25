@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-94a",
-  "title": "Restoring Password",
+  "title": "恢复密码",
+  "titleEn": "Restoring Password",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-235a",
-  "title": "LCM Challenge",
+  "title": "LCM 挑战",
+  "titleEn": "LCM Challenge",
   "kind": "io",
   "languages": [
     "c",

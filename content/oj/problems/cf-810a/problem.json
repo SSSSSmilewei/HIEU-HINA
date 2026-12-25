@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-810a",
-  "title": "Straight «A»",
+  "title": "全优生",
+  "titleEn": "Straight «A»",
   "kind": "io",
   "languages": [
     "c",

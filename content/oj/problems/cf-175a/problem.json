@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-175a",
-  "title": "Robot Bicorn Attack",
+  "title": "机器人双角兽攻击",
+  "titleEn": "Robot Bicorn Attack",
   "kind": "io",
   "languages": [
     "c",

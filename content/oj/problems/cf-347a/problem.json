@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-347a",
-  "title": "Difference Row",
+  "title": "差值排列",
+  "titleEn": "Difference Row",
   "kind": "io",
   "languages": [
     "c",

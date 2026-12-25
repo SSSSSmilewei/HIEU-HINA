@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-768b",
-  "title": "Code For 1",
+  "title": "为 1 编码",
+  "titleEn": "Code For 1",
   "kind": "io",
   "languages": [
     "c",

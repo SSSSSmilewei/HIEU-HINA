@@ -19,7 +19,7 @@
 
 从20世纪90年代到21世纪初，流水线是人们试图提高处理器性能的主要方式；在此期间，我们不断构建越来越深的流水线，并同时利用这一点来提高时钟频率。然而，随着每一代处理器的推出，功耗需求不断飙升——真的不可持续（下图）。最终，摩尔定律也逐渐放缓。
 
-![多核时代分析中跨越 1970 年至 2010 年的预计功率密度随时间变化趋势图。图中包含与其他热参考的标注比较，包括热板、核反应堆火箭喷嘴和太阳表面。](https://notes.cs61c.org/content/parallel-performance/images/power-density-prediction.png)
+![多核时代分析中跨越 1970 年至 2010 年的预计功率密度随时间变化趋势图。图中包含与其他热参考的标注比较，包括热板、核反应堆火箭喷嘴和太阳表面。](/learn/cs61c/assets/parallel-performance-power-density-prediction.webp)
 
 *功率密度预测图。来源：S. Borkar，Intel，约 2000 年。*
 
@@ -70,7 +70,7 @@ Amdahl 定律告诉我们，程序执行时间的整体改进并不是线性的�
 
 程序中三分之一部分的执行时间可以因某种增强（例如多线程和多核）而加速 2 倍。
 
-![两个矩形使用 Amdahl 定律比较有增强和无增强时的程序执行时间。在上面的矩形中，原始程序的三分之一被突出显示为可通过并行编程优化的部分。在下面的矩形中，该部分显示为 2 倍加速，从而使总执行时间更短。](https://notes.cs61c.org/content/parallel-performance/images/amdahl-ex01.png)
+![两个矩形使用 Amdahl 定律比较有增强和无增强时的程序执行时间。在上面的矩形中，原始程序的三分之一被突出显示为可通过并行编程优化的部分。在下面的矩形中，该部分显示为 2 倍加速，从而使总执行时间更短。](/learn/cs61c/assets/parallel-performance-amdahl-ex01.webp)
 
 *程序中三分之一部分的执行时间可以因某种增强而加速 2 倍。*
 
@@ -90,7 +90,7 @@ $$
 > 假设我们有 128 个处理器，可以将任何程序中可并行部分提升 128 倍。
 > 如果我们希望编写一个能从这种并行体系结构中获得 **10 倍加速比** 的程序，那么程序中可以顺序执行的比例 S 是多少？
 
-![阿姆达尔定律公式，显示带增强后的加速比等于串行比例与并行比例除以改进因子之和的倒数。该公式表达了给定可并行比例和指定并行加速比时的程序总加速比。](https://notes.cs61c.org/content/parallel-performance/images/amdahl-ex02.png)
+![阿姆达尔定律公式，显示带增强后的加速比等于串行比例与并行比例除以改进因子之和的倒数。该公式表达了给定可并行比例和指定并行加速比时的程序总加速比。](/learn/cs61c/assets/parallel-performance-amdahl-ex02.webp)
 
 *假设一个程序可以通过并行优化，程序的串行部分为 $s = (1 - \text{fract}_{\text{optimized}})$。*
 
@@ -105,7 +105,7 @@ $$
 >
 > **D.** 9%。
 >
-> 一种方法是代入各个选项，直到使用增强后的加速比超过所需的 10x 加速比。我们在[下文](#sec-amdahl-quick-check-sol-02)进一步讨论。
+> 一种方法是代入各个选项，直到使用增强后的加速比超过所需的 10x 加速比。我们在[下文](#并行性理论限制)进一步讨论。
 >
 
 ### 并行性：理论限制
@@ -114,7 +114,7 @@ $$
 
 作为类比，考虑下图，其中我们与无限多的同学合作撰写项目报告。借助云技术，每位同学可以并行地开展研究并更新共享文档。然而，即使同学数量趋于无穷，项目仍有一部分不可避免地需要在大量并行工作之前和之后串行执行，例如协调并行工作本身，或检查一致性并打印报告。这些串行部分也可能增加，并最终超过并行化带来的任何性能收益。
 
-![阿姆达尔定律限制的流程类比：一个单独的串行前序框通向三条并行泳道，不同工作者在其中同时获取或更新文件，每条泳道标有不同员工姓名；弯曲箭头表示并发进展。三条泳道重新汇合到一个最终串行框，表示无法重叠的报告或集成工作，强调并行片段仍然会留下串行首尾部分。](https://notes.cs61c.org/content/parallel-performance/images/parallel-analogy.png)
+![阿姆达尔定律限制的流程类比：一个单独的串行前序框通向三条并行泳道，不同工作者在其中同时获取或更新文件，每条泳道标有不同员工姓名；弯曲箭头表示并发进展。三条泳道重新汇合到一个最终串行框，表示无法重叠的报告或集成工作，强调并行片段仍然会留下串行首尾部分。](/learn/cs61c/assets/parallel-performance-parallel-analogy.webp)
 
 *合理的假设：即使采用并行化，程序的某一部分仍然需要串行执行，例如用于协调并行工作本身。*
 
@@ -133,18 +133,18 @@ $$
 
 [^energy]: 能耗在这里也会是一个巨大的限制……！
 
-![Amdahl 定律图：不同串行比例下可达到的加速比与处理器数量的关系。图中展示了并行部分为 50%、75%、90% 和 95% 的程序的趋势线。](https://notes.cs61c.org/content/parallel-performance/images/amdahl-plot.png)
+![Amdahl 定律图：不同串行比例下可达到的加速比与处理器数量的关系。图中展示了并行部分为 50%、75%、90% 和 95% 的程序的趋势线。](/learn/cs61c/assets/parallel-performance-amdahl-plot.webp)
 
 *Amdahl 定律图：加速比与处理器数量。*
 
-> **注**：显示 [Quick Check](#sec-amdahl-quick-check) 的答案（续）
+> **注**：显示 [Quick Check](#amdahl-定律示例) 的答案（续）
 >
 > 如果在 128 个处理器处画一条垂直线，我们会看到，一个 90% 可并行化的程序（例如 10% 串行）获得的加速比不到 10 倍，而一个 95% 可并行化的程序（例如 5% 串行）获得的加速比超过 16 倍。
 >
 
-![带注释的 Amdahl 加速比与处理器数量关系图，突出显示所有趋势线在达到 128 个处理器后，都会因程序中不可并行化的部分而开始达到加速比的稳态渐近极限。](https://notes.cs61c.org/content/parallel-performance/images/amdahl-plot-annotated.png)
+![带注释的 Amdahl 加速比与处理器数量关系图，突出显示所有趋势线在达到 128 个处理器后，都会因程序中不可并行化的部分而开始达到加速比的稳态渐近极限。](/learn/cs61c/assets/parallel-performance-amdahl-plot-annotated.webp)
 
-*考虑 [快速检查](#sec-amdahl-quick-check) 中描述的加速比。*
+*考虑 [快速检查](#amdahl-定律示例) 中描述的加速比。*
 
 >
 > 选项 **D**（9% 串行，或 91% 并行）介于两者之间。
@@ -267,13 +267,13 @@ for (int i = 0; i < max; i++) {
 
 ### 缓存分块
 
-回想我们在讨论 [缓存](#sec-cache-terminology) 时提到的**空间局部性和时间局部性**概念：访问相邻或最近的存储器平均而言会比访问不相邻的存储器更快。一般来说，我们希望尽量减少缓存缺失，并尽可能多地对空间和时间上局部的数据进行计算——_在_缓存块需要被主存替换之前。
+回想我们在讨论 [缓存](/courses/cs61c/learn/lec27#学习目标) 时提到的**空间局部性和时间局部性**概念：访问相邻或最近的存储器平均而言会比访问不相邻的存储器更快。一般来说，我们希望尽量减少缓存缺失，并尽可能多地对空间和时间上局部的数据进行计算——_在_缓存块需要被主存替换之前。
 
 为此，我们利用**缓存分块**的思想。缓存分块是一种对程序员来说至关重要的程序优化，因为编译器（`gcc`）并不知道我们程序的意图——只知道指令本身。
 
 > **注**：复习缓存分块
 >
-> 复习 [缓存分块](#sec-cache-blocking)。
+> 复习 [缓存分块](/courses/cs61c/learn/lec29#学习成果)。
 
 ### `gcc` 优化标志
 
@@ -364,9 +364,9 @@ gcc -g3 -std=c11 -Wall -O0 matmul.c run_matmul.c -o run_matmul
 
 >
 
-我们该如何开始评估性能？回想我们在讨论[处理器性能铁律](#sec-iron-law)时提到的：为了评估性能，我们必须确定一个**程序基准测试。** 在接下来的几讲中，我们将针对当今许多工程、数据和图像处理任务，评估对一个核心基准测试的不同优化：**矩阵乘法。**
+我们该如何开始评估性能？回想我们在讨论[处理器性能铁律](/courses/cs61c/learn/lec23#学习成果-2)时提到的：为了评估性能，我们必须确定一个**程序基准测试。** 在接下来的几讲中，我们将针对当今许多工程、数据和图像处理任务，评估对一个核心基准测试的不同优化：**矩阵乘法。**
 
-![机器学习风格的矩阵乘法示意图，展示神经网络从输入到输出的顺序层，其中每一层都有输入权重，并且进行矩阵-矩阵或矩阵-向量乘法。](https://notes.cs61c.org/content/parallel-performance/images/matmul-ml.png)
+![机器学习风格的矩阵乘法示意图，展示神经网络从输入到输出的顺序层，其中每一层都有输入权重，并且进行矩阵-矩阵或矩阵-向量乘法。](/learn/cs61c/assets/parallel-performance-matmul-ml.webp)
 
 *图中展示了一个机器学习应用。其中有许多矩阵-矩阵和矩阵-向量乘法，例如在多层的神经网络的每一层中。矩阵乘法也是其他领域任务的核心，例如图像滤波和降噪。*
 
@@ -376,13 +376,13 @@ gcc -g3 -std=c11 -Wall -O0 matmul.c run_matmul.c -o run_matmul
 
 为了计算结果矩阵 $C$ 的每个元素，我们取 $A$ 的一行与 $B$ 的一列的点积。两个向量的**点积**是这两个向量逐元素乘积之和。下图展示了如何计算 $C$ 的第 0 行、第 0 列元素 $C_{00}$：将 $A$ 的（从 0 开始索引的）第 0 行与 $B$ 的第 0 列逐元素相乘，然后把所有结果相加。
 
-![可视化图包含三个矩阵矩形，由表示各个元素的较小方块组成。第一个矩形显示一个宽矩阵 A，其中第 0 行被高亮显示。中间的矩阵显示一个高矩阵 B，其中第 0 列被高亮显示。右侧的结果矩阵是一个方阵，其中 0,0 元素被高亮显示，展示 A 的第 0 行与 B 的第 0 列的点积如何得到 C 的 0,0 元素。](https://notes.cs61c.org/content/parallel-performance/images/matmul-00.png)
+![可视化图包含三个矩阵矩形，由表示各个元素的较小方块组成。第一个矩形显示一个宽矩阵 A，其中第 0 行被高亮显示。中间的矩阵显示一个高矩阵 B，其中第 0 列被高亮显示。右侧的结果矩阵是一个方阵，其中 0,0 元素被高亮显示，展示 A 的第 0 行与 B 的第 0 列的点积如何得到 C 的 0,0 元素。](/learn/cs61c/assets/parallel-performance-matmul-00.webp)
 
 *通过取 $A$ 的第 $0$ 行与 $B$ 的第 $0$ 列的点积来计算 $C_{00}$。*
 
 类似地，为了计算 $C_{01}$，我们可以将 $A$ 的第 0 行与 $B$ 的第 1 列逐元素相乘，然后把所有结果相加，如下图所示。
 
-![计算结果矩阵中 Cij 的一般可视化：将矩阵 A 的第 i 行与矩阵 B 的第 j 列做点积。该图再次显示三个矩形，并高亮显示行、列以及结果元素，以展示矩阵乘法。](https://notes.cs61c.org/content/parallel-performance/images/matmul-ij.png)
+![计算结果矩阵中 Cij 的一般可视化：将矩阵 A 的第 i 行与矩阵 B 的第 j 列做点积。该图再次显示三个矩形，并高亮显示行、列以及结果元素，以展示矩阵乘法。](/learn/cs61c/assets/parallel-performance-matmul-ij.webp)
 
 *通过取 $A$ 的第 $i$ 行与 $B$ 的第 $j$ 列的点积来计算 $C_{ij}$。*
 
@@ -435,9 +435,9 @@ matrix_d_t *dgemm(matrix_d_t *A, matrix_d_t *B) {
 
 ```
 
-下图展示了 [DGEMM 代码](#code-dgemm) 的最内层循环，用于计算 $C_{ij}$，其中 $i = j = 0$。
+下图展示了 [DGEMM 代码](#dgemm-代码基准测试) 的最内层循环，用于计算 $C_{ij}$，其中 $i = j = 0$。
 
-![展示 DGEMM 嵌套循环结构以及 i、j 和 k 维度上索引映射的三矩阵示意图。矩阵 A 的第 0 行与矩阵 B 的第 0 列相乘得到矩阵 C 中的元素 0,0。](https://notes.cs61c.org/content/parallel-performance/images/dgemm.png)
+![展示 DGEMM 嵌套循环结构以及 i、j 和 k 维度上索引映射的三矩阵示意图。矩阵 A 的第 0 行与矩阵 B 的第 0 列相乘得到矩阵 C 中的元素 0,0。](/learn/cs61c/assets/parallel-performance-dgemm.webp)
 
 *用于 $8 \times 8$ 方阵 A 和 B 的 DGEMM。$C_{00}$ 计算为 A 的第 `i = 0` 行与 B 的第 `j = 0` 列的点积。*
 
@@ -445,7 +445,7 @@ matrix_d_t *dgemm(matrix_d_t *A, matrix_d_t *B) {
 
 P&H 教材假设所有矩阵都是方阵，其中 `N` 同时指定行维度和列维度。对于不太熟悉矩阵乘法的人来说，缩减为这一个值可能会让人难以想象矩阵乘法，即使它使我们的代码更简单。
 
-出于本课程演示的目的，我们将假设 DGEMM 作用于一个结构体，该结构体存储行和列维度以及矩阵数据，如[下方](#card-dgemm-helper) 所示。所有矩阵都是指向**堆分配**结构体的**指针**；这些结构体通过 `init_mat_d` 和 `free_mat_d` 分配和释放。
+出于本课程演示的目的，我们将假设 DGEMM 作用于一个结构体，该结构体存储行和列维度以及矩阵数据，如[下方](#矩阵维度) 所示。所有矩阵都是指向**堆分配**结构体的**指针**；这些结构体通过 `init_mat_d` 和 `free_mat_d` 分配和释放。
 
 DGEMM 辅助函数
 
@@ -485,11 +485,11 @@ void free_mat_d(matrix_d_t *mat);
 
 在下图中，`A[i]` 的每个元素都是矩阵 $A$ 的第 $i$ 行；此外，第 $i+1$ 行的第 0 个元素紧接在第 $i$ 行的最后一个元素之后，如下图所示。
 
-![矩阵内存布局示意图，展示内存中 A、B、C 矩阵的行主序存储顺序。上方矩形展示了宽 Nx8 矩阵，其元素标号为 1 到 16。下方矩形展示了矩阵的 Nx8 个元素在存储该矩阵的内存连续空间中的布局。](https://notes.cs61c.org/content/parallel-performance/images/matmul-row-major.png)
+![矩阵内存布局示意图，展示内存中 A、B、C 矩阵的行主序存储顺序。上方矩形展示了宽 Nx8 矩阵，其元素标号为 1 到 16。下方矩形展示了矩阵的 Nx8 个元素在存储该矩阵的内存连续空间中的布局。](/learn/cs61c/assets/parallel-performance-matmul-row-major.webp)
 
 *假设所有矩阵都以**行主序**存储。*
 
-我们重新审视 [DGEMM 基准代码](#code-dgemm) 的内层循环。在两个标签页之间切换，看看在假设所有矩阵均按行主序存储时，如何计算 $C_{ij}$，即 $C$ 中第 `i` 行、第 `j` 列的元素。
+我们重新审视 [DGEMM 基准代码](#dgemm-代码基准测试) 的内层循环。在两个标签页之间切换，看看在假设所有矩阵均按行主序存储时，如何计算 $C_{ij}$，即 $C$ 中第 `i` 行、第 `j` 列的元素。
 
 **【行主序】**
 
@@ -526,7 +526,7 @@ C[i][j] = sum;
 * 比较矩阵乘法上的串行优化：循环展开、`register` 关键字以及矩阵转置。
 * 比较使用不同 `gcc` 优化标志时的性能：`-O0`、`-O2`、`-O3`。
 
-复习 [前面的章节](#sec-dgemm) 中的 DGEMM（Double GEneral Matrix Multiplication）算法。
+复习 [前面的章节](#学习成果-2) 中的 DGEMM（Double GEneral Matrix Multiplication）算法。
 
 > 此处官方笔记嵌入了另一节的内容（#card-dgemm），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/parallel-performance/>
 
@@ -548,13 +548,13 @@ C[i][j] = sum;
 >
 
 **GCC 选项**：目前，除非另有说明，所有 C 基准测试都在 `gcc` 中通过传入选项 `O0` 编译，且**不开启任何优化标志**。 
-我们在 [后面的章节](#sec-dgemm-sequential) 中讨论 `gcc` 优化标志。
+我们在 [后面的章节](#学习成果-1) 中讨论 `gcc` 优化标志。
 
 ```bash
 gcc -g3 -std=c11 -Wall -O0 matmul.c run_matmul.c -o run_matmul
 ```
 
-**计时**：对于非线程程序（不使用 [OpenMP](#sec-openmp)[^openmp-timing]），我们使用 C 标准库 `<time.h>` 中的 clock。`CLOCKS_PER_SEC` 名称[^time-h]用于将 clock() 函数返回的值转换为秒。
+**计时**：对于非线程程序（不使用 [OpenMP](/courses/cs61c/learn/lec32#学习成果-1)[^openmp-timing]），我们使用 C 标准库 `<time.h>` 中的 clock。`CLOCKS_PER_SEC` 名称[^time-h]用于将 clock() 函数返回的值转换为秒。
 
 [^time-h]: 有关 `CLOCKS_PER_SEC` 和 `clock()` 的更多信息，请参阅 `<time.h>` 的 [UNIX 规范](https://pubs.opengroup.org/onlinepubs/7908799/xsh/time.h.html)。
 
@@ -573,7 +573,7 @@ int main() {
 }
 ```
 
-[^openmp-timing]: 关于多线程程序的计时，请参阅[后面的章节](#sec-dgemm-mimd)。
+[^openmp-timing]: 关于多线程程序的计时，请参阅[后面的章节](/courses/cs61c/learn/lec32#学习成果-2)。
 
 **机器**：**本节**中的演示运行在**共享的**课程 hive 机器上。  Intel(R) Core(TM) [i7-8700T](https://www.intel.com/content/www/us/en/products/sku/129948/intel-core-i78700t-processor-12m-cache-up-to-4-00-ghz/specifications.html) 处理器。6 核（每核 2 线程），缓存大小为 12MiB。
 
@@ -648,7 +648,7 @@ matrix_t *igemm(matrix_t *mat_A, matrix_t *mat_B) {
 
 ### DGEMM 2：C 与 Python
 
-与 [C DGEMM 基准测试](#code-dgemm) 对应的 Python 代码：
+与 [C DGEMM 基准测试](#dgemm-代码基准测试) 对应的 Python 代码：
 
 DGEMM：Python
 
@@ -703,7 +703,7 @@ NumPy 通过利用并行和缓存分块来加速矩阵乘法，这些内容将�
 
 ### DGEMM 4：`register` 关键字
 
-我们更新[之前的 C dgemm 基准测试](#card-dgemm)，让最内层循环变量 `k`、指向矩阵 `A` 和 `B` 中元素的指针，以及最终会写入矩阵 `C` 对应元素的 `sum` 值都使用寄存器。
+我们更新[之前的 C dgemm 基准测试](#dgemm-代码基准测试)，让最内层循环变量 `k`、指向矩阵 `A` 和 `B` 中元素的指针，以及最终会写入矩阵 `C` 对应元素的 `sum` 值都使用寄存器。
 
 **【使用寄存器的 DGEMM】**
 
@@ -831,16 +831,16 @@ transpose: 0.204523 seconds
 
 ### DGEMM 6：GCC 优化
 
-我们使用不同的 `gcc` 优化标志运行 [原始 DGEMM](#code-dgemm)、[`register` DGEMM](#code-dgemm-reg)、[转置 DGEMM](#code-dgemm-reg-transpose)，并在下表中报告结果。
+我们使用不同的 `gcc` 优化标志运行 [原始 DGEMM](#dgemm-代码基准测试)、[`register` DGEMM](#dgemm-4register-关键字)、[转置 DGEMM](#dgemm-5带矩阵转置的缓存分块)，并在下表中报告结果。
 
 *使用不同优化标志时 DGEMM/矩阵乘法的运行时间（秒）。*
 
 |  |  |  |  |  |
 |---|---|---|---|---|
 | 程序 | `-O0` | `-O1` | `-O2` | `-O3` |
-| [DGEMM](#code-dgemm)（原始） | 0.768672 | 0.193948 | 0.197389 | 0.193935 |
-| [使用寄存器的 DGEMM](#code-dgemm-reg) | 0.277462 | 0.191474 | 0.191921 | 0.126439 |
-| [DGEMM 转置](#code-dgemm-reg-transpose)（以及寄存器） | 0.204523 | 0.132441 | 0.132383 | 0.126460 |
+| [DGEMM](#dgemm-代码基准测试)（原始） | 0.768672 | 0.193948 | 0.197389 | 0.193935 |
+| [使用寄存器的 DGEMM](#dgemm-4register-关键字) | 0.277462 | 0.191474 | 0.191921 | 0.126439 |
+| [DGEMM 转置](#dgemm-5带矩阵转置的缓存分块)（以及寄存器） | 0.204523 | 0.132441 | 0.132383 | 0.126460 |
 
 为什么循环展开（`-O3`）没有产生快得多的代码？在我们当前的代码中，完全有可能循环展开受到限制，因为我们的外层循环**太大**（大小为 N）。为了改进循环展开的代码，我们可以引入第四层嵌套循环（迭代 `UNROLL` 次），然后让 `gcc` 对其进行优化。[^dgemm-unroll]
 

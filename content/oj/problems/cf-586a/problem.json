@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-586a",
-  "title": "Alena's Schedule",
+  "title": "Alena 的日程",
+  "titleEn": "Alena's Schedule",
   "kind": "io",
   "languages": [
     "c",

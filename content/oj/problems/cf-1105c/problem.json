@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1105c",
-  "title": "Ayoub and Lost Array",
+  "title": "Ayoub 与丢失的数组",
+  "titleEn": "Ayoub and Lost Array",
   "kind": "io",
   "languages": [
     "c",

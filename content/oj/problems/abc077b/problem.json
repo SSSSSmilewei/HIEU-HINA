@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc077b",
-  "title": "Around Square",
+  "title": "平方数附近",
+  "titleEn": "Around Square",
   "kind": "io",
   "languages": [
     "c",

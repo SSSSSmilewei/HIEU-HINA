@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc086a",
-  "title": "Product",
+  "title": "乘积",
+  "titleEn": "Product",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-935a",
-  "title": "Fafa and his Company",
+  "title": "Fafa 和他的公司",
+  "titleEn": "Fafa and his Company",
   "kind": "io",
   "languages": [
     "c",

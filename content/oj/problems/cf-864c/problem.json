@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-864c",
-  "title": "Bus",
+  "title": "公交车",
+  "titleEn": "Bus",
   "kind": "io",
   "languages": [
     "c",

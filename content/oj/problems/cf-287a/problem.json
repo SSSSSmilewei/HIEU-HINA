@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-287a",
-  "title": "IQ Test",
+  "title": "智商测试",
+  "titleEn": "IQ Test",
   "kind": "io",
   "languages": [
     "c",

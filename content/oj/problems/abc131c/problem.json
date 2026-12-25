@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc131c",
-  "title": "Anti-Division",
+  "title": "反整除",
+  "titleEn": "Anti-Division",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "number theory",
     "math"
   ],
-  "statementEn": "You are given four integers A, B, C, and D. Find the number of integers between A and $B (inclusive) that$ can be evenly divided by neither C nor D.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B C D\n\n### Output\n\nPrint the number of integers between A and $B (inclusive) that$ can be evenly divided by neither C nor D.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 9 2 3\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n10 40 6 8\n\nOutput:\n23\n```\n\n**Example 3**\n\n```text\nInput:\n314159265358979323 846264338327950288 419716939 937510582\n\nOutput:\n532105071133627368\n```\n\n### Note\n\n## Constraints\n\n* $1\\leq A\\leq$ $B\\leq 10^{18}$\n* $1\\leq C$,$D\\leq 10^9$\n* All values in input are integers.\n",
+  "statementEn": "You are given four integers A, B, C, and D. Find the number of integers between A and B (inclusive) that can be evenly divided by neither C nor D.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B C D\n\n### Output\n\nPrint the number of integers between A and B (inclusive) that can be evenly divided by neither C nor D.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n4 9 2 3\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\n10 40 6 8\n\nOutput:\n23\n```\n\n**Example 3**\n\n```text\nInput:\n314159265358979323 846264338327950288 419716939 937510582\n\nOutput:\n532105071133627368\n```\n\n### Note\n\n## Constraints\n\n* $1\\leq A\\leq$ $B\\leq 10^{18}$\n* $1\\leq C$,$D\\leq 10^9$\n* All values in input are integers.\n",
   "rating": 900
 }

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1085a",
-  "title": "Right-Left Cipher",
+  "title": "右左密码",
+  "titleEn": "Right-Left Cipher",
   "kind": "io",
   "languages": [
     "c",
@@ -26,7 +27,7 @@
   "source": "https://codeforces.com/contest/1085/problem/A",
   "license": "题面与官方测试 © Codeforces 及原出题人；数据来自 open-r1/codeforces 数据集（CC BY 4.0），仅作非商业学习用途，如有异议立即下架。",
   "rating": 800,
-  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nPolycarp喜欢密码。 他发明了自己的密码，称为“右-左”（？应该是这个意思吧？）。\n\n“右-左”密码用于加密字符串。 \n\nPolycarp使用以下算法加密字符串，$S = S_1S_2S_3 ... S_n$:\n\n他写下$S_1$，他用$S_2$接上当前的单词（即将$S_2$写到当前结果的右边），\n\n他在$S_3$前面加上当前的单词（即在当前结果的左边写下$S_3$），\n\n他将$S_4$接上当前单词（即将$S_4$写到当前结果的右侧），\n\n他在$S_5$前面加上当前的单词（即在当前结果的左边写下$S_5$）...\n\n这么做直到处理完$S$。\n\n举个例子，如果$S = $\"techno\"，那么处理过程就是： \"t\" → \"te\" → \"cte\" → \"cteh\" → \"ncteh\" → \"ncteho\"。所以加密\"techno\"后的字符串就是\"ncteho\"。\n\n现在给你一个字符串$t$，即加密后的字符串，你的任务就是找到原来的字符串$S$\n\n### 输入格式\n\n只有一行，$t$，加密后的字符串，只包含小写字母，$1<= t_{len} <=50$\n\n### 输出格式\n\n一行，原字符串$S$。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\nncteho\n\n输出：\ntechno\n```\n\n**样例 2**\n\n```text\n输入：\nerfdcoeocs\n\n输出：\ncodeforces\n```\n\n**样例 3**\n\n```text\n输入：\nz\n\n输出：\nz\n```",
+  "statement": "> 题面翻译来自洛谷（含洛谷官方的机器翻译），仅供校内学习使用；如有出入，以英文原题为准。\n\nPolycarp喜欢密码。 他发明了自己的密码，称为“右-左”（？应该是这个意思吧？）。\n\n“右-左”密码用于加密字符串。 \n\nPolycarp使用以下算法加密字符串，$S = S_1S_2S_3 ... S_n$:\n\n他写下$S_1$，他用$S_2$接上当前的单词（即将$S_2$写到当前结果的右边），\n\n他在$S_3$前面加上当前的单词（即在当前结果的左边写下$S_3$），\n\n他将$S_4$接上当前单词（即将$S_4$写到当前结果的右侧），\n\n他在$S_5$前面加上当前的单词（即在当前结果的左边写下$S_5$）...\n\n这么做直到处理完$S$。\n\n举个例子，如果$S =$\"techno\"，那么处理过程就是： \"t\" → \"te\" → \"cte\" → \"cteh\" → \"ncteh\" → \"ncteho\"。所以加密\"techno\"后的字符串就是\"ncteho\"。\n\n现在给你一个字符串$t$，即加密后的字符串，你的任务就是找到原来的字符串$S$\n\n### 输入格式\n\n只有一行，$t$，加密后的字符串，只包含小写字母，$1<= t_{len} <=50$\n\n### 输出格式\n\n一行，原字符串$S$。\n\n### 输入输出样例\n\n**样例 1**\n\n```text\n输入：\nncteho\n\n输出：\ntechno\n```\n\n**样例 2**\n\n```text\n输入：\nerfdcoeocs\n\n输出：\ncodeforces\n```\n\n**样例 3**\n\n```text\n输入：\nz\n\n输出：\nz\n```",
   "editable": [
     "Main.java",
     "main.asm",

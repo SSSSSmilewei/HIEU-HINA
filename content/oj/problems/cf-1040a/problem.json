@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1040a",
-  "title": "Palindrome Dance",
+  "title": "回文舞蹈",
+  "titleEn": "Palindrome Dance",
   "kind": "io",
   "languages": [
     "c",

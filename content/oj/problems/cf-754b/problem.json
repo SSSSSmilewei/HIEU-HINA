@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-754b",
-  "title": "Ilya and tic-tac-toe game",
+  "title": "伊莉雅与井字棋",
+  "titleEn": "Ilya and tic-tac-toe game",
   "kind": "io",
   "languages": [
     "c",

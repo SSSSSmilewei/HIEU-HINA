@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-732c",
-  "title": "Sanatorium",
+  "title": "疗养院",
+  "titleEn": "Sanatorium",
   "kind": "io",
   "languages": [
     "c",

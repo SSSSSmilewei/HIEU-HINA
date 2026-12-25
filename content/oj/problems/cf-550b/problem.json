@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-550b",
-  "title": "Preparing Olympiad",
+  "title": "准备奥赛",
+  "titleEn": "Preparing Olympiad",
   "kind": "io",
   "languages": [
     "c",

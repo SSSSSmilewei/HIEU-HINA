@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-610a",
-  "title": "Pasha and Stick",
+  "title": "Pasha 与木棍",
+  "titleEn": "Pasha and Stick",
   "kind": "io",
   "languages": [
     "c",

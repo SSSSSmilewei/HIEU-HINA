@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc131a",
-  "title": "Security",
+  "title": "安全",
+  "titleEn": "Security",
   "kind": "io",
   "languages": [
     "c",
@@ -579,6 +580,6 @@
     "strings",
     "implementation"
   ],
-  "statementEn": "The door of Snuke's laboratory is locked with a security code.\n\nThe security code is a $4-digit$ number. We say the security code is hard to enter when it contains two consecutive digits that are the same.\n\nYou are given the current security code S. If S is hard to enter, print `Bad`; otherwise, print `Good`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nIf S is hard to enter, print `Bad`; otherwise, print `Good`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3776\n\nOutput:\nBad\n```\n\n**Example 2**\n\n```text\nInput:\n8080\n\nOutput:\nGood\n```\n\n**Example 3**\n\n```text\nInput:\n1333\n\nOutput:\nBad\n```\n\n**Example 4**\n\n```text\nInput:\n0024\n\nOutput:\nBad\n```\n\n### Note\n\n### Constraints\n\n* S is a $4-character$ string consisting of digits.\n",
+  "statementEn": "The door of Snuke's laboratory is locked with a security code.\n\nThe security code is a 4-digit number. We say the security code is hard to enter when it contains two consecutive digits that are the same.\n\nYou are given the current security code S. If S is hard to enter, print `Bad`; otherwise, print `Good`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nIf S is hard to enter, print `Bad`; otherwise, print `Good`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3776\n\nOutput:\nBad\n```\n\n**Example 2**\n\n```text\nInput:\n8080\n\nOutput:\nGood\n```\n\n**Example 3**\n\n```text\nInput:\n1333\n\nOutput:\nBad\n```\n\n**Example 4**\n\n```text\nInput:\n0024\n\nOutput:\nBad\n```\n\n### Note\n\n### Constraints\n\n* S is a 4-character string consisting of digits.\n",
   "rating": 500
 }

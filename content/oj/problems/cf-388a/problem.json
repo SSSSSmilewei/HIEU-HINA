@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-388a",
-  "title": "Fox and Box Accumulation",
+  "title": "狐狸与盒子堆叠",
+  "titleEn": "Fox and Box Accumulation",
   "kind": "io",
   "languages": [
     "c",

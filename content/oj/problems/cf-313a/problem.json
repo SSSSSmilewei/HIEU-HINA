@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-313a",
-  "title": "Ilya and Bank Account",
+  "title": "Ilya 与银行账户",
+  "titleEn": "Ilya and Bank Account",
   "kind": "io",
   "languages": [
     "c",

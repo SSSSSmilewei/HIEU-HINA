@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-849a",
-  "title": "Odds and Ends",
+  "title": "奇数与首尾",
+  "titleEn": "Odds and Ends",
   "kind": "io",
   "languages": [
     "c",

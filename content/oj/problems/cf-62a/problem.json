@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-62a",
-  "title": "A Student's Dream",
+  "title": "学生的梦想",
+  "titleEn": "A Student's Dream",
   "kind": "io",
   "languages": [
     "c",

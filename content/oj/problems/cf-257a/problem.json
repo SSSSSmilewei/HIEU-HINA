@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-257a",
-  "title": "Sockets",
+  "title": "插座",
+  "titleEn": "Sockets",
   "kind": "io",
   "languages": [
     "c",

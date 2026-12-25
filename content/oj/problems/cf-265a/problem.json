@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-265a",
-  "title": "Colorful Stones (Simplified Edition)",
+  "title": "彩色石头（简化版）",
+  "titleEn": "Colorful Stones (Simplified Edition)",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc162a",
-  "title": "Lucky 7",
+  "title": "幸运 7",
+  "titleEn": "Lucky 7",
   "kind": "io",
   "languages": [
     "c",
@@ -573,6 +574,6 @@
   "tags": [
     "implementation"
   ],
-  "statementEn": "Given is a $three-digit$ integer N. Does N contain the digit 7?\n\nIf so, print `Yes`; otherwise, print `No`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nIf N contains the digit 7, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n117\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n123\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n777\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* $100 \\leq N \\leq 999$\n",
+  "statementEn": "Given is a three-digit integer N. Does N contain the digit 7?\n\nIf so, print `Yes`; otherwise, print `No`.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nIf N contains the digit 7, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n117\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n123\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n777\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* $100 \\leq N \\leq 999$\n",
   "rating": 500
 }

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc129b",
-  "title": "Balance",
+  "title": "平衡",
+  "titleEn": "Balance",
   "kind": "io",
   "languages": [
     "c",

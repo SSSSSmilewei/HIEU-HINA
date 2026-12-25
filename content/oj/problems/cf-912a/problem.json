@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-912a",
-  "title": "Tricky Alchemy",
+  "title": "棘手的炼金术",
+  "titleEn": "Tricky Alchemy",
   "kind": "io",
   "languages": [
     "c",

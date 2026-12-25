@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc118c",
-  "title": "Monsters Battle Royale",
+  "title": "怪兽大乱斗",
+  "titleEn": "Monsters Battle Royale",
   "kind": "io",
   "languages": [
     "c",

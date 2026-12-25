@@ -18,31 +18,31 @@
 
 IDE (Integrated Development Environment)：集成开发环境，说白了就是你写代码的地方。作为一个码农，IDE 的重要性不言而喻，但由于很多 IDE 是为大型工程项目设计的，体量较大，功能也过于丰富。其实如今一些轻便的文本编辑器配合丰富的插件生态基本可以满足日常的轻量编程需求。个人常用的编辑器是 VS Code 和 Sublime（前者的插件配置非常简单，后者略显复杂但颜值很高）。当然对于大型项目我还是会采用略重型的 IDE，例如 Pycharm (Python)，IDEA (Java) 等等（免责申明：所有的 IDE 都是世界上最好的 IDE）。
 
-[Vim](/courses/vim)：一款命令行编辑工具。这是一个学习曲线有些陡峭的编辑器，不过学会它我觉得是非常有必要的，因为它将极大地提高你的开发效率。现在绝大多数 IDE 也都支持 Vim 插件，让你在享受现代开发环境的同时保留极客的炫酷（yue）。
+[Vim](/courses/csdiy/learn/vim)：一款命令行编辑工具。这是一个学习曲线有些陡峭的编辑器，不过学会它我觉得是非常有必要的，因为它将极大地提高你的开发效率。现在绝大多数 IDE 也都支持 Vim 插件，让你在享受现代开发环境的同时保留极客的炫酷（yue）。
 
-[Emacs](/courses/emacs)：与 Vim 齐名的经典编辑器，同样具有极高的开发效率，同时具有更为强大的扩展性，它既可以配置为一个轻量编辑器，也可以扩展成一个个人定制的 IDE，甚至可以有更多奇技淫巧。
+[Emacs](/courses/csdiy/learn/emacs)：与 Vim 齐名的经典编辑器，同样具有极高的开发效率，同时具有更为强大的扩展性，它既可以配置为一个轻量编辑器，也可以扩展成一个个人定制的 IDE，甚至可以有更多奇技淫巧。
 
-[Git](/courses/git)：一款代码版本控制工具。Git的学习曲线可能更为陡峭，但出自 Linux 之父 Linus 之手的 Git 绝对是每个学 CS 的童鞋必须掌握的神器之一。
+[Git](/courses/csdiy/learn/git)：一款代码版本控制工具。Git的学习曲线可能更为陡峭，但出自 Linux 之父 Linus 之手的 Git 绝对是每个学 CS 的童鞋必须掌握的神器之一。
 
-[GitHub](/courses/github)：基于 Git 的代码托管平台。全世界最大的代码开源社区，大佬集聚地。
+[GitHub](/courses/csdiy/learn/github)：基于 Git 的代码托管平台。全世界最大的代码开源社区，大佬集聚地。
 
-[GNU Make](/courses/gnu-make)：一款工程构建工具。善用 GNU Make 会让你养成代码模块化的习惯，同时也能让你熟悉一些大型工程的编译链接流程。
+[GNU Make](/courses/csdiy/learn/gnu-make)：一款工程构建工具。善用 GNU Make 会让你养成代码模块化的习惯，同时也能让你熟悉一些大型工程的编译链接流程。
 
-[CMake](/courses/cmake)：一款功能比 GNU Make 更为强大的构建工具，建议掌握 GNU Make 之后再加以学习。
+[CMake](/courses/csdiy/learn/cmake)：一款功能比 GNU Make 更为强大的构建工具，建议掌握 GNU Make 之后再加以学习。
 
-[LaTeX](/courses/latex)：<del>逼格提升</del> 论文排版工具。
+[LaTeX](/courses/csdiy/learn/latex)：<del>逼格提升</del> 论文排版工具。
 
-[Docker](/courses/docker)：一款相较于虚拟机更轻量级的软件打包与环境部署工具。
+[Docker](/courses/csdiy/learn/docker)：一款相较于虚拟机更轻量级的软件打包与环境部署工具。
 
 [实用工具箱](https://csdiy.wiki/%E5%BF%85%E5%AD%A6%E5%B7%A5%E5%85%B7/tools/)：除了上面提到的这些在开发中使用频率极高的工具之外，我还收集了很多实用有趣的免费工具，例如一些下载工具、设计工具、学习网站等等。
 
-[Thesis](/courses/thesis)：毕业论文 Word 写作教程。
+[Thesis](/courses/csdiy/learn/thesis)：毕业论文 Word 写作教程。
 
 ## 好书推荐
 
 > 私以为一本好的教材应当是以人为本的，而不是炫技式的理论堆砌。告诉读者“是什么”固然重要，但更好的应当是教材作者将其在这个领域深耕几十年的经验融汇进书中，向读者娓娓道来“为什么”以及未来应该“怎么做”。
 
-[链接戳这里](/courses/books)
+[链接戳这里](/courses/csdiy/learn/books)
 
 ## 环境配置
 
@@ -52,7 +52,7 @@ IDE (Integrated Development Environment)：集成开发环境，说白了就是�
 
 ### PC 端环境配置
 
-如果你是 Mac 用户，那么你很幸运，这份[指南](https://sourabhbajaj.com/mac-setup/) 将会手把手地带你搭建起整套开发环境。如果你是 Windows 用户，在开源社区的努力下，你同样可以获得与其他平台类似的体验：[Scoop](/courses/scoop)。
+如果你是 Mac 用户，那么你很幸运，这份[指南](https://sourabhbajaj.com/mac-setup/) 将会手把手地带你搭建起整套开发环境。如果你是 Windows 用户，在开源社区的努力下，你同样可以获得与其他平台类似的体验：[Scoop](/courses/csdiy/learn/scoop)。
 
 另外大家可以参考一份灵感来自 [6.NULL MIT-Missing-Semester](/courses/missing-semester) 的 [环境配置指南][guide]，重点在于终端的美化配置。此外还包括常用软件源（如 GitHub, Anaconda, PyPI 等）的加速与替换以及一些 IDE 的配置与激活教程。
 

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc080b",
-  "title": "Harshad Number",
+  "title": "哈沙德数",
+  "titleEn": "Harshad Number",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "math",
     "implementation"
   ],
-  "statementEn": "An integer X is called a Harshad number if X is divisible by $f(X)$, where $f(X) is$ the sum of the digits in X when written in base 10.\n\nGiven an integer N, determine whether it is a Harshad number.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint `Yes` if N is a Harshad number; print `No` otherwise.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n12\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n57\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n148\n\nOutput:\nNo\n```\n\n### Note\n\n## Constraints\n\n* 1?N?10^8\n* N is an integer.\n",
+  "statementEn": "An integer X is called a Harshad number if X is divisible by f(X), where f(X) is the sum of the digits in X when written in base 10.\n\nGiven an integer N, determine whether it is a Harshad number.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint `Yes` if N is a Harshad number; print `No` otherwise.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n12\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n57\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n148\n\nOutput:\nNo\n```\n\n### Note\n\n## Constraints\n\n* 1?N?10^8\n* N is an integer.\n",
   "rating": 600
 }

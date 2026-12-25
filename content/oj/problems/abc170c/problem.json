@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc170c",
-  "title": "Forbidden List",
+  "title": "禁止列表",
+  "titleEn": "Forbidden List",
   "kind": "io",
   "languages": [
     "c",

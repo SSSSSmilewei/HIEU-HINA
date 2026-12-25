@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-515a",
-  "title": "Drazil and Date",
+  "title": "Drazil 与约会",
+  "titleEn": "Drazil and Date",
   "kind": "io",
   "languages": [
     "c",

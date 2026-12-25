@@ -19,11 +19,11 @@ Last time we saw how to represent and design **combinational logic blocks**. In 
 
 A data **multiplexor**, commonly called a **mux** or a **selector**, is a circuit that selects its output value from a set of input values. Below are two mux circuits.
 
-![1-bit 2-to-1 multiplexer symbol with data inputs a and b, select input s, and output y.](https://notes.cs61c.org/content/sds-blocks/images/mux-2.png)
+![1-bit 2-to-1 multiplexer symbol with data inputs a and b, select input s, and output y.](/learn/cs61c/assets/sds-blocks-mux-2.webp)
 
 *A 1-bit wide, 2-to-1 MUX.*
 
-![n-bit 2-to-1 multiplexer symbol with n-bit inputs A and B, 1-bit select s, and n-bit output Y.](https://notes.cs61c.org/content/sds-blocks/images/mux-n.png)
+![n-bit 2-to-1 multiplexer symbol with n-bit inputs A and B, 1-bit select s, and n-bit output Y.](/learn/cs61c/assets/sds-blocks-mux-n.webp)
 
 *An n-bit wide, 2-to-1 MUX.*
 
@@ -41,7 +41,7 @@ The figure above shows an **n-bit wide**, **2-to-1** mux circuit:
 * It is n bits wide because all data signals (`A` and `B`) are n bits in width.
 * The `s` signal is still a single bit wide because it must choose between the 2 inputs.
 
-The function of, say, the [1-bit wide 2-to-1 mux](#fig-mux-2) can be described with two rules:
+The function of, say, the [1-bit wide 2-to-1 mux](#the-mux) can be described with two rules:
 
 $$
 \texttt{y} = 
@@ -67,7 +67,7 @@ To remind us of which value of s corresponds to which input, within the mux symb
 > **Note:** Show Answer
 >
 
-![32-bit 4-to-1 mux block with four 32-bit data inputs A, B, C, D, a 2-bit select S, and a single n-bit output Y.](https://notes.cs61c.org/content/sds-blocks/images/mux-4.png)
+![32-bit 4-to-1 mux block with four 32-bit data inputs A, B, C, D, a 2-bit select S, and a single n-bit output Y.](/learn/cs61c/assets/sds-blocks-mux-4.webp)
 
 *32-bit 4-to-1 mux circuit.*
 
@@ -98,7 +98,7 @@ Expand the dropdown items below to show the gate circuit and derive the above ex
 > The figure below shows the gate diagram for a 1-bit wide, 2-to-1 mux with inputs `a` and `b` and output `c`. Below, $c = \overline{s} a + s b$.
 >
 
-![Gate-level 1-bit 2-to-1 mux implementing c equals (not s and a) OR (s and b).](https://notes.cs61c.org/content/sds-blocks/images/mux-2-circuit.png)
+![Gate-level 1-bit 2-to-1 mux implementing c equals (not s and a) OR (s and b).](/learn/cs61c/assets/sds-blocks-mux-2-circuit.webp)
 
 *Gate diagram for a 1-bit wide, 2-to-1 mux.*
 
@@ -121,7 +121,7 @@ Expand the dropdown items below to show the gate circuit and derive the above ex
 > **Note:** Show Boolean Algebra Explanation
 >
 > To come up with the logic equation and the associated gate-level circuit diagram we can apply
-> the technique that we studied [last chapter](#sec-boolean-algebra). We write the sum-of-products canonical form and simplify through algebraic manipulation:
+> the technique that we studied [last chapter](/courses/cs61c/learn/lec17#learning-outcomes-1). We write the sum-of-products canonical form and simplify through algebraic manipulation:
 >
 $$
 \begin{aligned}
@@ -140,13 +140,13 @@ $$
 
 Often times we find the need to extend the number of data inputs of a multiplexor. For instance consider a 4-to-1 multiplexor in the figure below:
 
-![1-bit 4-to-1 mux symbol with inputs a through d, select bits s1 s0, and 1-bit output e.](https://notes.cs61c.org/content/sds-blocks/images/mux-4-bits.png)
+![1-bit 4-to-1 mux symbol with inputs a through d, select bits s1 s0, and 1-bit output e.](/learn/cs61c/assets/sds-blocks-mux-4-bits.webp)
 
 *A 1-bit wide 4-to-1 MUX.*
 
 The figure below shows how this larger mux can be formed by wiring together smaller MUXes.
 
-![4-to-1 mux built from three 2-to-1 muxes. Initially, two 2-to-1 muxes are selected with select bit s0, and the outputs feed the third 2-to-1 mux that uses select bit s1 to get the final resulting output e.](https://notes.cs61c.org/content/sds-blocks/images/mux-4-block.png)
+![4-to-1 mux built from three 2-to-1 muxes. Initially, two 2-to-1 muxes are selected with select bit s0, and the outputs feed the third 2-to-1 mux that uses select bit s1 to get the final resulting output e.](/learn/cs61c/assets/sds-blocks-mux-4-block.webp)
 
 *4-to-1 multiplexor (MUX) circuit diagram.*
 
@@ -189,9 +189,9 @@ $$
 
 >
 
-The figure below shows the add/subtract block used in our [basic ALU](#sec-alu):
+The figure below shows the add/subtract block used in our [basic ALU](#learning-outcomes-2):
 
-![Adder-subtractor block with 32-bit inputs A and B, control signal SUB, 32-bit output Y, and overflow flag.](https://notes.cs61c.org/content/sds-blocks/images/adder-sub-block.png)
+![Adder-subtractor block with 32-bit inputs A and B, control signal SUB, 32-bit output Y, and overflow flag.](/learn/cs61c/assets/sds-blocks-adder-sub-block.webp)
 
 *Adder/Subtractor block.*
 
@@ -204,7 +204,7 @@ This single circuit is capable of addition and subtraction:
 
 When SUB=1, the circuit performs the subtraction `A - B`. When SUB=0 the circuit performs the addition `A + B`.
 
-The "special" output, labeled **overflow** signals for [integer overflow](#sec-integer-overflow). Upon performing an addition or subtraction, this output will be a 1 if the result is too large to fit in 32 bits. We return to this fact [later](#sec-adder-overflow).
+The "special" output, labeled **overflow** signals for [integer overflow](/courses/cs61c/learn/lec02#integer-overflow). Upon performing an addition or subtraction, this output will be a 1 if the result is too large to fit in 32 bits. We return to this fact [later](#overflow).
 
 To design our adder/subtractor circuit, we will start out by studying the design of an adder circuit, then later augment it to also perform subtraction.
 
@@ -216,7 +216,7 @@ Therefore, we turn to **modular design**: Find a way to break the design up into
 pieces individually, then wire them together to create the entire wide adder.
 
 [^strawman]: Wikipedia: [Straw Man](https://en.wikipedia.org/wiki/Straw_man)
-[^cl-practice]: As discussed in the [previous chapter](#sec-cl-practice): Start with a truth table, write the canonical Boolean equation, then simplify.
+[^cl-practice]: As discussed in the [previous chapter](/courses/cs61c/learn/lec17#learning-outcomes-2): Start with a truth table, write the canonical Boolean equation, then simplify.
 
 > **Note:** Cascade 1-bit adders
 > Instead of computing canonical form for a truth table, deconstruct an n-bit adder into a **cascade** of 1-bit adders.
@@ -266,7 +266,7 @@ Addition in the i<sup>th</sup> spot produces two outputs:
 
 We build our intuition for implementing a 1-bit adder by considering the adder in the zero-th spot (least significant stage). This computes the least significant result bit, $\texttt{y}_{\texttt{0}}$, and the **carry-out** bit of the least significant stage, $\texttt{c}_{\texttt{1}}$.
 
-![1-bit adder block demonstrating a single bit-wise addition between a0 and b0, producing output y0 and carry bit c1 to be included in the next single bit addition. The left depicts the fully written 4-bit addition between 4-bit a and 4-bit b, resulting in 4-bit y. There is no carry-in bit in this first single-bit addition between a0 and b0.](https://notes.cs61c.org/content/sds-blocks/images/adder-1-zero.png)
+![1-bit adder block demonstrating a single bit-wise addition between a0 and b0, producing output y0 and carry bit c1 to be included in the next single bit addition. The left depicts the fully written 4-bit addition between 4-bit a and 4-bit b, resulting in 4-bit y. There is no carry-in bit in this first single-bit addition between a0 and b0.](/learn/cs61c/assets/sds-blocks-adder-1-zero.webp)
 
 *1-bit adder in zero-th spot, _without_ carry-in bit.*
 
@@ -293,7 +293,7 @@ $$
 
 Next, consider the logic for the next significant stage (and all subsequent stages):
 
-![Single bit addition between bit a1 and b1 with carry bit c1 from previous addition, and producing sum bit y1 and a second carry-out bit c2.](https://notes.cs61c.org/content/sds-blocks/images/adder-1-one.png)
+![Single bit addition between bit a1 and b1 with carry bit c1 from previous addition, and producing sum bit y1 and a second carry-out bit c2.](/learn/cs61c/assets/sds-blocks-adder-1-one.webp)
 
 *1-bit adder in first spot, _with_ carry-in bit.*
 
@@ -333,14 +333,14 @@ $$
 >
 > By carefully inspecting the truth-table you will notice:
 >
-> * **Result bit** $\texttt{y}_{\texttt{1}}$: The sum output is the **XOR of the three inputs**. Recall that an [N-bit XOR](#sec-n-xor) is a 1 when the number of 1’s in the input is odd.
-> * **Carry-out bit** $\texttt{c}_{\texttt{2}}$: The carry-out function is the **majority function**. Recall that a [3-way majority circuit](#sec-majority-circuit) is a 1 when the number of 1’s in its input is greater than the number of 0's.
+> * **Result bit** $\texttt{y}_{\texttt{1}}$: The sum output is the **XOR of the three inputs**. Recall that an [N-bit XOR](/courses/cs61c/learn/lec17#n-input-logic-gates) is a 1 when the number of 1’s in the input is odd.
+> * **Carry-out bit** $\texttt{c}_{\texttt{2}}$: The carry-out function is the **majority function**. Recall that a [3-way majority circuit](/courses/cs61c/learn/lec17#example-majority-circuit) is a 1 when the number of 1’s in its input is greater than the number of 0's.
 
 #### General case
 
 Let us finally consider the logic for the i<sup>th</sup> spot, where $i = 0, ..., n-1$ for an $n$-bit wide addition. We will encapsulate the operations of one stage, or column, of the add operation into a small block, shown in the figure below:
 
-![Generic depiction of the i-th full-adder block with inputs ai, bi, and carry bit ci, as well as outputs yi and c_i+1. This shows an intermediate single-bit adder step in a n-bit by n-bit summation.](https://notes.cs61c.org/content/sds-blocks/images/adder-1-i.png)
+![Generic depiction of the i-th full-adder block with inputs ai, bi, and carry bit ci, as well as outputs yi and c_i+1. This shows an intermediate single-bit adder step in a n-bit by n-bit summation.](/learn/cs61c/assets/sds-blocks-adder-1-i.webp)
 
 *1-bit adder in i<sup>th</sup> spot, _with_ carry-in bit.*
 
@@ -348,7 +348,7 @@ You can think of this block as a **1-bit adder**. It’s official name is a full
 
 The 1-bit adder's gate-level circuit diagrams for its internals are in the figure below. The logic equation can be pattern-matched from our earlier discussion and is the equation below.
 
-![Gate-level full-adder implementation using XOR for the sum bit and combinational logic with 3 AND gates and an OR gate to calculate the carry-out bit.](https://notes.cs61c.org/content/sds-blocks/images/adder-1-i-circuit.png)
+![Gate-level full-adder implementation using XOR for the sum bit and combinational logic with 3 AND gates and an OR gate to calculate the carry-out bit.](/learn/cs61c/assets/sds-blocks-adder-1-i-circuit.webp)
 
 *1-bit-adder circuit.*
 
@@ -372,19 +372,19 @@ $$
 
 The next step in the design of our adder circuit is to wire together a collection of our 1-bit adders to create an **n-bit adder**. All we need to do is to wire the carry-out output of one stage into the carry-in input of the next, from least significant to most, as shown in the figure below:
 
-![Ripple-carry n-bit adder made by cascading 1-bit adders from bit 0 to bit n-1, with an initial carry-in bit c0 tied low.](https://notes.cs61c.org/content/sds-blocks/images/cascade-add.png)
+![Ripple-carry n-bit adder made by cascading 1-bit adders from bit 0 to bit n-1, with an initial carry-in bit c0 tied low.](/learn/cs61c/assets/sds-blocks-cascade-add.webp)
 
 *(Incomplete) Cascading n-bit adder. The carry-in bit c<sub>0</sub> is set to GND, but the carry-out bit c<sub>n</sub> is currently unused.*
 
 Inputs are applied at the top and _after some delay_, associated with the delay through the logic gates for the blocks, and the delay of the carry from stage to stage, the final result appears at the bottom.
 
-**What to do with carry-in bit c<sub>0</sub>?** For the adder to produce the correct result, convince yourself that c<sub>0</sub> must be connected to a source of logic 0 (GND in the circuit). But we will find something more interesting to do for c<sub>0</sub> when we discuss the [subtractor](#sec-subtractor) below.
+**What to do with carry-in bit c<sub>0</sub>?** For the adder to produce the correct result, convince yourself that c<sub>0</sub> must be connected to a source of logic 0 (GND in the circuit). But we will find something more interesting to do for c<sub>0</sub> when we discuss the [subtractor](#subtractor) below.
 
 **What to do with carry-out bit c<sub>n</sub>?** The carry-out from the most significant stage, c<sub>n</sub>, can be used as the (n+1)<sup>th</sup> bit of the result (remember, adding two n-bit numbers could result in a (n+1)-bit result). However, in most uses for an adder, we must generate an n bit result. For instance, RV32I registers can only store 32 bits, so the result of the add instruction must be a 32-bit number. In this case, we must signal **overflow**, which we discuss next.
 
 #### Overflow
 
-As discussed in our initial [adder/subtractor design](#fig-add-sub-block), an overflow output must be generated to indicate when the result cannot fit into n bits. Recall from an [earlier section](#sec-integer-overflow) that overflow can occur when adding a pair of negative numbers or when adding a pair of positive numbers.
+As discussed in our initial [adder/subtractor design](#learning-outcomes-1), an overflow output must be generated to indicate when the result cannot fit into n bits. Recall from an [earlier section](/courses/cs61c/learn/lec02#integer-overflow) that overflow can occur when adding a pair of negative numbers or when adding a pair of positive numbers.
 
 We can make the following observations about adds in this circuit. Remember, the most significant stage is the stage associated with the sign bit, i.e., stage n-1.
 
@@ -394,7 +394,7 @@ We can make the following observations about adds in this circuit. Remember, the
 
 We demonstrate this intuition in the figure below for a 2-bit adder.
 
-![Table diagram showing different outputs from 2-bit addition with varying carry-bits and signed interpretations, highlighting cases used to reason about overflow.](https://notes.cs61c.org/content/sds-blocks/images/2bit-add-overflow-table.png)
+![Table diagram showing different outputs from 2-bit addition with varying carry-bits and signed interpretations, highlighting cases used to reason about overflow.](/learn/cs61c/assets/sds-blocks-2bit-add-overflow-table.webp)
 
 *2-bit adder overflow table diagram. The three highlighted additions overflow and produce incorrect results.*
 
@@ -403,7 +403,7 @@ We demonstrate this intuition in the figure below for a 2-bit adder.
 > The figure below provides a high-level idea of addition with 2-bit numbers `A` and `B`. Keep the integer wheel on the left in mind when adding integers.
 >
 
-![The left shows 2-bit signed addition outcomes on a value wheel, including wraparound behavior. The right shows a similar 2-bit signed addition table showing various output possibilities and their interpretations in decimal.](https://notes.cs61c.org/content/sds-blocks/images/2bit-add-overflow-overview.png)
+![The left shows 2-bit signed addition outcomes on a value wheel, including wraparound behavior. The right shows a similar 2-bit signed addition table showing various output possibilities and their interpretations in decimal.](/learn/cs61c/assets/sds-blocks-2bit-add-overflow-overview.webp)
 
 *High-level 2-bit adder overflow table diagram.*
 
@@ -426,7 +426,7 @@ $$ \texttt{overflow} = \texttt{c}_{\texttt{n}} XOR \texttt{c}_{\texttt{n-1}} $$
 
 The figure below shows our full n-bit adder:
 
-![Complete ripple-carry adder represented with sequential single-bit adder blocks for bits a0 and b0 through a_n-1 and b_n-1. Overflow detection is computed after the adder logic for bit a_n-1 and b_n-1 using an XOR gate with inputs c_n and c_n-1 from before the final adder block.](https://notes.cs61c.org/content/sds-blocks/images/cascade-add-overflow.png)
+![Complete ripple-carry adder represented with sequential single-bit adder blocks for bits a0 and b0 through a_n-1 and b_n-1. Overflow detection is computed after the adder logic for bit a_n-1 and b_n-1 using an XOR gate with inputs c_n and c_n-1 from before the final adder block.](/learn/cs61c/assets/sds-blocks-cascade-add-overflow.webp)
 
 *Cascading n-bit adder with overflow.*
 
@@ -434,7 +434,7 @@ The figure below shows our full n-bit adder:
 
 We mentioned earlier that addition and subtraction are closely related, and therefore we would expect that their respective circuits are similar. We can therefore build on the addition circuit to integrate subtraction, thereby serving both purposes.
 
-As discussed in our initial [adder/subtractor design](#fig-add-sub-block), a control bit SUB signals if the add/subtract block should perform subtraction. We note the following holds, due to two's complement:
+As discussed in our initial [adder/subtractor design](#learning-outcomes-1), a control bit SUB signals if the add/subtract block should perform subtraction. We note the following holds, due to two's complement:
 
 * When SUB=0 the circuit performs the addition `A + B`.
 * When SUB=1, the circuit performs the subtraction `A - B`. The following statements are equivalent:
@@ -459,7 +459,7 @@ This last observation gives us a very clean way to augment our adder circuit to 
 > **Tip:** XOR SUB with the bits of B
 > The other augmentation needed for subtraction is to invert all the bits of B before feeding them into the top of the adder. Of course, we want the inversion to be **conditional** on which operation we wish the circuit to perform: ADD or SUB.
 >
-> Once again, we turn to our old friend the XOR gate. If looked at the right way, an XOR gate is an conditional inverter (review your [properties of bitwise operations](#sec-bitwise-props)!).
+> Once again, we turn to our old friend the XOR gate. If looked at the right way, an XOR gate is an conditional inverter (review your [properties of bitwise operations](/courses/cs61c/learn/lec06#properties-of-bitwise-operations)!).
 >
 > * If one of the inputs to an XOR gate is a 0, then the output takes on the value of the other input.
 > * On the other hand, if one of the inputs to an XOR gate is a 1, then the other input passes through, **inverted**.
@@ -468,7 +468,7 @@ This last observation gives us a very clean way to augment our adder circuit to 
 
 The augmented adder design is shown below. When the input SUB is 1 the block performs subtraction, when SUB=0 the block performs addition.
 
-![The same n-bit adder circuit with overflow detection, but now with subtractor design using XOR gates to conditionally invert B based on a control input SUB that is determining the initial carry-in bit c0.](https://notes.cs61c.org/content/sds-blocks/images/nbit-add-sub.png)
+![The same n-bit adder circuit with overflow detection, but now with subtractor design using XOR gates to conditionally invert B based on a control input SUB that is determining the initial carry-in bit c0.](/learn/cs61c/assets/sds-blocks-nbit-add-sub.webp)
 
 *N-bit adder/subtractor design circuit diagram.*
 
@@ -508,13 +508,13 @@ This ALU is implemented as a combinational logic block in the figure below:
 * a 32-bit wide data output, `R`; and
 * a 2-bit wide control input, `S`
 
-![Basic ALU block symbol with 32-bit inputs A and B, 2-bit control S, and 32-bit result R. The black-box ALU symbol can consist of operations such as add, subtract, and, or.](https://notes.cs61c.org/content/sds-blocks/images/alu.png)
+![Basic ALU block symbol with 32-bit inputs A and B, 2-bit control S, and 32-bit result R. The black-box ALU symbol can consist of operations such as add, subtract, and, or.](/learn/cs61c/assets/sds-blocks-alu.webp)
 
 *Basic ALU: ADD, SUB, AND, and OR*
 
 > **Tip:** What is the input S to an ALU?
 >
-> S is a selector and is used to indicate which of the four possible operations the ALU is to perform (see [an earlier section](#sec-mux) on muxes). Typically, the S input will be controlled by the processor based on the operation of the instruction currently executing on the processor (for RISC-V R-type, the `func7` and `func3` fields).
+> S is a selector and is used to indicate which of the four possible operations the ALU is to perform (see [an earlier section](#learning-outcomes) on muxes). Typically, the S input will be controlled by the processor based on the operation of the instruction currently executing on the processor (for RISC-V R-type, the `func7` and `func3` fields).
 >
 
 In our basic ALU, S is used to select R as one of the four operations:
@@ -534,11 +534,11 @@ $$
 
 The internal design of our simple ALU is shown in the figure below:
 
-![Internal ALU datapath showing AND, OR, and add-subtract blocks in parallel. A 4-to-1 mux selects the final 32-bit result from the outputs of the parallel logic blocks.](https://notes.cs61c.org/content/sds-blocks/images/simple-alu.png)
+![Internal ALU datapath showing AND, OR, and add-subtract blocks in parallel. A 4-to-1 mux selects the final 32-bit result from the outputs of the parallel logic blocks.](/learn/cs61c/assets/sds-blocks-simple-alu.webp)
 
 *Basic ALU circuit with three blocks (AND, OR, add/subtract) and a 4-to-1 mux.*
 
-For our simple ALU we will need an add/subtract block, an AND block, and an OR block. Each of these blocks will take two 32-bit inputs and produce a 32-bit output. Read more about implementing these blocks [below](#sec-alu-internal).
+For our simple ALU we will need an add/subtract block, an AND block, and an OR block. Each of these blocks will take two 32-bit inputs and produce a 32-bit output. Read more about implementing these blocks [below](#implementing-the-internal-blocks).
 
 > **Note:** More Explanation
 >
@@ -565,7 +565,7 @@ The logical operations as defined by the RISC-V ISA are bitwise operations.
 
 * AND: $r_i$, is $a_i$ `&` $b_i$, for the $i$-th bits of the output `R`, `A`, and `B`, respectively. Perform this bitwise operation as a collection of 32 AND gates, where each AND gate is responsible for one of the 32 resultant bits.
 * OR: Similarly, the OR block is a collection of 32 OR gates.
-* The add/subtract block is a significantly more complex block than the AND or OR blocks; its design is the subject of the [next section](#sec-adder-subtractor). For now, we note that a subtractor circuit is very similar to an adder, hence why we provide a single circuit that is capable of either operation.
+* The add/subtract block is a significantly more complex block than the AND or OR blocks; its design is the subject of the [next section](#learning-outcomes-1). For now, we note that a subtractor circuit is very similar to an adder, hence why we provide a single circuit that is capable of either operation.
 
 ## Summary
 

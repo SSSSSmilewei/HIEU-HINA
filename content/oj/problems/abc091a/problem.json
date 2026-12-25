@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc091a",
-  "title": "Two Coins",
+  "title": "两枚硬币",
+  "titleEn": "Two Coins",
   "kind": "io",
   "languages": [
     "c",
@@ -578,6 +579,6 @@
   "tags": [
     "implementation"
   ],
-  "statementEn": "An elementary school student Takahashi has come to a variety store.\n\nHe has two coins, $A-yen$ and $B-yen$ $coins (yen$ is the currency of $Japan)$, and wants to buy a toy that costs C yen. Can he buy it?\n\nNote that he lives in Takahashi Kingdom, and may have coins that do not exist in Japan.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B C\n\n### Output\n\nIf Takahashi can buy the toy, print `Yes`; if he cannot, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n50 100 120\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n500 100 1000\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n19 123 143\n\nOutput:\nNo\n```\n\n**Example 4**\n\n```text\nInput:\n19 123 142\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* All input values are integers.\n* $1 \\leq A$, $B \\leq 500$\n* $1 \\leq C \\leq 1000$\n",
+  "statementEn": "An elementary school student Takahashi has come to a variety store.\n\nHe has two coins, A-yen and B-yen coins (yen is the currency of Japan), and wants to buy a toy that costs C yen. Can he buy it?\n\nNote that he lives in Takahashi Kingdom, and may have coins that do not exist in Japan.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nA B C\n\n### Output\n\nIf Takahashi can buy the toy, print `Yes`; if he cannot, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n50 100 120\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n500 100 1000\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n19 123 143\n\nOutput:\nNo\n```\n\n**Example 4**\n\n```text\nInput:\n19 123 142\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* All input values are integers.\n* $1 \\leq A$, $B \\leq 500$\n* $1 \\leq C \\leq 1000$\n",
   "rating": 500
 }

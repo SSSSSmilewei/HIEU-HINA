@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-451a",
-  "title": "Game With Sticks",
+  "title": "木棍游戏",
+  "titleEn": "Game With Sticks",
   "kind": "io",
   "languages": [
     "c",

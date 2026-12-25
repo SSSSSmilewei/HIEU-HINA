@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-658a",
-  "title": "Bear and Reverse Radewoosh",
+  "title": "小熊与反向 Radewoosh",
+  "titleEn": "Bear and Reverse Radewoosh",
   "kind": "io",
   "languages": [
     "c",

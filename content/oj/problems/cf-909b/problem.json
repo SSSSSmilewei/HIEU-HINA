@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-909b",
-  "title": "Segments",
+  "title": "线段",
+  "titleEn": "Segments",
   "kind": "io",
   "languages": [
     "c",

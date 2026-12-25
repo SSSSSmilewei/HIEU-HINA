@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1143b",
-  "title": "Nirvana",
+  "title": "涅槃",
+  "titleEn": "Nirvana",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc105b",
-  "title": "Cakes and Donuts",
+  "title": "蛋糕与甜甜圈",
+  "titleEn": "Cakes and Donuts",
   "kind": "io",
   "languages": [
     "c",

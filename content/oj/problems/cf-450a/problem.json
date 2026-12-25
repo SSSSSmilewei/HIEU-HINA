@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-450a",
-  "title": "Jzzhu and Children",
+  "title": "Jzzhu 与孩子们",
+  "titleEn": "Jzzhu and Children",
   "kind": "io",
   "languages": [
     "c",

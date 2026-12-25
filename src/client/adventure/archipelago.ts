@@ -211,7 +211,7 @@ export interface ArchipelagoLayout {
   W: number;
   H: number;
   spots: WorldSpot[];
-  /** 自由航路：两座岛的下标（不分先后，只是海图上的航线） */
+  /** 航路：两座岛的下标，按学习顺序相连（只是推荐顺序，九座岛都能直接去） */
   routes: [number, number][];
   /** 玫瑰罗盘的位置（左上角） */
   rose: { x: number; y: number };
@@ -223,49 +223,26 @@ export interface ArchipelagoLayout {
 /** 世界海图上岛的像素格放大倍数 */
 export const WORLD_K = 4;
 
-/** 横屏：九座岛按地理气候分布（北边冰原、南边沙丘与神殿、东边星象与符文），按 module.id 绑定，重排学习顺序不打乱地貌 */
+/**
+ * 横屏：九座岛的位置，按 module.id 绑定，写的顺序就是学习顺序（1 → 9）。
+ * 从左上角出发，沿一条不交叉的航线走到右下角；冰原（二分）仍在北边、沙丘（贪心）仍在南边。
+ * 调整学习顺序时要跟着改这里，否则编号和航线又会对不上。
+ */
 const SPOT_BY_ID: Record<string, [number, number]> = {
-  "enum-simulate": [205, 545],
-  greedy: [455, 850],
-  sorting: [255, 200],
-  "binary-search": [665, 165],
-  "graph-search": [690, 520],
-  "dp-intro": [930, 845],
-  math: [1110, 215],
-  strings: [1160, 560],
-  combinatorics: [1300, 875],
+  "enum-simulate": [300, 200],
+  strings: [215, 590],
+  sorting: [560, 480],
+  greedy: [610, 860],
+  "binary-search": [860, 165],
+  math: [1270, 215],
+  "graph-search": [1150, 520],
+  "dp-intro": [970, 865],
+  combinatorics: [1300, 810],
 };
 const LAND_SPOTS: [number, number][] = Object.values(SPOT_BY_ID);
-const ROUTES_BY_ID: [string, string][] = [
-  ["enum-simulate", "sorting"],
-  ["enum-simulate", "graph-search"],
-  ["enum-simulate", "greedy"],
-  ["sorting", "binary-search"],
-  ["binary-search", "graph-search"],
-  ["binary-search", "math"],
-  ["graph-search", "strings"],
-  ["graph-search", "dp-intro"],
-  ["greedy", "graph-search"],
-  ["greedy", "dp-intro"],
-  ["math", "strings"],
-  ["strings", "combinatorics"],
-  ["dp-intro", "combinatorics"],
-];
-const LAND_ROUTES: [number, number][] = [
-  [0, 2],
-  [0, 4],
-  [0, 1],
-  [2, 3],
-  [3, 4],
-  [3, 6],
-  [4, 7],
-  [4, 5],
-  [1, 4],
-  [1, 5],
-  [6, 7],
-  [7, 8],
-  [5, 8],
-];
+
+/** 航路：按学习顺序把相邻编号的岛连起来 */
+const chainRoutes = (n: number): [number, number][] => Array.from({ length: Math.max(0, n - 1) }, (_, i) => [i, i + 1]);
 
 /** 每座岛的大小（格）：按题量略有大小，题多的岛大一些（上下限夹住） */
 function islandSize(total: number, i: number): { cw: number; ch: number } {
@@ -286,33 +263,24 @@ export function archipelagoLayout(totals: number[], portrait: boolean, ids?: rea
       const [x, y] = hit ?? [1500, 160 + extra++ * 240];
       return { x, y, ...islandSize(t, i) };
     });
-    let routes: [number, number][];
-    if (ids && ids.length === n) {
-      const idxOf = new Map(ids.map((id, i) => [id, i]));
-      routes = ROUTES_BY_ID.map(([a, b]) => [idxOf.get(a), idxOf.get(b)] as const)
-        .filter((p): p is [number, number] => p[0] !== undefined && p[1] !== undefined)
-        .map(([a, b]) => [a, b]);
-    } else {
-      routes = LAND_ROUTES.filter(([a, b]) => a < n && b < n);
-    }
     return {
       W: Math.max(W, ...spots.map((s) => s.x + 220)),
       H: Math.max(H, ...spots.map((s) => s.y + 200)),
       spots,
-      routes,
+      routes: chainRoutes(n),
       rose: { x: 30, y: 800 },
       clouds: [
-        { x: 440, y: 40, w: 56 },
-        { x: 900, y: 400, w: 44 },
-        { x: 40, y: 360, w: 40 },
+        { x: 500, y: 40, w: 56 },
+        { x: 850, y: 400, w: 44 },
+        { x: 30, y: 330, w: 40 },
         { x: 1300, y: 50, w: 48 },
         { x: 650, y: 960, w: 50 },
       ],
       boats: [
-        { x: 420, y: 400 },
-        { x: 935, y: 610 },
-        { x: 880, y: 110 },
-        { x: 1110, y: 960 },
+        { x: 60, y: 400 },
+        { x: 560, y: 270 },
+        { x: 820, y: 660 },
+        { x: 1390, y: 400 },
       ],
     };
   }
@@ -321,15 +289,12 @@ export function archipelagoLayout(totals: number[], portrait: boolean, ids?: rea
   const top = 170;
   const gap = 268;
   const spots: WorldSpot[] = totals.map((t, i) => ({ x: i % 2 ? 490 : 230, y: top + i * gap, ...islandSize(t, i) }));
-  const routes: [number, number][] = [];
-  for (let i = 0; i + 1 < n; i++) routes.push([i, i + 1]);
-  for (let i = 0; i + 2 < n; i += 3) routes.push([i, i + 2]);
   const H = top + Math.max(0, n - 1) * gap + 230;
   return {
     W,
     H,
     spots,
-    routes,
+    routes: chainRoutes(n),
     rose: { x: 560, y: 24 },
     clouds: Array.from({ length: Math.ceil(n / 2) }, (_, j) => ({ x: j % 2 ? 40 : 430, y: 300 + j * gap * 2, w: 40 })),
     boats: Array.from({ length: Math.floor(n / 2) }, (_, j) => ({ x: j % 2 ? 560 : 70, y: top + 130 + j * gap * 2 })),

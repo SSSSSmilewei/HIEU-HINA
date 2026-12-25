@@ -15,7 +15,7 @@
 
 We are going to dive down to the next level of abstraction and cover the RISC-V instruction set architecture and the RISC-V assembly language. Early in the class, we discussed The Great Idea of Abstraction (see the figure below): layering different levels of abstraction to represent complex compute systems.
 
-![Layered abstraction diagram: compiler, assembler, then machine code above an ISA line, with hardware architecture and logic circuits below. The right side shows matching examples from C and RISC-V assembly through binary, a processor block diagram, and NAND gate logic.](https://notes.cs61c.org/content/rv-intro/../great-ideas/images/1-abstraction.png)
+![Layered abstraction diagram: compiler, assembler, then machine code above an ISA line, with hardware architecture and logic circuits below. The right side shows matching examples from C and RISC-V assembly through binary, a processor block diagram, and NAND gate logic.](/learn/cs61c/assets/great-ideas-1-abstraction.webp)
 
 *Great Idea #1: Abstraction.*
 
@@ -25,7 +25,7 @@ At the top, there is a high-level language (like C). Below that is the assembly 
 
 There are always _well-defined interfaces_ between these layers. In this unit, we focus on the **instruction set architecture (ISA)**, which defines how software interfaces with hardware.
 
-![Software stack from application and operating system through compiler and assembler down to an Instruction Set Architecture bar, with hardware layers below spanning processor, memory, I/O, datapath, digital and circuit design, transistors, and fabrication. The center region, from Digital Design to Operating Systems is highlighted as a focus for this course.](https://notes.cs61c.org/content/rv-intro/../great-ideas/images/old-school-machine-structures.png)
+![Software stack from application and operating system through compiler and assembler down to an Instruction Set Architecture bar, with hardware layers below spanning processor, memory, I/O, datapath, digital and circuit design, transistors, and fabrication. The center region, from Digital Design to Operating Systems is highlighted as a focus for this course.](/learn/cs61c/assets/great-ideas-old-school-machine-structures.webp)
 
 *Great Idea #1: Abstraction.*
 
@@ -93,7 +93,7 @@ We teach RISC-V in our class because it is simple and elegant–both for underst
 
 [^teaching]: Professors Patterson and Krste Asanović began the RISC-V project in 2010 as part of the Par Lab to develop open research and teaching at UC Berkeley. One of the project outputs was a four-course sequence for undergraduate and graduate students, which eventually developed into our UC Berkeley computer architecture curriculum today. Read more on the [RISC-V About page](https://riscv.org/about/) and in the [RISC-V Genealogy Report](https://riscv.org/about/genealogy/).
 
-[^green-card]: The ["RISC-V green card"](#sec-green-card) in these course notes is longer than one page, due to the accessible web format. For a two-sided reference card with the same information, check out the PDF reference card on our course website.
+[^green-card]: The ["RISC-V green card"](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card) in these course notes is longer than one page, due to the accessible web format. For a two-sided reference card with the same information, check out the PDF reference card on our course website.
 
 ## Elements of Architecture: Processor, Registers, and Memory
 
@@ -119,11 +119,11 @@ We teach RISC-V in our class because it is simple and elegant–both for underst
 
 In order to learn an ISA, we must first understand the figure below, which shows a conceptual layout of a computer:
 
-* A **processor** (e.g., a **Central Processing Unit**, or CPU), responsible for computing. Inside the processor, there is a **control unit** and a **data path**. The main elements of the data path are the **registers** and the execution unit, typically called the **Arithmetic Logic Unit** (ALU). We will discuss all these details [soon](#sec-single-cycle).
+* A **processor** (e.g., a **Central Processing Unit**, or CPU), responsible for computing. Inside the processor, there is a **control unit** and a **data path**. The main elements of the data path are the **registers** and the execution unit, typically called the **Arithmetic Logic Unit** (ALU). We will discuss all these details [soon](#learning-outcomes).
 * **Main memory**, responsible for long-term data storage.
 * **I/O Devices**, i.e., Input/Output Devices like keyboards, displays, etc.
 
-![Block diagram of a von Neumann-style machine: a processor box contains control and datapath with PC, registers, and ALU; main memory stores bytes; labeled arrows for addresses, read data, write data, and read-write control connect processor and memory, with separate input and output paths to memory.](https://notes.cs61c.org/content/rv-intro/../great-ideas/images/von-neumann.png)
+![Block diagram of a von Neumann-style machine: a processor box contains control and datapath with PC, registers, and ALU; main memory stores bytes; labeled arrows for addresses, read data, write data, and read-write control connect processor and memory, with separate input and output paths to memory.](/learn/cs61c/assets/great-ideas-von-neumann.webp)
 
 *Basic computer layout (See: [von Neumann architecture](https://en.wikipedia.org/wiki/Von_Neumann_architecture)).*
 
@@ -140,17 +140,17 @@ Consider that the speed of light (approximately $3.0 \times 10^8$ m/s), which ph
 
 [^memory-laptop]: 2-64 GB of memory on modern laptops.
 
-![Latency analogy chart mapping memory levels from registers through caches, RAM, disk, and tape to increasing nanosecond delays, paired with human-scale time and distance metaphors such as head versus campus, Sacramento, Pluto, and Andromeda.](https://notes.cs61c.org/content/rv-intro/../great-ideas/images/3-locality.png)
+![Latency analogy chart mapping memory levels from registers through caches, RAM, disk, and tape to increasing nanosecond delays, paired with human-scale time and distance metaphors such as head versus campus, Sacramento, Pluto, and Andromeda.](/learn/cs61c/assets/great-ideas-3-locality.webp)
 
 *Great Idea 3: The Principle of Locality / Memory Hierarchy*
 
 ### Memory Hierarchy
 
-Each ISA specifies a predetermined number of hardware registers, defining how each of the registers should be used for instruction execution. RISC-V defines 32 registers; read more in the [next section](#sec-rv32i-registers).
+Each ISA specifies a predetermined number of hardware registers, defining how each of the registers should be used for instruction execution. RISC-V defines 32 registers; read more in the [next section](#rv32i-registers).
 
 Remember the picture of the principal memory hierarchy in the figure below:
 
-![Pyramid of the memory hierarchy from CPU core, registers, and L1 through L3 cache at the narrow top, DRAM main memory in the middle, and SSD, flash, magnetic disks, and virtual memory toward the wide base, with notes on speed, cost, and capacity at each tier.](https://notes.cs61c.org/content/rv-intro/../great-ideas/images/3-memory-hierarchy.png)
+![Pyramid of the memory hierarchy from CPU core, registers, and L1 through L3 cache at the narrow top, DRAM main memory in the middle, and SSD, flash, magnetic disks, and virtual memory toward the wide base, with notes on speed, cost, and capacity at each tier.](/learn/cs61c/assets/great-ideas-3-memory-hierarchy.webp)
 
 *Great Idea 3: The Principle of Locality / Memory Hierarchy*
 
@@ -162,7 +162,7 @@ Let's go back to Jim Gray’s storage latency analogy[^great-ideas] in the figur
 
 [^great-ideas]: At some point, we will go back and write in Great Ideas (our introductory lecture). 
 
-We only have a small number of registers–they are extremely fast and share precious real estate with the processor core, making them extremely expensive.  Designing an ISA (and an associated architecture) therefore involves a careful (?) tango (?) of performing operations on data in registers where possible, and spacing out limited but hefty trips to memory and disk. We revisit this careful tango in a [later section](#sec-memory-hierarchy-revisited).
+We only have a small number of registers–they are extremely fast and share precious real estate with the processor core, making them extremely expensive.  Designing an ISA (and an associated architecture) therefore involves a careful (?) tango (?) of performing operations on data in registers where possible, and spacing out limited but hefty trips to memory and disk. We revisit this careful tango in a [later section](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-memory-hierarchy-revisited).
 
 ## RISC-V ISA
 
@@ -178,7 +178,7 @@ We only have a small number of registers–they are extremely fast and share pre
 
 >
 
-Recall from [earlier](#sec-isa-note) that an ISA specifies assembly language instructions, machine instructions, and fundamental architecture features.
+Recall from [earlier](#instruction-set-architecture) that an ISA specifies assembly language instructions, machine instructions, and fundamental architecture features.
 
 ### Defining the RISC-V Instruction Set
 
@@ -215,11 +215,11 @@ A **machine instruction** is the bit representation of an assembly instruction. 
 00000000001100010000000010110011
 ```
 
-These machine code bits specify how the computer architecture should perform arithmetic, read/write registers, access memory, transfer control, etc. We discuss machine instruction specifications in a [later section](#sec-machine-instructions).
+These machine code bits specify how the computer architecture should perform arithmetic, read/write registers, access memory, transfer control, etc. We discuss machine instruction specifications in a [later section](/courses/cs61c/learn/lec13#learning-outcomes).
 
 ### RV32I Registers
 
-What defines "fundamental architecture features"? For now, we introduce **registers**; we leave [memory access](#sec-load-store) and [instruction execution](#sec-rv-pc) to later sections.
+What defines "fundamental architecture features"? For now, we introduce **registers**; we leave [memory access](/courses/cs61c/learn/lec10#learning-outcomes) and [instruction execution](/courses/cs61c/learn/lec11#learning-outcomes) to later sections.
 
 The RISC-V ISA specifies **32 registers**.
 
@@ -229,7 +229,7 @@ The RISC-V ISA specifies **32 registers**.
 
 #### Register size
 
-Remember a concept we discussed earlier in the course: the [hardware word](#sec-words). Word size also determines **register size**. In the RV32I ISA, the word size is 32 bits, meaning that each RV32I register is **32 bits wide**.
+Remember a concept we discussed earlier in the course: the [hardware word](/courses/cs61c/learn/lec06#words-endianness). Word size also determines **register size**. In the RV32I ISA, the word size is 32 bits, meaning that each RV32I register is **32 bits wide**.
 
 [^goldilocks]: From the [British fairy tale](https://en.wikipedia.org/wiki/Goldilocks_and_the_Three_Bears): "This porridge is too hot; This porridge is too cold; this porridge is just right."
 
@@ -245,7 +245,7 @@ For now, we define one very important register: register `x0`, which has registe
 
 ### Assembly Language vs. Higher-Level Language
 
-You may find this section more helpful after you see some examples of assembly [in our next section](#sec-rv-arithmetic).
+You may find this section more helpful after you see some examples of assembly [in our next section](#learning-outcomes-3).
 
 The compiler translates from higher-level languages like C and Java down to assembly, so RISC-V instructions are often **closely related** to common higher-level language operations. However, higher-level languages abstract away components of the architecture. The table below notes the key differences.
 
@@ -295,7 +295,7 @@ By contrast, in assembly the operation is precisely determined by the opname. Fo
 
 Generally, assembly instructions have a very rigid format. Consider **arithmetic and logical instructions** like addition (`add`), bitwise AND (`and`), etc., which operate on two registers and store the result in a third register. These instructions always follow the same rigid syntax shown in the figure below:
 
-![Syntax template for an R-type instruction: opname rd rs1 rs2 with braces labeling operation, destination register, first source register, and second source register.](https://notes.cs61c.org/content/rv-intro/images/r-type-arithmetic.png)
+![Syntax template for an R-type instruction: opname rd rs1 rs2 with braces labeling operation, destination register, first source register, and second source register.](/learn/cs61c/assets/rv-intro-r-type-arithmetic.webp)
 
 *R-Type instructions (arithmetic and logical involving two source registers).*
 
@@ -312,7 +312,7 @@ The fields are separated by spaces[^commas], in order:
 
 [^commas]: Stylistically, assembly instructions can include commas. In RISC-V, commas are not needed. We stick to a space-only convention in this course.
 
-The full set of instructions that follow the format in the figure above are located on the [RISC-V green card](#sec-green-card-arithmetic). For now, we focus on two instructions in the table below:
+The full set of instructions that follow the format in the figure above are located on the [RISC-V green card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card-arithmetic). For now, we focus on two instructions in the table below:
 
 | Instruction | Name | Description[^verilog] |
 | :-- | :-- | :-- |
@@ -331,7 +331,7 @@ is equivalent to the C statement `a = b + c;` for 32-bit integers[^signed-unsign
 
 [^signed-unsigned]: You will see later that signed and unsigned addition and subtraction are implemented with the same hardware circuit.
 
-![Addition example pairing RISC-V add x1 x2 x3 with C a = b + c, with arrows from x1 to a, x2 to b, and x3 to c.](https://notes.cs61c.org/content/rv-intro/images/rv32i-add.png)
+![Addition example pairing RISC-V add x1 x2 x3 with C a = b + c, with arrows from x1 to a, x2 to b, and x3 to c.](/learn/cs61c/assets/rv-intro-rv32i-add.webp)
 
 *Addition instruction `add` in RISC-V and C.*
 
@@ -341,7 +341,7 @@ Subtraction works _almost_ the same way, using the operation sub. If you want to
 sub x4 x5 x6
 ```
 
-![Subtraction example pairing RISC-V sub x4 x5 x6 with C d = e - f, with arrows linking destination and source registers to variables and a note that operand order matters.](https://notes.cs61c.org/content/rv-intro/images/rv32i-sub.png)
+![Subtraction example pairing RISC-V sub x4 x5 x6 with C d = e - f, with arrows linking destination and source registers to variables and a note that operand order matters.](/learn/cs61c/assets/rv-intro-rv32i-sub.webp)
 
 *Subtraction instruction `sub` in RISC-V and C.*
 
@@ -352,7 +352,7 @@ sub x4 x5 x6
 
 #### RISC Arithmetic: Examples
 
-As mentioned [earlier](#tab-hll-vs-assembly), a single line of C may translate into several lines of RISC-V. Consider the C integer arithmetic statement:
+As mentioned [earlier](#assembly-language-vs-higher-level-language), a single line of C may translate into several lines of RISC-V. Consider the C integer arithmetic statement:
 
 ```c
 a = b + c + d - e;
@@ -377,7 +377,7 @@ f = (g + h) - (i + j);
 
 >
 
-![C line f = (g + h) - (i + j) with register names under each variable: x19 for f, x20 through x23 for g through j.](https://notes.cs61c.org/content/rv-intro/images/example-2.png)
+![C line f = (g + h) - (i + j) with register names under each variable: x19 for f, x20 through x23 for g through j.](/learn/cs61c/assets/rv-intro-example-2.webp)
 
 *Mapping of C variables to RISC-V registers.*
 
@@ -418,18 +418,18 @@ sub x19 x19 x23
 
 Immediates appear often in code; hence, they have separate instructions (see the figure below).
 
-![Syntax template for an I-type arithmetic or logical instruction: opname rd rs1 imm with braces labeling operation, destination, first source register, and immediate operand.](https://notes.cs61c.org/content/rv-intro/images/i-type-arithmetic.png)
+![Syntax template for an I-type arithmetic or logical instruction: opname rd rs1 imm with braces labeling operation, destination, first source register, and immediate operand.](/learn/cs61c/assets/rv-intro-i-type-arithmetic.webp)
 
 *Arithmetic and Logical I-Type instructions involving one source register and one immediate.*
 
-Like [before](#fig-r-type), fields are separated by spaces[^commas], in order:
+Like [before](/courses/cs61c/learn/lec13#r-type-fields), fields are separated by spaces[^commas], in order:
 
 * `opname`: The operation name
 * `rd`: The destination register, i.e., the operand to which we store the result of the operation.
 * `rs1`: The "source1" register, i.e., the first source operand for the operation.
 * `imm`: The immediate (numeric constant).
 
-The full set of instructions that follow the format in the figure above are located on the [RISC-V green card](#sec-green-card-arithmetic). 
+The full set of instructions that follow the format in the figure above are located on the [RISC-V green card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card-arithmetic). 
 
 #### `addi` instruction
 
@@ -447,7 +447,7 @@ addi x3, x4, 10
 
 is equivalent to the C statement `f = g + 10;`, where `f` and `g` are 32-bit integers (see the figure below).
 
-![Add-immediate example pairing RISC-V addi x3 x4 10 with C f = g + 10, with arrows from x3 to f and x4 to g and matching emphasis on constant 10.](https://notes.cs61c.org/content/rv-intro/images/rv32i-addi.png)
+![Add-immediate example pairing RISC-V addi x3 x4 10 with C f = g + 10, with arrows from x3 to f and x4 to g and matching emphasis on constant 10.](/learn/cs61c/assets/rv-intro-rv32i-addi.webp)
 
 *Add immediate instruction in RISC-V and C.*
 
@@ -472,7 +472,7 @@ addi x3 x4 -10
 > is equivalent to the C statement `f = g - 10;` where `f` and `g` are 32-bit integers (see the figure below).
 >
 
-![Subtraction via add-immediate example pairing RISC-V addi x3 x4 -10 with C f = g - 10, showing negative immediate as the subtracted constant.](https://notes.cs61c.org/content/rv-intro/images/rv32i-subi.png)
+![Subtraction via add-immediate example pairing RISC-V addi x3 x4 -10 with C f = g - 10, showing negative immediate as the subtracted constant.](/learn/cs61c/assets/rv-intro-rv32i-subi.webp)
 
 *Add immediate instruction in RISC-V and C with negative values.*
 
@@ -480,14 +480,14 @@ addi x3 x4 -10
 
 ### Using `x0` to reduce our instruction set
 
-We have [previously discussed](#sec-x0) the zero register `x0`. Hardwiring register `x0` to the value zero proves extremely useful for reusing `add` and `addi` for very common C operations.
+We have [previously discussed](#the-zero-register) the zero register `x0`. Hardwiring register `x0` to the value zero proves extremely useful for reusing `add` and `addi` for very common C operations.
 Two toy examples are shown in the two figures below:
 
-![Register-move idiom showing RISC-V add x3 x4 x0 equivalent to C f = g, with x0 highlighted as zero and arrows from x3 and x4 to f and g.](https://notes.cs61c.org/content/rv-intro/images/rv32i-x0-mv.png)
+![Register-move idiom showing RISC-V add x3 x4 x0 equivalent to C f = g, with x0 highlighted as zero and arrows from x3 and x4 to f and g.](/learn/cs61c/assets/rv-intro-rv32i-x0-mv.webp)
 
 *To assign the C integer variable `f` to the value of another integer variable `g`, we _could_ use `add` with `x0` as a source operand (though we don't in practice[^mv]).*
 
-![Load-immediate idiom showing RISC-V addi x3 x0 0xff equivalent to C f = 0xff, with an arrow from destination register x3 to variable f and x0 as the source register with zero value.](https://notes.cs61c.org/content/rv-intro/images/rv32i-x0-li.png)
+![Load-immediate idiom showing RISC-V addi x3 x0 0xff equivalent to C f = 0xff, with an arrow from destination register x3 to variable f and x0 as the source register with zero value.](/learn/cs61c/assets/rv-intro-rv32i-x0-li.webp)
 
 *To assign the variable `f` to a numeric constant, use `addi` with `x0` as the source register operand.*
 
@@ -497,7 +497,7 @@ We have just seen several cases where common C statements translate into other i
 
 **Pseudoinstructions** are convenient instructions in RISC-V. Pseudoinstructions help compilers more directly translate higher-level language code into assembly instructions (really!), but by themselves they are not real instructions.
 
-Consider two examples below (and see the full set in the [RISC-V green card](#tab-rv32i-pseudoinstructions)).
+Consider two examples below (and see the full set in the [RISC-V green card](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-pseudoinstructions)).
 
 | Pseudoinstruction | Name | Description | Translation |
 | :--- | :--- | :--- | :--- |
@@ -506,7 +506,7 @@ Consider two examples below (and see the full set in the [RISC-V green card](#ta
 | `nop` | No OPeration | do nothing[^nop] | `addi x0 x0 0` |
 
 [^mv]: Why `addi` with immediate `0` and not `add` with `x0` (as in the figure below)? See the [ASM manual on GitHub](https://github.com/riscv-non-isa/riscv-asm-manual/blob/main/src/asm-manual.adoc#pseudoinstructions).
-[^lui]: This description is incomplete given the range of `imm` in `addi`. See the [green-card](#tab-rv32i-pseudoinstructions) and a [later section](#sec-li-lui) for the full translation of load immediates.
+[^lui]: This description is incomplete given the range of `imm` in `addi`. See the [green-card](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-pseudoinstructions) and a [later section](/courses/cs61c/learn/lec14#load-immediate-pseudoinstruction) for the full translation of load immediates.
 [^nop]: We will see later how a "no-op" instruction can improve hardware performance (really).
 
 When assembling to machine instructions, the assembler replaces pseudoinstructions with their real instruction counterpart.
@@ -524,20 +524,20 @@ When assembling to machine instructions, the assembler replaces pseudoinstructio
 
 >
 
-We recommend reviewing the [C Bitwise Operations](#sec-c-bitwise-ops) before continuing.
+We recommend reviewing the [C Bitwise Operations](/courses/cs61c/learn/lec06#learning-outcomes) before continuing.
 
-We have [previously discussed](#sec-hll-vs-assembly) that in RISC-V, operations determine “type,” i.e., how register contents are treated (see [this table](#tab-hll-vs-assembly)). Next, we will see how this concept applies to RISC-V's instruction set for bitwise operations.
+We have [previously discussed](#assembly-language-vs-higher-level-language) that in RISC-V, operations determine “type,” i.e., how register contents are treated (see [this table](#assembly-language-vs-higher-level-language)). Next, we will see how this concept applies to RISC-V's instruction set for bitwise operations.
 
 ### Bitwise Operations
 
-As [before](#sec-bitwise-ops-defined), **bitwise operations** are performed on n-bit operands **one bit at a time**.
+As [before](/courses/cs61c/learn/lec06#c-bitwise-operations), **bitwise operations** are performed on n-bit operands **one bit at a time**.
 
 The RV32I ISA provides instructions for common bitwise operations.[^green-card] the table below shows that most bitwise operations correspond to two instructions:
 
 * **RISC-V: Register**. Perform the bitwise operation on two register operands `rs1` and `rs2`, and store the result in a destination register `rd`.
 * **RISC-V: Immediate**. Perform the bitwise operation on one register operand `rs1` and an immediate `imm`, and store the result in a destination register `rd`.
 
-[^green-card]: See the full set of arithmetic instructions on the [RISC-V green card](#sec-green-card).
+[^green-card]: See the full set of arithmetic instructions on the [RISC-V green card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card).
 
 In the table below, hover over each footnote to jump to the corresponding section on this page.
 
@@ -550,15 +550,15 @@ In the table below, hover over each footnote to jump to the corresponding sectio
 | **Shift left**[^sll] | `sll rd rs1 rs2` | `slli rd rs1 imm` |
 | **Shift right**[^srl-sra] | `srl rd rs1 rs2` <br> `sra rd rs1 rs2` | `srli rd rs1 imm` <br> `srai rd rs1 imm` |
 
-[^not]: See the [`not` pseudoinstruction](#sec-rv32i-not).
+[^not]: See the [`not` pseudoinstruction](#the-not-pseudoinstruction).
 
-[^sll]: See [shift left](#sec-rv32i-sll).
+[^sll]: See [shift left](#shift-left).
 
-[^srl-sra]: See [shift right](#sec-rv32i-srl-sra).
+[^srl-sra]: See [shift right](#shift-right).
 
 #### The `not` pseudoinstruction
 
-In RISC-V, bitwise NOT is a [pseudoinstruction](#sec-pseudoinstructions) and corresponds to a bitwise XOR with the immediate `-1`:
+In RISC-V, bitwise NOT is a [pseudoinstruction](#pseudoinstructions) and corresponds to a bitwise XOR with the immediate `-1`:
 
 | Pseudoinstruction | Name | Description | Translation |
 | :--- | :--- | :--- | :--- |
@@ -567,12 +567,12 @@ In RISC-V, bitwise NOT is a [pseudoinstruction](#sec-pseudoinstructions) and cor
 Notes:
 
 * A bitwise NOT of the value `R[rs1]` is defined as a bitwise inversion of all 32 bits of register `rs1`.
-* Recall from our discussion of [XOR properties](#tab-bitwise-props) that for a single bit `x`, the expression `x XOR 1` (`x ^ 1`) **inverts** `x`.
+* Recall from our discussion of [XOR properties](/courses/cs61c/learn/lec06#properties-of-bitwise-operations) that for a single bit `x`, the expression `x XOR 1` (`x ^ 1`) **inverts** `x`.
 * The immediate `-1` has 32-bit two's complement signed integer representation `0b 1111 1111 1111 1111 1111 1111 1111 1111`.
 
 These three notes together explain the figure below.
 
-![Three aligned 32-bit patterns labeled rs1, minus one, and rd showing how the XOR operation with an all-one immediate flips every bit of rs1, turning a value ending in 0111 into a result ending in 1000 in the destination register rd.](https://notes.cs61c.org/content/rv-intro/images/rv32i-not.png)
+![Three aligned 32-bit patterns labeled rs1, minus one, and rd showing how the XOR operation with an all-one immediate flips every bit of rs1, turning a value ending in 0111 into a result ending in 1000 in the destination register rd.](/learn/cs61c/assets/rv-intro-rv32i-not.webp)
 
 *Bitwise NOT is equivalent to XOR with an all-ones immediate.*
 
@@ -590,23 +590,23 @@ These three notes together explain the figure below.
 
 #### Shift left
 
-Like all RISC-V arithmetic instructions, the left-shift operation `sll` must write all 32 bits of the destination register. Recall our discussion of the [left shift operation](#sec-left-shift): the expression `x << n` shifts the bits of `x` left by `n` bits, filling the `n` lower bits with zero. The `sll` operation therefore fills in these new bits with `0`.
+Like all RISC-V arithmetic instructions, the left-shift operation `sll` must write all 32 bits of the destination register. Recall our discussion of the [left shift operation](/courses/cs61c/learn/lec06#c-bitwise-operations): the expression `x << n` shifts the bits of `x` left by `n` bits, filling the `n` lower bits with zero. The `sll` operation therefore fills in these new bits with `0`.
 
 > **Note:** Why no `sla` instruction?
 >
-> `sll` stands for **S**hift **L**eft **L**ogical. See [this note](#sec-why-shift-left) for why shift left logical and shift left arithmetic are equivalent.
+> `sll` stands for **S**hift **L**eft **L**ogical. See [this note](/courses/cs61c/learn/lec06#c-bitwise-operations) for why shift left logical and shift left arithmetic are equivalent.
 >
 
 #### Shift right
 
-Recall our discussion of the [right shift operation](#sec-right-shift): the expression `x >> n` shifts the bits of `x` right by `n` bits, filling the `n` lower bits with zero or one. In C, this was determined by `x`'s **type**. In RISC-V, the **instruction** determines what the lower bits are filled in with.
+Recall our discussion of the [right shift operation](/courses/cs61c/learn/lec06#c-bitwise-operations): the expression `x >> n` shifts the bits of `x` right by `n` bits, filling the `n` lower bits with zero or one. In C, this was determined by `x`'s **type**. In RISC-V, the **instruction** determines what the lower bits are filled in with.
 
-* `srl`, or **S**hift **R**ight **L**ogical (`srli` for immediate). "Zero-extend" and fill the upper bits with `0`. This instruction effectively interprets register `rs1`'s contents as an unsigned integer. Read more in an [earlier section](#sec-right-shift-logical).
-* `sra`, or **S**hift **R**ight **A**rithmetic (`srai` for immediate). Fill in the upper bits with the sign bit of register `rs1`. This instruction effectively interprets register `rs1`'s contents as a signed integer. Read more in an [earlier section](#sec-right-shift-arithmetic).
+* `srl`, or **S**hift **R**ight **L**ogical (`srli` for immediate). "Zero-extend" and fill the upper bits with `0`. This instruction effectively interprets register `rs1`'s contents as an unsigned integer. Read more in an [earlier section](/courses/cs61c/learn/lec06#c-bitwise-operations).
+* `sra`, or **S**hift **R**ight **A**rithmetic (`srai` for immediate). Fill in the upper bits with the sign bit of register `rs1`. This instruction effectively interprets register `rs1`'s contents as a signed integer. Read more in an [earlier section](/courses/cs61c/learn/lec06#c-bitwise-operations).
 
 ### Other RISC-V arithmetic instructions
 
-General multiplication is not included in the base RISC-V ISA but is specified as part of common RISC-V extensions. See the `mul` instruction on the [RISC-V green card](#tab-rv32i-extension).
+General multiplication is not included in the base RISC-V ISA but is specified as part of common RISC-V extensions. See the `mul` instruction on the [RISC-V green card](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-extension).
 
 The circuitry for general multiplication is significantly more complicated than the bitwise left- and right-shift operations discussed above. For similar reasons, we do not discuss division, modulo, and floating point operations.[^curious]
 
@@ -638,7 +638,7 @@ and   x12 x12 x10
 >
 > **B.** `0x3400`.
 >
-> These instructions are the RISC-V translation of the [C practice example](#sec-c-bitwise-practice) when we discussed C bitwise operations. We recommend reviewing that first.
+> These instructions are the RISC-V translation of the [C practice example](/courses/cs61c/learn/lec06#c-bitwise-operations) when we discussed C bitwise operations. We recommend reviewing that first.
 >
 > Each line, explained:
 >
@@ -648,7 +648,7 @@ and   x12 x12 x10
 >
 > 3. `R[x12] >> 0x8` is `0x0034FF00` because the sign bit of `R[x12]` is initially `0`.
 >
-> 4. `R[x12] & R[x10]` is `0x000034FF & 0x0034FF00` is `0x00003400`. See the figure below from the [C practice example](#sec-c-bitwise-practice).
+> 4. `R[x12] & R[x10]` is `0x000034FF & 0x0034FF00` is `0x00003400`. See the figure below from the [C practice example](/courses/cs61c/learn/lec06#c-bitwise-operations).
 >
 
 ## Summary
@@ -679,13 +679,13 @@ The below are abbreviations that will be used in the table:
 * `R[register]`: Value contained in register
 * `inst`: One of the instructions in the table
 
-![Reprint of the RV32I basic arithmetic R-type and I-type instruction table including add, sub, and immediate variants from the RISC-V arithmetic section.](https://notes.cs61c.org/content/rv-intro/#tab-add-sub)
+[See: Reprint of the RV32I basic arithmetic R-type and I-type instruction table including add, sub, and immediate variants from the RISC-V arithmetic section.](#add-and-sub-instructions)
 
-*Basic Arithmetic Instructions (reprint of the table above from [this section](#sec-rv-arithmetic)).*
+*Basic Arithmetic Instructions (reprint of the table above from [this section](#learning-outcomes-3)).*
 
-![Reprint of the RV32I bitwise logical and shift instruction table with register and immediate forms from the bitwise section.](https://notes.cs61c.org/content/rv-intro/#tab-rv-bitwise)
+[See: Reprint of the RV32I bitwise logical and shift instruction table with register and immediate forms from the bitwise section.](#bitwise-operations)
 
-*Basic Bitwise Instructions (reprint of the table above from [this section](#sec-rv-bitwise)).*
+*Basic Bitwise Instructions (reprint of the table above from [this section](#learning-outcomes-4)).*
 
 A RISC-V "immediate" is any numeric constant. For example, `addi t0, t0, 20`, `sw a4, -8(sp)`, and `lw a1, 0x44(t2)` have immediates `20`, `-8`, and `0x44` respectively. Note that there is a limit to the size (number of bits) of an immediate in any given instruction (depends on what type of instruction, more on this soon!). You may also see that there is an “i” at the end of certain instructions, such as `addi`, `slli`, etc. This means that `rs2` becomes an “immediate” or an integer instead of a register. There are immediates in instructions which use an offset such as `sw` and `lw`. When coding in RISC-V, always use the [61C reference card](https://cs61c.org/sp26/pdfs/resources/reference-card.pdf) for the details of each instruction (the reference card is your friend)!
 
@@ -695,7 +695,7 @@ P&H 2.1-2.3
 
 ### Additional References
 
-See the RISC-V manual links on our [RISC-V green card page](#sec-green-card).
+See the RISC-V manual links on our [RISC-V green card page](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card).
 
 ### Exercises
 
@@ -721,7 +721,7 @@ True. See the table above.
 <details>
 <summary>Solution (official)</summary>
 
-False. We have seen [a few examples](#sec-arithmetic-examples) on how to break up longer equations to smaller ones already.
+False. We have seen [a few examples](#risc-arithmetic-examples) on how to break up longer equations to smaller ones already.
 
 </details>
 

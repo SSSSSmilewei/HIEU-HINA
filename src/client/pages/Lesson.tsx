@@ -12,6 +12,7 @@ import { Icon } from "../icons";
 import { isLocalSlug, loadPage, loadPageEn, locate } from "../library";
 import { PracticeList } from "../practice/Practice";
 import { Link } from "../router";
+import { START_PREFACES } from "../../shared/start";
 import { Empty, ErrorBox, Skeleton, useTitle } from "../ui";
 
 /** 条目页：/courses/:slug/learn/:page（:page 是页面 id；没有页面的条目用条目 id） */
@@ -74,6 +75,8 @@ export function LessonPage({ slug, page }: { slug: string; page: string }) {
   const solved = new Set(state?.solved[item.id] ?? []);
   const lastPage = !item.pages.length || at.pageId === item.pages[item.pages.length - 1].id;
   const showPractice = item.practice.length > 0 && oj === false;
+  // 新生任务里的两篇前言：读完要能回到新生任务
+  const startPreface = START_PREFACES.some((p) => p.course === slug && p.item === item.id);
   const sideVideo = videoSide && videos.length > 0 && !panelOpen;
   const player = <VideoPlayer course={slug} item={item.id} sources={videos} side={sideVideo} onSide={setVideoSide} onChanged={reloadVideos} />;
 
@@ -160,6 +163,11 @@ export function LessonPage({ slug, page }: { slug: string; page: string }) {
           <Icon name="check" size={16} stroke={2.2} />
           {done ? "已完成" : "标记完成"}
         </button>
+        {startPreface && (
+          <Link to="/start" className={`btn ${done ? "btn-primary" : "btn-quiet"}`}>
+            {done ? "回到新生任务，继续下一步" : "回到新生任务"}
+          </Link>
+        )}
         {showPractice && !lastPage && (
           <Link to={`/courses/${slug}/learn/${item.pages[item.pages.length - 1].id}#practice`} className="btn btn-quiet">
             去练手（{item.practice.length} 题）

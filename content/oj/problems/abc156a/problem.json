@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc156a",
-  "title": "Beginner",
+  "title": "初学者",
+  "titleEn": "Beginner",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "math",
     "implementation"
   ],
-  "statementEn": "Takahashi is a member of a programming competition site, ButCoder.\n\nEach member of ButCoder is assigned two values: Inner Rating and Displayed Rating.\n\nThe Displayed Rating of a member is equal to their Inner Rating if the member has participated in 10 or more contests. Otherwise, the Displayed Rating will be their Inner Rating minus $100 \\times (10 - K) when$ the member has participated in K contests.\n\nTakahashi has participated in N contests, and his Displayed Rating is R. Find his Inner Rating.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN R\n\n### Output\n\nPrint his Inner Rating.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 2919\n\nOutput:\n3719\n```\n\n**Example 2**\n\n```text\nInput:\n22 3051\n\nOutput:\n3051\n```\n\n### Note\n\n## Constraints\n\n* All values in input are integers.\n* $1 \\leq N \\leq 100$\n* $0 \\leq R \\leq 4111$\n",
+  "statementEn": "Takahashi is a member of a programming competition site, ButCoder.\n\nEach member of ButCoder is assigned two values: Inner Rating and Displayed Rating.\n\nThe Displayed Rating of a member is equal to their Inner Rating if the member has participated in 10 or more contests. Otherwise, the Displayed Rating will be their Inner Rating minus $100 \\times (10 - K)$ when the member has participated in K contests.\n\nTakahashi has participated in N contests, and his Displayed Rating is R. Find his Inner Rating.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN R\n\n### Output\n\nPrint his Inner Rating.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2 2919\n\nOutput:\n3719\n```\n\n**Example 2**\n\n```text\nInput:\n22 3051\n\nOutput:\n3051\n```\n\n### Note\n\n## Constraints\n\n* All values in input are integers.\n* $1 \\leq N \\leq 100$\n* $0 \\leq R \\leq 4111$\n",
   "rating": 500
 }

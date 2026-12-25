@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-998b",
-  "title": "Cutting",
+  "title": "切割",
+  "titleEn": "Cutting",
   "kind": "io",
   "languages": [
     "c",

@@ -4,6 +4,7 @@ import { loadOj } from "../scripts/oj.mjs";
 import type { Env } from "../src/worker/env";
 import worker from "../src/worker/index";
 import type { ProblemList } from "../src/shared/ojBank";
+import { nextInBank } from "../src/client/ide/bankReturn";
 import { allTags, type BankProblem, filterProblems, formatRate, passRate, sortProblems, tagLabel } from "../src/shared/ojMeta";
 
 /** 独立刷题区（故事 5.1） */
@@ -118,5 +119,21 @@ describe("题库排序与标签显示", () => {
     expect(tagLabel("dp")).toBe("动态规划");
     expect(tagLabel("implementation")).toBe("模拟");
     expect(tagLabel("some-new-tag")).toBe("some-new-tag");
+  });
+});
+
+describe("题库：英文标题和下一题", () => {
+  test("中文标题的题也能用英文原名搜到", () => {
+    const p: BankProblem = { id: "cf-4a", title: "西瓜", titleEn: "Watermelon", tags: [], languages: ["c"] };
+    const none = { solved: new Set<string>(), tried: new Set<string>() };
+    expect(filterProblems([p], { q: "waterM" }, none)).toHaveLength(1);
+    expect(filterProblems([p], { q: "西瓜" }, none)).toHaveLength(1);
+    expect(filterProblems([p], { q: "apple" }, none)).toHaveLength(0);
+  });
+  test("下一题：按列表顺序往后找第一道没通过的", () => {
+    const ids = ["a", "b", "c", "d"];
+    expect(nextInBank(ids, "a", new Set(["a", "b"]))).toBe("c");
+    expect(nextInBank(ids, "d", new Set())).toBeNull();
+    expect(nextInBank(ids, "x", new Set(["a"]))).toBe("b");
   });
 });

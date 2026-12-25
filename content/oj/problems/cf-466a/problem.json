@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-466a",
-  "title": "Cheap Travel",
+  "title": "便宜的旅行",
+  "titleEn": "Cheap Travel",
   "kind": "io",
   "languages": [
     "c",

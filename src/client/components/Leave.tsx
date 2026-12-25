@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { addDays } from "../../shared/heatmap";
-import { LEAVE_AHEAD_DAYS, LEAVE_REASON_MAX, LEAVE_STATUS_TEXT, type LeaveStatus, checkLeaveRange } from "../../shared/leave";
+import { LEAVE_AHEAD_DAYS, LEAVE_REASON_MAX, LEAVE_STATUS_TEXT, SIGNED_TODAY, type LeaveStatus, checkLeaveRange } from "../../shared/leave";
 import { api, invalidate, longDay, useApi } from "../api";
 import { Icon } from "../icons";
 import { Dialog, Empty, Skeleton, useConfirm, useDialogClose, useToast } from "../ui";
@@ -30,7 +30,7 @@ export function leaveRange(from: string, to: string): string {
 }
 
 export function LeaveCard() {
-  const { data, reload } = useApi<{ today: string; eveningDays: number[]; leaves: Leave[] }>("/api/leaves");
+  const { data, reload } = useApi<{ today: string; eveningDays: number[]; signedToday?: boolean; leaves: Leave[] }>("/api/leaves");
   const [open, setOpen] = useState(false);
   const toast = useToast();
   const confirm = useConfirm();
@@ -89,6 +89,7 @@ export function LeaveCard() {
         <Dialog title="申请晚自习请假" sub="管理员批准后，签到表上这几天会显示「已请假」，不算缺勤。" onClose={() => setOpen(false)}>
           <LeaveForm
             today={data.today}
+            signedToday={!!data.signedToday}
             eveningDays={data.eveningDays}
             onDone={() => {
               toast("请假申请已提交，等待管理员审批");
@@ -102,16 +103,18 @@ export function LeaveCard() {
   );
 }
 
-function LeaveForm({ today, eveningDays, onDone }: { today: string; eveningDays: number[]; onDone: () => void }) {
+function LeaveForm({ today, signedToday, eveningDays, onDone }: { today: string; signedToday: boolean; eveningDays: number[]; onDone: () => void }) {
   const close = useDialogClose();
-  const [from, setFrom] = useState(today);
-  const [to, setTo] = useState(today);
+  // 今天已经签到的，从明天开始选
+  const first = signedToday ? addDays(today, 1) : today;
+  const [from, setFrom] = useState(first);
+  const [to, setTo] = useState(first);
   const [reason, setReason] = useState("");
   const [photo, setPhoto] = useState<string | null>(null);
   const [photoName, setPhotoName] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
-  const rangeErr = from && to ? checkLeaveRange(from, to, today, eveningDays) : "请选择日期";
+  const rangeErr = !from || !to ? "请选择日期" : signedToday && from === today ? SIGNED_TODAY : checkLeaveRange(from, to, today, eveningDays);
 
   const pick = async (f: File | undefined) => {
     if (!f) return;
@@ -148,7 +151,7 @@ function LeaveForm({ today, eveningDays, onDone }: { today: string; eveningDays:
             className="input"
             type="date"
             value={from}
-            min={today}
+            min={first}
             max={addDays(today, LEAVE_AHEAD_DAYS)}
             onChange={(e) => {
               setFrom(e.target.value);
@@ -163,7 +166,7 @@ function LeaveForm({ today, eveningDays, onDone }: { today: string; eveningDays:
         </label>
       </div>
       <p className="xsmall sub">
-        {rangeErr ?? "这段时间里的每一次晚自习都会算作请假。"}请假要在晚自习之前申请，不能为已经过去的日期补请。
+        {rangeErr ? `${rangeErr}。` : "这段时间里的每一次晚自习都会算作请假。"}{signedToday && !rangeErr && "你今天已经签到，请假从明天起算。"}请假要在晚自习之前申请，不能为已经过去的日期补请。
       </p>
       <label className="field">
         请假原因

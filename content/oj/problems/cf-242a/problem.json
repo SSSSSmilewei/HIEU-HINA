@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-242a",
-  "title": "Heads or Tails",
+  "title": "正面还是反面",
+  "titleEn": "Heads or Tails",
   "kind": "io",
   "languages": [
     "c",

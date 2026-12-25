@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc101c",
-  "title": "Minimization",
+  "title": "最小化",
+  "titleEn": "Minimization",
   "kind": "io",
   "languages": [
     "c",

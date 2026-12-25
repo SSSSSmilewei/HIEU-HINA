@@ -248,7 +248,8 @@ export function attendanceRoutes(api: Router) {
     });
     // 晚自习日里没签到的人（只看校内成员）。names 是缺勤的（旧字段，含义不变：真正没来的人），
     // leave 是没来但请假已批准的（2026-11-30 起）
-    const absent: { day: string; names: string[]; leave: string[] }[] = [];
+    // expected 是当晚应到的人数：为 0 时（当时还没有成员）不能写成「全部签到」（2026-12-24）
+    const absent: { day: string; names: string[]; leave: string[]; expected: number }[] = [];
     const label = (m: { name: string; student_no: string }) => `${m.name}（${m.student_no}）`;
     if (kind !== "venue") {
       for (let d = from; d <= to && d <= today; d = addDays(d, 1)) {
@@ -259,13 +260,14 @@ export function attendanceRoutes(api: Router) {
         const came = new Set(rows.filter((r) => r.day === d && r.kind === "evening").map((r) => r.student_no));
         // 那天晚自习结束时还没注册的人不算缺勤
         const endsAt = eveningState(rule, cnTime(d, "12:00")).endsAt;
-        const missing = members.results.filter((m) => m.created_at <= endsAt && !came.has(m.student_no)).map((m) => ({ ...m, studentNo: m.student_no }));
+        const due = members.results.filter((m) => m.created_at <= endsAt || came.has(m.student_no));
+        const missing = due.filter((m) => !came.has(m.student_no)).map((m) => ({ ...m, studentNo: m.student_no }));
         const split = splitAbsent(d, missing, leaves);
         for (const m of split.onLeave) {
           const p = people.get(m.student_no);
           if (p) p.leave += 1;
         }
-        absent.push({ day: d, names: split.absent.map(label), leave: split.onLeave.map(label) });
+        absent.push({ day: d, names: split.absent.map(label), leave: split.onLeave.map(label), expected: due.length });
       }
     }
     return json({ from, to, kind: kind ?? null, rule: { days: rule.days, window: rule.window }, records, people: [...people.values()], absent });

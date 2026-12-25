@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-703a",
-  "title": "Mishka and Game",
+  "title": "Mishka 与游戏",
+  "titleEn": "Mishka and Game",
   "kind": "io",
   "languages": [
     "c",

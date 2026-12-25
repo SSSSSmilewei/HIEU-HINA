@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-228a",
-  "title": "Is your horseshoe on the other hoof?",
+  "title": "你的马蹄铁在另一只蹄子上吗？",
+  "titleEn": "Is your horseshoe on the other hoof?",
   "kind": "io",
   "languages": [
     "c",

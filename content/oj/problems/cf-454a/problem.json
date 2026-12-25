@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-454a",
-  "title": "Little Pony and Crystal Mine",
+  "title": "小马与水晶矿",
+  "titleEn": "Little Pony and Crystal Mine",
   "kind": "io",
   "languages": [
     "c",

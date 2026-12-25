@@ -128,6 +128,8 @@ export type BankSort = "default" | "difficulty" | "passRate";
 export interface BankProblem {
   id: string;
   title: string;
+  /** 原题的英文标题（标题已译成中文的题才有） */
+  titleEn?: string;
   difficulty?: Difficulty;
   /** 难度分（CF 官方 rating 或 AtCoder 换算等效分），用于同档精细排序 */
   rating?: number;
@@ -185,14 +187,14 @@ export interface BankFilter {
 }
 
 /**
- * 题库列表筛选：搜题号和标题（不分大小写）、难度、标签、我的状态、题单。
+ * 题库列表筛选：搜题号、中文标题和英文标题（不分大小写）、难度、标签、我的状态、题单。
  * mine.solved：我通过的题；mine.tried：我交过但还没通过的题。
  */
 export function filterProblems(all: readonly BankProblem[], f: BankFilter, mine: { solved: ReadonlySet<string>; tried: ReadonlySet<string> }): BankProblem[] {
   const byId = new Map(all.filter((p) => !p.exam).map((p) => [p.id, p]));
   let list: BankProblem[] = f.list ? f.list.problems.map((id) => byId.get(id)).filter((p): p is BankProblem => !!p) : [...byId.values()];
   const q = (f.q ?? "").trim().toLowerCase();
-  if (q) list = list.filter((p) => p.id.toLowerCase().includes(q) || p.title.toLowerCase().includes(q));
+  if (q) list = list.filter((p) => p.id.toLowerCase().includes(q) || p.title.toLowerCase().includes(q) || !!p.titleEn?.toLowerCase().includes(q));
   if (f.difficulty) list = list.filter((p) => p.difficulty === f.difficulty);
   if (f.tag) list = list.filter((p) => p.tags.includes(f.tag!));
   const st = f.status ?? "all";

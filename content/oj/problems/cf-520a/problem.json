@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-520a",
-  "title": "Pangram",
+  "title": "全字母短句",
+  "titleEn": "Pangram",
   "kind": "io",
   "languages": [
     "c",

@@ -563,6 +563,18 @@ describe("公告与比赛卡", () => {
     await call("boot", "DELETE", `/api/admin/notices/${pub.data.id}`);
     expect((await call("lin", "GET", "/api/notices")).data).toHaveLength(1);
   });
+
+  test("只有勾了「需要确认」的公告才要逐个确认；编辑时不传就保持原样", async () => {
+    const { call, member } = setup();
+    await member("lin", "250101001", "林同学");
+    const plain = await call("boot", "POST", "/api/admin/notices", { kind: "notice", title: "普通公告" });
+    const must = await call("boot", "POST", "/api/admin/notices", { kind: "notice", title: "重要公告", mustConfirm: true });
+    const seen = async (id: string) => (await call("lin", "GET", "/api/notices")).data.find((n: { id: string }) => n.id === id);
+    expect(await seen(plain.data.id)).toMatchObject({ mustConfirm: false, confirmed: true });
+    expect(await seen(must.data.id)).toMatchObject({ mustConfirm: true, confirmed: false });
+    expect((await call("boot", "PUT", `/api/admin/notices/${must.data.id}`, { kind: "notice", title: "重要公告（改）" })).status).toBe(200);
+    expect(await seen(must.data.id)).toMatchObject({ title: "重要公告（改）", mustConfirm: true });
+  });
 });
 
 describe("管理员角色", () => {

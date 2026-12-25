@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1031a",
-  "title": "Golden Plate",
+  "title": "金盘子",
+  "titleEn": "Golden Plate",
   "kind": "io",
   "languages": [
     "c",

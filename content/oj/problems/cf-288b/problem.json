@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-288b",
-  "title": "Polo the Penguin and Houses",
+  "title": "企鹅 Polo 与房屋",
+  "titleEn": "Polo the Penguin and Houses",
   "kind": "io",
   "languages": [
     "c",

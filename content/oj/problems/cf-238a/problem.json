@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-238a",
-  "title": "Not Wool Sequences",
+  "title": "非羊毛序列",
+  "titleEn": "Not Wool Sequences",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-371b",
-  "title": "Fox Dividing Cheese",
+  "title": "狐狸分奶酪",
+  "titleEn": "Fox Dividing Cheese",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-114a",
-  "title": "Cifera",
+  "title": "数字",
+  "titleEn": "Cifera",
   "kind": "io",
   "languages": [
     "c",

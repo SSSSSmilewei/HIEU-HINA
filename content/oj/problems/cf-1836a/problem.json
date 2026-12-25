@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1836a",
-  "title": "Destroyer",
+  "title": "破坏者",
+  "titleEn": "Destroyer",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1043a",
-  "title": "Elections",
+  "title": "选举",
+  "titleEn": "Elections",
   "kind": "io",
   "languages": [
     "c",

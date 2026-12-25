@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc177c",
-  "title": "Sum of product of pairs",
+  "title": "成对乘积之和",
+  "titleEn": "Sum of product of pairs",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "math",
     "implementation"
   ],
-  "statementEn": "Given are N integers $A_1, \\ldots, A_N$.\n\nFind the sum of $A_i \\times A_j$ over all $pairs (i$,$j) such$ that $1\\leq i < j \\leq N$, $modulo (10^9+7)$.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n$A_1 \\ldots A_N$\n\n### Output\n\n$Print \\sum_{i=1}^{N-1}\\sum_{j=i+1}^{N}$ A_i A_j, $modulo (10^9+7)$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n1 2 3\n\nOutput:\n11\n```\n\n**Example 2**\n\n```text\nInput:\n4\n141421356 17320508 22360679 244949\n\nOutput:\n437235829\n```\n\n### Note\n\n## Constraints\n\n* $2 \\leq N \\leq 2\\times$ 10^5\n* $0 \\leq A_i \\leq 10^9$\n* All values in input are integers.\n",
+  "statementEn": "Given are N integers $A_1, \\ldots, A_N$.\n\nFind the sum of $A_i \\times A_j$ over all pairs $(i,j)$ such that $1\\leq i < j \\leq N$, modulo $(10^9+7)$.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n$A_1 \\ldots A_N$\n\n### Output\n\nPrint $\\sum_{i=1}^{N-1}\\sum_{j=i+1}^{N}$ $A_i$ $A_j$, modulo $(10^9+7)$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n1 2 3\n\nOutput:\n11\n```\n\n**Example 2**\n\n```text\nInput:\n4\n141421356 17320508 22360679 244949\n\nOutput:\n437235829\n```\n\n### Note\n\n## Constraints\n\n* $2 \\leq N \\leq 2\\times$ 10^5\n* $0 \\leq A_i \\leq 10^9$\n* All values in input are integers.\n",
   "rating": 900
 }

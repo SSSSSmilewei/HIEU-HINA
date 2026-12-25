@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1284c",
-  "title": "New Year and Permutation",
+  "title": "新年与排列",
+  "titleEn": "New Year and Permutation",
   "kind": "io",
   "languages": [
     "c",

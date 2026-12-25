@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-779a",
-  "title": "Pupils Redistribution",
+  "title": "学生重新分配",
+  "titleEn": "Pupils Redistribution",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1225b1",
-  "title": "TV Subscriptions (Easy Version)",
+  "title": "电视订阅（简单版）",
+  "titleEn": "TV Subscriptions (Easy Version)",
   "kind": "io",
   "languages": [
     "c",

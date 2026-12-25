@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-478a",
-  "title": "Initial Bet",
+  "title": "初始下注",
+  "titleEn": "Initial Bet",
   "kind": "io",
   "languages": [
     "c",

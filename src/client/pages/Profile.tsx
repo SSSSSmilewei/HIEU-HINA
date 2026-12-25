@@ -12,6 +12,12 @@ import type { HeatmapPayload, Me } from "../types";
 import { Dialog, ErrorBox, Skeleton, Spinner, useConfirm, useDialogClose, useTitle, useToast } from "../ui";
 
 const GROUP_COLOR: Record<string, string> = { "site:attendance": "var(--l3)", "site:reflection": "var(--l2)", "site:study": "var(--l4)" };
+/** 站内来源是怎么记的，免得只看到名字猜不出意思 */
+const SOURCE_HINT: Record<string, string> = {
+  "site:attendance": "晚自习和大创场地从签到到签退的时长",
+  "site:reflection": "早晨和睡前写下的学习反思，每写一次记一次",
+  "site:study": "完成讲义、作业、题目时记录",
+};
 const colorOf = (s: SourceSeries) => GROUP_COLOR[s.source] ?? "var(--sub)";
 const MONO: Record<string, string> = { github: "GH", "leetcode-cn": "力扣", leetcode: "LC", codeforces: "CF", atcoder: "AT", maimemo: "墨墨", bbdc: "不背", duolingo: "多邻" };
 
@@ -24,7 +30,8 @@ export function ProfilePage({ me, onLogout }: { me: Me; onLogout: () => void }) 
   const toast = useToast();
   const confirm = useConfirm();
 
-  const series = data?.series ?? [];
+  // 没写过反思的人不显示「晨思夜思」这一行
+  const series = (data?.series ?? []).filter((s) => s.source !== "site:reflection" || Object.keys(s.days).length > 0);
   const on = series.filter((s) => !off.has(s.source) && !s.error);
   const grid = useMemo(() => (data ? overview(on, data.today, 53) : null), [data, off]);
   const today = data?.today ?? "";
@@ -90,6 +97,35 @@ export function ProfilePage({ me, onLogout }: { me: Me; onLogout: () => void }) 
           <span className="grow small">还没填班级。签到表要按班级交给学校，点这里补上。</span>
         </a>
       )}
+
+      <div className="grid-2">
+        <section className="card stack" aria-labelledby="acc-h" style={{ gap: 16, alignSelf: "start" }}>
+          <h2 id="acc-h" className="h3">
+            账号
+          </h2>
+          <div className="row wrap" style={{ paddingBottom: 14, borderBottom: "1px solid var(--line)" }}>
+            <Link to="/password" className="btn btn-ghost">
+              <Icon name="key" size={18} />
+              修改密码
+            </Link>
+            <button type="button" className="btn btn-quiet" onClick={logout}>
+              <Icon name="logout" size={18} />
+              退出登录
+            </button>
+          </div>
+          <UsernameForm />
+          {me.member?.kind !== "external" && <ClassForm />}
+          <DisplayNameForm />
+        </section>
+
+        <section className="card stack" id="settings" aria-labelledby="set-h" style={{ gap: 16 }}>
+          <h2 id="set-h" className="h3">
+            外观
+          </h2>
+          <AppearancePickers />
+          <span className="xsmall sub">外观只保存在这台设备上。</span>
+        </section>
+      </div>
 
       <Link to="/repos" className="card row" style={{ gap: 12, padding: "14px 18px", textDecoration: "none", color: "inherit" }}>
         <Icon name="code" size={18} />
@@ -163,11 +199,11 @@ export function ProfilePage({ me, onLogout }: { me: Me; onLogout: () => void }) 
         </div>
       </section>
 
-      <div className="grid-2">
+      <div>
         <section className="card stack" aria-labelledby="src-h" style={{ gap: 4 }}>
           <div className="section-head" style={{ marginBottom: 4 }}>
             <h2 id="src-h" className="h3">
-              来源
+              学习记录的来源
             </h2>
             <button type="button" className="btn btn-soft btn-sm" onClick={() => setBinding(true)}>
               <Icon name="plus" size={16} stroke={2} />
@@ -189,6 +225,7 @@ export function ProfilePage({ me, onLogout }: { me: Me; onLogout: () => void }) 
                     </span>
                   </span>
                   {s.error ? <span className="xsmall error-text">同步失败：{s.error}</span> : <Strip grid={g} />}
+                  {SOURCE_HINT[s.source] && <span className="xsmall sub">{SOURCE_HINT[s.source]}</span>}
                   {b && (
                     <span className="xsmall sub">
                       {b.handle}
@@ -206,26 +243,6 @@ export function ProfilePage({ me, onLogout }: { me: Me; onLogout: () => void }) 
           })}
         </section>
 
-        <section className="card stack" id="settings" aria-labelledby="set-h" style={{ gap: 16 }}>
-          <UsernameForm />
-          {me.member?.kind !== "external" && <ClassForm />}
-          <DisplayNameForm />
-          <h2 id="set-h" className="h3" style={{ paddingTop: 14, borderTop: "1px solid var(--line)" }}>
-            外观
-          </h2>
-          <AppearancePickers />
-          <span className="xsmall sub">外观只保存在这台设备上。</span>
-          <div className="row wrap" style={{ paddingTop: 14, borderTop: "1px solid var(--line)" }}>
-            <Link to="/password" className="btn btn-ghost">
-              <Icon name="key" size={18} />
-              修改密码
-            </Link>
-            <button type="button" className="btn btn-quiet" onClick={logout}>
-              <Icon name="logout" size={18} />
-              退出登录
-            </button>
-          </div>
-        </section>
       </div>
       {binding && data && <BindDialog data={data} onClose={() => setBinding(false)} />}
     </div>

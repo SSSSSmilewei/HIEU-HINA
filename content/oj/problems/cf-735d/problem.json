@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-735d",
-  "title": "Taxes",
+  "title": "税",
+  "titleEn": "Taxes",
   "kind": "io",
   "languages": [
     "c",

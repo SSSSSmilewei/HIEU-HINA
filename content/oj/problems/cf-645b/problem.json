@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-645b",
-  "title": "Mischievous Mess Makers",
+  "title": "调皮的捣蛋鬼",
+  "titleEn": "Mischievous Mess Makers",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-333a",
-  "title": "Secrets",
+  "title": "秘密",
+  "titleEn": "Secrets",
   "kind": "io",
   "languages": [
     "c",

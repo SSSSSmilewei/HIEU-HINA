@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-40a",
-  "title": "Find Color",
+  "title": "寻找颜色",
+  "titleEn": "Find Color",
   "kind": "io",
   "languages": [
     "c",

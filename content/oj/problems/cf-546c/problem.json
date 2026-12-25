@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-546c",
-  "title": "Soldier and Cards",
+  "title": "士兵与卡牌",
+  "titleEn": "Soldier and Cards",
   "kind": "io",
   "languages": [
     "c",

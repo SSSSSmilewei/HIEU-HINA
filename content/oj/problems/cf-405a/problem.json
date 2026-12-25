@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-405a",
-  "title": "Gravity Flip",
+  "title": "重力翻转",
+  "titleEn": "Gravity Flip",
   "kind": "io",
   "languages": [
     "c",

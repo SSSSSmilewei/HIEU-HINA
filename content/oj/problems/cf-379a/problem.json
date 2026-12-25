@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-379a",
-  "title": "New Year Candles",
+  "title": "新年蜡烛",
+  "titleEn": "New Year Candles",
   "kind": "io",
   "languages": [
     "c",

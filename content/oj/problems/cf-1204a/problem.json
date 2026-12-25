@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1204a",
-  "title": "BowWow and the Timetable",
+  "title": "BowWow 与时刻表",
+  "titleEn": "BowWow and the Timetable",
   "kind": "io",
   "languages": [
     "c",

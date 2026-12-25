@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc175c",
-  "title": "Walking Takahashi",
+  "title": "散步的高桥",
+  "titleEn": "Walking Takahashi",
   "kind": "io",
   "languages": [
     "c",

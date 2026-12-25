@@ -9,14 +9,14 @@
 
 我们建议在继续之前复习 RISC-V 控制流。
 
-* [某一节](#sec-rv-pc) 描述了默认情况下，**程序计数器（PC）**会增加 4 字节，对应下一条顺序指令。
-* [另一节](#sec-branches-jumps) 描述了无条件跳转（例如 `j Label`）和条件分支（例如 `beq rs1 rs2 Label`）。
+* [某一节](/courses/cs61c/learn/lec11#学习目标) 描述了默认情况下，**程序计数器（PC）**会增加 4 字节，对应下一条顺序指令。
+* [另一节](/courses/cs61c/learn/lec11#分支与跳转) 描述了无条件跳转（例如 `j Label`）和条件分支（例如 `beq rs1 rs2 Label`）。
 
 ### 寻址模式
 
 存在不同的**寻址模式**——也就是使用指令中编码的操作数和/或地址的方式。
 
-我们已经通过[加载和存储](#sec-data-transfer)见过一种寻址模式。这些指令使用基址或位移寻址，它将地址计算为寄存器文件中的寄存器（`x0-31`）与指令中编码的立即数常量之和。
+我们已经通过[加载和存储](/courses/cs61c/learn/lec10#学习成果-1)见过一种寻址模式。这些指令使用基址或位移寻址，它将地址计算为寄存器文件中的寄存器（`x0-31`）与指令中编码的立即数常量之和。
 
 RISC-V 使用两种寻址模式来计算 _指令_ 地址以更新 PC：
 
@@ -29,14 +29,14 @@ RISC-V 使用两种寻址模式来计算 _指令_ 地址以更新 PC：
 
 * 算术指令、加载和存储：`offset` 是 $+4$
 * 分支指令
-* J 型指令（参见[后面的章节](#sec-j-type)）
+* J 型指令（参见[后面的章节](#学习成果-1)）
 * （实际上，除 `jalr` 之外的所有指令）
 
 为什么？**位置无关代码**。如果整个代码块被移动，指令内的相对偏移量不会改变！
 
 > **提示**：从标签到 PC 相对偏移量
 >
-> 回想一下，在汇编中，无条件跳转和条件分支使用标签，例如 `j Label` 和 `beq rs1 rs2 Label`。[标签](#sec-labels) 不是指令，并且**实际上并不“存在”**于机器码中。
+> 回想一下，在汇编中，无条件跳转和条件分支使用标签，例如 `j Label` 和 `beq rs1 rs2 Label`。[标签](/courses/cs61c/learn/lec11#分支与跳转) 不是指令，并且**实际上并不“存在”**于机器码中。
 >
 > 因此，构建机器指令需要将标签转换为可用于寻址的数值常量。所有使用标签的分支和跳转指令都使用 **PC 相对寻址**。
 >
@@ -67,7 +67,7 @@ End:
 
 **2.** `beq x19 x10 End`，**如果分支跳转**。在这种情况下，PC 更新为带有 `End` 标签的指令。考虑下图，它为上述汇编中的每条指令分配了示例地址。这里，`pc` 从 `beq`（地址为 `0x0C`）更新为 `End` 的指令（地址为 `0x1C`）。这个差值为 `0x10`，即 **+16**。这对应于 `beq` _之后_ 的第四条指令。
 
-![内存地址 0x0c–0x1c 处的汇编：Loop beq x19 x10 End，然后是 add 和 addi 指令、一条无条件 j Loop 指令，以及用于目标指令的 End 标签；弯曲箭头显示从 beq 到 End 的前向分支，以及从 j Loop 到 Loop 的后向跳转。](https://notes.cs61c.org/content/rv-isa-formats-ii/images/offsets.png)
+![内存地址 0x0c–0x1c 处的汇编：Loop beq x19 x10 End，然后是 add 和 addi 指令、一条无条件 j Loop 指令，以及用于目标指令的 End 标签；弯曲箭头显示从 beq 到 End 的前向分支，以及从 j Loop 到 Loop 的后向跳转。](/learn/cs61c/assets/rv-isa-formats-ii-offsets.webp)
 
 *带有跳转操作的代码示例。*
 
@@ -77,7 +77,7 @@ End:
 
 相比之下，**绝对寻址**会提供一个新地址来覆盖 PC。这种寻址模式是**位置相关**的，并且对代码移动很脆弱（我们将在后面看到）。
 
-只有 `jalr`（一条 [I-Type 指令](#sec-jalr-itype)）通过设置 `PC = R[rs1] + imm` 来使用绝对寻址。这样做通常涉及构造一个 32 位立即数，这可以使用我们在本章讨论的 [U-Type](#sec-u-type) 指令格式来实现。
+只有 `jalr`（一条 [I-Type 指令](/courses/cs61c/learn/lec13#jalri-type)）通过设置 `PC = R[rs1] + imm` 来使用绝对寻址。这样做通常涉及构造一个 32 位立即数，这可以使用我们在本章讨论的 [U-Type](#学习目标-1) 指令格式来实现。
 
 ## B-Type
 
@@ -123,7 +123,7 @@ RV32、RV64、RV128 的 RISC-V 基础 ISA 都具有 32 位宽的指令。“基�
 
 RISC-V 还试图保持立即数的位位置一致。下图中立即数位的“**旋转**”实际上简化了硬件设计！
 
-![I-type、S-type 和 B-type 指令格式的并排比较，展示相同的立即数位如何打包进每种格式，以及 B-type 指令相对于 I-type 和 S-type 如何重新排列第 11 位和第 12 位，同时保持 rs1、rs2、funct3 和 opcode 字段的位位置对齐。](https://notes.cs61c.org/content/rv-isa-formats-ii/images/ISB-type-comparison.png)
+![I-type、S-type 和 B-type 指令格式的并排比较，展示相同的立即数位如何打包进每种格式，以及 B-type 指令相对于 I-type 和 S-type 如何重新排列第 11 位和第 12 位，同时保持 rs1、rs2、funct3 和 opcode 字段的位位置对齐。](/learn/cs61c/assets/rv-isa-formats-ii-ISB-type-comparison.webp)
 
 *I-Type、S-Type 和 B-Type 指令格式比较。*
 
@@ -155,7 +155,7 @@ RISC-V 还试图保持立即数的位位置一致。下图中立即数位的“*
 >
 > 对于本小节，请参考 [2026 年春季讲座幻灯片](https://docs.google.com/presentation/d/18YSyN37XjHEjfkWigPHJWXNJB17AsSiAKW8f9XebE-8/edit?usp=sharing) 中的“跳转指令”部分。
 >
-> 此外，请参阅 [I-Type](#sec-jalr-itype) 中涵盖的 `jalr`。
+> 此外，请参阅 [I-Type](/courses/cs61c/learn/lec13#jalri-type) 中涵盖的 `jalr`。
 
 本页其余部分涵盖讲座中未涉及但在考查范围内的内容。
 
@@ -179,7 +179,7 @@ next:
 
 诚然，J-Type 指令也有有限的范围：距当前指令（PC）$\pm 2^{18}$ 条指令。
 
-如果我们想跳转到 **任意** 地址，RISC-V 选择使用 [绝对寻址](#sec-absolute-addressing) 和 `jalr` 进行跳转。正如在 [上一节](#sec-jalr-itype) 中讨论的，`jalr` 是一条 I-Type 指令，它将 PC 设置为 `PC = R[rs1] + imm`，其中 `imm` 指定一个 12-bit 立即数 `imm`。
+如果我们想跳转到 **任意** 地址，RISC-V 选择使用 [绝对寻址](#绝对寻址) 和 `jalr` 进行跳转。正如在 [上一节](/courses/cs61c/learn/lec13#jalri-type) 中讨论的，`jalr` 是一条 I-Type 指令，它将 PC 设置为 `PC = R[rs1] + imm`，其中 `imm` 指定一个 12-bit 立即数 `imm`。
 
 * 要使用绝对寻址调用函数，而不是 `jal ra Label`[^simultaneous]：
 
@@ -197,7 +197,7 @@ auipc ra <hi20bits*>
 jalr  x0 ra <lo12bits>
 ```
 
-参见对 [U-Type 指令](#sec-u-type) `lui` 和 `auipc` 的讨论。和处理 [`li` 伪指令](#sec-li-lui)时一样，`jalr` 会对立即数做符号扩展。因此，如果 `lo12bits` 的符号位为 1，就要把 `hi20bits` 加 1。
+参见对 [U-Type 指令](#学习目标-1) `lui` 和 `auipc` 的讨论。和处理 [`li` 伪指令](#load-immediate-伪指令)时一样，`jalr` 会对立即数做符号扩展。因此，如果 `lo12bits` 的符号位为 1，就要把 `hi20bits` 加 1。
 
 ## U-Type
 
@@ -212,14 +212,14 @@ jalr  x0 ra <lo12bits>
 
 >
 
-回顾一下，[I-Type](#sec-i-type) 算术指令将 12 位立即数编码为补码整数（即有符号）；然后，在执行操作（例如与寄存器相加）之前，将该立即数符号扩展为 32 位值。虽然常量通常较短并能放入 12 位 I-Type 字段中，但我们不可避免地需要编码**宽立即数**，以构建大于 I-type 的 12 位 `imm` 的数值常量。
+回顾一下，[I-Type](/courses/cs61c/learn/lec13#学习成果-2) 算术指令将 12 位立即数编码为补码整数（即有符号）；然后，在执行操作（例如与寄存器相加）之前，将该立即数符号扩展为 32 位值。虽然常量通常较短并能放入 12 位 I-Type 字段中，但我们不可避免地需要编码**宽立即数**，以构建大于 I-type 的 12 位 `imm` 的数值常量。
 
 RISC-V 按如下方式实现宽立即数：
 
 * 使用**两条指令**来指定 32 位常量：一条用于 12 位**低位立即数**（即第 0 到 11 位）的 I-Type 算术指令；以及另一条用于 20 位**高位立即数**（即第 12 到 31 位）的不同指令。（再次强调，**精简**指令集！）
 * 定义一种指令格式 **U-Type**（其中的“U”代表 Upper immediate），可用于指定高位立即数的指令。
 
-有两条 U-Type 指令：`lui` 和 `auipc`。它们位于 [RISC-V green card](#tab-rv32i-other) 的“Other”部分。
+有两条 U-Type 指令：`lui` 和 `auipc`。它们位于 [RISC-V green card](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-other) 的“Other”部分。
 
 ### 高位立即数加载（Load Upper Immediate，`lui`）
 
@@ -235,15 +235,15 @@ RISC-V 按如下方式实现宽立即数：
 
 如下图所示，`imm = immu << 12`；随后将这个 32 位数值常量 `imm` 写入寄存器 `rd`。
 
-![32 位 U-Type 指令格式：20 位字段 immu 位于第 31–12 位，第 11–0 位为零，完整立即数 imm 由 immu 与最低有效位位置上的十二个零拼接而成。](https://notes.cs61c.org/content/rv-isa-formats-ii/images/u-type-immu.png)
+![32 位 U-Type 指令格式：20 位字段 immu 位于第 31–12 位，第 11–0 位为零，完整立即数 imm 由 immu 与最低有效位位置上的十二个零拼接而成。](/learn/cs61c/assets/rv-isa-formats-ii-u-type-immu.webp)
 
 *对于 U-Type 指令，`immu` 是 32 位宽数值常量 `imm` 的高 20 位 `imm`。*
 
 #### Load Immediate 伪指令
 
-有了这条新指令，我们现在可以回到翻译 `li` 伪指令 Load Immediate 的工作。当我们[引入](#sec-pseudoinstructions) load immediate 时，你可能已经注意到下表中有一个脚注：
+有了这条新指令，我们现在可以回到翻译 `li` 伪指令 Load Immediate 的工作。当我们[引入](/courses/cs61c/learn/lec09#伪指令) load immediate 时，你可能已经注意到下表中有一个脚注：
 
-> 考虑到 `imm` 在 `addi` 中的范围，这个描述并不完整。参见 [green-card](#tab-rv32i-pseudoinstructions) 和[后面的章节](#sec-li-lui)，以了解 load immediate 的完整翻译。
+> 考虑到 `imm` 在 `addi` 中的范围，这个描述并不完整。参见 [green-card](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-pseudoinstructions) 和[后面的章节](#load-immediate-伪指令)，以了解 load immediate 的完整翻译。
 
 换句话说，当 `li` 必须使用比 I-Type `addi` 的 `imm` 字段所能容纳的 12 bits 更宽的数字常量时，它会翻译成 **两条** 指令：`lui` 和 `addi`。
 
@@ -324,7 +324,7 @@ addi x10 x10 0xAFE
 >
 > [^pain]: 对“可爱”的某种定义而言；这里指“酷炫数学”
 
-![算术示例：将十六进制值 0xB0BAC000 与 0xFFFFFAFE 相加，得到结果字 0xB0BABAFE。该运算被拆分为：最低的三个半字节与三个 0 相加，最高的五个半字节与 -1 相加，其中 -1 用五个十六进制 F 表示。](https://notes.cs61c.org/content/rv-isa-formats-ii/images/li-lui-strawman.png)
+![算术示例：将十六进制值 0xB0BAC000 与 0xFFFFFAFE 相加，得到结果字 0xB0BABAFE。该运算被拆分为：最低的三个半字节与三个 0 相加，最高的五个半字节与 -1 相加，其中 -1 用五个十六进制 F 表示。](/learn/cs61c/assets/rv-isa-formats-ii-li-lui-strawman.webp)
 
 *当 `addi` 的立即数 `imm` 是有符号的时，朴素的 `lui` 立即数 `immu` 将产生错误的数值常量。*
 
@@ -340,7 +340,7 @@ addi x10 x10 0xAFE
 
 ### 将高位立即数加到 PC
 
-即将推出。用于 [J-Type 指令](#sec-j-type)。
+即将推出。用于 [J-Type 指令](#学习成果-1)。
 
 | 指令 | 名称 | 描述 |
 | :--- | :--- | :--- |
@@ -349,9 +349,9 @@ addi x10 x10 0xAFE
 ### U-Type：字段
 
 为了将 `lui` 和 `auipc` 转换为机器码，我们需要一种支持 20-bit 立即数的指令格式。
-U-Type 指令格式仅被 `lui` 和 `auipc` 使用，并且它是 [RISC-V 绿卡](#sec-green-card) 的 [指令格式表](#tab-rv32i-types) 中最后几行之一。
+U-Type 指令格式仅被 `lui` 和 `auipc` 使用，并且它是 [RISC-V 绿卡](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card) 的 [指令格式表](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-types) 中最后几行之一。
 
-![U 型指令格式布局，语法为 opname rd immu，字段包括 imm[31:12]（位 31–12）、rd（位 11–7）和 opcode（位 6–0）；附加说明指出，immu 是 32 位立即数的高 20 位，由该字段左移 12 位得到。](https://notes.cs61c.org/content/rv-isa-formats-ii/images/u-type.png)
+![U 型指令格式布局，语法为 opname rd immu，字段包括 imm[31:12]（位 31–12）、rd（位 11–7）和 opcode（位 6–0）；附加说明指出，immu 是 32 位立即数的高 20 位，由该字段左移 12 位得到。](/learn/cs61c/assets/rv-isa-formats-ii-u-type.webp)
 
 *U 型指令格式。*
 
@@ -447,7 +447,7 @@ P&H 2.5, 2.10
 <details>
 <summary>官方解答</summary>
 
-**错误。** 分支指令的偏移量以隐含的零作为最低有效位，因此我们只能按能被 2 整除的偏移量移动 PC（关于为什么会这样，请回看[本节](#sec-j-type)中的解释！）。分支指令的完整偏移量将是 13-bit 偏移量 `{imm[12:1], 0}`，其中我们从指令的二进制编码中取出立即数位，并加上隐含的零。
+**错误。** 分支指令的偏移量以隐含的零作为最低有效位，因此我们只能按能被 2 整除的偏移量移动 PC（关于为什么会这样，请回看[本节](#学习成果-1)中的解释！）。分支指令的完整偏移量将是 13-bit 偏移量 `{imm[12:1], 0}`，其中我们从指令的二进制编码中取出立即数位，并加上隐含的零。
 
 </details>
 

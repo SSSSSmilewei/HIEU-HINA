@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-664a",
-  "title": "Complicated GCD",
+  "title": "复杂的最大公约数",
+  "titleEn": "Complicated GCD",
   "kind": "io",
   "languages": [
     "c",

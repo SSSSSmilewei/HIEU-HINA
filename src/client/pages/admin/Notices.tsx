@@ -47,6 +47,7 @@ export function AdminNoticesPage() {
               <span className="grow stack" style={{ gap: 0 }}>
                 <span style={{ fontWeight: 500 }}>
                   {n.pinned && "【置顶】"}
+                  {n.mustConfirm && "【需确认】"}
                   {n.title}
                 </span>
                 <span className="xsmall sub">
@@ -83,6 +84,7 @@ function NoticeForm({ initial }: { initial: Notice | null }) {
   const [deadline, setDeadline] = useState(initial?.deadline ?? "");
   const [tags, setTags] = useState((initial?.tags ?? []).join("，"));
   const [pinned, setPinned] = useState(initial?.pinned ?? false);
+  const [mustConfirm, setMustConfirm] = useState(initial?.mustConfirm ?? false);
   const [busy, setBusy] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -144,6 +146,7 @@ function NoticeForm({ initial }: { initial: Notice | null }) {
             .map((t) => t.trim())
             .filter(Boolean),
           pinned,
+          mustConfirm: kind === "notice" && mustConfirm,
         };
         try {
           if (initial) await api(`/api/admin/notices/${initial.id}`, { method: "PUT", body: payload });
@@ -203,6 +206,15 @@ function NoticeForm({ initial }: { initial: Notice | null }) {
         <button type="button" role="switch" className="switch" aria-checked={pinned} onClick={() => setPinned(!pinned)} aria-label="置顶" />
         置顶
       </label>
+      {kind === "notice" && (
+        <label className="row" style={{ gap: 12, fontSize: "var(--fs-sm)", cursor: "pointer" }}>
+          <button type="button" role="switch" className="switch" aria-checked={mustConfirm} onClick={() => setMustConfirm(!mustConfirm)} aria-label="需要每个人确认" />
+          <span className="stack" style={{ gap: 0 }}>
+            需要每个人确认
+            <span className="hint xsmall">打开后，其他成员登录时会弹出这条公告，点「我已阅读」才消失。只在重要通知时打开；不打开时，公告只显示在首页和公告页。</span>
+          </span>
+        </label>
+      )}
       {error && (
         <span className="error-text" role="alert">
           {error}

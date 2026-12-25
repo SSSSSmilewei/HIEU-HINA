@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc098b",
-  "title": "Cut and Count",
+  "title": "切割与计数",
+  "titleEn": "Cut and Count",
   "kind": "io",
   "languages": [
     "c",

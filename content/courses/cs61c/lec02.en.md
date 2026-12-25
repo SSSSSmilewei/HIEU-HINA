@@ -21,7 +21,7 @@ Data live all around us.
 
 The real world is analog—everything you hear and see and smell is all analog. For example, real numbers are a great way to represent the world, but in order for us to use a computer to work with these numbers, we typically need to convert or find equivalent numbers that can be represented digitally.
 
-![Four sequential line graphs demonstrate the process of converting an original analog wave into a digital representation through time discretization and amplitude quantization. The diagrams illustrate how continuous signals are sampled at specific intervals and mapped to discrete values to create a final digital data set.](https://notes.cs61c.org/content/number-rep/images/a2d-signal.png)
+![Four sequential line graphs demonstrate the process of converting an original analog wave into a digital representation through time discretization and amplitude quantization. The diagrams illustrate how continuous signals are sampled at specific intervals and mapped to discrete values to create a final digital data set.](/learn/cs61c/assets/number-rep-a2d-signal.webp)
 
 *Translating an analog signal to a digital representation.*
 
@@ -38,11 +38,11 @@ Not all digital data are necessarily boring analog; sometimes you can create art
 
 **[The Last Guardian, Johnny Yip]**
 
-![A digital illustration depicts an underwater scene with a large marine reptile swimming past a shipwreck on a coral reef. Shafts of sunlight penetrate the deep blue water, illuminating a massive school of fish above the wreckage.](https://notes.cs61c.org/content/number-rep/images/guardian.jpg)
+![A digital illustration depicts an underwater scene with a large marine reptile swimming past a shipwreck on a coral reef. Shafts of sunlight penetrate the deep blue water, illuminating a massive school of fish above the wreckage.](/learn/cs61c/assets/number-rep-guardian.webp)
 
 **[My First CGSphere, Robert McGregor]**
 
-![A digital rendering illustrates a metallic gold sphere with circular perforations nested inside a larger, translucent amber-colored lattice. The structure is situated on a reflective tiled surface within a curved gray grid environment and is surrounded by wisps of white vapor.](https://notes.cs61c.org/content/number-rep/images/rwmcgsphere2_final.jpg)
+![A digital rendering illustrates a metallic gold sphere with circular perforations nested inside a larger, translucent amber-colored lattice. The structure is situated on a reflective tiled surface within a curved gray grid environment and is surrounded by wisps of white vapor.](/learn/cs61c/assets/number-rep-rwmcgsphere2_final.webp)
 
 ### Bits, Bytes, and Nibbles
 
@@ -51,7 +51,7 @@ We use the phrases **binary string**, **bitstring**, **bit sequence**, etc. to r
 
 A **byte** is a bitstring of length 8. We will find that it is useful to have a standard grouping of bits, so that groups of bits can represent more information. A byte can represent $2^8 = 256$ things.
 
-How should we colloquially discuss bytes? Instead of always writing out eight bits (and having to say, "zero zero one zero one one one one" for `00101111`), we can write two hexadecimal digits for shorthand (and simply say `2F`). Read the [next section](#bin-dec-hex) to learn about how to convert between hexadecimal vs binary values, and why having a hexadecimal shorthand is useful.
+How should we colloquially discuss bytes? Instead of always writing out eight bits (and having to say, "zero zero one zero one one one one" for `00101111`), we can write two hexadecimal digits for shorthand (and simply say `2F`). Read the [next section](#learning-outcomes-1) to learn about how to convert between hexadecimal vs binary values, and why having a hexadecimal shorthand is useful.
 
 If you're curious, 4 bits is called a "nibble" (or "nybble") and can represent $2^4 = 16$ things. This is equivalent to one hexadecimal digit.
 
@@ -68,15 +68,15 @@ The big idea in this first lecture is:
 * The [ASCII](https://en.wikipedia.org/wiki/ASCII) standard is an expanded 8-bit representation that can represent uppercase, lowercase, and punctuation as used in standard American English.
 * The [Unicode](http://www.unicode.com) standard represents all the world's symbols and languages, including emojis. There are 8-bit, 16-bit, and 32-bit versions of Unicode.
 
-**Colors**: HTML color codes are 24-bit (3-byte) representations. The figure below shows the HTML color code for [California Gold](https://brand.berkeley.edu/visual-identity/colors/), `0xFDB515`. You will read more about hexadecimal and binary in the [next section](#bin-dec-hex).
+**Colors**: HTML color codes are 24-bit (3-byte) representations. The figure below shows the HTML color code for [California Gold](https://brand.berkeley.edu/visual-identity/colors/), `0xFDB515`. You will read more about hexadecimal and binary in the [next section](#learning-outcomes-1).
 
-![A diagram features a horizontal gold abstraction line separating the word Numeral at the top from the word Number at the bottom. This visual layout reinforces the caption by positioning numerals as the symbolic representations above the line and numbers as the underlying abstract concepts below it.](https://notes.cs61c.org/content/number-rep/images/hex-colors.png)
+![A diagram features a horizontal gold abstraction line separating the word Numeral at the top from the word Number at the bottom. This visual layout reinforces the caption by positioning numerals as the symbolic representations above the line and numbers as the underlying abstract concepts below it.](/learn/cs61c/assets/number-rep-hex-colors.webp)
 
 *HTML Color Codes*
 
 > **Tip:** Explaining color codes
 >
-> Revisit this explanation once you've read more about hexadecimal and binary in the [next section](#bin-dec-hex). You can use this example as practice for converting between hexadecimal, binary, and decimal.
+> Revisit this explanation once you've read more about hexadecimal and binary in the [next section](#learning-outcomes-1). You can use this example as practice for converting between hexadecimal, binary, and decimal.
 >
 > * `FDB515` is hexadecimal shorthand (as denoted by the prefix `0x`) for the bitstring `0b111111011011010100010101` (as denoted by the prefix `0b`). We insert spacing below for readability, grouping bits by nibbles:
 >
@@ -166,13 +166,13 @@ Let's discuss the idea of formally representing a **number** with many possible 
 * **Numeral**: A symbol (or series of symbols) or name that stands for a number, e.g., 4 , four , quatro , IV , IIII , …. Numerals are composed of multiple symbols called **digits**.
 * **Number**: The “idea” in our minds, e.g., the concept of "4". There is only ONE concept of a number, but there can be many possible numeric representations via many possible numerals.
 
-![A diagram features a horizontal gold abstraction line separating the word Numeral at the top from the word Number at the bottom. This visual layout reinforces the caption by positioning numerals as the symbolic representations above the line and numbers as the underlying abstract concepts below it.](https://notes.cs61c.org/content/number-rep/images/numeral-number.png)
+![A diagram features a horizontal gold abstraction line separating the word Numeral at the top from the word Number at the bottom. This visual layout reinforces the caption by positioning numerals as the symbolic representations above the line and numbers as the underlying abstract concepts below it.](/learn/cs61c/assets/number-rep-numeral-number.webp)
 
 *Numerals (and therefore digits) are representations of numbers.*
 
 The figure below is a motivating (and humorous) example. An alien and an astronaut are discussing how to represent the number of rocks in a pile.
 
-![An astronaut talking to an alien with 2 fingers per hand and there are 4 rocks on the ground. Alien says 'There are 10 rocks.' Astronaut says 'Oh, you must be using base 4. See, I use base 10.' Alien says 'No. I use base 10. What is base 4?' Caption reads 'Every base is base 10'](https://notes.cs61c.org/content/number-rep/images/every-base-is-base-10.png)
+![An astronaut talking to an alien with 2 fingers per hand and there are 4 rocks on the ground. Alien says 'There are 10 rocks.' Astronaut says 'Oh, you must be using base 4. See, I use base 10.' Alien says 'No. I use base 10. What is base 4?' Caption reads 'Every base is base 10'](/learn/cs61c/assets/number-rep-every-base-is-base-10.webp)
 
 *Every base is base 10 ([web.archive.org](https://web.archive.org/web/20160505151914/http://cowbirdsinlove.com/43))*
 
@@ -270,7 +270,7 @@ $$
 
 We prepend the prefix `0x` to denote that the numeral `A5` should be interpreted in base 16. Like before, the shorthand `0xA5` is equivalent to $A5_{16}$ but can be written with a standard keyboard.
 
-Hexadecimal digits are useful as shorthand for representing groups of four binary digits. We discuss more [at the end of this section](#which-base).
+Hexadecimal digits are useful as shorthand for representing groups of four binary digits. We discuss more [at the end of this section](#which-base-do-we-use).
 
 ### Convert between representations
 
@@ -501,7 +501,7 @@ There are many systems we can use. Not all systems will help us represent $2^N$ 
 
 ### $N$-bit Unsigned Integer Representation
 
-Let's get our standard unsigned integer representation out of the way first. The mathematical scheme discussed [earlier](#bin-dec-hex) is sufficient for representing $2^N$ **unsigned integers** with $N$ bits.
+Let's get our standard unsigned integer representation out of the way first. The mathematical scheme discussed [earlier](#learning-outcomes-1) is sufficient for representing $2^N$ **unsigned integers** with $N$ bits.
 
 * `0b0...0` ($N$ zeros) represents zero
 * `0b1...1` ($N$ ones) represents $2^N - 1$ (why?)
@@ -517,7 +517,7 @@ This representation is supported in C (discussed more later). Built-in types lik
 >
 > If we used a 4-bit unsigned integer representation, we wouldn't have enough room to represent the number 17. Instead, our "binary odometer" would truncate the result, cropping off the leftmost `1` and storing `0001`. So binary addition with 4-bit unsigned integers would imply that $10 + 7 = 1$...?!
 >
-> This is the concept of **integer overflow** ([more later](#sec-integer-overflow)).
+> This is the concept of **integer overflow** ([more later](#integer-overflow)).
 
 ### Design Considerations
 
@@ -561,7 +561,7 @@ In theory, numbers have an infinite number of digits (usually leading zeros), bu
 
 In choosing an integer representation, we must consider whether the operations supported will still work within the given **bit width** of an integer representation. One useful analogy for considering edge cases comes from the idea of an odometer:
 
-![Close-up photograph of a mechanical car odometer showing the reading 999999 just before it rolls over. The image illustrates a finite counting device that will wrap back to 000000 after one more tick.](https://notes.cs61c.org/content/number-rep/images/odometer.jpg)
+![Close-up photograph of a mechanical car odometer showing the reading 999999 just before it rolls over. The image illustrates a finite counting device that will wrap back to 000000 after one more tick.](/learn/cs61c/assets/number-rep-odometer.webp)
 
 *A car odometer measures mileage. It starts at 0 and slowly ticks up, then wraps around again. At some point, the odometer above will hit 999999; the next number is again 0.*
 
@@ -578,7 +578,7 @@ As we will see, there are systems in which the "directions" of these values may 
 
 Suppose we use $N$ bits to represent integers in hardware. If the result of an integer operation ($+, -, \times, \div, <, =, \leq$, etc.) cannot be accurately represented in $N$ bits, we say that *integer overflow* occurred.
 
-![A blue horizontal line marked with 4-bit binary values from 0000 to 1111 illustrates a finite number system. An gold curved line connects the maximum value back to the minimum value to visually represent the concept of arithmetic overflow in digital systems.](https://notes.cs61c.org/content/number-rep/images/overflow.png)
+![A blue horizontal line marked with 4-bit binary values from 0000 to 1111 illustrates a finite number system. An gold curved line connects the maximum value back to the minimum value to visually represent the concept of arithmetic overflow in digital systems.](/learn/cs61c/assets/number-rep-overflow.webp)
 
 *With unsigned integers, the "binary odometer" wraps around.*
 
@@ -599,7 +599,7 @@ Sidebar: There was a king who asked his wise thinkers to teach him economics. Th
 
 If we want to represent *negative numbers*, you’ve got to give something up; you lose some of the positive numbers you used to have. If we borrow a bit, we can't go as high in the positive range, but now we can do negatives.
 
-Next, we discuss a few reasonable ones and consider tradeoffs. In the [next section](#sec-twos-complement), we'll reveal the standard representation used in modern architectures and supported by the C23 standard.
+Next, we discuss a few reasonable ones and consider tradeoffs. In the [next section](#twos-complement), we'll reveal the standard representation used in modern architectures and supported by the C23 standard.
 
 ### Sign-Magnitude
 
@@ -614,13 +614,13 @@ Next, we discuss a few reasonable ones and consider tradeoffs. In the [next sect
 
 We already see one problem! With a positive and a negative zero, we'd have to check for two different patterns in code, every time we want to compare values to zero.
 
-![Two equations display the hexadecimal values 0x00000000 and 0x80000000 equating to positive and negative zero, respectively. Curved lines map the hexadecimal digits to a binary expansion, illustrating that the leading bit determines the sign while the remaining bits represent the magnitude of zero.](https://notes.cs61c.org/content/number-rep/images/sign-magnitude-two-zeros.png)
+![Two equations display the hexadecimal values 0x00000000 and 0x80000000 equating to positive and negative zero, respectively. Curved lines map the hexadecimal digits to a binary expansion, illustrating that the leading bit determines the sign while the remaining bits represent the magnitude of zero.](/learn/cs61c/assets/number-rep-sign-magnitude-two-zeros.webp)
 
 *Sign-Magnitude has two representations for zero: "positive zero" and "negative zero."*
 
 Let's examine a subtler problem, revealed via the binary odometer:
 
-![A blue horizontal number line displays 4-bit binary values to illustrate sign-magnitude representation, with 0000 at the center. Two gold arrows point in opposite directions from the center to indicate how values increase in magnitude for both positive and negative binary sequences.](https://notes.cs61c.org/content/number-rep/images/sign-magnitude-number-line.png)
+![A blue horizontal number line displays 4-bit binary values to illustrate sign-magnitude representation, with 0000 at the center. Two gold arrows point in opposite directions from the center to indicate how values increase in magnitude for both positive and negative binary sequences.](/learn/cs61c/assets/number-rep-sign-magnitude-number-line.webp)
 
 *"Binary odometer" for 4-bit sign-magnitude.*
 
@@ -647,7 +647,7 @@ Here, "complement" means that if the bit is `0` change it to `1`, and vice versa
 
 $-7$ with 8-bit Ones' Complement
 
-![A blue horizontal number line displays 4-bit binary values to illustrate ones' complement representation, centered around the values 0000 and 1111. Two gold arrows point to the right to indicate that both positive and negative binary sequences increase in value as the odometer increments from left to right.](https://notes.cs61c.org/content/number-rep/images/ones-complement-number-line.png)
+![A blue horizontal number line displays 4-bit binary values to illustrate ones' complement representation, centered around the values 0000 and 1111. Two gold arrows point to the right to indicate that both positive and negative binary sequences increase in value as the odometer increments from left to right.](/learn/cs61c/assets/number-rep-ones-complement-number-line.webp)
 
 *"Binary odometer" for 4-bit ones' complement.*
 
@@ -682,7 +682,7 @@ $-7$ with 8-bit Ones' Complement
 Another added benefit of Ones' Complement
 The leftmost bit (also known as **most significant bit**) is still effectively the **sign bit**.
 
-...But we still have the problem of two zeros! Historically, one's complement was used for a while, but eventually abandoned for [two's complement](#sec-twos-complement).
+...But we still have the problem of two zeros! Historically, one's complement was used for a while, but eventually abandoned for [two's complement](#twos-complement).
 
 ### Two's Complement
 
@@ -691,7 +691,7 @@ Ones' complement:
 * Problem: Negative mappings “overlap” with the positive ones, creating the two 0s.
 * The solution: **Shift the negative mappings left by one.**
 
-![A blue horizontal number line displays 4-bit binary values and their corresponding decimal equivalents from -8 to 7 to illustrate two's complement representation. Two gold arrows point to the right across the entire scale, indicating that adding to the binary value consistently increases the numerical value across both negative and positive ranges.](https://notes.cs61c.org/content/number-rep/images/twos-complement-number-line.png)
+![A blue horizontal number line displays 4-bit binary values and their corresponding decimal equivalents from -8 to 7 to illustrate two's complement representation. Two gold arrows point to the right across the entire scale, indicating that adding to the binary value consistently increases the numerical value across both negative and positive ranges.](/learn/cs61c/assets/number-rep-twos-complement-number-line.webp)
 
 *"Binary odometer" for 4-bit twos' complement.*
 
@@ -723,7 +723,7 @@ Hardware for two's complement is now simple.
 
 The numbers $5$ and $-5$ are represented in 4-bit two's complement with `0b0101` and `0b1011`, respectively. Adding them together should result in $0$, or `0b0000`.
 
-![A diagram compares the decimal addition of positive and negative five with the equivalent operation in two's complement binary, adding 0101 and 1011. The binary calculation displays red carry bits and results in a five-bit sum where the leading bit is discarded to achieve the correct four-bit value of 0000, which is the number zero.](https://notes.cs61c.org/content/number-rep/images/twos-complement-addition.png)
+![A diagram compares the decimal addition of positive and negative five with the equivalent operation in two's complement binary, adding 0101 and 1011. The binary calculation displays red carry bits and results in a five-bit sum where the leading bit is discarded to achieve the correct four-bit value of 0000, which is the number zero.](/learn/cs61c/assets/number-rep-twos-complement-addition.webp)
 
 *Addition in two's complement follows the decimal intuition.*
 
@@ -776,7 +776,7 @@ Hardware to convert positive to negative (& vice versa) is simple.
 1. Complement all bits
 1. Then add 1
 
-![Two procedures illustrate the two's complement sign-change process by converting positive five to negative five and vice versa. Each example demonstrates flipping the bits of the starting binary value and then adding one to obtain the final result with the opposite sign.](https://notes.cs61c.org/content/number-rep/images/twos-complement-flip-shift.png)
+![Two procedures illustrate the two's complement sign-change process by converting positive five to negative five and vice versa. Each example demonstrates flipping the bits of the starting binary value and then adding one to obtain the final result with the opposite sign.](/learn/cs61c/assets/number-rep-twos-complement-flip-shift.webp)
 
 *Two's Complement: To change sign, flip the bits and add one.*
 
@@ -784,7 +784,7 @@ At home: Prove algorithm is equivalent to formula!
 
 The intuition comes from a "number wheel" representation of our binary odometer (see the figure below). This wheel also helps us identify where integer overflow occurs:
 
-![A horizontal number line and a circular number wheel visually represent the continuity and overflow points of 4-bit two's complement integers. Yellow warning triangles mark the critical boundary between the maximum positive value 0111 and the minimum negative value 1000 to indicate where arithmetic overflow occurs.](https://notes.cs61c.org/content/number-rep/images/twos-complement-number-wheel.png)
+![A horizontal number line and a circular number wheel visually represent the continuity and overflow points of 4-bit two's complement integers. Yellow warning triangles mark the critical boundary between the maximum positive value 0111 and the minimum negative value 1000 to indicate where arithmetic overflow occurs.](/learn/cs61c/assets/number-rep-twos-complement-number-wheel.webp)
 
 *Top: A number line indicating where integer overflow occurs. Bottom: A number "wheel" indicating the same integer overflow location.*
 
@@ -806,7 +806,7 @@ Imagine you are recording an electrical signal wavering between 0 and 31 volts. 
 
 We can shift to any arbitrary bias we want to suit our needs. To represent (nearly) as many negative numbers as positive, a **commonly-used bias** for $N$-bits is $(2^{N-1} - 1)$.
 
-![A diagram presents two parallel horizontal number lines. Vertical lines connect specific points on the top line to corresponding values on the bottom line to indicate the mapping between the two systems.](https://notes.cs61c.org/content/number-rep/images/bias-encoding-shift.png)
+![A diagram presents two parallel horizontal number lines. Vertical lines connect specific points on the top line to corresponding values on the bottom line to indicate the mapping between the two systems.](/learn/cs61c/assets/number-rep-bias-encoding-shift.webp)
 
 *A bias-encoded representation effectively shifts the number line to an unsigned representation.*
 
@@ -817,13 +817,13 @@ Example: $N = 4$ with bias $(2^{N-1} - 1)$
 
 Here are some diagrams in case they are useful. The figure below represents a bias encoding where $N = 4$ and bias $ = 7$. The odometer just does the right thing; it counts up through zero with nothing strange happening.
 
-![A blue horizontal number line displays 4-bit binary values and their corresponding decimal equivalents from -7 (for 0000) to 8 (for 1111) to illustrate bias encoding. A single gold arrow points to the right to indicate that the decimal values increase monotonically as the binary sequence increments from 0000 to 1111.](https://notes.cs61c.org/content/number-rep/images/bias-encoding-number-line.png)
+![A blue horizontal number line displays 4-bit binary values and their corresponding decimal equivalents from -7 (for 0000) to 8 (for 1111) to illustrate bias encoding. A single gold arrow points to the right to indicate that the decimal values increase monotonically as the binary sequence increments from 0000 to 1111.](/learn/cs61c/assets/number-rep-bias-encoding-number-line.webp)
 
 *"Binary odometer" for 4-bit bias-encoded integers, with bias 7.*
 
 You may also find the **number wheel** useful for seeing where overflow happens, and how integers increase with respect to binary incrementing. See the figure below.
 
-![A circular number wheel visually represents a 4-bit bias-encoded integer. Values inside and outside the wheel represent the numbers and bit representations, respectively; the wheel has tickmarks going from -7 (0000) to 1 (1000) to 8 (1111).](https://notes.cs61c.org/content/number-rep/images/bias-encoding-number-wheel.png)
+![A circular number wheel visually represents a 4-bit bias-encoded integer. Values inside and outside the wheel represent the numbers and bit representations, respectively; the wheel has tickmarks going from -7 (0000) to 1 (1000) to 8 (1111).](/learn/cs61c/assets/number-rep-bias-encoding-number-wheel.webp)
 
 *Number wheel for bias encoding.*
 

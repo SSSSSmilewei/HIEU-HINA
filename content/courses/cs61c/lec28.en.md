@@ -77,7 +77,7 @@ This section is useful if you are still confused about the difference between th
 #### Example
 
 Let's compare the hit patterns of a few cache types.
-The below diagram shows the hit/miss pattern of various caches when run on a [Matrix Multiply](#sec-cache-blocking) Example.
+The below diagram shows the hit/miss pattern of various caches when run on a [Matrix Multiply](/courses/cs61c/learn/lec29#learning-outcomes) Example.
 
 1. FA 1M (Fully Associative, 1 million blocks. This is our "infinite" cache with as many hits as possible)
 1. FA 4 blocks (Fully Associative)
@@ -86,7 +86,7 @@ The below diagram shows the hit/miss pattern of various caches when run on a [Ma
 
 The figure below illustrates each memory access as columns going from left to right. Each column is a hit or a miss in each of the four caches.
 
-![Cache-access sequence graphic marking misses in red and hits in white to contrast miss categories for fully associative cache with 1M blocks, fully associative cache with 4 blocks, 2-way-set-associative cache with 4 blocks, and direct mapped cache with 4 blocks.](https://notes.cs61c.org/content/caches-iii/images/cache-pedantic-misses.png)
+![Cache-access sequence graphic marking misses in red and hits in white to contrast miss categories for fully associative cache with 1M blocks, fully associative cache with 4 blocks, 2-way-set-associative cache with 4 blocks, and direct mapped cache with 4 blocks.](/learn/cs61c/assets/caches-iii-cache-pedantic-misses.webp)
 
 *Cache misses are in red, and cache hits are transparent (in white).*
 
@@ -108,7 +108,7 @@ This is the definition that most benchmarkers use for several reasons:
 * The definition hinges not on the misses of any given memory access, but rather the aggregate misses incurred on our program benchmark across different cache designs.
 * This definition truly characterizes what we care about: **how associativity impacts cache performance** via cache misses: not a miss because of cold caches, neither a miss because we maxed out associativity.
 
-For some examples, see our section on [cache optimizations](#sec-cache-optimizations).
+For some examples, see our section on [cache optimizations](#learning-outcomes-1).
 
 #### Possible redefinition
 
@@ -153,7 +153,7 @@ The cache optimization techniques in this chapter improve performance in one of 
 
 [^later]: Read about virtual memory. Coming soon.
 
-We first note that of the [cache design policies](#sec-cache-design-policy), the [replacement policy](#sec-cache-replacement-policy) and [write policy](#sec-cache-write-policy) are not considered common cache optimizations. Rather, in practice caches are almost always designed with LRU (or FIFO) and write-back policies; the other alternatives are not considered reasonable. We thus focus our discussion in this section on other design principles and cache size/capacity.
+We first note that of the [cache design policies](/courses/cs61c/learn/lec27#four-memory-hierarchy-questions), the [replacement policy](/courses/cs61c/learn/lec27#replacement-policy) and [write policy](/courses/cs61c/learn/lec27#write-policy) are not considered common cache optimizations. Rather, in practice caches are almost always designed with LRU (or FIFO) and write-back policies; the other alternatives are not considered reasonable. We thus focus our discussion in this section on other design principles and cache size/capacity.
 
 ### Larger Block Size
 
@@ -163,13 +163,13 @@ Larger blocks take advantage of spatial locality and so will reduce compulsory m
 * **Miss rate**: Initially, larger blocks will reduce miss rate because they improve **spatial locality**. Larger blocks reduce the number of blocks in the cache, so larger blocks may increase conflict misses and even capacity misses if the cache is small. Put another way, having fewer blocks can compromise **temporal locality** and (at some inflection point) increase the miss rate.
 * **AMAT**: Because AMAT incorporates both of these components, increasing the block size past a certain point can _increase_ AMAT.
 
-![Three conceptual trend graphs compare miss penalty, miss rate, and AMAT versus block size. The miss-penalty graph rises with block size, the miss-rate graph decreases at first and then increases for larger blocks, and the AMAT graph decreases initially before rising again.](https://notes.cs61c.org/content/caches-iii/images/figurative-block-size.png)
+![Three conceptual trend graphs compare miss penalty, miss rate, and AMAT versus block size. The miss-penalty graph rises with block size, the miss-rate graph decreases at first and then increases for larger blocks, and the AMAT graph decreases initially before rising again.](/learn/cs61c/assets/caches-iii-figurative-block-size.webp)
 
 *While larger blocks can initially reduce miss rate because they improve spatial locality, they also reduce the number of blocks in the cache and can compromise temporal locality. Past a certain point, average memory access time will increase with larger block size.*
 
 The figure below shows the miss rate tradeoff in more detail, as measured on an early 2000s benchmark.
 
-![Empirical miss-rate versus block-size plot for multiple cache sizes. The plot compares 1KB, 8KB, 16KB, 64KB, and 256KB caches. Each trend line decreases as block size increases from 16 bytes to 64 bytes, but then increases as the block size increases further from 64 bytes to 256 bytes.](https://notes.cs61c.org/content/caches-iii/images/data-block-size.png)
+![Empirical miss-rate versus block-size plot for multiple cache sizes. The plot compares 1KB, 8KB, 16KB, 64KB, and 256KB caches. Each trend line decreases as block size increases from 16 bytes to 64 bytes, but then increases as the block size increases further from 64 bytes to 256 bytes.](/learn/cs61c/assets/caches-iii-data-block-size.webp)
 
 *Miss rate versus block size for four different caches. Note that miss rate actually goes up if the block size is too large relative to the cache size. Adjusted version of Figure B.10 from _Computer Organization: A Quantitative Approach.*
 
@@ -185,15 +185,15 @@ As a modern example, the M1 chip has an L2 cache sized to 12 MiB—significantly
 
 ### Higher Associativity
 
-As discussed [earlier](#sec-cache-misses), higher associativity reduces the miss rate by reducing compulsory misses.
+As discussed [earlier](#learning-outcomes), higher associativity reduces the miss rate by reducing compulsory misses.
 
 _Computer Organization: A Quantitative Approach_ measures miss rate on caches of different sizes and different associativities, as shown in the figure below. The direct-mapped cache (1-way set associative) has the highest miss rate across cache sizes.
 
-![Total miss-rate versus cache size plot for varying cache associativities. All trend lines decrease in miss rate as cache size increases in KB.](https://notes.cs61c.org/content/caches-iii/images/data-associativity.png)
+![Total miss-rate versus cache size plot for varying cache associativities. All trend lines decrease in miss rate as cache size increases in KB.](/learn/cs61c/assets/caches-iii-data-associativity.webp)
 
 *Total miss rate for each size cache, by associativity. Note that together, compulsory misses and capacity misses (dashed lines) are by definition the miss rate of a fully associative cache. Adjusted version of Figure B.9 from _Computer Organization: A Quantitative Approach_.*
 
-Also as discussed earlier, [fully associative caches](#sec-fully-associative) complicate hardware and can therefore increase hit time. Nevertheless, in modern processors, L1 caches have reasonable associativity, e.g., 4-way or 8-way.[^associativity] [^apple-m1]
+Also as discussed earlier, [fully associative caches](/courses/cs61c/learn/lec27#learning-outcomes-1) complicate hardware and can therefore increase hit time. Nevertheless, in modern processors, L1 caches have reasonable associativity, e.g., 4-way or 8-way.[^associativity] [^apple-m1]
 
 [^associativity]: I don't have an exact source for this, but here are some snippets: _Computer Organization: A Quantitative Approach_ says, "In many recent processors, designers have opted for more associativity rather than larger caches" (Section 2.2). The section further mentions that the ARM Cortex-A8 (2005) uses four-way set associative caches.
 
@@ -201,11 +201,11 @@ Also as discussed earlier, [fully associative caches](#sec-fully-associative) co
 
 ### Multilevel Caches
 
-> **Note:** Review our [AMAT section](#sec-amat)
+> **Note:** Review our [AMAT section](/courses/cs61c/learn/lec26#average-memory-access-time)
 >
 > In this previous section, we analyze how adding an L2 cache improves AMAT by reducing average miss penalty.
 
-We note that implementing multilevel caches costs hardware space (see an [earlier section](#sec-multi-level-caches) of the cache space on the [Apple A14 Bionic Chip](#fig-apple-a14). When we introduced [key cache terminology](#sec-cache-terminology), we also noted in a footnote that the Apple M1 chip has differently sized blocks for the L1 cache and L2 cache. This also complicates hardware. Nevertheless, multilevel caches are widely used in modern processors that handle a wide variety of applications.
+We note that implementing multilevel caches costs hardware space (see an [earlier section](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-multi-level-caches) of the cache space on the [Apple A14 Bionic Chip](/courses/cs61c/learn/lec16#learning-outcomes). When we introduced [key cache terminology](/courses/cs61c/learn/lec27#learning-outcomes), we also noted in a footnote that the Apple M1 chip has differently sized blocks for the L1 cache and L2 cache. This also complicates hardware. Nevertheless, multilevel caches are widely used in modern processors that handle a wide variety of applications.
 
 ### Other techniques
 

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-268a",
-  "title": "Games",
+  "title": "比赛",
+  "titleEn": "Games",
   "kind": "io",
   "languages": [
     "c",

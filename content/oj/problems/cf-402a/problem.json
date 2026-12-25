@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-402a",
-  "title": "Nuts",
+  "title": "坚果",
+  "titleEn": "Nuts",
   "kind": "io",
   "languages": [
     "c",

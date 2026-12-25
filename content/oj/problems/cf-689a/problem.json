@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-689a",
-  "title": "Mike and Cellphone",
+  "title": "Mike 与手机",
+  "titleEn": "Mike and Cellphone",
   "kind": "io",
   "languages": [
     "c",

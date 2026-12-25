@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc050c",
-  "title": "Lining Up",
+  "title": "排队（ABC 版）",
+  "titleEn": "Lining Up",
   "kind": "io",
   "languages": [
     "c",

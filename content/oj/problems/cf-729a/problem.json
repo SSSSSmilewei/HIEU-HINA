@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-729a",
-  "title": "Interview with Oleg",
+  "title": "采访 Oleg",
+  "titleEn": "Interview with Oleg",
   "kind": "io",
   "languages": [
     "c",

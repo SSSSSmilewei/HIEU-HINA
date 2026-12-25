@@ -49,7 +49,7 @@ Think back to when you first learned the **decimal point**. To the left of the p
 
 A 6-bit fixed-point binary representation fixes the binary point to be a specific location in a 6-bit bit pattern. Consider the 6-bit fixed-point representation shown in the figure below. This fixes the binary point to be 4 bits in from the right, and assumes that we only represent non-negative numbers.
 
-![Six-bit fixed-point layout with two integer bits and four fractional bits, where the binary point is fixed between them. Labels bit positions to powers 2^1, 2^0, 2^-1, 2^-2, 2^-3, and 2^-4.](https://notes.cs61c.org/content/floating-point/images/fixed-point.png)
+![Six-bit fixed-point layout with two integer bits and four fractional bits, where the binary point is fixed between them. Labels bit positions to powers 2^1, 2^0, 2^-1, 2^-2, 2^-3, and 2^-4.](/learn/cs61c/assets/floating-point-fixed-point.webp)
 
 *A 6-bit fixed-point representation*
 
@@ -88,13 +88,13 @@ $$
 
 The figure below shows that fixed-point addition is simple. By lining up the binary points, fixed-point formats can reuse integer adders.
 
-![Fixed-point addition example with aligned binary points: 01.1000 plus 00.1000 equals 10.0000, corresponding to 1.5 + 0.5 = 2.0.](https://notes.cs61c.org/content/floating-point/images/fixed-point-add.png)
+![Fixed-point addition example with aligned binary points: 01.1000 plus 00.1000 equals 10.0000, corresponding to 1.5 + 0.5 = 2.0.](/learn/cs61c/assets/floating-point-fixed-point-add.webp)
 
 *$1.5 + 0.5 = 2$ using the 6-bit fixed point representation from the figure above.*
 
 However, the figure below shows that fixed-point multiplication is more complicated. Just like in decimal multiplication, we must shift the binary point based on the number of fractional digits in the factors.
 
-![Fixed-point multiplication example showing partial products for 01.1000 times 00.1000 and a final binary-point adjustment to obtain 00.1100, which represents 0.75.](https://notes.cs61c.org/content/floating-point/images/fixed-point-mul.png)
+![Fixed-point multiplication example showing partial products for 01.1000 times 00.1000 and a final binary-point adjustment to obtain 00.1100, which represents 0.75.](/learn/cs61c/assets/floating-point-fixed-point-mul.webp)
 
 *$1.5 \times 0.5 = 0.75$ using the 6-bit fixed point representation from the figure above.*
 
@@ -159,7 +159,7 @@ With these two pieces of information—what the **significant bits** are, and wh
 
 You may have seen scientific notation in a physics or chemistry course, but we review it here and introduce core terminology that carry over into the binary case. The scientific notation for the number $0.1640625$ is $1.640625 \times 10^{-1}$ (see the figure below):
 
-![Decimal scientific-notation diagram labeling mantissa and exponent for 1.640625 times 10^-1, with arrows marking the decimal point and base-10 radix.](https://notes.cs61c.org/content/floating-point/images/scientific-notation-base10.png)
+![Decimal scientific-notation diagram labeling mantissa and exponent for 1.640625 times 10^-1, with arrows marking the decimal point and base-10 radix.](/learn/cs61c/assets/floating-point-scientific-notation-base10.webp)
 
 *Scientific notation assumes a **normalized** form, where the mantissa has exactly one non-zero digit to the left of the decimal point.*
 
@@ -175,7 +175,7 @@ Every number represented in scientific notation has exactly **one normalized for
 
 The number $0.1640625$ in a binary normalized form is $1.0101_{\text{two}} \times 2^{-3}$ (see the figure below):
 
-![Binary normalized-notation diagram labeling mantissa and exponent for 1.0101 base two times 2^-3, with arrows marking the binary point and base-2 radix.](https://notes.cs61c.org/content/floating-point/images/scientific-notation-base2.png)
+![Binary normalized-notation diagram labeling mantissa and exponent for 1.0101 base two times 2^-3, with arrows marking the binary point and base-2 radix.](/learn/cs61c/assets/floating-point-scientific-notation-base2.webp)
 
 *In binary, we also assume a **normalized** form, where the mantissa has exactly one non-zero digit to the left of the binary point.*
 
@@ -201,7 +201,7 @@ We close this discussion with two important points:
 
 This discussion leads us to the definition of the **IEEE 754 Single-Precision Floating Point**, which is used for the C  `float` variable type. This format leverages binary normalized form to represent a wide range of numbers for scientific use using **32 bits**.[^double]
 
-[^double]: The IEEE 754 Double-Precision Floating Point is used for the C `double` variable type, which is 64 bits. Read more in a [bonus section](#sec-double).
+[^double]: The IEEE 754 Double-Precision Floating Point is used for the C `double` variable type, which is 64 bits. Read more in a [bonus section](#ieee-754-double-precision-floating-point).
 
 This standard was pioneered by UC Berkeley Professor William ("Velvel") Kahan. Prior to Kahan's system, the ecosystem for representing floating points was chaotic, and calculations on one machine would give different answers on another. By leading the effort to centralize floating point arithmetic into the IEEE 754 standard, Professor Kahan [earned the Turing Award in 1988](https://people.eecs.berkeley.edu/~wkahan/ieee754status/754story.html).
 
@@ -212,7 +212,7 @@ The three fields in the IEEE 754 standard are designed to maximize the **accurac
 
 Without further ado, the figure below defines the three fields in the IEEE 754 single-precision floating point for 32 bits. 
 
-![IEEE 754 single-precision field layout across 32 bits: 1 sign bit at the most significant position, 8 exponent bits, and 23 significand bits.](https://notes.cs61c.org/content/floating-point/images/float.png)
+![IEEE 754 single-precision field layout across 32 bits: 1 sign bit at the most significant position, 8 exponent bits, and 23 significand bits.](/learn/cs61c/assets/floating-point-float.webp)
 
 *Bit fields in IEEE 754 single-precision floating point. The least significant bit (rightmost) is indexed 0; the most significant bit (leftmost) is indexed 31.*
 
@@ -249,7 +249,7 @@ This design will seem esoteric at first glance. Why is there a $1+$? Where did t
 
 ### Zero, Infinity, and More
 
-[Normalized numbers](#sec-normalized) are not the only values that can be represented by the IEEE 754 standard. We discuss zero, infinity, and other numbers in [a later section](#sec-special-floats).
+[Normalized numbers](#normalized-numbers) are not the only values that can be represented by the IEEE 754 standard. We discuss zero, infinity, and other numbers in [a later section](#learning-outcomes-3).
 
 ### Use a Floating Point Converter
 
@@ -265,13 +265,13 @@ The IEEE 754 double-precision floating point standard is used for the C `double`
 
 The primary advantage is greater accuracy due to the larger significand. The normalized form can represent numbers from about $2.0 \times 10^{-308}$ to $2.0 \times 10^{308}$.
 
-While we would love for you to use the converter to understand the comic in the figure below, it should be noted that the robot is assuming IEEE 754 **double**-precision format (see [another section](#sec-double)).
+While we would love for you to use the converter to understand the comic in the figure below, it should be noted that the robot is assuming IEEE 754 **double**-precision format (see [another section](#ieee-754-double-precision-floating-point)).
 
-![SMBC comic where a robot login screen asks 0.1 + 0.2 and accepts 0.30000000000000004, illustrating floating-point rounding behavior.](https://notes.cs61c.org/content/floating-point/images/smbc-float.png)
+![SMBC comic where a robot login screen asks 0.1 + 0.2 and accepts 0.30000000000000004, illustrating floating-point rounding behavior.](/learn/cs61c/assets/floating-point-smbc-float.webp)
 
 *Welcome to the Secret Robot Internet ([SMBC Comics](https://www.smbc-comics.com/comic/2013-06-05)).*
 
-Because floating point is based on powers of two, it cannot represent most decimal fractions exactly. Here, 0.3 is inaccurately represented as `0.29999999999`, and $0.1 + 0.2$ with `double`s is `0.30000000000000004`.  Read more about `double`s, addition, and accuracy in [another section](#sec-float-discussion).
+Because floating point is based on powers of two, it cannot represent most decimal fractions exactly. Here, 0.3 is inaccurately represented as `0.29999999999`, and $0.1 + 0.2$ with `double`s is `0.30000000000000004`.  Read more about `double`s, addition, and accuracy in [another section](#learning-outcomes-4).
 
 ## 3.3 Normalized Numbers: Practice
 
@@ -399,7 +399,7 @@ Bigger exponents mean bigger step sizes, and vice versa. This is actually the de
 > Explanation (for now) is by image (see the figure below):
 >
 
-![Worked conversion for Example 3 from IEEE 754 binary to decimal, parsing sign, exponent, and significand from 0b00110100010101010100001101000010 and concluding the decimal answer is 1.986 times 10^-7.](https://notes.cs61c.org/content/floating-point/images/float-ex3.png)
+![Worked conversion for Example 3 from IEEE 754 binary to decimal, parsing sign, exponent, and significand from 0b00110100010101010100001101000010 and concluding the decimal answer is 1.986 times 10^-7.](/learn/cs61c/assets/floating-point-float-ex3.webp)
 
 *Example 3, explained*
 
@@ -422,7 +422,7 @@ Bigger exponents mean bigger step sizes, and vice versa. This is actually the de
 > Explanation (for now) is by image (see the figure below):
 >
 
-![Worked conversion for Example 4 from decimal -23.40625 to IEEE 754 binary fields, showing normalization, biasing the exponent, and resulting sign-exponent-significand bit pattern.](https://notes.cs61c.org/content/floating-point/images/float-ex4.png)
+![Worked conversion for Example 4 from decimal -23.40625 to IEEE 754 binary fields, showing normalization, biasing the exponent, and resulting sign-exponent-significand bit pattern.](/learn/cs61c/assets/floating-point-float-ex4.webp)
 
 *Example 4, explained*
 
@@ -447,7 +447,7 @@ This exercise shows the limitations of accurate representation using the fixed-_
 > Explanation (for now) is by image (see the figure below):
 >
 
-![Worked example 5 showing representation of one-third in IEEE 754 floating point with repeating binary fraction 0.010101..., normalized form, exponent -2 plus bias, and truncated significand bits.](https://notes.cs61c.org/content/floating-point/images/float-ex5.png)
+![Worked example 5 showing representation of one-third in IEEE 754 floating point with repeating binary fraction 0.010101..., normalized form, exponent -2 plus bias, and truncated significand bits.](/learn/cs61c/assets/floating-point-float-ex5.webp)
 
 *Example 5, explained*
 
@@ -480,11 +480,11 @@ This exercise shows the limitations of accurate representation using the fixed-_
 
 | Biased Exponent | Significand field | Description |
 | :--- | :--- | :--- |
-| 0 (`0000000`) | all zeros | [zero](#sec-zero) |
-| 0 (`0000000`) | nonzero | Denormalized numbers, aka [denorms](#sec-denorms) |
-| 1 – 254 | anything | [Normalized floating point](#sec-normalized) (mantissa has implicit leading 1) |
-| 255 (`1111111`) | all zeros | [infinity](#sec-infty) |
-| 255 (`1111111`) | nonzero | [`NaN`s](#sec-nans) |
+| 0 (`0000000`) | all zeros | [zero](#zero) |
+| 0 (`0000000`) | nonzero | Denormalized numbers, aka [denorms](#denormalized-numbers) |
+| 1 – 254 | anything | [Normalized floating point](#normalized-numbers) (mantissa has implicit leading 1) |
+| 255 (`1111111`) | all zeros | [infinity](#infinity) |
+| 255 (`1111111`) | nonzero | [`NaN`s](#not-a-number-nan) |
 
 In this section, we will motivate why these "special numbers" exist by considering the pitfalls of overflow **and** underflow. Then, we'll define each of the special numbers.
 
@@ -494,13 +494,13 @@ Because 0 and 255 are reserved exponent fields, the range of **normalized** sing
 
 > **Note:** Show Explanation
 >
-> Largest magnitude number: (`1.1…1`) $\times 2^{(254 - 127)} \approx 3.4 × 10^{38}$. Note the largest biased exponent is $254$, because $255$ is reserved for [infinity](#sec-infty) and [NaNs](#sec-nans).
+> Largest magnitude number: (`1.1…1`) $\times 2^{(254 - 127)} \approx 3.4 × 10^{38}$. Note the largest biased exponent is $254$, because $255$ is reserved for [infinity](#infinity) and [NaNs](#not-a-number-nan).
 >
 > | s | exponent | significand |
 > | :--: | :--: | :--: |
 > | `s` | `1111 1110` | `111 1111 1111 1111 1111 1111` |
 >
-> Smallest magnitude number: (`1.0`) $\times 2^{(1-127)} = 2^{-126} \approx 1.2 × 10^{-38}$. Note the smallest biased exponent is $1$, because $0$ (all zeros) is reserved for [zero](#sec-zero) and [denorms](#sec-denorms).
+> Smallest magnitude number: (`1.0`) $\times 2^{(1-127)} = 2^{-126} \approx 1.2 × 10^{-38}$. Note the smallest biased exponent is $1$, because $0$ (all zeros) is reserved for [zero](#zero) and [denorms](#denormalized-numbers).
 >
 > | s | exponent | significand |
 > | :--: | :--: | :--: |
@@ -512,7 +512,7 @@ Because the floating point standard represents fractional components, it must no
 * Overflow: Magnitude of value is too large to represent.
 * Underflow: Magnitude of value is too _small_ to represent.
 
-![Number-line sketch of floating-point range showing overflow beyond about plus or minus 3.4 times 10^38 and an underflow gap around zero between approximately minus 1.2 times 10^-38 and plus 1.2 times 10^-38.](https://notes.cs61c.org/content/floating-point/images/over-under-flow.png)
+![Number-line sketch of floating-point range showing overflow beyond about plus or minus 3.4 times 10^38 and an underflow gap around zero between approximately minus 1.2 times 10^-38 and plus 1.2 times 10^-38.](/learn/cs61c/assets/floating-point-over-under-flow.webp)
 
 *Floating point representations can encounter both overflow and underflow.*
 
@@ -523,7 +523,7 @@ Because the floating point standard represents fractional components, it must no
 
 Recall that with integers, integer overflow causes arithmetic results to "wrap around." This means adding large positive integers can result in negative integers. Unlike integer representations, floating point representations similar to the IEEE 754 standards can more “gracefully” handle overflow, underflow, and errors with special numbers, which we discuss next.
 
-When floating point arithmetic causes overflow, we signal [infinity](#sec-infty) or directly represent arithmetic errors with [NaN](#sec-nans). With underflow, we _gradually_ move towards [zero](#sec-zero) with [denorms](#sec-denorms).
+When floating point arithmetic causes overflow, we signal [infinity](#infinity) or directly represent arithmetic errors with [NaN](#not-a-number-nan). With underflow, we _gradually_ move towards [zero](#zero) with [denorms](#denormalized-numbers).
 
 ### Special Numbers
 
@@ -531,7 +531,7 @@ See the four non-normalized categories shown in the table above.
 
 #### Zero
 
-Just like in the sign-magnitude zero, IEEE 754 floating point has two zeros (see the table below). Recall that the standard was built for scientific computing! Having two zeros is mathematically useful. Two examples: limits towards zero and computing $\pm \infty$, the latter of which we discuss [next](#sec-infty)).
+Just like in the sign-magnitude zero, IEEE 754 floating point has two zeros (see the table below). Recall that the standard was built for scientific computing! Having two zeros is mathematically useful. Two examples: limits towards zero and computing $\pm \infty$, the latter of which we discuss [next](#infinity)).
 
 | value | s | exponent | significand |
 | :-- | :--: | :--: | :--: |
@@ -540,7 +540,7 @@ Just like in the sign-magnitude zero, IEEE 754 floating point has two zeros (see
 
 If we consider its mathematical representation, zero is our first encounter with a floating point representation that is **not normalized**. After all, there $0.0$ in scientific notation has no leading 1!
 
-Floating point hardware often implements zero by reserving the biased exponent value zero `00000000` to signal no normalization, i.e., not to implicitly add 1. If the significand is additionally all zeros, then the hardware knows it is zero. If the significand is _non_ zero, we represent _other non-normalized numbers_, which we discuss below as [denormalized numbers](#sec-denorms).
+Floating point hardware often implements zero by reserving the biased exponent value zero `00000000` to signal no normalization, i.e., not to implicitly add 1. If the significand is additionally all zeros, then the hardware knows it is zero. If the significand is _non_ zero, we represent _other non-normalized numbers_, which we discuss below as [denormalized numbers](#denormalized-numbers).
 
 #### Infinity
 
@@ -551,7 +551,7 @@ The IEEE 754 standard defines positive infinity ($+\infty$) and negative infinit
 | $+\infty$ | `0` | `1111 1111` | `000 0000 0000 0000 0000 0000` |
 | $-\infty$ | `1` | `1111 1111` | `000 0000 0000 0000 0000 0000` |
 
-Because infinity is such an important concept in mathematics, the standard differentiates infinity from other arithmetic errors (which we discuss [next](#sec-nans)). Importantly, dividing by $\pm 0$ yields $\pm \infty$. Computations like $x / 0 > y$ should be representable,[^math] even if not as actual "numbers."
+Because infinity is such an important concept in mathematics, the standard differentiates infinity from other arithmetic errors (which we discuss [next](#not-a-number-nan)). Importantly, dividing by $\pm 0$ yields $\pm \infty$. Computations like $x / 0 > y$ should be representable,[^math] even if not as actual "numbers."
 
 [^math]: We defer to math majors.
 
@@ -577,7 +577,7 @@ In the case of overflow, infinity seems reasonable—after all, it is one step s
 
 However, when we consider the mathematical range in question in the figure below, we observe a large **gap** around zero.
 
-![Zoomed number line near zero showing the smallest normalized positive value at 2^-126 and a much smaller local spacing of 2^-149 between nearby normalized values.](https://notes.cs61c.org/content/floating-point/images/underflow.png)
+![Zoomed number line near zero showing the smallest normalized positive value at 2^-126 and a much smaller local spacing of 2^-149 between nearby normalized values.](/learn/cs61c/assets/floating-point-underflow.webp)
 
 *Because of underflow, there is a "gap" of representable numbers around zero.*
 
@@ -585,7 +585,7 @@ Magnitude-wise, this gap is _not huge_—$2^{-126}$ is tiny! However, consider t
 
 > **Note:** Show Explanation
 >
-> Smallest normalized number [from before](#sec-float-range): (`1.0`) $\times 2^{(1-127)} = 2^{-126}$
+> Smallest normalized number [from before](#overflow-and-underflow): (`1.0`) $\times 2^{(1-127)} = 2^{-126}$
 >
 > | s | exponent | significand |
 > | :--: | :--: | :--: |
@@ -633,7 +633,7 @@ The "implicit exponent" for denorms is the smallest normalized exponent: $2^{1 -
 
 [^at-home]: We leave it to you to work this out.
 
-![Gradual-underflow diagram showing denormalized values filling the region between zero and the smallest normalized value, with uniform tiny steps that connect smoothly to the normalized range.](https://notes.cs61c.org/content/floating-point/images/underflow-gradual.png)
+![Gradual-underflow diagram showing denormalized values filling the region between zero and the smallest normalized value, with uniform tiny steps that connect smoothly to the normalized range.](/learn/cs61c/assets/floating-point-underflow-gradual.webp)
 
 *Gradual underflow by specifying **denormalized numbers** in the IEEE 754 standard.*
 
@@ -774,9 +774,9 @@ For those interested, we recommend reading about the proposed [Unum format](http
 
 The IEEE 754 standard defines a binary representation for floating point values using three fields.
 
-![Reprint of the 32-bit IEEE 754 single-precision layout: sign bit, exponent field, and fraction bits ordered from most significant to least significant as in the floating-point representation section.](https://notes.cs61c.org/content/floating-point/#fig-float)
+![Reprint of the 32-bit IEEE 754 single-precision layout: sign bit, exponent field, and fraction bits ordered from most significant to least significant as in the floating-point representation section.](/learn/cs61c/assets/floating-point-float.webp)
 
-*Single-Precision (32-bit) Floating Point Representation (reprint of the figure above from [this section](#sec-fp)). The leftmost bit is the most significant bit; the rightmost bit is the least significant bit.*
+*Single-Precision (32-bit) Floating Point Representation (reprint of the figure above from [this section](#learning-outcomes-1)). The leftmost bit is the most significant bit; the rightmost bit is the least significant bit.*
 
 * The *sign* determines the sign of the number ($0 $ for positive, $1 $ for negative).
 * The *exponent* is in biased notation. For single-precision floating point numbers, the bias is $127$, which comes from $(2^{(8−1)} −1)$. For double-precision floating point numbers, the bias is $1023$.
@@ -784,19 +784,19 @@ The IEEE 754 standard defines a binary representation for floating point values 
   * An exponent of `11111111` represents either *NaN*, if there is a non-zero mantissa, or *infinity*, if there is a zero mantissa.
 * The *significand* is used to store a **fraction** instead of an integer and refers to the bits to the right of the leading "`1`" when normalized. For example, if a mantissa is `1.010011`, its significand is `010011`.
 
-* For [normalized floats](#sec-normalized):
+* For [normalized floats](#normalized-numbers):
 
 $$\text{Value} = (−1)^{\text{Sign}} × 2^{\text{Exp}-\text{Bias}} × 1.\text{Significand}_2$$
 
-* For [denormalized floats](#sec-denorms), including [zero](#sec-zero):
+* For [denormalized floats](#denormalized-numbers), including [zero](#zero):
 
 $$\text{Value} = (−1)^{\text{Sign}} × 2^{\text{Exp}-\text{Bias}+1} × 0.\text{Significand}_2$$
 
 When translating between binary and decimal floating point values, we must remember that there is a bias for the exponent.
 
-![Reprint of the table summarizing IEEE 754 single-precision exponent encodings for normalized, denormalized, infinity, and NaN cases from the special floating-point values section.](https://notes.cs61c.org/content/floating-point/#tab-float-exp-fields)
+[See: Reprint of the table summarizing IEEE 754 single-precision exponent encodings for normalized, denormalized, infinity, and NaN cases from the special floating-point values section.](#learning-outcomes-3)
 
-*The IEEE 754 single-precision exponent field has values from $0$ to $255 (reprint of the table above from [this section](#sec-special-floats)).*
+*The IEEE 754 single-precision exponent field has values from $0$ to $255 (reprint of the table above from [this section](#learning-outcomes-3)).*
 
 ### Textbook Readings
 

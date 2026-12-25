@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-433a",
-  "title": "Kitahara Haruki's Gift",
+  "title": "北原春希的礼物",
+  "titleEn": "Kitahara Haruki's Gift",
   "kind": "io",
   "languages": [
     "c",

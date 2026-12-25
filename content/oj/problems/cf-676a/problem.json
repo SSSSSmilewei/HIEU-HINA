@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-676a",
-  "title": "Nicholas and Permutation",
+  "title": "Nicholas 与排列",
+  "titleEn": "Nicholas and Permutation",
   "kind": "io",
   "languages": [
     "c",

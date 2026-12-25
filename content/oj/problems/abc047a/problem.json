@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc047a",
-  "title": "Fighting over Candies",
+  "title": "争抢糖果",
+  "titleEn": "Fighting over Candies",
   "kind": "io",
   "languages": [
     "c",

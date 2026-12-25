@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-520b",
-  "title": "Two Buttons",
+  "title": "两个按钮",
+  "titleEn": "Two Buttons",
   "kind": "io",
   "languages": [
     "c",

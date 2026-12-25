@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-723b",
-  "title": "Text Document Analysis",
+  "title": "文本文档分析",
+  "titleEn": "Text Document Analysis",
   "kind": "io",
   "languages": [
     "c",

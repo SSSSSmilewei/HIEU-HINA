@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-437a",
-  "title": "The Child and Homework",
+  "title": "孩子与作业",
+  "titleEn": "The Child and Homework",
   "kind": "io",
   "languages": [
     "c",

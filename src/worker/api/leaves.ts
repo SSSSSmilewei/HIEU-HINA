@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { cnDate } from "../../shared/heatmap";
-import { LEAVE_REASON_MAX, type LeaveSpan, type LeaveStatus, canCancel, checkLeaveRange, eveningDaysIn } from "../../shared/leave";
+import { LEAVE_REASON_MAX, SIGNED_TODAY, type LeaveSpan, type LeaveStatus, canCancel, checkLeaveRange, eveningDaysIn } from "../../shared/leave";
 import { loadRule } from "../attendance";
 import { MAX_PHOTO_BYTES, decodeBase64, putFile, sniffImage } from "../files";
 import { HttpError, type Router, json } from "../http";
@@ -55,6 +55,11 @@ export async function approvedLeaves(db: D1Database, from: string, to: string): 
   return rows.results.map((r) => ({ studentNo: r.student_no, from: r.from_day, to: r.to_day }));
 }
 
+/** 这天的晚自习签到过没有（签退了也算） */
+async function signedIn(db: D1Database, uid: string, day: string): Promise<boolean> {
+  return !!(await db.prepare("SELECT 1 AS x FROM attendance WHERE user_id = ? AND kind = 'evening' AND day = ? LIMIT 1").bind(uid, day).first());
+}
+
 export function leaveRoutes(api: Router) {
   /** 我的请假：最近 30 条 */
   api.get("/api/leaves", async (c) => {
@@ -62,7 +67,7 @@ export function leaveRoutes(api: Router) {
     const rule = await loadRule(c.env.DB);
     const today = cnDate(Date.now());
     const rows = await c.env.DB.prepare("SELECT * FROM leaves WHERE user_id = ? ORDER BY from_day DESC, created_at DESC LIMIT 30").bind(uid).all<LeaveRow>();
-    return json({ today, eveningDays: rule.days, leaves: rows.results.map((r) => view(r, today, rule.days)) });
+    return json({ today, eveningDays: rule.days, signedToday: await signedIn(c.env.DB, uid, today), leaves: rows.results.map((r) => view(r, today, rule.days)) });
   });
 
   api.post("/api/leaves", async (c) => {
@@ -79,6 +84,7 @@ export function leaveRoutes(api: Router) {
     const today = cnDate(Date.now());
     const bad = checkLeaveRange(b.from, b.to, today, rule.days);
     if (bad) throw new HttpError(400, bad);
+    if (b.from === today && (await signedIn(c.env.DB, uid, today))) throw new HttpError(409, SIGNED_TODAY);
     const clash = await c.env.DB.prepare("SELECT from_day, to_day FROM leaves WHERE user_id = ? AND status IN ('pending', 'approved') AND from_day <= ? AND to_day >= ? LIMIT 1")
       .bind(uid, b.to, b.from)
       .first<{ from_day: string; to_day: string }>();
@@ -145,14 +151,16 @@ export function leaveRoutes(api: Router) {
     const rule = await loadRule(c.env.DB);
     const today = cnDate(Date.now());
     const rows = await c.env.DB.prepare(
-      `SELECT l.*, u.name, u.student_no, u.class_name, r.name AS reviewer FROM leaves l
+      `SELECT l.*, u.name, u.student_no, u.class_name, r.name AS reviewer,
+         (SELECT group_concat(DISTINCT a.day) FROM attendance a WHERE a.user_id = l.user_id AND a.kind = 'evening' AND a.day BETWEEN l.from_day AND l.to_day) AS attended
+       FROM leaves l
        JOIN users u ON u.id = l.user_id LEFT JOIN users r ON r.id = l.reviewed_by
        ${all ? "WHERE l.status != 'cancelled'" : "WHERE l.status = 'pending'"}
        ORDER BY ${all ? "l.created_at DESC" : "l.from_day, l.created_at"} LIMIT 200`,
-    ).all<LeaveRow & { name: string; student_no: string; class_name: string | null; reviewer: string | null }>();
+    ).all<LeaveRow & { name: string; student_no: string; class_name: string | null; reviewer: string | null; attended: string | null }>();
     return json({
       today,
-      leaves: rows.results.map((r) => ({ ...view(r, today, rule.days), name: r.name, studentNo: r.student_no, className: r.class_name ?? "", reviewer: r.reviewer })),
+      leaves: rows.results.map((r) => ({ ...view(r, today, rule.days), name: r.name, studentNo: r.student_no, className: r.class_name ?? "", reviewer: r.reviewer, attended: r.attended ? r.attended.split(",").sort() : [] })),
     });
   });
 

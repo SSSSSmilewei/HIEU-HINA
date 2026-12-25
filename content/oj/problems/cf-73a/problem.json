@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-73a",
-  "title": "The Elder Trolls IV: Oblivon",
+  "title": "上古巨魔 IV：湮没",
+  "titleEn": "The Elder Trolls IV: Oblivon",
   "kind": "io",
   "languages": [
     "c",

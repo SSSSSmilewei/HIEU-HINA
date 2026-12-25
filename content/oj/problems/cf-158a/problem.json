@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-158a",
-  "title": "Next Round",
+  "title": "下一轮",
+  "titleEn": "Next Round",
   "kind": "io",
   "languages": [
     "c",

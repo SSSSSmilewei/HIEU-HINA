@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-55a",
-  "title": "Flea travel",
+  "title": "跳蚤旅行",
+  "titleEn": "Flea travel",
   "kind": "io",
   "languages": [
     "c",

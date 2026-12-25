@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-887c",
-  "title": "Solution for Cube",
+  "title": "魔方解法",
+  "titleEn": "Solution for Cube",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc110c",
-  "title": "String Transformation",
+  "title": "字符串变换",
+  "titleEn": "String Transformation",
   "kind": "io",
   "languages": [
     "c",

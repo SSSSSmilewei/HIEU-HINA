@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1062b",
-  "title": "Math",
+  "title": "数学",
+  "titleEn": "Math",
   "kind": "io",
   "languages": [
     "c",

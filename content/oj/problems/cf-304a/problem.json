@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-304a",
-  "title": "Pythagorean Theorem II",
+  "title": "勾股定理 II",
+  "titleEn": "Pythagorean Theorem II",
   "kind": "io",
   "languages": [
     "c",

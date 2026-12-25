@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc158c",
-  "title": "Tax Increase",
+  "title": "消费税上调",
+  "titleEn": "Tax Increase",
   "kind": "io",
   "languages": [
     "c",

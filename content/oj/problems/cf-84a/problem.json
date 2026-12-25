@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-84a",
-  "title": "Toy Army",
+  "title": "玩具军队",
+  "titleEn": "Toy Army",
   "kind": "io",
   "languages": [
     "c",

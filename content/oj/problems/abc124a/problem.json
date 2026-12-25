@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc124a",
-  "title": "Buttons",
+  "title": "按钮",
+  "titleEn": "Buttons",
   "kind": "io",
   "languages": [
     "c",

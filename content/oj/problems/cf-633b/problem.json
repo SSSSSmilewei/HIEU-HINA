@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-633b",
-  "title": "A Trivial Problem",
+  "title": "平凡问题",
+  "titleEn": "A Trivial Problem",
   "kind": "io",
   "languages": [
     "c",

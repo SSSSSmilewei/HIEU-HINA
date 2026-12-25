@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc102c",
-  "title": "Linear Approximation",
+  "title": "线性近似",
+  "titleEn": "Linear Approximation",
   "kind": "io",
   "languages": [
     "c",
@@ -579,6 +580,6 @@
     "sortings",
     "math"
   ],
-  "statementEn": "Snuke has an integer sequence A of length N.\n\nHe will freely choose an integer b. Here, he will get sad if A_i and $b+i$ are far from each other. More specifically, the sadness of Snuke is calculated as follows:\n\n* $abs(A_1 - (b+1)) + abs(A_2 - (b+2)) + $... + $abs(A_N - (b+N))$\n\n\n\nHere, $abs(x) is$ a function that returns the absolute value of x.\n\nFind the minimum possible sadness of Snuke.\n\nConstraints\n\n* $1 \\leq N \\leq 2 \\times 10^5$\n* $1 \\leq A_i \\leq 10^9$\n* All values in input are integers.\n\nInput\n\nInput is given from Standard Input in the following format:\n\n\nN\nA_1 A_2 ... A_N\n\n\nOutput\n\nPrint the minimum possible sadness of Snuke.\n\nExamples\n\nInput\n\n5\n2 2 3 5 5\n\n\nOutput\n\n2\n\n\nInput\n\n9\n1 2 3 4 5 6 7 8 9\n\n\nOutput\n\n0\n\n\nInput\n\n6\n6 5 4 3 2 1\n\n\nOutput\n\n18\n\n\nInput\n\n7\n1 1 1 1 2 3 4\n\n\nOutput\n\n6",
+  "statementEn": "Snuke has an integer sequence A of length N.\n\nHe will freely choose an integer b. Here, he will get sad if A_i and $b+i$ are far from each other. More specifically, the sadness of Snuke is calculated as follows:\n\n* $\\mathrm{abs}(A_1 - (b+1)) + \\mathrm{abs}(A_2 - (b+2)) + ... + \\mathrm{abs}(A_N - (b+N))$\n\n\n\nHere, abs(x) is a function that returns the absolute value of x.\n\nFind the minimum possible sadness of Snuke.\n\nConstraints\n\n* $1 \\leq N \\leq 2 \\times 10^5$\n* $1 \\leq A_i \\leq 10^9$\n* All values in input are integers.\n\nInput\n\nInput is given from Standard Input in the following format:\n\n\nN\nA_1 A_2 ... A_N\n\n\nOutput\n\nPrint the minimum possible sadness of Snuke.\n\nExamples\n\nInput\n\n5\n2 2 3 5 5\n\n\nOutput\n\n2\n\n\nInput\n\n9\n1 2 3 4 5 6 7 8 9\n\n\nOutput\n\n0\n\n\nInput\n\n6\n6 5 4 3 2 1\n\n\nOutput\n\n18\n\n\nInput\n\n7\n1 1 1 1 2 3 4\n\n\nOutput\n\n6",
   "rating": 1200
 }

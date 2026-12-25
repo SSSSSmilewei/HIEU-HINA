@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc175a",
-  "title": "Rainy Season",
+  "title": "雨季",
+  "titleEn": "Rainy Season",
   "kind": "io",
   "languages": [
     "c",
@@ -324,6 +325,6 @@
     "strings",
     "implementation"
   ],
-  "statementEn": "We have weather records at AtCoder Town for some consecutive three days. A string of length 3, S, represents the $records - if$ the $i-th$ character is `S`, it means it was sunny on the $i-th$ day; if that character is `R`, it means it was rainy on that day.\n\nFind the maximum number of consecutive rainy days in this period.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nPrint the maximum number of consecutive rainy days in the period.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nRRS\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\nSSS\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\nRSR\n\nOutput:\n1\n```\n\n### Note\n\n## Constraints\n\n* |S| = 3\n* Each character of S is `S` or `R`.\n",
+  "statementEn": "We have weather records at AtCoder Town for some consecutive three days. A string of length 3, S, represents the records - if the i-th character is `S`, it means it was sunny on the i-th day; if that character is `R`, it means it was rainy on that day.\n\nFind the maximum number of consecutive rainy days in this period.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nS\n\n### Output\n\nPrint the maximum number of consecutive rainy days in the period.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\nRRS\n\nOutput:\n2\n```\n\n**Example 2**\n\n```text\nInput:\nSSS\n\nOutput:\n0\n```\n\n**Example 3**\n\n```text\nInput:\nRSR\n\nOutput:\n1\n```\n\n### Note\n\n## Constraints\n\n* |S| = 3\n* Each character of S is `S` or `R`.\n",
   "rating": 500
 }

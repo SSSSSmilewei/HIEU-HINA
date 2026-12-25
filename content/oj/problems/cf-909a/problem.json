@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-909a",
-  "title": "Generate Login",
+  "title": "生成登录名",
+  "titleEn": "Generate Login",
   "kind": "io",
   "languages": [
     "c",

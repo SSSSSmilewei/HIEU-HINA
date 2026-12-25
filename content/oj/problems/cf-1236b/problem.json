@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1236b",
-  "title": "Alice and the List of Presents",
+  "title": "Alice 与礼物清单",
+  "titleEn": "Alice and the List of Presents",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-979a",
-  "title": "Pizza, Pizza, Pizza!!!",
+  "title": "披萨，披萨，披萨！！！",
+  "titleEn": "Pizza, Pizza, Pizza!!!",
   "kind": "io",
   "languages": [
     "c",

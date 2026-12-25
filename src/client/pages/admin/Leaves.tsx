@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { LEAVE_STATUS_TEXT } from "../../../shared/leave";
-import { api, invalidate, relativeTime, useApi } from "../../api";
+import { api, invalidate, longDay, relativeTime, useApi } from "../../api";
 import { type Leave, LEAVE_TAG, leaveRange } from "../../components/Leave";
 import { Dialog, Empty, ErrorBox, Seg, Skeleton, useTitle, useToast } from "../../ui";
 import { Head } from "./Head";
@@ -12,6 +12,8 @@ interface AdminLeave extends Leave {
   studentNo: string;
   className: string;
   reviewer: string | null;
+  /** 请假范围里已经签到的日子 */
+  attended?: string[];
 }
 
 export function AdminLeavesPage() {
@@ -71,6 +73,11 @@ export function AdminLeavesPage() {
                 <span className={`tag ${LEAVE_TAG[l.status]}`}>{LEAVE_STATUS_TEXT[l.status]}</span>
               </div>
               <p className="pretty">{l.reason}</p>
+              {!!l.attended?.length && (
+                <p className="small" style={{ background: "var(--tint)", color: "var(--ink)", borderRadius: 12, padding: "8px 12px" }}>
+                  注意：这位同学 {l.attended.map((d) => longDay(d)).join("、")}已经签到。批准后，这些天仍按「已签到」统计。
+                </p>
+              )}
               {l.photo && (
                 <button type="button" className="photo-thumb" aria-label="查看证明材料" onClick={() => setPhoto(l.photo)}>
                   <img src={`/api/files/${l.photo}`} alt="" loading="lazy" />

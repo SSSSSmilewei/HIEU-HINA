@@ -271,8 +271,8 @@ export function ArchipelagoMap({ modules, solved, loggedIn, onExit, onEnter }: A
             ← 返回题库
           </button>
           <h1>
-            <small>算法试炼 · 九大专题自由探索</small>
-            算法群岛 · 试炼世界
+            <small>算法试炼 · 九大专题，建议按编号顺序学</small>
+            算法群岛
           </h1>
           <div className="arc-totals">
             <span className="px-cnt" title="全部题目都通过的岛会加冕">
@@ -320,7 +320,7 @@ export function ArchipelagoMap({ modules, solved, loggedIn, onExit, onEnter }: A
         onPointerLeave={endDrag}
         onPointerCancel={() => (drag.current = null)}
         role="region"
-        aria-label="算法群岛 · 试炼世界 海图"
+        aria-label="算法群岛海图"
       >
         <div className="arc-stage" style={{ width: offX + stageW + (portrait ? 0 : 24), height: offY + stageH + 24 }}>
           <div className="arc-world" style={{ left: offX, top: offY, width: layout.W, height: layout.H, transform: `scale(${z})` }} aria-hidden="true">

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-318a",
-  "title": "Even Odds",
+  "title": "奇偶重排",
+  "titleEn": "Even Odds",
   "kind": "io",
   "languages": [
     "c",

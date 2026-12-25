@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-869b",
-  "title": "The Eternal Immortality",
+  "title": "永恒的不朽",
+  "titleEn": "The Eternal Immortality",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-834a",
-  "title": "The Useless Toy",
+  "title": "无用玩具",
+  "titleEn": "The Useless Toy",
   "kind": "io",
   "languages": [
     "c",

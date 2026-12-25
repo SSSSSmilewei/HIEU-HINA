@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1182a",
-  "title": "Filling Shapes",
+  "title": "填充形状",
+  "titleEn": "Filling Shapes",
   "kind": "io",
   "languages": [
     "c",

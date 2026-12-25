@@ -5,7 +5,7 @@ import { useAssignments, versionLabel } from "../ojIndex";
 import { navigate, useLocation } from "../router";
 import { loginHref, useMe } from "../session";
 import type { JudgeResult } from "../../shared/judge";
-import { LANGUAGE_LABEL, VERDICT_TEXT, type Language, type Verdict } from "../../shared/ojMeta";
+import { type BankProblem, LANGUAGE_LABEL, VERDICT_TEXT, type Language, type Verdict } from "../../shared/ojMeta";
 import { MorphLoader } from "../components/MorphLoader";
 import { readPrefs } from "../prefs";
 import { ideClass, useIdeTheme, useMonacoFont, useMonacoTheme } from "./ideTheme";
@@ -18,6 +18,7 @@ import { HogPlay } from "./HogPlay";
 import { SchemeRepl } from "./SchemeRepl";
 import { WwpdPanel } from "./Wwpd";
 import { fileForLanguage, monacoLanguage, type PublicProblem, type SubmissionBrief, type WorkspaceSource } from "./types";
+import { bankView, nextInBank } from "./bankReturn";
 import "./ide.css";
 
 /**
@@ -41,6 +42,8 @@ const LAYOUT_KEY = "hiana.ide.layout";
 const FONT_KEY = "hiana.ide.font";
 const DRAFT_PREFIX = "hiana.ide.draft:";
 const LANG_PREFIX = "hiana.ide.lang:";
+/** 点过「恢复初始代码」：之后不再自动载入以前的提交 */
+const RESET_PREFIX = "hiana.ide.reset:";
 const SAVE_DELAY_MS = 500;
 const MIN_PANE = 0.2;
 const MAX_PANE = 0.8;
@@ -84,7 +87,7 @@ const VERDICT_CLASS: Record<Verdict, string> = { AC: "ok", WA: "bad", TLE: "warn
 
 export function Workspace({ source, problemId }: { source: WorkspaceSource; problemId?: string }) {
   const { me } = useMe();
-  const problems = source.kind === "assignment" ? source.assignment.problems : [source.problem];
+  const problems = useMemo<PublicProblem[]>(() => (source.kind === "assignment" ? source.assignment.problems : [source.problem]), [source]);
   const problem = problems.find((p) => p.id === problemId) ?? problems[0]!;
   const index = problems.indexOf(problem);
   const scope = scopeOf(source);
@@ -132,6 +135,44 @@ export function Workspace({ source, problemId }: { source: WorkspaceSource; prob
     const t = setTimeout(() => writeString(`${DRAFT_PREFIX}${scope}:wwpd`, JSON.stringify(answers)), SAVE_DELAY_MS);
     return () => clearTimeout(t);
   }, [answers, scope]);
+
+  /**
+   * 换了设备，或清过浏览器数据：这里没有草稿，但以前提交过，就把最近一次提交的代码放进编辑器。
+   * 只填还是起始代码的文件，不会盖掉正在写的内容；点过「恢复初始代码」的不再自动载入。
+   */
+  const [restoredAt, setRestoredAt] = useState<number | null>(null);
+  const filesRef = useRef(files);
+  filesRef.current = files;
+  useEffect(() => {
+    if (!me.role || readString(RESET_PREFIX + scope)) return;
+    const untouched = (p: string) => (filesRef.current[p] ?? "") === (initialFiles[p] ?? "");
+    if (![...editableAll].every(untouched)) return;
+    let alive = true;
+    void (async () => {
+      const query = source.kind === "assignment" ? `prefix=${encodeURIComponent(`${scope}/`)}` : `problem=${encodeURIComponent(scope)}`;
+      const { submissions } = await api<{ submissions: SubmissionBrief[] }>(`/api/oj/submissions?${query}`);
+      const found: Record<string, string> = {};
+      let latest: SubmissionBrief | null = null;
+      const seen = new Set<string>();
+      for (const s of submissions) {
+        if (seen.has(s.problem)) continue;
+        seen.add(s.problem);
+        const need = problems.find((p) => judgeId(source, p) === s.problem)?.editable.some((f) => !(f in found));
+        if (!need) continue;
+        const r = await api<{ submission: { files: Record<string, string> } }>(`/api/oj/submissions/${s.id}`);
+        for (const [f, code] of Object.entries(r.submission.files)) if (!(f in found) && editableAll.has(f)) found[f] = code;
+        latest ??= s;
+      }
+      const changed = Object.keys(found).filter((f) => untouched(f) && found[f] !== initialFiles[f]);
+      if (!alive || !latest || !changed.length) return;
+      setFiles((old) => ({ ...old, ...Object.fromEntries(changed.map((f) => [f, found[f]!])) }));
+      if (source.kind === "problem" && source.problem.languages.includes(latest.language as Language)) setLanguage(latest.language as Language);
+      setRestoredAt(latest.createdAt);
+    })().catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [me.role, scope, source, problems, editableAll, initialFiles]);
 
   // 换题：编辑器跳到这道题要改的文件和函数
   useEffect(() => {
@@ -199,32 +240,42 @@ export function Workspace({ source, problemId }: { source: WorkspaceSource; prob
     [busy, me.role, isIo, useStdin, problem, files, initialFiles, source, lang, stdin, refreshSolved, isWwpd, isEnv, answers],
   );
   const [submissionsKey, setSubmissionsKey] = useState(0);
-  /** 探险模式（故事 10.4）：URL 带 ?module= 时，AC 后找到模块里的下一题，引导过去（修「AC 死胡同」） */
+  /** 通过以后引导去下一题：从岛上来的（URL 带 ?module=）按岛里的顺序；从题库来的按题库当时的顺序，跳过已通过的 */
   const { search } = useLocation();
   const moduleId = new URLSearchParams(search).get("module") ?? "";
-  const [moduleNext, setModuleNext] = useState<{ id: string; title: string } | null>(null);
+  const [nextUp, setNextUp] = useState<{ id: string; title: string } | "end" | null>(null);
+  const accepted = source.kind === "problem" && result?.mode === "submit" && result.result.verdict === "AC";
   useEffect(() => {
-    if (!moduleId || result?.result.verdict !== "AC" || result.mode !== "submit") {
-      setModuleNext(null);
+    if (!accepted) {
+      setNextUp(null);
       return;
     }
     let alive = true;
-    fetch("/oj/index.json")
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error("404"))))
-      .then((d: { problems: { id: string; title: string }[]; modules: { id: string; problems: string[] }[] }) => {
+    Promise.all([
+      fetch("/oj/index.json").then((r) => (r.ok ? (r.json() as Promise<{ problems: BankProblem[]; modules?: { id: string; problems: string[] }[] }>) : Promise.reject(new Error("404")))),
+      moduleId ? null : api<{ mine: { solved: string[] } | null }>("/api/oj/bank").catch(() => null),
+    ])
+      .then(([d, bank]) => {
         if (!alive) return;
-        const m = (d.modules ?? []).find((x) => x.id === moduleId);
-        if (!m) return setModuleNext(null);
-        const i = m.problems.indexOf(problem.id);
-        const nextId = i >= 0 ? m.problems[i + 1] : undefined;
+        let nextId: string | null | undefined;
+        if (moduleId) {
+          const m = (d.modules ?? []).find((x) => x.id === moduleId);
+          const i = m ? m.problems.indexOf(problem.id) : -1;
+          if (!m || i < 0) return setNextUp(null);
+          nextId = m.problems[i + 1];
+        } else {
+          const seen = bankView()?.ids ?? [];
+          const ids = seen.includes(problem.id) ? seen : d.problems.filter((p) => !p.exam).map((p) => p.id);
+          nextId = nextInBank(ids, problem.id, new Set(bank?.mine?.solved ?? []));
+        }
         const next = nextId ? d.problems.find((p) => p.id === nextId) : undefined;
-        setModuleNext(next ? { id: next.id, title: next.title } : null);
+        setNextUp(next ? { id: next.id, title: next.title } : "end");
       })
-      .catch(() => alive && setModuleNext(null));
+      .catch(() => alive && setNextUp(null));
     return () => {
       alive = false;
     };
-  }, [moduleId, result, problem.id]);
+  }, [accepted, moduleId, problem.id]);
 
   // 快捷键：Ctrl+Enter 运行，Ctrl+Shift+Enter 提交（编辑器里也注册了同样的快捷键）
   const judgeRef = useRef(judge);
@@ -252,18 +303,24 @@ export function Workspace({ source, problemId }: { source: WorkspaceSource; prob
   const resetFile = () => {
     if (!editableAll.has(active)) return;
     if (!confirm(`把 ${active} 恢复成起始代码？你写的内容会被覆盖。`)) return;
+    writeString(RESET_PREFIX + scope, "1");
+    setRestoredAt(null);
     setFiles((f) => ({ ...f, [active]: initialFiles[active] ?? "" }));
   };
 
   const title = source.kind === "assignment" ? source.assignment.title : problem.title;
-  const back = source.kind === "assignment" ? `/courses/${source.course}` : "/oj";
+  const back =
+    source.kind === "assignment"
+      ? { to: `/courses/${source.course}?tab=content`, label: "返回课程" }
+      : moduleId
+        ? { to: `/oj/explore/${encodeURIComponent(moduleId)}`, label: "返回本岛" }
+        : { to: `/oj${bankView()?.search ?? ""}`, label: "返回题库" };
 
   return (
     <div className={ideClass(theme)} data-ide-theme={theme} style={{ ["--ide-font-size" as string]: `${fontSize}px` }}>
       <header className="ide-top">
-        <a className="ide-brand" href={back} onClick={(e) => (e.preventDefault(), navigate(back))} title="返回">
-          <span className="ide-brand-mark">HI·NA</span>
-          <span className="ide-brand-sub">{source.kind === "assignment" ? source.course.toUpperCase() : "OJ"}</span>
+        <a className="ide-back" href={back.to} onClick={(e) => (e.preventDefault(), navigate(back.to))}>
+          <span aria-hidden="true">‹</span> {back.label}
         </a>
         <nav className="ide-crumbs" aria-label="位置">
           <span>{title}</span>
@@ -405,6 +462,14 @@ export function Workspace({ source, problemId }: { source: WorkspaceSource; prob
                 </button>
               )}
             </div>
+            {restoredAt !== null && (
+              <div className="ide-restored" role="status">
+                <span>这台设备上没有草稿，已载入上次（{relativeTime(restoredAt)}）提交的代码。</span>
+                <button type="button" className="ide-link" onClick={() => setRestoredAt(null)}>
+                  知道了
+                </button>
+              </div>
+            )}
             <div className="ide-editor-body">
               {visible.length > 1 && (
                 <FileTree
@@ -488,9 +553,21 @@ export function Workspace({ source, problemId }: { source: WorkspaceSource; prob
                 <Output result={result.result} />
               ) : (
                 <>
-                  {moduleNext && (
+                  {nextUp && (
                     <div className="ide-next">
-                      已通过这一关，下一题建议做：<a href={`/oj/p/${moduleNext.id}?module=${moduleId}`}>{moduleNext.title}</a>
+                      {nextUp === "end" ? (
+                        <span>{moduleId ? "已通过。这是本岛的最后一题。" : "已通过。这个列表里后面没有未通过的题了。"}</span>
+                      ) : (
+                        <>
+                          <span>已通过。下一题：{nextUp.title}</span>
+                          <button type="button" className="ide-btn ide-btn-primary" onClick={() => navigate(`/oj/p/${nextUp.id}${moduleId ? `?module=${encodeURIComponent(moduleId)}` : ""}`)}>
+                            去做下一题
+                          </button>
+                        </>
+                      )}
+                      <button type="button" className="ide-btn ide-btn-ghost" onClick={() => navigate(back.to)}>
+                        {back.label}
+                      </button>
                     </div>
                   )}
                   <ResultView result={result.result} mode={result.mode} />

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-144a",
-  "title": "Arrival of the General",
+  "title": "将军到来",
+  "titleEn": "Arrival of the General",
   "kind": "io",
   "languages": [
     "c",

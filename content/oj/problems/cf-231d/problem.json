@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-231d",
-  "title": "Magic Box",
+  "title": "魔法盒子",
+  "titleEn": "Magic Box",
   "kind": "io",
   "languages": [
     "c",

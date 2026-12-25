@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc059a",
-  "title": "Three-letter acronym",
+  "title": "三字母缩写",
+  "titleEn": "Three-letter acronym",
   "kind": "io",
   "languages": [
     "c",
@@ -579,6 +580,6 @@
     "strings",
     "implementation"
   ],
-  "statementEn": "You are given three words s_1, s_2 and s_3, each composed of lowercase English letters, with spaces in between. Print the acronym formed from the uppercased initial letters of the words.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\ns_1 s_2 s_3\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\natcoder beginner contest\n\nOutput:\nABC\n```\n\n**Example 2**\n\n```text\nInput:\nresident register number\n\nOutput:\nRRN\n```\n\n**Example 3**\n\n```text\nInput:\nk nearest neighbor\n\nOutput:\nKNN\n```\n\n**Example 4**\n\n```text\nInput:\nasync layered coding\n\nOutput:\nALC\n```\n\n### Note\n\n## Constraints\n\n* s_1, s_2 and s_3 are composed of lowercase English letters.\n* 1 ≤ |s_i| ≤ $10 (1$≤i≤$3)$\n",
+  "statementEn": "You are given three words s_1, s_2 and s_3, each composed of lowercase English letters, with spaces in between. Print the acronym formed from the uppercased initial letters of the words.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\ns_1 s_2 s_3\n\n### Output\n\nPrint the answer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\natcoder beginner contest\n\nOutput:\nABC\n```\n\n**Example 2**\n\n```text\nInput:\nresident register number\n\nOutput:\nRRN\n```\n\n**Example 3**\n\n```text\nInput:\nk nearest neighbor\n\nOutput:\nKNN\n```\n\n**Example 4**\n\n```text\nInput:\nasync layered coding\n\nOutput:\nALC\n```\n\n### Note\n\n## Constraints\n\n* s_1, s_2 and s_3 are composed of lowercase English letters.\n* $1 ≤ |s_i| ≤ 10$ $(1≤i≤3)$\n",
   "rating": 600
 }

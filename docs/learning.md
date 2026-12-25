@@ -56,7 +56,7 @@
 | 练手题 | 浏览器里判选择、填空、代码（Python 用 Pyodide，SQL 用 sql.js，JavaScript），只作理解检查；做对记进学习记录 | `src/client/practice/` |
 | 数学公式 | KaTeX：行内 `$…$`、`\(…\)`，独立成段 `$$…$$`、`\[…\]`；`$15` 这类写法不当公式 | `src/client/markdown.ts` |
 | 知识块 | 格式 `hiana-block@1`；新手、人工智能、嵌入式、考研、计算机系统五个；上方 Obsidian 式网状图谱（网络 / 层次两种布局、拖动缩放、节点说明和先修），下方大纲；概念节点出处必须权威 | `src/shared/blocks.ts`、`blockGraph.ts`、`components/KnowledgeGraph.tsx`、`content/blocks/` |
-| 新生任务 | `/start`：阅读前言、完成 CS50x（本人点「我已完成」）、学习 Across the Deep Sea | `src/worker/api/start.ts`、`content/courses/across-the-deep-sea/` |
+| 新生任务 | `/start`：阅读前言、完成 CS50x（学完后本人点「我已完成」并确认）两项计入进度；Across the Deep Sea 标「即将推出，不计入」。前言页底部有「回到新生任务」；两项没做完时，成员首页一直有一行入口（可以关掉） | `src/worker/api/start.ts`、`content/courses/across-the-deep-sea/` |
 | 划线与讨论（原蓝色钉子，12-16 重做，详见 `docs/annotations.md`） | 选中文字即可划线（五色三样式）、写想法、发起讨论、查词；旧的段落钉子照旧显示。原有能力：「提问」公开、可回复、「我也想问」、微信通知；「标记」默认只给自己；「请 AI 回答」；提问和回复用 Markdown 编辑器（工具栏 + 预览，Ctrl+Enter 发送），讨论内容（含 AI 回答）按 Markdown 渲染（代码块、加粗、链接生效，走讲义同一条净化管线） | `src/worker/api/pins.ts`、`components/Pins.tsx`、`components/MarkdownEditor.tsx`、后台 `/admin/pins` |
 | 里课表 | 课程页「加到里课表」把没学完的条目复制成 CourseTable 卡片 | `planCards` |
 | 作业包 | 一份作业喂平台（题面、提示）、判题（测试、限制）、仓库（目录、提交说明）；公开测试原样保留 | `src/shared/problem.ts`、`content/oj/assignments/`、`content/schema/` |
@@ -93,6 +93,8 @@
 - AI 自定（探险世界第二批，待复核）：一座岛主线 9–10 个时拉高、超过 10 个才拆（拆后每座最多 8 个）；拆开的岛沿用同一个周范围副标题；未解锁海域每座岛 7 个小物件；目录电脑默认打开、手机默认收起。
 - AI 自定（探险世界，待复核）：岛内场景照素材演示第 09–14 块的模板（起点在左下、Boss / 城堡在海上小岛、宝箱在沙洲）；岛屿每行 3 个主线锚点、间距 105×84px；选学从所属模块最后的主线点分叉；迷雾用 localStorage 记上次看到的岛（`hiana.adventure-seen`），新露出的岛云散开、新航线闪 3 次；测验 Boss 在岛上还有别的必做没完成时灰着（只是视觉建议，不锁内容）；项目（城堡）在有闯关的课上通到 `/courses/<课>/map`；关卡状态只用真实数据，不显示编造的游戏数值（金币 / 生命 / 星级等值等负责人定了再加）。
 - AI 自定：Cats 纠错词表只用了作业包里的词；CS61C 学期 fa26、练手题中文改写、没重做的讲保留旧题；闯关 v1 不强制锁节点、「今日 3 个节点」、深海地图先保留；CS61A 起始代码和测试按「非商用、注明出处」惯例使用，未向课程组确认；MIT 两门和 CS61A 译文未人工逐页核对。
+- AI 自定（新手路线，2026-12-24，待复核）：首页、新手知识块、新生任务统一成一条——前言 → CS50x → Missing Semester（先学四讲）→ CS61A → 数据结构（CS61B 或 Algorithms 选一）；CS50P 改为选学。顺序写在 `src/shared/homeStats.ts`（首页）、`content/blocks/newbie.json`（知识块）、`src/client/pages/Start.tsx`（新生任务），改一处要三处一起改。
+- AI 自定（CS61C 图片，2026-12-24，待复核）：官网图片直接打开不是图片，改为从官方仓库取图转 WebP 存 `content/courses/cs61c/assets/`（339 张，10.4 MB）；官方许可是 CC BY-NC-ND 4.0，只转格式、不改内容。
 
 ## 6. 闯关式学习：讨论起点（12-03 的 v1 方案）
 
@@ -244,6 +246,7 @@
 
 | 日期 | 改了什么 |
 | --- | --- |
+| 2026-12-24 | 真人视角筛查后的修复：①新生任务改为两项计入，第三项「即将推出」；「我已完成」降为次要按钮并加确认；前言页加「回到新生任务」，首页保留入口；②新手路线三处统一；③CS61C 339 张图片搬到站内，章内交叉引用改成能点的链接（`scripts/courses/cs61c/localize.py`，可重复执行）；④CSDIY 12 处工具链接改到站内讲义页；⑤测验交卷、离开改用站内确认框，出分后有「回到课程」；CS61A 期中、期末说明页写明可以在站内测验；⑥讲义语言按钮深色下看得清 |
 | 2026-12-25 | CS 168 搁置：52 页译了 22 页（`scripts/courses/cs168/zh/`），没有接入课程列表；负责人定了翻译少花 token，要不要译完等决定。课程图片一律写绝对路径 `/learn/<slug>/img/…`，体检会查 |
 | 2026-12-25 | 完成凭证上的课程名原来写死成 CS 61A，改成对应课程的全称；新接入动手学深度学习、Pro Git、Hello-Agents、React 官方教程、Rust 程序设计语言、Happy-LLM、蘑菇书 EasyRL；对照模式里只有文字被翻译、或只差几个词的代码改为只显示一次（454 处降到 35 处），App 同步 |
 | 2026-12-25 | ① 中英对照重写对齐算法（`src/client/bilingual.ts`：按标题分段、动态规划配对，多出的段落单独显示；同一张图、只差注释的代码只显示一次）；脚注、`**` 紧贴中文标点的加粗、折叠标题里的公式都能正常显示。② 全站检查工具 `audit_render.ts`（用真实渲染器找漏出来的标记）和 `scripts/courses/bitext.ts`（查中英不对应）。③ 新课 Hello 算法；Full Stack Open 更新到现行版。④ 课程图片放 `content/courses/<课>/img/`，构建时发布到 `/learn/<课>/img/`。⑤ 注意：cs61c、mit6-s081 的旧生成脚本重跑会盖掉这次手工改的译文 |

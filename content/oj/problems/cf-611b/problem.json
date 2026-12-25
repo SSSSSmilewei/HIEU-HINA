@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-611b",
-  "title": "New Year and Old Property",
+  "title": "新年与旧属性",
+  "titleEn": "New Year and Old Property",
   "kind": "io",
   "languages": [
     "c",

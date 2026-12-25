@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-723a",
-  "title": "The New Year: Meeting Friends",
+  "title": "新年：与朋友见面",
+  "titleEn": "The New Year: Meeting Friends",
   "kind": "io",
   "languages": [
     "c",

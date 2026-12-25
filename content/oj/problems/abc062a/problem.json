@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc062a",
-  "title": "Grouping",
+  "title": "分组",
+  "titleEn": "Grouping",
   "kind": "io",
   "languages": [
     "c",
@@ -568,6 +569,6 @@
   "tags": [
     "implementation"
   ],
-  "statementEn": "Based on some criterion, Snuke divided the integers from 1 through 12 into three groups as shown in the figure below. Given two integers x and $y (1$ ≤ $x < y$ ≤ $12)$, determine whether they belong to the same group.\n\n![](/oj/assets/abc062a/b4ab979900ed647703389d4349eb84ee.png)\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nx y\n\n### Output\n\nIf x and y belong to the same group, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 3\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n2 4\n\nOutput:\nNo\n```\n",
+  "statementEn": "Based on some criterion, Snuke divided the integers from 1 through 12 into three groups as shown in the figure below. Given two integers x and y $(1 ≤ x < y ≤ 12)$, determine whether they belong to the same group.\n\n![](/oj/assets/abc062a/b4ab979900ed647703389d4349eb84ee.png)\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nx y\n\n### Output\n\nIf x and y belong to the same group, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n1 3\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n2 4\n\nOutput:\nNo\n```\n",
   "rating": 600
 }

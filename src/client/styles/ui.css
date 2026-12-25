@@ -2508,8 +2508,8 @@ a.unit-title:hover {
   color: var(--ink);
 }
 .lang-btn.on {
-  background: var(--accent);
-  color: var(--on-accent, #fff);
+  background: var(--cta);
+  color: var(--cta-ink);
   font-weight: 500;
 }
 /* 脚注：注释留在原处，字号小一档；跳转时留出顶栏的高度 */

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-119a",
-  "title": "Epic Game",
+  "title": "史诗游戏",
+  "titleEn": "Epic Game",
   "kind": "io",
   "languages": [
     "c",

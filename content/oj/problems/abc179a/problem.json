@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc179a",
-  "title": "Plural Form",
+  "title": "复数形式",
+  "titleEn": "Plural Form",
   "kind": "io",
   "languages": [
     "c",

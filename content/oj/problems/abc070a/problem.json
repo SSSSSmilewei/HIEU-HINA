@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc070a",
-  "title": "Palindromic Number",
+  "title": "回文数",
+  "titleEn": "Palindromic Number",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "implementation",
     "strings"
   ],
-  "statementEn": "You are given a $three-digit$ positive integer N.\nDetermine whether N is a palindromic number.\nHere, a palindromic number is an integer that reads the same backward as forward in decimal notation.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nIf N is a palindromic number, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n575\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n123\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n812\n\nOutput:\nNo\n```\n\n### Note\n\n## Constraints\n\n* 100≤N≤999\n* N is an integer.\n",
+  "statementEn": "You are given a three-digit positive integer N.\nDetermine whether N is a palindromic number.\nHere, a palindromic number is an integer that reads the same backward as forward in decimal notation.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\n\n### Output\n\nIf N is a palindromic number, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n575\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n123\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n812\n\nOutput:\nNo\n```\n\n### Note\n\n## Constraints\n\n* 100≤N≤999\n* N is an integer.\n",
   "rating": 500
 }

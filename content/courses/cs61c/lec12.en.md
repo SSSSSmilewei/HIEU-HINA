@@ -23,9 +23,9 @@ We first outline the fundamental steps of procedure calls in this section. We th
 
 | Topic | Previous Chapters | This Chapter |
 | :-- | :--: | :--: |
-| Unconditional Jumps | [Usage in branches](#sec-branches) | [General jump instructions](#sec-jumps) |
-| Stack Frames | [Stack arrays](#sec-example-sp) | [Pushing/popping stack frames](#sec-rv-stack) | 
-| Register conventions | [Register names](#sec-register-names), <br/>[Register conventions](#sec-register-conventions) | [Calling convention](#sec-rv-calling-convention-top) |
+| Unconditional Jumps | [Usage in branches](/courses/cs61c/learn/lec11#learning-outcomes-1) | [General jump instructions](#jump-instructions) |
+| Stack Frames | [Stack arrays](/courses/cs61c/learn/lec10#learning-outcomes-3) | [Pushing/popping stack frames](#risc-v-stack-frames) | 
+| Register conventions | [Register names](/courses/cs61c/learn/lec09#register-names-and-numbers), <br/>[Register conventions](/courses/cs61c/learn/lec10#register-conventions-and-register-names) | [Calling convention](#learning-outcomes-2) |
 
 Finally, we see some examples of recursive procedures in RISC-V.
 
@@ -98,7 +98,7 @@ In this analogy, your parents' home is the computer. Registers are the table. Th
 > 1. [Callee] **Epilogue: Return control to point of origin**. Use the `jr` instruction: `jr ra`
 >
 
-We revisit these six fundamental steps in a [later section](#sec-rv-procedure-call-steps-revisited).
+We revisit these six fundamental steps in a [later section](#fundamental-steps-revisited).
 
 ## Jumps and Stack Frames
 
@@ -157,7 +157,7 @@ There are two real instructions above.
 
 **J**ump **a**nd **L**ink (`jal rd label`). Write the address of the **next instruction**, `PC + 4`, to register `rd`. Then perform an unconditional jump to `label` by setting `PC` to the address of the instruction with label `label`. The **linking** means that we form a link that can be used to return to the caller. (In this respect, `jal` should really be called "Link and Jump").
 
-* Pseudoinstruction `j label` is used to implement conditional statements and loops, as discussed in an [earlier section](#sec-branches). `jal x0 label` effectively discards the link/return address, because register `x0` is hardwired to zero.
+* Pseudoinstruction `j label` is used to implement conditional statements and loops, as discussed in an [earlier section](/courses/cs61c/learn/lec11#learning-outcomes-1). `jal x0 label` effectively discards the link/return address, because register `x0` is hardwired to zero.
 * Pseudoinstruction `jal label` is expanded to `jal ra label`, where register name `ra` is the **return address** or register number `x1`. We discuss this reasoning below.
 
 **J**ump **a**nd **L**ink **R**egister (`jalr rd rs1 imm`). Link the "return address" (`PC + 4`) to a register `rd`. Then perform an unconditional jump by setting `PC` to `R[rs1] + imm`.
@@ -184,13 +184,13 @@ There are two real instructions above.
 
 ### RISC-V Stack Frames
 
-In a [previous section](#sec-example-sp) we have already seen how we can store and load arrays to and from the stack. The **stack pointer** holds the address of the top of the stack. In this section we discuss how stack frames get allocated and deallocated between **function calls**.
+In a [previous section](/courses/cs61c/learn/lec10#learning-outcomes-3) we have already seen how we can store and load arrays to and from the stack. The **stack pointer** holds the address of the top of the stack. In this section we discuss how stack frames get allocated and deallocated between **function calls**.
 
-When we discussed [the C stack](#sec-stack), we saw [an animation](#fig-c-stack-anim) that pushed and popped stack frames between function calls. Importantly:
+When we discussed [the C stack](/courses/cs61c/learn/lec05#learning-outcomes-1), we saw [an animation](/courses/cs61c/learn/lec05#how-the-stack-works) that pushed and popped stack frames between function calls. Importantly:
 
 > The stack grows downward. The stack pointer (`sp`) points to the top of the stack, i.e., the address of the current stack frame.
 
-RISC-V stack frames (mostly) operate like C stack frames. By [RV32I register convention](#sec-register-conventions), the stack pointer is stored in the **`sp` register**, which is register number `x2`.
+RISC-V stack frames (mostly) operate like C stack frames. By [RV32I register convention](/courses/cs61c/learn/lec10#register-conventions-and-register-names), the stack pointer is stored in the **`sp` register**, which is register number `x2`.
 
 A RISC-V procedure can choose to use a stack frame by manipulating sp:
 
@@ -211,13 +211,13 @@ The slidedeck in the figure below animates allocation and deallocation on the st
 > 1. In `fooA`'s epilogue, it deallocates the same 8B of space by incrementing `sp` by `8`. Before returning with `jr ra`, `fooA` (as the callee) has restored `main`'s stack pointer to `0xFFFFFFD4`.
 > 1. When `main` regains "control," it sees the right stack pointer, `0xFFFFFFD4`.
 >
-> Across function calls, the caller `main`'s stack pointer is preserved. We discuss this register calling convention in [another section](#sec-rv-calling-convention).
+> Across function calls, the caller `main`'s stack pointer is preserved. We discuss this register calling convention in [another section](#register-calling-convention).
 
 > **Note:** Not all RISC-V procedures need stack space!
 >
-> Some procedures have small local storage footprint; perhaps their equivalent C code uses just a few 32-bit variables. When translating these procedures, we can avoid expensive load/store memory operations and use [register conventions](#tab-calling-convention) to limit logic to volatile/temporary registers.
+> Some procedures have small local storage footprint; perhaps their equivalent C code uses just a few 32-bit variables. When translating these procedures, we can avoid expensive load/store memory operations and use [register conventions](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-calling-convention) to limit logic to volatile/temporary registers.
 
-Like in C, pushing and popping stack frames simply corresponds to decrementing and incrementing the stack pointer. A previous callee's data may therefore stay in memory that is marked as "free" for the next callee to scribble over it. Refer to the [C stack discussion](#sec-stack) for potential security issues.
+Like in C, pushing and popping stack frames simply corresponds to decrementing and incrementing the stack pointer. A previous callee's data may therefore stay in memory that is marked as "free" for the next callee to scribble over it. Refer to the [C stack discussion](/courses/cs61c/learn/lec05#learning-outcomes-1) for potential security issues.
 
 ## Calling Convention
 
@@ -233,11 +233,11 @@ Like in C, pushing and popping stack frames simply corresponds to decrementing a
 
 >
 
-We have previously discussed [register names](#sec-register-names) and [register conventions](#sec-register-conventions):
+We have previously discussed [register names](/courses/cs61c/learn/lec09#register-names-and-numbers) and [register conventions](/courses/cs61c/learn/lec10#register-conventions-and-register-names):
 
 > Register names define **convention**—that is, specifying how assembly instructions should use specific registers for specific common functions. These restrictions help build "agreement" upon how to translate separate components of a program so that the assembly instructions slot together.
 
-Consider the [register convention table](#tab-calling-convention) on the RISC-V green card. So far we have only discussed a few register conventions–namely, the stack pointer `sp` and the return address `ra`.
+Consider the [register convention table](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-calling-convention) on the RISC-V green card. So far we have only discussed a few register conventions–namely, the stack pointer `sp` and the return address `ra`.
 
 The remainder of the register conventions we will discuss in this course[^gp-tp] pertain to how to use registers between **procedure calls**.
 
@@ -267,11 +267,11 @@ int sum_square(int x, int y) {
 }
 ```
 
-As we discussed in [a previous section](#sec-rv-procedure-calls), `jal ra Label` and `jr ra` are a common instruction pair that saves a return address into register `ra`. Register naming conventions mean that in both instructions, `ra` refers to the same register number `x1`. However, necessarily `sum_square` will want to jump back to some `ra`, but this will be overwritten by both calls to `mult`. We therefore need to save `sum_square`'s return address somewhere before the call to `mult`—let's use the stack!
+As we discussed in [a previous section](#learning-outcomes), `jal ra Label` and `jr ra` are a common instruction pair that saves a return address into register `ra`. Register naming conventions mean that in both instructions, `ra` refers to the same register number `x1`. However, necessarily `sum_square` will want to jump back to some `ra`, but this will be overwritten by both calls to `mult`. We therefore need to save `sum_square`'s return address somewhere before the call to `mult`—let's use the stack!
 
 > **Tip:** Quick Check
 >
-> Suppose that we did not use the stack to store register values. From the RISC-V green card [register conventions](#tab-calling-convention), we know:
+> Suppose that we did not use the stack to store register values. From the RISC-V green card [register conventions](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-calling-convention), we know:
 >
 > * Register `ra` is register `x1` and has the return address that a callee should use to return to the caller.
 > * Register `a0` is register `x10` and is the zero-th argument for a callee.
@@ -293,7 +293,7 @@ int factorial(int n) {
 
 > **Note:** Show Explanation
 >
-> Using the [fundamental steps of procedure calls](#sec-rv-procedure-call-steps) discussed in an earlier section, we share what happens from the **caller** `factorial(2)`'s perspective.
+> Using the [fundamental steps of procedure calls](#fundamental-steps) discussed in an earlier section, we share what happens from the **caller** `factorial(2)`'s perspective.
 >
 > 1. `factorial(2)` Prepare for **callee** `factorial(1)` by putting the argument `1` to register `a0`.
 > 1. Transfer control to callee `factorial(1)` by executing a `jal ra factorial` instruction.
@@ -308,7 +308,7 @@ int factorial(int n) {
 
 ### Register Calling Convention
 
-Consider the [fundamental steps of function calls](#sec-rv-procedure-call-steps). As part of Step 2 (where a caller transfers control and execution to a callee), how might a caller "save" their current registers?
+Consider the [fundamental steps of function calls](#fundamental-steps). As part of Step 2 (where a caller transfers control and execution to a callee), how might a caller "save" their current registers?
 
 > **Note:** Strawman solution
 >
@@ -333,7 +333,7 @@ In other words, to minimize expensive loads and stores between procedure calls, 
 There are multiple ways of specifying this convention. The [ASM Manual](https://github.com/riscv-non-isa/riscv-asm-manual/blob/main/src/asm-manual.adoc#general-registers) specifies the convention as whether registers are preserved across a procedure call ("yes" or "no"). The convention in the table below specifies who must **save** the register values ("caller" or "callee").
 
 * **Caller-saved volatile registers**. The caller is responsible for saving these register values for itself before calling a callee. After the callee returns, the caller can then restore these values if needed.
-* **Callee-saved saved registers**. The callee is responsible for saving and restoring these register values. These two steps are often performed in the [prologue and epilogue](#sec-rv-procedure-call-steps), respectively.
+* **Callee-saved saved registers**. The callee is responsible for saving and restoring these register values. These two steps are often performed in the [prologue and epilogue](#fundamental-steps), respectively.
 
 | Register(s) | Name | Description | Saver |
 | :--- | :--- | :--- | :---: |
@@ -364,7 +364,7 @@ There are multiple ways of specifying this convention. The [ASM Manual](https://
 
 ### Fundamental Steps, Revisited
 
-In light of calling convention, we revisit the [Six Fundamental Steps to Procedure Calls](#sec-rv-procedure-call-steps) from a [previous section](#sec-rv-procedure-calls) in more detail:
+In light of calling convention, we revisit the [Six Fundamental Steps to Procedure Calls](#fundamental-steps) from a [previous section](#learning-outcomes) in more detail:
 
 > **Note:** Six Fundamental Steps to Procedure Calls, Revisited
 >
@@ -386,7 +386,7 @@ In light of calling convention, we revisit the [Six Fundamental Steps to Procedu
 * Practice procedure calls, using recursive procedures as an example.
 * Identify use cases for unconditional jump instructions and pseudoinstructions–in particular, know how to jump to procedures and return from procedures.
 
-We recommend pulling up the [register convention section](#tab-calling-convention) of the [RISC-V Green Card](#sec-green-card). We also recommend referencing the [Fundamental Steps](#sec-rv-procedure-call-steps) ([revisited version](#sec-rv-procedure-call-steps-revisited)) of procedure calls.
+We recommend pulling up the [register convention section](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-calling-convention) of the [RISC-V Green Card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card). We also recommend referencing the [Fundamental Steps](#fundamental-steps) ([revisited version](#fundamental-steps-revisited)) of procedure calls.
 
 > The official notes embed the content of another section here (#sec-rv-procedure-call-steps-revisited); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/rv-procs/>
 
@@ -430,7 +430,7 @@ epilogue:
 
 #### Discussion Questions
 
-[Hover here](#code-factorial-recursive) for the RISC-V assembly.
+[Hover here](#recursive-example-factorial) for the RISC-V assembly.
 
 > **Note**: Expand for equivalent C code
 
@@ -454,17 +454,17 @@ int factorial(int n) {
 > 1. Our own `ra`, because we (may) do a recursive function call. Our caller’s `s0`
 
 > **Tip:** Recursive call
-> [Line 16](#code-factorial-recursive): As caller, why do we save `s0` before making the recursive call?
+> [Line 16](#recursive-example-factorial): As caller, why do we save `s0` before making the recursive call?
 
 > **Note:** Show answer
 >
 > Recursive factorial (for positive numbers) computes $\text{factorial}(n) = n! = n \cdot (n - 1)!$, for $n > 1$. $\text{factorial}(1) = 1! = 1.$
 >
-> The [calling convention](#sec-rv-calling-convention) means saved registers like `s0` are preserved across the recursive call, so copy argument `a0` ($n$) to saved register `s0` so we can still use this value after the recursive call $(n-1)!$ completes.
+> The [calling convention](#register-calling-convention) means saved registers like `s0` are preserved across the recursive call, so copy argument `a0` ($n$) to saved register `s0` so we can still use this value after the recursive call $(n-1)!$ completes.
 >
 
 > **Tip:** Temporary registers
-> [Lines 10-11](#code-factorial-recursive): Why do we use the temporary register `t0`?
+> [Lines 10-11](#recursive-example-factorial): Why do we use the temporary register `t0`?
 
 > **Note:** Show answer
 >
@@ -474,13 +474,13 @@ int factorial(int n) {
 > [^base-case-zero]: Factorial is [mathematically defined](https://en.wikipedia.org/wiki/Factorial) over all non-negative numbers, including $0!= 1$. The lecture code pedagogically chooses to ignore the zero case to show you `bne` with two non-zero register values.
 
 > **Tip:** Epilogue
-> [Lines 18-22](#code-factorial-recursive) Do we restore registers first or pop stack frame?
+> [Lines 18-22](#recursive-example-factorial) Do we restore registers first or pop stack frame?
 
 > **Note:** Show Answer
 >
 > First restore registers, whose values are stored on the stack. Then, pop the stack frame, right before returning to the caller.
 
-> **Tip**: [Line 13](#code-factorial-recursive)
+> **Tip**: [Line 13](#recursive-example-factorial)
 > Why `j epilogue`? Why not `jr ra`?
 
 > **Note:** Show Answer

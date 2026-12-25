@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1177a",
-  "title": "Digits Sequence (Easy Edition)",
+  "title": "数字序列（简单版）",
+  "titleEn": "Digits Sequence (Easy Edition)",
   "kind": "io",
   "languages": [
     "c",

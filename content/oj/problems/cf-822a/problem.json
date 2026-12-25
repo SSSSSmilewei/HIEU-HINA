@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-822a",
-  "title": "I'm bored with life",
+  "title": "我厌倦了生活",
+  "titleEn": "I'm bored with life",
   "kind": "io",
   "languages": [
     "c",

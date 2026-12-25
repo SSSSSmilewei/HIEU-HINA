@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-47a",
-  "title": "Triangular numbers",
+  "title": "三角数",
+  "titleEn": "Triangular numbers",
   "kind": "io",
   "languages": [
     "c",

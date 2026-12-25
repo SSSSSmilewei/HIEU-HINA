@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-151a",
-  "title": "Soft Drinking",
+  "title": "软饮料",
+  "titleEn": "Soft Drinking",
   "kind": "io",
   "languages": [
     "c",

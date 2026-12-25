@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-579a",
-  "title": "Raising Bacteria",
+  "title": "培养细菌",
+  "titleEn": "Raising Bacteria",
   "kind": "io",
   "languages": [
     "c",

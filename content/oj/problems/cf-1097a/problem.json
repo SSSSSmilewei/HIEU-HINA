@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1097a",
-  "title": "Gennady and a Card Game",
+  "title": "Gennady 与纸牌游戏",
+  "titleEn": "Gennady and a Card Game",
   "kind": "io",
   "languages": [
     "c",

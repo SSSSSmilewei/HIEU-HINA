@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc057c",
-  "title": "Digits in Multiplication",
+  "title": "乘法中的位数",
+  "titleEn": "Digits in Multiplication",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "number theory",
     "math"
   ],
-  "statementEn": "You are given an integer N.\nFor two positive integers A and B, we will define $F(A$,$B) as$ the larger of the following: the number of digits in the decimal notation of A, and the number of digits in the decimal notation of B.\nFor example, $F(3$,$11) = 2$ since 3 has one digit and 11 has two digits.\nFind the minimum value of $F(A$,$B) as (A$,$B) ranges$ over all pairs of positive integers such that $N = A \\times B$.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the minimum value of $F(A$,$B) as (A$,$B) ranges$ over all pairs of positive integers such that $N = A \\times B$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n10000\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n1000003\n\nOutput:\n7\n```\n\n**Example 3**\n\n```text\nInput:\n9876543210\n\nOutput:\n6\n```\n\n### Note\n\n### Constraints\n\n* $1 \\leq N \\leq 10^{10}$\n* N is an integer.\n",
+  "statementEn": "You are given an integer N.\nFor two positive integers A and B, we will define F(A,B) as the larger of the following: the number of digits in the decimal notation of A, and the number of digits in the decimal notation of B.\nFor example, $F(3,11) = 2$ since 3 has one digit and 11 has two digits.\nFind the minimum value of F(A,B) as $(A,B)$ ranges over all pairs of positive integers such that $N = A \\times B$.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the minimum value of F(A,B) as $(A,B)$ ranges over all pairs of positive integers such that $N = A \\times B$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n10000\n\nOutput:\n3\n```\n\n**Example 2**\n\n```text\nInput:\n1000003\n\nOutput:\n7\n```\n\n**Example 3**\n\n```text\nInput:\n9876543210\n\nOutput:\n6\n```\n\n### Note\n\n### Constraints\n\n* $1 \\leq N \\leq 10^{10}$\n* N is an integer.\n",
   "rating": 1100
 }

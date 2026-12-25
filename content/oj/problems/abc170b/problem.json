@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc170b",
-  "title": "Crane and Turtle",
+  "title": "鹤与龟",
+  "titleEn": "Crane and Turtle",
   "kind": "io",
   "languages": [
     "c",

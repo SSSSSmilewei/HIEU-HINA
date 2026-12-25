@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc055b",
-  "title": "Training Camp",
+  "title": "训练营",
+  "titleEn": "Training Camp",
   "kind": "io",
   "languages": [
     "c",
@@ -574,6 +575,6 @@
     "math",
     "implementation"
   ],
-  "statementEn": "Snuke loves working out. He is now exercising N times.\n\nBefore he starts exercising, his power is 1. After he exercises for the $i-th$ time, his power gets multiplied by i.\n\nFind Snuke's power after he exercises N times. Since the answer can be extremely large, print the answer modulo $10^{9}+7$.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the answer modulo $10^{9}+7$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n\nOutput:\n6\n```\n\n**Example 2**\n\n```text\nInput:\n10\n\nOutput:\n3628800\n```\n\n**Example 3**\n\n```text\nInput:\n100000\n\nOutput:\n457992974\n```\n\n### Note\n\n## Constraints\n\n* 1 ≤ N ≤ 10^{5}\n",
+  "statementEn": "Snuke loves working out. He is now exercising N times.\n\nBefore he starts exercising, his power is 1. After he exercises for the i-th time, his power gets multiplied by i.\n\nFind Snuke's power after he exercises N times. Since the answer can be extremely large, print the answer modulo $10^{9}+7$.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\nN\n\n### Output\n\nPrint the answer modulo $10^{9}+7$.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n\nOutput:\n6\n```\n\n**Example 2**\n\n```text\nInput:\n10\n\nOutput:\n3628800\n```\n\n**Example 3**\n\n```text\nInput:\n100000\n\nOutput:\n457992974\n```\n\n### Note\n\n## Constraints\n\n* 1 ≤ N ≤ 10^{5}\n",
   "rating": 800
 }

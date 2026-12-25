@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc178a",
-  "title": "Not",
+  "title": "非",
+  "titleEn": "Not",
   "kind": "io",
   "languages": [
     "c",

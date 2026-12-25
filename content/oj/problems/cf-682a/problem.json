@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-682a",
-  "title": "Alyona and Numbers",
+  "title": "Alyona 与数字",
+  "titleEn": "Alyona and Numbers",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-61a",
-  "title": "Ultra-Fast Mathematician",
+  "title": "超快速数学家",
+  "titleEn": "Ultra-Fast Mathematician",
   "kind": "io",
   "languages": [
     "c",

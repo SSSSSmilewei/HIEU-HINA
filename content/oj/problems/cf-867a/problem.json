@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-867a",
-  "title": "Between the Offices",
+  "title": "办公室之间",
+  "titleEn": "Between the Offices",
   "kind": "io",
   "languages": [
     "c",

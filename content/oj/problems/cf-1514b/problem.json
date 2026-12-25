@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1514b",
-  "title": "AND 0, Sum Big",
+  "title": "AND 为 0，和很大",
+  "titleEn": "AND 0, Sum Big",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-535b",
-  "title": "Tavas and SaDDas",
+  "title": "Tavas 和 SaDDas",
+  "titleEn": "Tavas and SaDDas",
   "kind": "io",
   "languages": [
     "c",

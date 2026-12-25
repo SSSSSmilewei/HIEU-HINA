@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-851a",
-  "title": "Arpa and a research in Mexican wave",
+  "title": "Arpa 的墨西哥人浪研究",
+  "titleEn": "Arpa and a research in Mexican wave",
   "kind": "io",
   "languages": [
     "c",

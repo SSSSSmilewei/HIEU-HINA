@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-820a",
-  "title": "Mister B and Book Reading",
+  "title": "Mister B 与读书",
+  "titleEn": "Mister B and Book Reading",
   "kind": "io",
   "languages": [
     "c",

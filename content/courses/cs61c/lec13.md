@@ -12,9 +12,9 @@
 
 >
 
-回顾[之前](#sec-isa-note)的内容，ISA 规定了[汇编指令](#sec-assembly-language)、机器指令，以及诸如[寄存器](#sec-rv32i-registers)、[内存访问](#sec-load-store)和[指令执行](#sec-rv-pc)等基本体系结构特性。
+回顾[之前](/courses/cs61c/learn/lec03#引言)的内容，ISA 规定了[汇编指令](/courses/cs61c/learn/lec09#汇编语言)、机器指令，以及诸如[寄存器](/courses/cs61c/learn/lec09#rv32i-寄存器)、[内存访问](/courses/cs61c/learn/lec10#学习成果)和[指令执行](/courses/cs61c/learn/lec11#学习目标)等基本体系结构特性。
 
-为了充分利用 ISA，我们必须编写[机器指令](#sec-machine-language)，它们是汇编指令的位表示。
+为了充分利用 ISA，我们必须编写[机器指令](/courses/cs61c/learn/lec09#机器语言)，它们是汇编指令的位表示。
 
 > **注意**：程序二进制文件依赖于 ISA
 >
@@ -25,7 +25,7 @@
 
 ### 指令格式
 
-在讨论[指令执行](#sec-rv-pc)和程序计数器时，我们了解到所有 RV32I 指令都是[字大小](#sec-rv32i-pc-4)。[^instruction-word] 这种简化适用于 RISC-V：指令与数据字大小相同（32 位），因此它们可以利用相同的硬件进行内存访问。
+在讨论[指令执行](/courses/cs61c/learn/lec11#学习目标)和程序计数器时，我们了解到所有 RV32I 指令都是[字大小](/courses/cs61c/learn/lec11#程序计数器pc)。[^instruction-word] 这种简化适用于 RISC-V：指令与数据字大小相同（32 位），因此它们可以利用相同的硬件进行内存访问。
 
 我们如何将 `add x1 x2 x3` 转换为 32 位字 `00000000001100010000000010110011`？
 
@@ -33,7 +33,7 @@
 
 RISC-V 定义了六种基本**指令格式**，其中相似的指令使用相同的格式。每种指令格式将指令字划分为多个**字段**；每个字段告诉处理器有关该指令的某些信息。
 
-我们希望你将这两章当作一次解谜寻宝，在其中学习如何解读 [RISC-V 绿卡](#sec-green-card) 和 [指令类型](#tab-rv32i-types) 表最右侧的列。
+我们希望你将这两章当作一次解谜寻宝，在其中学习如何解读 [RISC-V 绿卡](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card) 和 [指令类型](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-types) 表最右侧的列。
 
 * 本章：R-Type、I-Type、S-Type
 * 下一章：B-Type、U-Type、J-Type
@@ -51,11 +51,11 @@ RISC-V 定义了六种基本**指令格式**，其中相似的指令使用相同
 
 >
 
-与 [IEEE 754 浮点数](#fig-float) 类似，一条机器指令的 32 位被划分为多个字段。与浮点数类似，每个字段都有一个**名称**，并占据给定的位位置集合（因此具有固定宽度）。与浮点数不同，字段名称和位置本身取决于**指令类型**。
+与 [IEEE 754 浮点数](/courses/cs61c/learn/lec08#ieee-754-单精度浮点数) 类似，一条机器指令的 32 位被划分为多个字段。与浮点数类似，每个字段都有一个**名称**，并占据给定的位位置集合（因此具有固定宽度）。与浮点数不同，字段名称和位置本身取决于**指令类型**。
 
 例如，下图展示了一条 R-type 指令。名为 `opcode` 的字段占据最低有效位（位位置 0 到 6）；`opcode` 字段宽 7 位。还要注意，汇编指令 `opname rd rs1 rs2` 与指令字段共享_部分_命名，_但并非全部_。例如，`rs1`、`rs2` 和 `rd` 是字段名，但 `opname` 不是。
 
-![用于读取 32 位 RISC-V 指令字的模板：注释显示位位置、字段名（例如 opcode）和字段宽度；该横条从第 31 位到第 0 位依次划分为 funct7、rs2、rs1、funct3、rd 和 opcode。](https://notes.cs61c.org/content/rv-isa-formats-i/images/opcode-field.png)
+![用于读取 32 位 RISC-V 指令字的模板：注释显示位位置、字段名（例如 opcode）和字段宽度；该横条从第 31 位到第 0 位依次划分为 funct7、rs2、rs1、funct3、rd 和 opcode。](/learn/cs61c/assets/rv-isa-formats-i-opcode-field.webp)
 
 *字段名称和位置取决于指令格式。*
 
@@ -64,18 +64,18 @@ RISC-V 定义了六种基本**指令格式**，其中相似的指令使用相同
 
 > **提示**：使用 `opcode` 确定指令格式！
 >
-> 幸运的是，所有 RISC-V [指令格式](#tab-rv32i-types) 都将最低的 7 位保留给 `opcode` 字段。每种指令格式都被分配一组**不同**的操作码值。
+> 幸运的是，所有 RISC-V [指令格式](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-types) 都将最低的 7 位保留给 `opcode` 字段。每种指令格式都被分配一组**不同**的操作码值。
 >
 > 在将机器指令转换为汇编时，硬件会**首先**查看 7 位的 `opcode`，以识别指令格式类型。**一旦识别出格式类型**，硬件就知道如何处理指令的其余部分。
 
 ### R-Type：字段
 
-R-Type 指令格式是 [指令格式表](#tab-rv32i-types) 的第一行，该表来自 [RISC-V 绿卡](#sec-green-card)。所有**寄存器-寄存器算术指令都使用 R-Type**（“R”代表 Register）。现在我们用“算术”来涵盖算术和按位运算：`add`、`xor`、`sll` 等。
-我们建议你在探索下面的 R-Type 指令格式时参考 [算术指令表](#tab-rv32i-arithmetic)。
+R-Type 指令格式是 [指令格式表](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-types) 的第一行，该表来自 [RISC-V 绿卡](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card)。所有**寄存器-寄存器算术指令都使用 R-Type**（“R”代表 Register）。现在我们用“算术”来涵盖算术和按位运算：`add`、`xor`、`sll` 等。
+我们建议你在探索下面的 R-Type 指令格式时参考 [算术指令表](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-arithmetic)。
 
 下图（上图的简化标注版）展示了 R-Type 格式。注意，所有寄存器-寄存器算术指令都遵循相同的汇编指令语法 `opname rd rs1 rs2`。
 
-![RISC-V R-type 布局，描绘汇编格式：opname rd rs1 rs2 位于一个 32 位条上方，字段包括 funct7（第 31–25 位）、rs2（第 24–20 位）、rs1（第 19–15 位）、funct3（第 14–12 位）、rd（第 11–7 位）和 opcode（第 6–0 位），其中 rs1 和 rs2 是源寄存器，rd 是目标寄存器。](https://notes.cs61c.org/content/rv-isa-formats-i/images/r-type.png)
+![RISC-V R-type 布局，描绘汇编格式：opname rd rs1 rs2 位于一个 32 位条上方，字段包括 funct7（第 31–25 位）、rs2（第 24–20 位）、rs1（第 19–15 位）、funct3（第 14–12 位）、rd（第 11–7 位）和 opcode（第 6–0 位），其中 rs1 和 rs2 是源寄存器，rd 是目标寄存器。](/learn/cs61c/assets/rv-isa-formats-i-r-type.webp)
 
 *R-Type 指令格式。*
 
@@ -100,22 +100,22 @@ R-Type 指令格式是 [指令格式表](#tab-rv32i-types) 的第一行，该表
 
 考虑下图，它将 `add x18 x19 x10` 转换为一条机器指令。
 
-![add x18 x19 x10 的编码：funct7 为 0b0000000，rs2 为 0b01010（对应寄存器 x10），rs1 为 0b10011（对应寄存器 x19），funct3 为 0b000，rd 为 0b10010（对应寄存器 x18），opcode 为 0b0110011，箭头将 add 连接到 funct7 和 funct3，并将寄存器名称连接到它们的 5 位字段。](https://notes.cs61c.org/content/rv-isa-formats-i/images/rtype-add-example.png)
+![add x18 x19 x10 的编码：funct7 为 0b0000000，rs2 为 0b01010（对应寄存器 x10），rs1 为 0b10011（对应寄存器 x19），funct3 为 0b000，rd 为 0b10010（对应寄存器 x18），opcode 为 0b0110011，箭头将 add 连接到 funct7 和 funct3，并将寄存器名称连接到它们的 5 位字段。](/learn/cs61c/assets/rv-isa-formats-i-rtype-add-example.webp)
 
 *R-Type 指令 `add x18 x19 x10`。*
 
 > **注**：将指令从汇编转换为机器码
 >
-> 1. **确定指令格式类型**。使用 [RISC-V 绿卡](#sec-green-card)。
+> 1. **确定指令格式类型**。使用 [RISC-V 绿卡](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card)。
 >
-> 1. **确定操作字段编码**。使用 [RISC-V 绿卡](#sec-green-card) 来确定 `opcode` 以及（如适用）`funct3` 和 `funct7`。
+> 1. **确定操作字段编码**。使用 [RISC-V 绿卡](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card) 来确定 `opcode` 以及（如适用）`funct3` 和 `funct7`。
 >
 > 1. **转换寄存器、立即数等。**
 >
 > 1. （如需要以便人类阅读）**转换为十六进制**。
 >
 
-1. **确定指令格式类型**。`add` 是 R-type，因为它对两个寄存器操作数执行算术运算。我们使用 RISC-V 绿卡上的[算术指令表](#tab-rv32i-arithmetic)。
+1. **确定指令格式类型**。`add` 是 R-type，因为它对两个寄存器操作数执行算术运算。我们使用 RISC-V 绿卡上的[算术指令表](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-arithmetic)。
 
 1. **确定操作字段编码**。
 
@@ -172,13 +172,13 @@ R-Type 指令格式是 [指令格式表](#tab-rv32i-types) 的第一行，该表
 
 2. **根据指令格式类型拆分为字段。**。对于翻译而言，像上面那样在视觉上把半字节分隔开并不是特别有用。在下图中，上面的 32 位模式在视觉上被拆分为 R-Type 指令格式的六个字段。
 
-![R 型示例：funct7 为 0b0000000，rs2 为 0b11011，rs1 为 0b00110，funct3 为 0b100，rd 为 0b00101，opcode 为 0b0110011，在字段翻译后对应于 xor x5 x6 x27。](https://notes.cs61c.org/content/rv-isa-formats-i/images/practice-hex-xor.png)
+![R 型示例：funct7 为 0b0000000，rs2 为 0b11011，rs1 为 0b00110，funct3 为 0b100，rd 为 0b00101，opcode 为 0b0110011，在字段翻译后对应于 xor x5 x6 x27。](/learn/cs61c/assets/rv-isa-formats-i-practice-hex-xor.webp)
 
 *一旦已知指令的类型，就可以将指令位映射到字段。*
 
-3. **确定汇编指令 `opname`**。`funct3` 字段为 `100`；`funct7` 字段为 `0000000`。我们在 [绿色卡片](#tab-rv32i-arithmetic) 上查找这些字段，发现该指令为 `xor`。
+3. **确定汇编指令 `opname`**。`funct3` 字段为 `100`；`funct7` 字段为 `0000000`。我们在 [绿色卡片](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-arithmetic) 上查找这些字段，发现该指令为 `xor`。
 
-4. **确定寄存器**。使用 [寄存器约定表](#tab-calling-convention) 获取寄存器名称。
+4. **确定寄存器**。使用 [寄存器约定表](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-calling-convention) 获取寄存器名称。
 
     * `rd`：`00101` 为 $5$，因此寄存器 `x5`，即 `t0`。
     * `rs1`：`00110` 为 $6$，因此寄存器 `x6`，即 `t1`
@@ -188,7 +188,7 @@ R-Type 指令格式是 [指令格式表](#tab-rv32i-types) 的第一行，该表
 
 ### R 型的设计决策
 
-考虑下表中所示的所有 10 条 R 型指令，它是对 RISC-V 绿色卡片上 [等价表](#tab-rv32i-arithmetic) 最右侧列的重排。
+考虑下表中所示的所有 10 条 R 型指令，它是对 RISC-V 绿色卡片上 [等价表](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-arithmetic) 最右侧列的重排。
 
 分析这张表。你注意到了什么？你想知道什么？下面的讨论问题练习以下内容：
 
@@ -264,19 +264,19 @@ R-Type 指令格式是 [指令格式表](#tab-rv32i-types) 的第一行，该表
 * `jalr` 指令
 * （超出范围）环境调用和断点
 
-I-Type 指令格式是[指令格式表](#tab-rv32i-types)中的第二行和第三行。
+I-Type 指令格式是[指令格式表](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-types)中的第二行和第三行。
 
 ### I-Type：字段
 
 我们首先讨论形如 `opname rd rs1 imm` 的算术指令，例如 `addi`、`xori` 等。该格式如下图所示：
 
-![RISC-V I-type 布局：汇编 opname rd rs1 imm 位于一个 32 位条上方，其中 imm[11:0]（第 31–20 位）、rs1（第 19–15 位）、funct3（第 14–12 位）、rd（第 11–7 位）和 opcode（第 6–0 位），标注了 12 位立即数、源寄存器和目标寄存器字段。](https://notes.cs61c.org/content/rv-isa-formats-i/images/i-type.png)
+![RISC-V I-type 布局：汇编 opname rd rs1 imm 位于一个 32 位条上方，其中 imm[11:0]（第 31–20 位）、rs1（第 19–15 位）、funct3（第 14–12 位）、rd（第 11–7 位）和 opcode（第 6–0 位），标注了 12 位立即数、源寄存器和目标寄存器字段。](/learn/cs61c/assets/rv-isa-formats-i-i-type.webp)
 
 *I-Type 指令格式。*
 
 I-Type 字段：
 
-* **寄存器操作数**：注意，寄存器字段  `rs1` 和 `rd` 在 I-Type 和 [R-type](#fig-r-type) 中位于相同位置；这种有意设计降低了硬件复杂度。
+* **寄存器操作数**：注意，寄存器字段  `rs1` 和 `rd` 在 I-Type 和 [R-type](#r-type字段) 中位于相同位置；这种有意设计降低了硬件复杂度。
 * **常量操作数**：**立即数字段**[^imm-reminder] `imm` 指定一个 12 位宽的数字常量。I-Type 没有第二个源寄存器 `rs2`，因此 `imm` 复用这些位位置，在第 15 到 31 位之间编码一个更大的数字常量。
 
     12 位立即数是一个补码整数，范围为 $-2^{11} = -2048$ 到 $2^{11} - 1 = 2047$。在运算中使用这个 12 位宽的值之前，硬件会将其**符号扩展**为 32 位宽的值。
@@ -288,13 +288,13 @@ I-Type 字段：
 
 考虑下图，它将 `addi x15 x1 -50` 转换为一条机器指令。
 
-![addi x15 x1 -50 的编码：imm[11:0] 保存 -50 的补码 0b111111001110，rs1 为 x1 的 0b00001，funct3 为 add 的 0b000，rd 为 x15 的 0b01111，opcode 为 I 型算术指令的 0b0010011。](https://notes.cs61c.org/content/rv-isa-formats-i/images/itype-addi-example.png)
+![addi x15 x1 -50 的编码：imm[11:0] 保存 -50 的补码 0b111111001110，rs1 为 x1 的 0b00001，funct3 为 add 的 0b000，rd 为 x15 的 0b01111，opcode 为 I 型算术指令的 0b0010011。](/learn/cs61c/assets/rv-isa-formats-i-itype-addi-example.webp)
 
 *I 型指令 `addi x15 x1 -50`。*
 
-我们按照前面[将汇编翻译为机器码的步骤](#sec-assembly-to-machine)：
+我们按照前面[将汇编翻译为机器码的步骤](#汇编指令-机器指令)：
 
-1. **确定指令格式类型**。`addi` 是 I 型，因为它在寄存器操作数和常量操作数之间执行算术运算。我们使用 RISC-V 绿卡上的[算术指令表](#tab-rv32i-arithmetic)。
+1. **确定指令格式类型**。`addi` 是 I 型，因为它在寄存器操作数和常量操作数之间执行算术运算。我们使用 RISC-V 绿卡上的[算术指令表](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-arithmetic)。
 
 1. **确定操作字段编码**。
 
@@ -318,7 +318,7 @@ I-Type 字段：
 
 下图比较了我们目前见过的两种指令格式：
 
-![R 型和 I 型指令格式并排比较：两种格式在 opcode、rd、funct3 和 rs1 的位位置上相同；R 型使用第 31–20 位表示 funct7 以及 rs2，而 I 型将该区域替换为 12 位立即数 imm[11:0]。](https://notes.cs61c.org/content/rv-isa-formats-i/images/comparison-itype-rtype.png)
+![R 型和 I 型指令格式并排比较：两种格式在 opcode、rd、funct3 和 rs1 的位位置上相同；R 型使用第 31–20 位表示 funct7 以及 rs2，而 I 型将该区域替换为 12 位立即数 imm[11:0]。](/learn/cs61c/assets/rv-isa-formats-i-comparison-itype-rtype.webp)
 
 *I 型指令集与 R 型指令集的比较。*
 
@@ -354,14 +354,14 @@ I 型设计与 R 型的一致性简化了硬件处理这两种指令格式的方
     * 如果第 30 位为 1，则插入前导 `1`（用于 `srai`）。
     * 如果第 30 位为 0，则仅对 `srli` 进行零扩展（以及 `slli`，其中左移始终是逻辑左移）。
 
-[^itype-funct7]: 课程 [RISC-V 绿卡](#sec-green-card) 将这高 7 位标记为“funct7”——这是一个误称，因为 I 型没有 `funct7` 字段。根据 [RISC-V 非特权手册](https://docs.riscv.org/reference/isa/unpriv/rv32.html#2-5-1-integer-register-immediate-instructions)，这高 7 位实际上应重新标记为 `imm[11:5]`——属于 `imm[11:0]` 字段的一部分，但不被视为数值常量的一部分。
+[^itype-funct7]: 课程 [RISC-V 绿卡](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card) 将这高 7 位标记为“funct7”——这是一个误称，因为 I 型没有 `funct7` 字段。根据 [RISC-V 非特权手册](https://docs.riscv.org/reference/isa/unpriv/rv32.html#2-5-1-integer-register-immediate-instructions)，这高 7 位实际上应重新标记为 `imm[11:5]`——属于 `imm[11:0]` 字段的一部分，但不被视为数值常量的一部分。
 
 ### 加载指令
 
 请记住，指令格式只是格式而已。操作指定了硬件实际做什么。然而，保持相同的指令格式使我们能够简化和复用某些硬件。
 
 **加载指令** 就是这样一个例子。
-回想一下 [前面的章节](#sec-load-word) 中的内容：
+回想一下 [前面的章节](/courses/cs61c/learn/lec10#加载字) 中的内容：
 
 > **加载字** 指令：
 > 
@@ -374,7 +374,7 @@ I 型设计与 R 型的一致性简化了硬件处理这两种指令格式的方
 * `opcode`（所有指令都如此）。加载指令使用操作码 `000 0011`。
 * `funct3` 指定部分加载和有符号/无符号加载。
 
-![加载指令的 I-type 布局：语法 loadop rd imm(rs1)，其中立即数 imm[11:0] 作为字节偏移量加到基址 rs1 上，funct3，rd 作为加载值的目标，以及加载操作码字段；颜色编码区分立即数、源寄存器和目标寄存器。](https://notes.cs61c.org/content/rv-isa-formats-i/images/load-operation-isa.png)
+![加载指令的 I-type 布局：语法 loadop rd imm(rs1)，其中立即数 imm[11:0] 作为字节偏移量加到基址 rs1 上，funct3，rd 作为加载值的目标，以及加载操作码字段；颜色编码区分立即数、源寄存器和目标寄存器。](/learn/cs61c/assets/rv-isa-formats-i-load-operation-isa.webp)
 
 *加载指令使用 I-Type 指令格式。*
 
@@ -383,7 +383,7 @@ I 型设计与 R 型的一致性简化了硬件处理这两种指令格式的方
 * 加载指令会执行内存访问这一事实与如何规定该指令无关。指令位只是提供足够的信息，让硬件能够译码并执行正确的指令。
 * 加载指令*确实*与其他 I-Type 指令有一些相似之处。值得注意的是，加载指令也会执行**寄存器-立即数加法**，以按 `R[rs1] + imm` 计算内存地址。因此，加载指令可以复用寄存器-立即数算术指令所需的任何硬件。
 
-我们建议复习[前面的章节](#sec-data-transfer)，以了解下表中每条加载指令的说明。
+我们建议复习[前面的章节](/courses/cs61c/learn/lec10#学习成果-1)，以了解下表中每条加载指令的说明。
 
 | 指令 | imm[11:0] | rs1 | funct3 | rd | opcode |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -403,14 +403,14 @@ I 型设计与 R 型的一致性简化了硬件处理这两种指令格式的方
 > **注**：显示解释
 >
 
-![lw x14 8(x2) 的编码：偏移量 8 的 imm[11:0] 为 0b000000001000，rs1 为寄存器 x2 的 0b00010，funct3 为 0b010，rd 为 x14 的 0b01110，opcode 为加载指令的 0b0000011。](https://notes.cs61c.org/content/rv-isa-formats-i/images/practice-lw.png)
+![lw x14 8(x2) 的编码：偏移量 8 的 imm[11:0] 为 0b000000001000，rs1 为寄存器 x2 的 0b00010，funct3 为 0b010，rd 为 x14 的 0b01110，opcode 为加载指令的 0b0000011。](/learn/cs61c/assets/rv-isa-formats-i-practice-lw.webp)
 
 *I-Type 指令 `lw x14 8(x2)`。*
 
 >
-> 我们遵循前面[将汇编翻译为机器码的步骤](#sec-assembly-to-machine)：
+> 我们遵循前面[将汇编翻译为机器码的步骤](#汇编指令-机器指令)：
 >
-> 1. **确定指令格式类型**。`lw` 是 I-Type。我们使用 RISC-V 绿卡上的[内存表](#tab-rv32i-memory)。
+> 1. **确定指令格式类型**。`lw` 是 I-Type。我们使用 RISC-V 绿卡上的[内存表](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-memory)。
 >
 > 1. **确定操作字段编码**。
 >
@@ -425,7 +425,7 @@ I 型设计与 R 型的一致性简化了硬件处理这两种指令格式的方
 
 ### `jalr`：I-Type
 
-我们建议在继续之前复习[跳转指令](#sec-jumps)：
+我们建议在继续之前复习[跳转指令](/courses/cs61c/learn/lec12#跳转指令)：
 
 > **J**ump **a**nd **L**ink **R**egister（`jalr rd rs1 imm`）。将“返回地址”（`PC + 4`）链接到寄存器 `rd`。然后通过将 `PC` 设置为 `R[rs1] + imm` 来执行无条件跳转。
 
@@ -435,7 +435,7 @@ I 型设计与 R 型的一致性简化了硬件处理这两种指令格式的方
 * `opcode`（所有指令都如此）。`jalr` 使用操作码 `110 0111`。
 * `funct3` 并非特别需要，因为只有一条 `jalr` 指令。然而，由于 I-Type 格式要求它，`jalr` 使用 `000`。
 
-![I-type jalr 布局，包括立即数字段 imm[11:0] 作为加到源寄存器 rs1 上以形成跳转目标的偏移量，funct3，rd 接收链接值 PC 加四，以及操作码；注释区分偏移量、基址寄存器和链接目标。](https://notes.cs61c.org/content/rv-isa-formats-i/images/jalr-isa.png)
+![I-type jalr 布局，包括立即数字段 imm[11:0] 作为加到源寄存器 rs1 上以形成跳转目标的偏移量，funct3，rd 接收链接值 PC 加四，以及操作码；注释区分偏移量、基址寄存器和链接目标。](/learn/cs61c/assets/rv-isa-formats-i-jalr-isa.webp)
 
 *jalr 指令格式。程序计数器更新为基址寄存器加上一个数值常量，例如 `PC = R[rs1] + imm`。*
 
@@ -456,7 +456,7 @@ I 型设计与 R 型的一致性简化了硬件处理这两种指令格式的方
 
 考虑下表中展示的 I-Type 指令[^ebreak-ecall]，它是对 RISC-V 绿卡上相关表格最右侧列的重排。
 
-[^ebreak-ecall]: `ecall`、`ebreak` 不在我们的讨论范围内，但更多细节见 [RISC-V Green Card](#sec-green-card) 和 [RISC-V Unprivileged Manual](https://docs.riscv.org/reference/isa/unpriv/rv32.html#ecall-ebreak)。
+[^ebreak-ecall]: `ecall`、`ebreak` 不在我们的讨论范围内，但更多细节见 [RISC-V Green Card](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card) 和 [RISC-V Unprivileged Manual](https://docs.riscv.org/reference/isa/unpriv/rv32.html#ecall-ebreak)。
 
 | 指令 | imm[11:0] | rs1 | funct3 | rd | 操作码 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -491,7 +491,7 @@ I 型设计与 R 型的一致性简化了硬件处理这两种指令格式的方
 > 1. 其他（`ecall`、`ebreak`）：`1110011`
 
 > **提示**：讨论问题 2
-> 将 I-Type `funct3` 字段与 R-Type `funct3` 字段进行比较（来自上一节的 R-Type [表格](#tab-r-type)）。
+> 将 I-Type `funct3` 字段与 R-Type `funct3` 字段进行比较（来自上一节的 R-Type [表格](#r-型的设计决策)）。
 
 > **注**：显示解释
 >
@@ -512,7 +512,7 @@ I 型设计与 R 型的一致性简化了硬件处理这两种指令格式的方
 >
 
 > **提示**：讨论问题 3
-> 在 [tab-i-type(b)](#tab-istar-type) 中，“I*-Type”指令是什么，即指定了哪种算术运算？为什么 `imm` 只需要 5 位？高 7 位用于什么？与 R-type 有哪些相似之处？
+> 在 [tab-i-type(b)](#算术移位i-型) 中，“I*-Type”指令是什么，即指定了哪种算术运算？为什么 `imm` 只需要 5 位？高 7 位用于什么？与 R-type 有哪些相似之处？
 
 见[上文]解释。
 
@@ -536,16 +536,16 @@ I 型设计与 R 型的一致性简化了硬件处理这两种指令格式的方
 
 >
 
-我们的下一个指令格式是 S-Type，即用于 **S**tore 指令 `sb`、`sh` 和 `sw` 的格式。虽然 load 指令很适合放入 [I-Type](#sec-i-type) 格式，但 store 指令使用寄存器的方式与我们目前见过的指令不同。我们需要一种特殊的指令格式来将 store 指令转换为机器码。
+我们的下一个指令格式是 S-Type，即用于 **S**tore 指令 `sb`、`sh` 和 `sw` 的格式。虽然 load 指令很适合放入 [I-Type](#学习成果-2) 格式，但 store 指令使用寄存器的方式与我们目前见过的指令不同。我们需要一种特殊的指令格式来将 store 指令转换为机器码。
 
-回顾[前面的章节](#sec-store-word)：
+回顾[前面的章节](/courses/cs61c/learn/lec10#store-word)：
 
 > **store word** 指令：
 >
 > * **计算内存地址** `R[rs1]+imm`
 > * **将一个字**从寄存器 `rs2`、`R[rs2][31:0]` 存储到内存中的这个地址，`M[R[rs1] + imm][31:0]`。
 
-[存储指令](#tab-rv32i-memory) 因此需要以下字段：
+[存储指令](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-memory) 因此需要以下字段：
 
 * `rs1`：“base”寄存器，存储基址内存地址
 * `rs2`：“source”寄存器，存储要存入内存的数据
@@ -553,15 +553,15 @@ I 型设计与 R 型的一致性简化了硬件处理这两种指令格式的方
 * `opcode`（正如所有指令一样）。存储指令使用操作码 `0100011`。
 * `funct3` 指定部分存储。
 
-存储指令有两个操作数寄存器，就像 [R-type](#sec-r-type) 指令一样，但没有目标寄存器 `rd`。相反，S-type 指令有一个立即数值，就像 [I-type](#sec-i-type) 指令一样。因此，我们使用一种新的指令格式：用于“Store”类型的 S-type。
+存储指令有两个操作数寄存器，就像 [R-type](#学习成果-1) 指令一样，但没有目标寄存器 `rd`。相反，S-type 指令有一个立即数值，就像 [I-type](#学习成果-2) 指令一样。因此，我们使用一种新的指令格式：用于“Store”类型的 S-type。
 
 ### S-Type：字段
 
-S-Type 指令格式是 [指令格式表](#tab-rv32i-types) 的第四行，该表来自 [RISC-V 绿卡](#sec-green-card)。
+S-Type 指令格式是 [指令格式表](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-types) 的第四行，该表来自 [RISC-V 绿卡](https://notes.cs61c.org/content/misc/rv32i-green-card#sec-green-card)。
 
 这些 `storeop rs2 imm(rs1)` 指令的格式如下图所示：
 
-![RISC-V 存储指令的 S-type：语法为 storeop rs2 imm(rs1)，其中 imm 拆分为 imm[11:5] 和 imm[4:0]。rs2 是数据源寄存器，rs1 是基地址源寄存器，funct3 和 opcode 指定存储类型；一个括号表示两个立即数片段拼接形成 imm[11:0]，并与基址寄存器的内容相加，得到目标内存地址。](https://notes.cs61c.org/content/rv-isa-formats-i/images/s-type.png)
+![RISC-V 存储指令的 S-type：语法为 storeop rs2 imm(rs1)，其中 imm 拆分为 imm[11:5] 和 imm[4:0]。rs2 是数据源寄存器，rs1 是基地址源寄存器，funct3 和 opcode 指定存储类型；一个括号表示两个立即数片段拼接形成 imm[11:0]，并与基址寄存器的内容相加，得到目标内存地址。](/learn/cs61c/assets/rv-isa-formats-i-s-type.webp)
 
 *S-Type 指令格式。*
 
@@ -575,11 +575,11 @@ S-Type 指令格式是 [指令格式表](#tab-rv32i-types) 的第四行，该表
 
 考虑将 `sw x14 36(x2)` 翻译为下图所示的机器指令。
 
-![sw x14 36(x2) 的编码：imm[11:5] 为 0b0000001，rs2 为 0b01110（对应寄存器 x14），rs1 为 0b00010（对应寄存器 x2），funct3 为 0b010，imm[4:0] 为 0b00100，opcode 为 0b0100011，拼接拆分后的立即数，并翻译字存储的存储字段。](https://notes.cs61c.org/content/rv-isa-formats-i/images/practice-sw.png)
+![sw x14 36(x2) 的编码：imm[11:5] 为 0b0000001，rs2 为 0b01110（对应寄存器 x14），rs1 为 0b00010（对应寄存器 x2），funct3 为 0b010，imm[4:0] 为 0b00100，opcode 为 0b0100011，拼接拆分后的立即数，并翻译字存储的存储字段。](/learn/cs61c/assets/rv-isa-formats-i-practice-sw.webp)
 
 *S 型指令 `sw x14 36(x2)`。*
 
-我们沿用之前介绍的[将汇编翻译为机器码的步骤](#sec-assembly-to-machine)：
+我们沿用之前介绍的[将汇编翻译为机器码的步骤](#汇编指令-机器指令)：
 
 1. **确定操作字段编码**。
 
@@ -598,7 +598,7 @@ S-Type 指令格式是 [指令格式表](#tab-rv32i-types) 的第四行，该表
 
     * 我们将其留作你的练习！
 
-![两单元格表格，展示偏移量 36 如何打包到 S 型立即数字段中：imm[11:5] 为 0b0000001，imm[4:0] 为 0b00100，它们拼接成 12 位偏移量。](https://notes.cs61c.org/content/rv-isa-formats-i/images/practice-sw-imm.png)
+![两单元格表格，展示偏移量 36 如何打包到 S 型立即数字段中：imm[11:5] 为 0b0000001，imm[4:0] 为 0b00100，它们拼接成 12 位偏移量。](/learn/cs61c/assets/rv-isa-formats-i-practice-sw-imm.webp)
 
 *S 型指令 `sw x14 36(x2)` 的立即数（偏移量）值。*
 
@@ -606,7 +606,7 @@ S-Type 指令格式是 [指令格式表](#tab-rv32i-types) 的第四行，该表
 
 下图比较了我们目前见过的三种指令格式：
 
-![三种 32 位指令格式对比：R 型（funct7、rs2、rs1、funct3、rd、opcode）、I 型（imm[11:0]、rs1、funct3、rd、opcode）和 S 型（imm[11:5]、rs2、rs1、funct3、imm[4:0]、opcode），其中 opcode、funct3 和 rs1 的位置共享，并用颜色编码表示不同的寄存器和立即数字段。](https://notes.cs61c.org/content/rv-isa-formats-i/images/R-I-S-type-comparison.png)
+![三种 32 位指令格式对比：R 型（funct7、rs2、rs1、funct3、rd、opcode）、I 型（imm[11:0]、rs1、funct3、rd、opcode）和 S 型（imm[11:5]、rs2、rs1、funct3、imm[4:0]、opcode），其中 opcode、funct3 和 rs1 的位置共享，并用颜色编码表示不同的寄存器和立即数字段。](/learn/cs61c/assets/rv-isa-formats-i-R-I-S-type-comparison.webp)
 
 *S 型指令集与 I 型和 R 型指令集的比较。*
 

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc136a",
-  "title": "Transfer",
+  "title": "转移",
+  "titleEn": "Transfer",
   "kind": "io",
   "languages": [
     "c",

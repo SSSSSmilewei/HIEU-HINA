@@ -25,7 +25,7 @@ In C, there are three ways of allocating storage space in memory:
 
 * **Local variable declaration**: To specify a local variable, declare it inside a function, e.g., in `main()`. Local variables are accessible within the function they are declared in; put another way, a C compiler will only recognize a local variable in its function's **namespace**. These are declared and allocated at compile-time (hence why `sizeof` works).
 * **Global variable declaration**: Global variables are declared outside a function. Variables declared in the global **namespace** are accessible to every subroutine (`main()`, `foo()`, etc.). Warning: Do not overuse global variables! While they are useful for accessing shared constants or big tables, you can write the worst code in the world by having a billion globals: you risk accidental edits by different routines, and you remove the power of abstraction between functions. Global variables are declared and allocated at compile-time.
-* **Dynamic memory allocation**: Sometimes we won't know how much space we need until we start running a program. For example, we may need to load in data from a file, and we only know how much data is in the file until we read all of its bytes. In this case, we can dynamically allocate memory storage at runtime by calling allocation functions: `malloc` is a common one. Read more [when we discuss heaps](#sec-heap).
+* **Dynamic memory allocation**: Sometimes we won't know how much space we need until we start running a program. For example, we may need to load in data from a file, and we only know how much data is in the file until we read all of its bytes. In this case, we can dynamically allocate memory storage at runtime by calling allocation functions: `malloc` is a common one. Read more [when we discuss heaps](#learning-outcomes-2).
 
 Based on the descriptions above, note that **storage allocation** involves setting aside a block of memory to put data in. **Variable declaration** means allocating a block of memory and also specifying a name with which to refer to that memory. Because variables are typed, variable declaration implicitly specifies the size of the memory block to allocate. While variable declaration always implies storage allocation, the converse is not true (e.g., with dynamic memory allocation).
 
@@ -33,7 +33,7 @@ Based on the descriptions above, note that **storage allocation** involves setti
 
 A C program’s address space contains 4 regions as shown in the figure below.
 
-![Diagram of the C address space with text at the lowest addresses, data above text, heap above data growing upward, and stack at high addresses growing downward. The shaded gap between heap and stack indicates free space available for runtime growth.](https://notes.cs61c.org/content/c-memory-management/images/c-mem-layout.png)
+![Diagram of the C address space with text at the lowest addresses, data above text, heap above data growing upward, and stack at high addresses growing downward. The shaded gap between heap and stack indicates free space available for runtime growth.](/learn/cs61c/assets/c-memory-management-c-mem-layout.webp)
 
 *C program memory layout.*
 
@@ -49,9 +49,9 @@ The names of these four memory segments are hard to memorize at first, so we apo
 Programming in C requires knowing where data is in memory[^java-python-mem]. Otherwise things don’t work as expected. In particular, memory in each of the four regions is **managed** differently. The biggest source of bugs in C is from incorrect assumptions about memory. This lecture is all about learning how memory is managed in order to avoid common bugs. We focus our discussion on the stack and the heap.
 
 [^stack-info]: Because parameters and return addresses are critical to function call and return, they are often stored directly in the CPU where possible—on special hardware called registers (which we talk about later). Because there are only a limited number of such registers, additional parameters and return addresses are stored in memory on the stack until they are needed.
-[^stack-sec]: Read more about [the stack](#sec-stack).
+[^stack-sec]: Read more about [the stack](#learning-outcomes-1).
 
-[^heap-sec]: Read more about [the heap](#sec-heap).
+[^heap-sec]: Read more about [the heap](#learning-outcomes-2).
 
 [^data-rodata]: We refer only to the `.data` segment in this course and ignore read-only data. Read more on [Wikipedia](https://en.wikipedia.org/wiki/Data_segment).
 
@@ -81,7 +81,7 @@ The Stack is a contiguous block of memory that starts from high addresses and gr
 * a **return address**, i.e., the instruction address in the text segment that should be next accessed after this function finishes execution [^stack-info]
 * function arguments [^stack-info]
 
-[^stack-info]: (same exact footnote as in an [earlier section](#sec-mem-layout)) Because parameters and return addresses are critical to function call and return, they are stored directly in the CPU where possible–on special hardware called registers (which we talk about later). Because there are only a limited number of such registers, additional parameters and return addresses are stored in memory on the stack until they are needed.
+[^stack-info]: (same exact footnote as in an [earlier section](#learning-outcomes)) Because parameters and return addresses are critical to function call and return, they are stored directly in the CPU where possible–on special hardware called registers (which we talk about later). Because there are only a limited number of such registers, additional parameters and return addresses are stored in memory on the stack until they are needed.
 
 Allocation and deallocation is incredibly fast on the stack thanks to the **stack pointer**. The **stack pointer** is an internally tracked value[^sp-reg] that tells us the address of the "top of the stack", i.e., the start of the current frame, and thereby determines allocation and deallocation on the stack.
 
@@ -92,7 +92,7 @@ The Stack segment manages stack frames like a stack data structure: **Last In, F
 
 In the figure below, notice the stack's **downward** growth means that `fooB()`’s local variables have lower byte addresses than the variables in its caller `fooA()`, and so on.
 
-![Call chain fooA to fooB to fooC is shown beside stacked frames. The stack is built downward as the call chain executes, having fooA on top, followed by fooB and then fooC, and finally the stack pointer sp at the lowest current frame boundary. A downward arrow indicates that new stack frames are allocated toward lower addresses.](https://notes.cs61c.org/content/c-memory-management/images/c-stack.png)
+![Call chain fooA to fooB to fooC is shown beside stacked frames. The stack is built downward as the call chain executes, having fooA on top, followed by fooB and then fooC, and finally the stack pointer sp at the lowest current frame boundary. A downward arrow indicates that new stack frames are allocated toward lower addresses.](/learn/cs61c/assets/c-memory-management-c-stack.webp)
 
 *The stack grows downward. The stack pointer (`sp`) points to the top of the stack, i.e., the address of the current stack frame.*
 
@@ -128,7 +128,7 @@ At this point in your programming livelihoods, you have likely found it useful t
 
 > **Note:** Declared array names only refer to arrays in their local scope.
 >
-> Recall that [arrays in C](#sec-array) are a way of locally declaring a large block of memory. Now we know that this local declaration means that array declarations allocate space on the stack, and therefore must factor into the fixed size of a function's stack frame. Locally-declared arrays must have known size at compile-time, as shown in [this `sizeof` example](#sec-array-sizeof).
+> Recall that [arrays in C](/courses/cs61c/learn/lec04#learning-outcomes-2) are a way of locally declaring a large block of memory. Now we know that this local declaration means that array declarations allocate space on the stack, and therefore must factor into the fixed size of a function's stack frame. Locally-declared arrays must have known size at compile-time, as shown in [this `sizeof` example](/courses/cs61c/learn/lec04#sizeof-with-arrays).
 >
 > When array names are passed as arguments to other functions, they **decay** to pointers to memory. Now, we know that arrays will decay to pointers to memory on the _stack_.
 
@@ -153,7 +153,7 @@ int main() {
 }
 ```
 
-![Safe stack-buffer pattern: main allocates local array buf in its own frame and passes a pointer to load_buf in a callee frame below. Because main remains active during the call, load_buf can write into buf safely.](https://notes.cs61c.org/content/c-memory-management/images/c-stack-buf-ok.png)
+![Safe stack-buffer pattern: main allocates local array buf in its own frame and passes a pointer to load_buf in a callee frame below. Because main remains active during the call, load_buf can write into buf safely.](/learn/cs61c/assets/c-memory-management-c-stack-buf-ok.webp)
 
 *`main` passes its own local variable `buf` into a function call `load_buf`.*
 
@@ -178,7 +178,7 @@ int main(){
 }
 ```
 
-![Unsafe returned-stack-pointer pattern shown in two panels: on the left, make_buf creates local buf and returns its address to main; on the right, a later call to foo reuses that lower stack region. Pointer ptr in main now dangles and may reference overwritten data.](https://notes.cs61c.org/content/c-memory-management/images/c-stack-buf-bad.png)
+![Unsafe returned-stack-pointer pattern shown in two panels: on the left, make_buf creates local buf and returns its address to main; on the right, a later call to foo reuses that lower stack region. Pointer ptr in main now dangles and may reference overwritten data.](/learn/cs61c/assets/c-memory-management-c-stack-buf-bad.webp)
 
 *Left: Stack layout when `make_buf` returns. Right: Stack layout when `foo` is executing.*
 
@@ -225,18 +225,18 @@ Let's first describe the heap in contrast to the stack. Dynamic memory (that is,
 
 The stack is a relatively small pool of memory, and memory blocks are allocated as stack frames, which are adjacent to one another. By contrast, the heap is typically **huge**–much larger than the stack—and memory blocks are not necessarily allocated in contiguous order.
 
-The precise location of heap memory blocks is delegated to a built-in heap allocator implemented in the C standard library (read more in this chapter's [optional section](#sec-heap-allocator)). The figure below visualizes how a heap allocator might handle four memory requests.
+The precise location of heap memory blocks is delegated to a built-in heap allocator implemented in the C standard library (read more in this chapter's [optional section](#learning-outcomes-3)). The figure below visualizes how a heap allocator might handle four memory requests.
 
 1. Request R1: `malloc` 100 bytes of space. The heap allocator finds a block low in the heap.
 1. Request R2: `malloc` 10 bytes of space. The heap allocator finds a block close to R1.
 1. `free` the 100 bytes of space from request R1. The heap allocator marks the original block deallocated and available for future requests.
 1. Request R3: `malloc` 50 bytes of space. The heap allocator may choose to allocate part of the block originally allocated for R1, or it may choose to put it somewhere entirely new. Both of these risk **fragmenting** the heap, preventing contiguous blocks for future requests.
 
-![Four-step heap-allocation timeline: request R1 allocates 100 bytes, request R2 allocates 10 bytes, R1 is freed, then request R3 for 50 bytes may be placed in either a reused lower hole or a separate upper region. The figure illustrates allocator choice and potential fragmentation.](https://notes.cs61c.org/content/c-memory-management/images/c-heap.png)
+![Four-step heap-allocation timeline: request R1 allocates 100 bytes, request R2 allocates 10 bytes, R1 is freed, then request R3 for 50 bytes may be placed in either a reused lower hole or a separate upper region. The figure illustrates allocator choice and potential fragmentation.](/learn/cs61c/assets/c-memory-management-c-heap.webp)
 
 *A heap allocator handling requests R1, R2, R3 and a `free`, potentially fragmenting the heap.*
 
-We do not expect you to know how a heap allocator decides where to allocate memory (see this chapter's [optional section](#sec-heap-allocator) if you are curious). Instead, know that we must be careful: Don't assume *anything* about the memory locations we get back from heap functions. We can only trust that a single request will return a contiguous block of memory; however, back-to-back heap memory requests can result in blocks that are quite far apart.
+We do not expect you to know how a heap allocator decides where to allocate memory (see this chapter's [optional section](#learning-outcomes-3) if you are curious). Instead, know that we must be careful: Don't assume *anything* about the memory locations we get back from heap functions. We can only trust that a single request will return a contiguous block of memory; however, back-to-back heap memory requests can result in blocks that are quite far apart.
 
 ### C `stdlib` functions for heap management
 
@@ -245,7 +245,7 @@ We do not expect you to know how a heap allocator decides where to allocate memo
 `malloc` is a function that takes in the number of bytes you want and returns a pointer to **uninitialized space**. In other words, the `n` bytes starting at that pointer initially contains garbage.
 
 * **Parameter** `size_t n`: An unsigned integer type big enough to "count" memory bytes.
-* **Return**: `void *` pointer, i.e., a pointer to generic space (read more in a [future section](#sec-generics)). A return value `NULL` indicates there is no more memory available on the heap.
+* **Return**: `void *` pointer, i.e., a pointer to generic space (read more in a [future section](#learning-outcomes)). A return value `NULL` indicates there is no more memory available on the heap.
 
 Assuming size of objects can lead to misleading, unportable code, so we use `sizeof` in the below examples[^explicit-typecast].
 

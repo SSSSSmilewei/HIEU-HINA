@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-526a",
-  "title": "King of Thieves",
+  "title": "盗贼之王",
+  "titleEn": "King of Thieves",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc136c",
-  "title": "Build Stairs",
+  "title": "搭建台阶",
+  "titleEn": "Build Stairs",
   "kind": "io",
   "languages": [
     "c",
@@ -579,6 +580,6 @@
     "greedy",
     "implementation"
   ],
-  "statementEn": "There are N squares arranged in a row from left to right. The height of the $i-th$ square from the left is H_i.\n\nFor each square, you will perform either of the following operations once:\n\n* Decrease the height of the square by 1.\n* Do nothing.\n\nDetermine if it is possible to perform the operations so that the heights of the squares are $non-decreasing$ from left to right.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nH_1 H_2 ... H_N\n\n### Output\n\nIf it is possible to perform the operations so that the heights of the squares are $non-decreasing$ from left to right, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n1 2 1 1 3\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n4\n1 3 2 1\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n5\n1 2 3 4 5\n\nOutput:\nYes\n```\n\n**Example 4**\n\n```text\nInput:\n1\n1000000000\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* All values in input are integers.\n* $1 \\leq N \\leq 10^5$\n* $1 \\leq H_i \\leq 10^9$\n",
+  "statementEn": "There are N squares arranged in a row from left to right. The height of the i-th square from the left is $H_i$.\n\nFor each square, you will perform either of the following operations once:\n\n* Decrease the height of the square by 1.\n* Do nothing.\n\nDetermine if it is possible to perform the operations so that the heights of the squares are non-decreasing from left to right.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nH_1 H_2 ... H_N\n\n### Output\n\nIf it is possible to perform the operations so that the heights of the squares are non-decreasing from left to right, print `Yes`; otherwise, print `No`.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n5\n1 2 1 1 3\n\nOutput:\nYes\n```\n\n**Example 2**\n\n```text\nInput:\n4\n1 3 2 1\n\nOutput:\nNo\n```\n\n**Example 3**\n\n```text\nInput:\n5\n1 2 3 4 5\n\nOutput:\nYes\n```\n\n**Example 4**\n\n```text\nInput:\n1\n1000000000\n\nOutput:\nYes\n```\n\n### Note\n\n## Constraints\n\n* All values in input are integers.\n* $1 \\leq N \\leq 10^5$\n* $1 \\leq H_i \\leq 10^9$\n",
   "rating": 800
 }

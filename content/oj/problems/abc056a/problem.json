@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc056a",
-  "title": "HonestOrDishonest",
+  "title": "诚实者与说谎者",
+  "titleEn": "HonestOrDishonest",
   "kind": "io",
   "languages": [
     "c",

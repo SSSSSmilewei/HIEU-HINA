@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-858a",
-  "title": "k-rounding",
+  "title": "k 位取整",
+  "titleEn": "k-rounding",
   "kind": "io",
   "languages": [
     "c",

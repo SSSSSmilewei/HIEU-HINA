@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-125a",
-  "title": "Measuring Lengths in Baden",
+  "title": "巴登的长度测量",
+  "titleEn": "Measuring Lengths in Baden",
   "kind": "io",
   "languages": [
     "c",

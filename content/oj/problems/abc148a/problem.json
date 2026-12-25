@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc148a",
-  "title": "Round One",
+  "title": "第一轮",
+  "titleEn": "Round One",
   "kind": "io",
   "languages": [
     "c",

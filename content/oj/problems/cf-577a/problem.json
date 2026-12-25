@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-577a",
-  "title": "Multiplication Table",
+  "title": "乘法表",
+  "titleEn": "Multiplication Table",
   "kind": "io",
   "languages": [
     "c",

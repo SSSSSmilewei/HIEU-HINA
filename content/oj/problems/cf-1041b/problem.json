@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1041b",
-  "title": "Buying a TV Set",
+  "title": "购买电视机",
+  "titleEn": "Buying a TV Set",
   "kind": "io",
   "languages": [
     "c",

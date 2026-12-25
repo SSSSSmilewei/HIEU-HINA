@@ -14,7 +14,7 @@
 
 >
 
-本节讨论如何实现**控制器**，即控制逻辑模块。下面是来自[本章引言](#sec-single-cycle)的图，以帮助你回忆。
+本节讨论如何实现**控制器**，即控制逻辑模块。下面是来自[本章引言](/courses/cs61c/learn/lec03#学习目标)的图，以帮助你回忆。
 
 > 此处官方笔记嵌入了另一节的内容（#fig-five-step-single-cycle-control），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/datapath/>
 
@@ -43,7 +43,7 @@
 | `jal` | ALU | J | * | PC | Imm | Add | Read | 1 | PC+4 |
 | `auipc` | +4 | U | * | PC | Imm | Add | Read | 1 | ALU |
 
-请记住，分支会根据[分支比较器模块](#sec-datapath-branch-comparator)的输出有条件地更新 PC。该模块的输出信号 `BrEq` 和 `BrLT` 会送入控制逻辑，控制逻辑随后设置接入 `PCSel` 多路选择器的 `PCSel` 选择信号。见下面的部分真值表（下表）。
+请记住，分支会根据[分支比较器模块](/courses/cs61c/learn/lec21#分支比较器模块)的输出有条件地更新 PC。该模块的输出信号 `BrEq` 和 `BrLT` 会送入控制逻辑，控制逻辑随后设置接入 `PCSel` 多路选择器的 `PCSel` 选择信号。见下面的部分真值表（下表）。
 
 | 指令 | 分支？ | BrEq | BrLT | PCSel |
 | :--- | :--: | :--: | :--: | :--: |
@@ -61,12 +61,12 @@
 | 名称 | 位宽 | 用途 |
 | :--- | :--- | :--- |
 | `PCSel` | 1 | 对于所有分支被采用（根据分支比较器输出）的 B 型指令以及所有跳转指令，选择 ALU 输入。对于所有其他指令，选择 PC+4 输入。 |
-| `ImmSel` | 3 | 选择指令格式，以便立即数生成器能够正确提取立即数。参见[立即数生成器一节](#sec-datapath-immgen)中的表|
+| `ImmSel` | 3 | 选择指令格式，以便立即数生成器能够正确提取立即数。参见[立即数生成器一节](/courses/cs61c/learn/lec20#立即数生成器模块)中的表|
 | `RegWEn` | 1 | 如果指令写入寄存器则为 1，否则为 0。 |
 | `BrUn` | 1 | 如果分支指令是无符号的则为 1，如果分支指令是有符号的则为 0。对于所有其他指令，无关紧要。 |
 | `ASel` | 1 | 选择是将 `rdata1`（`RegReadData1`）中的数据还是 PC 发送到 ALU。 |
 | `BSel` | 1 | 选择是将 `rdata2`（`RegReadData2`）中的数据还是立即数发送到 ALU。 |
-| `ALUSel` | 4 | 选择 ALU 的正确操作。参见[ALU 一节](#sec-datapath-alu)中的表。 |
+| `ALUSel` | 4 | 选择 ALU 的正确操作。参见[ALU 一节](/courses/cs61c/learn/lec20#算术逻辑单元alu)中的表。 |
 | `MemRW` | 1 | 如果指令写入内存则为 1，否则为 0。 |
 | `WBSel` | 2 | 选择将来自 DMEM 的内存读取数据、ALU 输出还是 PC+4 写入 `rd`。 |
 
@@ -76,7 +76,7 @@
 
     ROM 的规则结构意味着它可以很容易地被设计和重新编程，以修复错误（例如在原型设计期间）或添加指令（例如压缩指令的扩展）。在手动设计控制逻辑时，ROM 也很受欢迎，就像本课程中那样。
 
-1. **组合逻辑**，使用 AND、OR 和 NOT 逻辑门。在实际芯片设计中，控制通常用逻辑门设计，因为它比 ROM 方案更紧凑且快得多。如今，芯片设计者使用逻辑综合工具将真值表转换为逻辑门网络。参见[下文](#sec-control-cl)中的这种方法。
+1. **组合逻辑**，使用 AND、OR 和 NOT 逻辑门。在实际芯片设计中，控制通常用逻辑门设计，因为它比 ROM 方案更紧凑且快得多。如今，芯片设计者使用逻辑综合工具将真值表转换为逻辑门网络。参见[下文](#组合逻辑方法)中的这种方法。
 
 ### ROM 方法
 
@@ -86,7 +86,7 @@
 
 2. **是否采用分支？** 组合逻辑块接收分支比较器的输出，并输出 `PCSel` 控制信号。
 
-![控制器设计，包含 ROM 块和译码器符号，从指令位生成大多数控制信号，以及一个根据 BrEq 和 BrLT 生成 PCSel 的采用分支逻辑块。](https://notes.cs61c.org/content/datapath/images/control-design.png)
+![控制器设计，包含 ROM 块和译码器符号，从指令位生成大多数控制信号，以及一个根据 BrEq 和 BrLT 生成 PCSel 的采用分支逻辑块。](/learn/cs61c/assets/datapath-control-design.webp)
 
 *建议的控制设计包含两个部分。*
 
@@ -105,7 +105,7 @@
 >
 > * `inst[6:2]`：7 位宽的 `opcode` 字段中的五个不同位。在 RV32I 中，只有 `opcode` 的高五位是不同的。低两位 `inst[1:0]` 在 RV32I 中是固定的，因为它们保留给扩展（例如压缩指令）。
 > * `inst[14:12]` `funct3` 字段中的三个不同位。
-> * `inst[30]`：7 位宽的 `funct7` 字段中唯一不同的位。这个单独的位区分 `add` 与 `sub`，以及 `sll` 与 `srl`（更多细节参见[本节](#sec-funct7-explanation)）。
+> * `inst[30]`：7 位宽的 `funct7` 字段中唯一不同的位。这个单独的位区分 `add` 与 `sub`，以及 `sll` 与 `srl`（更多细节参见[本节](/courses/cs61c/learn/lec13#r-型的设计决策)）。
 >
 > 换句话说，在 RV32I 中，指令类型仅使用 **9 位** 进行编码。
 
@@ -133,7 +133,7 @@
 
 > **注**：显示答案
 >
-> 由于控制逻辑的两个“部分”使用不同的数据信号，而这些信号在时钟周期的不同部分才稳定，因此在周期早期，`PCSel` 可能在 `BrEq` 和 `BrLT` 使用 [分支比较器](#fig-branch-branch-comparator) 的稳定输入 `R[rs1]` 和 `R[rs2]` 计算出来之前就持有不正确的值。接近周期结束时，`BrEq` 和 `BrLT` 将稳定，从而将 `PCSel` 设置为正确的值。
+> 由于控制逻辑的两个“部分”使用不同的数据信号，而这些信号在时钟周期的不同部分才稳定，因此在周期早期，`PCSel` 可能在 `BrEq` 和 `BrLT` 使用 [分支比较器](/courses/cs61c/learn/lec21#分支比较器模块) 的稳定输入 `R[rs1]` 和 `R[rs2]` 计算出来之前就持有不正确的值。接近周期结束时，`BrEq` 和 `BrLT` 将稳定，从而将 `PCSel` 设置为正确的值。
 >
 > 时钟周期必须（至少）足够长，以容纳：
 >
@@ -146,7 +146,7 @@
 
 ### 组合逻辑方法
 
-由于 ROM 实际上是在一个巨大的 [真值表](#tab-control-truth-table) 上执行查找，我们也可以完全使用 AND、OR 和 NOT 门来实现我们的控制逻辑子电路。我们可以使用可靠的 [乘积之和](#sec-sum-product) 方法来写出规范形式，然后使用布尔代数定律化简表达式。
+由于 ROM 实际上是在一个巨大的 [真值表](#复习控制信号) 上执行查找，我们也可以完全使用 AND、OR 和 NOT 门来实现我们的控制逻辑子电路。我们可以使用可靠的 [乘积之和](/courses/cs61c/learn/lec17#规范形式) 方法来写出规范形式，然后使用布尔代数定律化简表达式。
 
 **示例 1**：假设我们想要实现一个信号，当存在 R-Type 指令时该信号为高。所有 R-Type 指令的操作码都是 `0110011`（指令位 `inst[7:0]`），因此我们对应的布尔表达式是：
 
@@ -188,7 +188,7 @@ $$
 
 >
 
-我们应该如何为单周期数据通路定时？应该如何设置时钟频率？在本节中，我们使用[RISC-V 指令的五个步骤](#sec-five-steps)来建立指令时序的近似。
+我们应该如何为单周期数据通路定时？应该如何设置时钟频率？在本节中，我们使用[RISC-V 指令的五个步骤](/courses/cs61c/learn/lec03#引言)来建立指令时序的近似。
 
 > 此处官方笔记嵌入了另一节的内容（#sec-five-steps），站内不重复收录，见课程笔记原文：<https://notes.cs61c.org/content/datapath/>
 
@@ -198,11 +198,11 @@ $$
 
 > 🎥 官方讲座视频（YouTube）：《追踪 `add` 数据通路的幻灯片（完整版）》<https://docs.google.com/presentation/d/e/2PACX-1vTNTZZVVOA6hREQLorL6y7AEwzfidYgLpsBBc9YEAda0Dxih_yFBL3ykPOPSysa7w/pubembed?start=false&loop=false>
 
-*`add` 数据通路，由[较早一节](#sec-datapath-r-type)中仅含 `add` 的简单数据通路更新而来。使用菜单栏逐步查看动画，或访问[原始 Google 幻灯片](https://docs.google.com/presentation/d/10ORU8oWu4rSY7J6uSWl_6OxrJLVLt9EQ/edit?usp=sharing)。*
+*`add` 数据通路，由[较早一节](/courses/cs61c/learn/lec20#学习成果-1)中仅含 `add` 的简单数据通路更新而来。使用菜单栏逐步查看动画，或访问[原始 Google 幻灯片](https://docs.google.com/presentation/d/10ORU8oWu4rSY7J6uSWl_6OxrJLVLt9EQ/edit?usp=sharing)。*
 
 下图展示了在地址 `0x100` 处执行 `add x1 x2 x3` 指令，随后在地址 `0x104` 处执行 `add x6 x7 x9` 的波形。
 
-![两条连续 add 指令的时序波形，展示在一个时钟周期内 PC、指令、寄存器读取、ALU 和写回稳定的过程。](https://notes.cs61c.org/content/datapath/images/timing-add.png)
+![两条连续 add 指令的时序波形，展示在一个时钟周期内 PC、指令、寄存器读取、ALU 和写回稳定的过程。](/learn/cs61c/assets/datapath-timing-add.webp)
 
 *`add` 的时序图。仅显示相关信号波形。*
 
@@ -220,7 +220,7 @@ $$
 >
 > 1. **指令译码**（`ID`）。同时执行以下操作：[^concurrent-2]
 >     * 从 RegFile 中读取源寄存器 `rs1` 和 `rs2` 的值。经过一定延迟，输出信号 `R[rs1]` 和 `R[rs2]` 就绪，其值为寄存器 `x2` 和 `x3` 的值。
->     * 对指令进行译码，以确定[控制逻辑信号](#tab-control-truth-table)。
+>     * 对指令进行译码，以确定[控制逻辑信号](#复习控制信号)。
 > 1. **执行**（`EX`）。
 >     * 使用两个多路选择器选择送入 ALU 的合适输入信号。经过一定延迟，这些输入信号携带两个源寄存器的值。[^mux-delay]
 >     * 再经过一定延迟，ALU 的输出信号 `alu` 被设置为两个源寄存器 `x2` 和 `x3` 之和。
@@ -233,13 +233,13 @@ $$
 >
 > [^concurrent-2]: 在上图中，指令的控制逻辑译码恰好比 `RegFile` 寄存器读取完成得更快。在后续分析中，我们将假定这种先后顺序。
 >
-> [^bundle-delay]: 注意，波形表示的是具有十六进制值的线束（可与时钟的二进制高低信号相对照）。PC 输出 `pc` 线束同时更新，因为[触发器](#sec-flip-flops)是并行连接的。相比之下，`pc+4` 输出不会同时稳定。由于[加法器](#sec-adder-subtractor)将单比特加法器串联级联，最低有效位比更高有效位更早稳定。在时序图中，我们总是显示向正确值的转变。对于 `pc+4`，这发生在最高有效位的传播延迟之后。
+> [^bundle-delay]: 注意，波形表示的是具有十六进制值的线束（可与时钟的二进制高低信号相对照）。PC 输出 `pc` 线束同时更新，因为[触发器](/courses/cs61c/learn/lec18#寄存器内部是什么触发器)是并行连接的。相比之下，`pc+4` 输出不会同时稳定。由于[加法器](/courses/cs61c/learn/lec19#学习目标)将单比特加法器串联级联，最低有效位比更高有效位更早稳定。在时序图中，我们总是显示向正确值的转变。对于 `pc+4`，这发生在最高有效位的传播延迟之后。
 >
 > [^mux-delay]: 有两个多路选择器，分别由 ASel 和 BSel 控制。两个传播延迟同时发生，因此我们只计入一个多路选择器的传播延迟。
 
 ### 各指令的关键路径延迟
 
-不同指令使用数据通路的不同组件。我们现在更新[关键路径](#sec-critical-path)的定义，以考虑对于给定指令而言_重要_的、时钟控制元件输入与输出之间的路径。例如，访问 DMEM 对 `add` 不重要，而准备要写回的 RegFile 数据对 `sw` 不重要。
+不同指令使用数据通路的不同组件。我们现在更新[关键路径](/courses/cs61c/learn/lec18#计算最大时钟频率)的定义，以考虑对于给定指令而言_重要_的、时钟控制元件输入与输出之间的路径。例如，访问 DMEM 对 `add` 不重要，而准备要写回的 RegFile 数据对 `sw` 不重要。
 
 | 延迟 | 描述 |
 | :-- | :-- |
@@ -290,7 +290,7 @@ $$
 
 > 🎥 官方讲座视频（YouTube）：《逐步讲解 `beq` 数据通路的幻灯片（完整版）。》<https://docs.google.com/presentation/d/e/2PACX-1vRFDNojlD-1rvzMR9dQTJ8JZ2CllIZwaS6yYCdE1CumfoKjRXqeOekErcrTywda-w/pubembed?start=false&loop=false>
 
-*`beq` 数据通路，更新自[前面的小节](#sec-datapath-b-type)中更简单的数据通路。使用菜单栏逐步查看动画，或访问[原始 Google 幻灯片](https://docs.google.com/presentation/d/1iI-seGm2A7lSpHoGKM81b67utfyINT1H/edit?usp=sharing)。*
+*`beq` 数据通路，更新自[前面的小节](/courses/cs61c/learn/lec21#学习成果-1)中更简单的数据通路。使用菜单栏逐步查看动画，或访问[原始 Google 幻灯片](https://docs.google.com/presentation/d/1iI-seGm2A7lSpHoGKM81b67utfyINT1H/edit?usp=sharing)。*
 
 > **注**：显示 `beq` 的答案
 >
@@ -300,7 +300,7 @@ $$
 
 > 🎥 官方讲座视频（YouTube）：《逐步讲解 `lw` 数据通路的幻灯片（完整版）。》<https://docs.google.com/presentation/d/e/2PACX-1vQqpuC67HJ6YsCXhnQ5YA1zqtUPBy-KRSnwjJzHgYdry8wwPkA6fm5pvToseVpxhQ/pubembed?start=false&loop=false>
 
-*`lw` 数据通路，更新自[前面的小节](#sec-datapath-load-store)中更简单的数据通路。使用菜单栏逐步查看动画，或访问[原始 Google 幻灯片](https://docs.google.com/presentation/d/1QV6naVOhLr3PVoKszzY-ipUCigknXs3D/edit?usp=sharing)。*
+*`lw` 数据通路，更新自[前面的小节](/courses/cs61c/learn/lec21#学习成果)中更简单的数据通路。使用菜单栏逐步查看动画，或访问[原始 Google 幻灯片](https://docs.google.com/presentation/d/1QV6naVOhLr3PVoKszzY-ipUCigknXs3D/edit?usp=sharing)。*
 
 > **注**：显示 `lw` 的答案
 >
@@ -324,7 +324,7 @@ $$
 \end{aligned}
 $$
 
-> **注意**：Load 使用全部[五个步骤](#sec-five-steps)！
+> **注意**：Load 使用全部[五个步骤](/courses/cs61c/learn/lec03#引言)！
 >
 > 虽然几乎所有指令都使用五个步骤中的三个或四个，但 Load 是唯一既必须从 DMEM（内存）读取、_又_必须写回 RegFile 的指令。
 
@@ -332,7 +332,7 @@ $$
 
 为了确定单周期数据通路的**时钟频率**，我们计算每条指令关键路径的延迟，然后将时钟周期设为所有指令中产生的**最坏情况**延迟。
 
-为了给我们之前的分析提供一些具体数值，我们将用下表_简化_ 我们的时间估计，它假设 [RISC-V 指令的五个步骤](#sec-five-steps) 中每一步的时序都由主要功能硬件单元主导。
+为了给我们之前的分析提供一些具体数值，我们将用下表_简化_ 我们的时间估计，它假设 [RISC-V 指令的五个步骤](/courses/cs61c/learn/lec03#引言) 中每一步的时序都由主要功能硬件单元主导。
 
 | 步骤 | 操作时间 | 主要硬件单元 |
 | :--- | :--- | :--- |
@@ -346,9 +346,9 @@ $$
 我们还可以构造
 下表，它展示了各种指令格式所需的时间。
 
-![基于阶段的时序图，标注了用于近似单周期指令延迟的 IF、ID、EX、MEM 和 WB 区间。](https://notes.cs61c.org/content/datapath/images/timing-phases.png)
+![基于阶段的时序图，标注了用于近似单周期指令延迟的 IF、ID、EX、MEM 和 WB 区间。](/learn/cs61c/assets/datapath-timing-phases.webp)
 
-*单周期数据通路中 [RISC-V 指令的五个步骤](#sec-five-steps) 的近似时序图。*
+*单周期数据通路中 [RISC-V 指令的五个步骤](/courses/cs61c/learn/lec03#引言) 的近似时序图。*
 
 | 指令 | IF (200ps) | ID (100ps) | EX (200ps) | MEM (200ps) | WB (100ps) | 总计 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -390,7 +390,7 @@ RISC-V ISA 为寻址最多 4096 个 CSR 留出了空间。通信通常通过将�
 
 #### CSR 指令格式
 
-CSR 指令在它们自己的标准扩展模块中，与基础 ISA 分开。CSR 指令格式类似于 [I-Type](#sec-i-type)，不同之处在于高 12 位字段保留给 CSR 地址 `csr`（而不是立即数 `imm`）。
+CSR 指令在它们自己的标准扩展模块中，与基础 ISA 分开。CSR 指令格式类似于 [I-Type](/courses/cs61c/learn/lec13#学习成果-2)，不同之处在于高 12 位字段保留给 CSR 地址 `csr`（而不是立即数 `imm`）。
 
 下表展示了 CSR 指令的两种指令格式类型：
 

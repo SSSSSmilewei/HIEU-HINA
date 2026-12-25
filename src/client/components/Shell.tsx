@@ -5,7 +5,7 @@ import { Icon, type IconName } from "../icons";
 import { usePrefs } from "../prefs";
 import { Link, goSectionRoot, useLocation } from "../router";
 import { loginHref } from "../session";
-import { lastOj } from "./NavRail";
+import { hasLastOj, lastOj } from "./NavRail";
 import type { AttendanceState, Me } from "../types";
 
 interface NavItem {
@@ -24,7 +24,7 @@ interface NavItem {
 export const MEMBER_NAV: NavItem[] = [
   { to: "/", label: "首页", icon: "home", match: (p) => p === "/" },
   { to: "/courses", label: "学习", icon: "book", match: (p) => p.startsWith("/courses") || p.startsWith("/blocks") || p === "/start" },
-  { to: "/oj", label: "试炼", icon: "code", match: (p) => p.startsWith("/oj") },
+  { to: "/oj", label: "算法试炼", short: "试炼", icon: "code", match: (p) => p.startsWith("/oj") },
   { to: "/rank", label: "排行", icon: "chart", match: (p) => p === "/rank" },
   { to: "/checkin", label: "签到", icon: "camera", match: (p) => p.startsWith("/checkin") },
   { to: "/notices", label: "公告与活动", short: "公告", icon: "megaphone", match: (p) => p.startsWith("/notices") },
@@ -185,6 +185,8 @@ export function Sidebar({ me, nav }: { me: Me; nav: NavState }) {
   const member = MEMBER_NAV.filter((n) => campus || n.to !== "/checkin").map((n) => (n.to === "/checkin" ? { ...n, dot: live } : n));
   const guest = GUEST_NAV.filter((n) => n.to !== "/about" && n.to !== "/login");
   const name = me.member?.name ?? "";
+  // 没做过题的人看到「开始做题」，去题库
+  const fabLabel = hasLastOj() ? "继续做题" : "开始做题";
   const label = nav.mode === "drawer" ? "关闭导航" : nav.expanded ? "收起导航栏" : "展开导航栏";
 
   return (
@@ -202,22 +204,21 @@ export function Sidebar({ me, nav }: { me: Me; nav: NavState }) {
               </span>
             </Link>
           </div>
-          {/* Material 皮肤：「继续做题」浮动按钮，跳到上次做题的地址（液态玻璃皮肤不显示） */}
-          <Link to={lastOj()} className="nav-fab" aria-label="继续做题" ct="oj:fab">
+          {/* Material 皮肤：「继续做题」浮动按钮，跳到上次做题的地址；没做过题时是「开始做题」（液态玻璃皮肤不显示） */}
+          <Link to={lastOj()} className="nav-fab" aria-label={fabLabel} ct="oj:fab">
             <Icon name="code" size={22} />
-            <span className="nav-text">继续做题</span>
+            <span className="nav-text">{fabLabel}</span>
           </Link>
+          {/* 在后台里时，后台菜单放在最上面，不用往下翻 */}
+          {isAdmin && inAdmin && <NavList items={admin} path={path} label="管理" small />}
           <NavList items={isMember ? member : guest} path={path} label="主导航" />
           <NavList items={isMember ? TOOLS_NAV : TOOLS_NAV.slice(0, 1)} path={path} label="学习工具" small />
           <NavList items={ASSOC_NAV} path={path} label="协会" small />
-          {isAdmin &&
-            (inAdmin ? (
-              <NavList items={admin} path={path} label="管理" small />
-            ) : (
-              // 不在后台时管理只占一项，导航栏不至于太长
-              <NavList items={[{ to: "/admin", label: "进入后台", short: "后台", icon: "sliders", match: () => false, count: fresh }]} path={path} label="管理" small />
-            ))}
-          {isMember ? (
+          {/* 不在后台时管理只占一项，导航栏不至于太长 */}
+          {isAdmin && !inAdmin && <NavList items={[{ to: "/admin", label: "进入后台", short: "后台", icon: "sliders", match: () => false, count: fresh }]} path={path} label="管理" small />}
+        </div>
+        {/* 头像、设置、登录固定在底部，不跟着菜单滚动 */}
+        {isMember ? (
             <div className="me-card">
               <Link to="/me" className="me-card-link" aria-label="我的主页">
                 <Avatar src={me.member?.avatar} name={name} />
@@ -247,7 +248,6 @@ export function Sidebar({ me, nav }: { me: Me; nav: NavState }) {
               </span>
             </div>
           )}
-        </div>
       </div>
     </aside>
   );

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-431c",
-  "title": "k-Tree",
+  "title": "k 树",
+  "titleEn": "k-Tree",
   "kind": "io",
   "languages": [
     "c",

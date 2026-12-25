@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc160c",
-  "title": "Traveling Salesman around Lake",
+  "title": "绕湖旅行的推销员",
+  "titleEn": "Traveling Salesman around Lake",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "math",
     "implementation"
   ],
-  "statementEn": "There is a circular pond with a perimeter of K meters, and N houses around them.\n\nThe $i-th$ house is built at a distance of A_i meters from the northmost point of the pond, measured clockwise around the pond.\n\nWhen traveling between these houses, you can only go around the pond.\n\nFind the minimum distance that needs to be traveled when you start at one of the houses and visit all the N houses.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nK N\nA_1 A_2 ... A_N\n\n### Output\n\nPrint the minimum distance that needs to be traveled when you start at one of the houses and visit all the N houses.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n20 3\n5 10 15\n\nOutput:\n10\n```\n\n**Example 2**\n\n```text\nInput:\n20 3\n0 5 15\n\nOutput:\n10\n```\n\n### Note\n\n### Constraints\n\n* $2 \\leq K \\leq 10^6$\n* $2 \\leq N \\leq 2 \\times 10^5$\n* $0 \\leq A_1 < $... < $A_N < K$\n* All values in input are integers.\n",
+  "statementEn": "There is a circular pond with a perimeter of K meters, and N houses around them.\n\nThe i-th house is built at a distance of $A_i$ meters from the northmost point of the pond, measured clockwise around the pond.\n\nWhen traveling between these houses, you can only go around the pond.\n\nFind the minimum distance that needs to be traveled when you start at one of the houses and visit all the N houses.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nK N\nA_1 A_2 ... A_N\n\n### Output\n\nPrint the minimum distance that needs to be traveled when you start at one of the houses and visit all the N houses.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n20 3\n5 10 15\n\nOutput:\n10\n```\n\n**Example 2**\n\n```text\nInput:\n20 3\n0 5 15\n\nOutput:\n10\n```\n\n### Note\n\n### Constraints\n\n* $2 \\leq K \\leq 10^6$\n* $2 \\leq N \\leq 2 \\times 10^5$\n* $0 \\leq A_1 <$... < $A_N < K$\n* All values in input are integers.\n",
   "rating": 700
 }

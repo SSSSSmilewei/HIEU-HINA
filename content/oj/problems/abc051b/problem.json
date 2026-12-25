@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc051b",
-  "title": "Sum of Three Integers",
+  "title": "三整数之和",
+  "titleEn": "Sum of Three Integers",
   "kind": "io",
   "languages": [
     "c",

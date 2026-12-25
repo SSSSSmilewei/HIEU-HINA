@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-922b",
-  "title": "Magic Forest",
+  "title": "魔法森林",
+  "titleEn": "Magic Forest",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-950a",
-  "title": "Left-handers, Right-handers and Ambidexters",
+  "title": "左撇子、右撇子与双手通用者",
+  "titleEn": "Left-handers, Right-handers and Ambidexters",
   "kind": "io",
   "languages": [
     "c",

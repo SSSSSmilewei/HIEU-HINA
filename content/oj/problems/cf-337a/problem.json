@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-337a",
-  "title": "Puzzles",
+  "title": "拼图",
+  "titleEn": "Puzzles",
   "kind": "io",
   "languages": [
     "c",

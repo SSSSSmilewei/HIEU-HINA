@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-112a",
-  "title": "Petya and Strings",
+  "title": "Petya 与字符串",
+  "titleEn": "Petya and Strings",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-931b",
-  "title": "World Cup",
+  "title": "世界杯",
+  "titleEn": "World Cup",
   "kind": "io",
   "languages": [
     "c",

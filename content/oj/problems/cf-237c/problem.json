@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-237c",
-  "title": "Primes on Interval",
+  "title": "区间上的素数",
+  "titleEn": "Primes on Interval",
   "kind": "io",
   "languages": [
     "c",

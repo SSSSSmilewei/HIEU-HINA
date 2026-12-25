@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-203a",
-  "title": "Two Problems",
+  "title": "两道题",
+  "titleEn": "Two Problems",
   "kind": "io",
   "languages": [
     "c",

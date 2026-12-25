@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc137b",
-  "title": "One Clue",
+  "title": "一个线索",
+  "titleEn": "One Clue",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-552b",
-  "title": "Vanya and Books",
+  "title": "Vanya 与书",
+  "titleEn": "Vanya and Books",
   "kind": "io",
   "languages": [
     "c",

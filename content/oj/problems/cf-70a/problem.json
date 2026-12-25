@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-70a",
-  "title": "Cookies",
+  "title": "饼干",
+  "titleEn": "Cookies",
   "kind": "io",
   "languages": [
     "c",

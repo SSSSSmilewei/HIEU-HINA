@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-804a",
-  "title": "Find Amir",
+  "title": "寻找 Amir",
+  "titleEn": "Find Amir",
   "kind": "io",
   "languages": [
     "c",

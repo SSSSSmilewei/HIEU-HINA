@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-149a",
-  "title": "Business trip",
+  "title": "出差",
+  "titleEn": "Business trip",
   "kind": "io",
   "languages": [
     "c",

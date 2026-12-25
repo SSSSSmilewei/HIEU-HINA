@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-742a",
-  "title": "Arpa’s hard exam and Mehrdad’s naive cheat",
+  "title": "Arpa 的难考试与 Mehrdad 的朴素作弊",
+  "titleEn": "Arpa’s hard exam and Mehrdad’s naive cheat",
   "kind": "io",
   "languages": [
     "c",

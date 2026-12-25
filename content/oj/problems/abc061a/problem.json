@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc061a",
-  "title": "Between Two Integers",
+  "title": "两整数之间",
+  "titleEn": "Between Two Integers",
   "kind": "io",
   "languages": [
     "c",

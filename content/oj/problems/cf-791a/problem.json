@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-791a",
-  "title": "Bear and Big Brother",
+  "title": "熊与大哥哥",
+  "titleEn": "Bear and Big Brother",
   "kind": "io",
   "languages": [
     "c",

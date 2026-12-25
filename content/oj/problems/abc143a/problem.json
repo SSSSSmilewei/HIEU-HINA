@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc143a",
-  "title": "Curtain",
+  "title": "窗帘",
+  "titleEn": "Curtain",
   "kind": "io",
   "languages": [
     "c",

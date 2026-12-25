@@ -22,9 +22,9 @@
 
 ### 构建具有 DMEM 访问能力的处理器
 
-加载和存储指令参与[五步过程](#sec-five-steps)的`MEM`阶段。因此，我们引入额外逻辑，将 DMEM 连接到 ALU 和 RegFile。下图描述了加载指令的 DMEM 访问。
+加载和存储指令参与[五步过程](/courses/cs61c/learn/lec03#引言)的`MEM`阶段。因此，我们引入额外逻辑，将 DMEM 连接到 ALU 和 RegFile。下图描述了加载指令的 DMEM 访问。
 
-![加载数据通路新增部分：DMEM 连接到由 ALU 计算出的地址，以及一个在 ALU 结果和内存数据之间进行选择的写回多路选择器。](https://notes.cs61c.org/content/datapath/images/lw-new-blocks.png)
+![加载数据通路新增部分：DMEM 连接到由 ALU 计算出的地址，以及一个在 ALU 结果和内存数据之间进行选择的写回多路选择器。](/learn/cs61c/assets/datapath-lw-new-blocks.webp)
 
 *对于加载指令的`MEM`阶段，将 DMEM 连接到 ALU，并在`WB`（写回）阶段之前使用一个多路选择器。*
 
@@ -37,7 +37,7 @@
 
 ### 追踪加载数据通路
 
-回想一下，[load](#sec-load-word)指令是[I-Type](#sec-rv-load)，因为它们读取一个寄存器、具有一个立即数，并将从内存读取的 32 位值写入一个寄存器。
+回想一下，[load](/courses/cs61c/learn/lec10#加载字)指令是[I-Type](/courses/cs61c/learn/lec13#加载指令)，因为它们读取一个寄存器、具有一个立即数，并将从内存读取的 32 位值写入一个寄存器。
 
 对于 `lw`，我们使用与 `addi` 类似的数据通路，但使用 ALU 计算要传入 DMEM 的地址。状态更新：
 
@@ -49,9 +49,9 @@
 
 *`lw` 数据通路。使用菜单栏逐步浏览动画，或访问 [原始 Google 幻灯片](https://docs.google.com/presentation/d/1UahZFjwYvnpvTWXY9JrPKPvzLzPE00Jg/edit?usp=sharing)。*
 
-1. **取指令**：将 PC 递增到下一条指令（见 [R-Type 数据通路](#sec-datapath-add)）。从 IMEM 读取指令 `inst`。
+1. **取指令**：将 PC 递增到下一条指令（见 [R-Type 数据通路](/courses/cs61c/learn/lec20#追踪-add-数据通路)）。从 IMEM 读取指令 `inst`。
 
-1. **指令译码**：从 RegFile 读取 `R[rs1]`，为 [I-Type 指令](#tab-i-type) 构造立即数 `imm`（见 [I-Type 数据通路](#sec-datapath-i-type)）。同时配置控制逻辑：
+1. **指令译码**：从 RegFile 读取 `R[rs1]`，为 [I-Type 指令](/courses/cs61c/learn/lec13#i-type-的设计决策) 构造立即数 `imm`（见 [I-Type 数据通路](/courses/cs61c/learn/lec20#学习目标-1)）。同时配置控制逻辑：
     * 将 `ImmSel` 配置为 `I` 类型立即数。
     * 将 `RegWEn` 设置为 `1`。
     * 将 `BSel` 设置为 `1`。
@@ -71,18 +71,18 @@
 
 ### 追踪 Store 数据通路
 
-相比之下，[store](#sec-store-word) 指令则属于 [S-Type](#sec-s-type)，因为它们读取两个寄存器、带有一个立即数，并写入内存。store 不向寄存器写入数据。
+相比之下，[store](/courses/cs61c/learn/lec10#store-word) 指令则属于 [S-Type](/courses/cs61c/learn/lec13#学习成果-3)，因为它们读取两个寄存器、带有一个立即数，并写入内存。store 不向寄存器写入数据。
 
 我们**不需要**为 store 添加额外的块，但我们需要：
 
-* 升级立即数生成器（Immediate Generator）以支持 S-Type 指令中的立即数；我们鼓励你之后阅读[该节](#sec-datapath-immgen)。
+* 升级立即数生成器（Immediate Generator）以支持 S-Type 指令中的立即数；我们鼓励你之后阅读[该节](/courses/cs61c/learn/lec20#立即数生成器模块)。
 * 将 `R[rs2]` 连接到 `wdata`（DMEM 输入信号）。
 
 > 🎥 官方讲座视频（YouTube）：《逐步讲解 `sw` 数据通路的幻灯片。》<https://docs.google.com/presentation/d/e/2PACX-1vRiHxdtVBLJ-3cMkMSg7t09c_DM0b4oXInmUggpSThdg0P3Cp4O7gh4ojtZhFfd8g/pubembed?start=false&loop=false>
 
 *`sw` 数据通路。使用菜单栏逐步浏览动画，或访问[原始 Google 幻灯片](https://docs.google.com/presentation/d/1QO1RMuVSP-5Y_18RVc8Oy_QMXSK0JYqN/edit?usp=sharing)。*
 
-1. **取指**：将 PC 递增到下一条指令（见 [R-Type 数据通路](#sec-datapath-add)）。
+1. **取指**：将 PC 递增到下一条指令（见 [R-Type 数据通路](/courses/cs61c/learn/lec20#追踪-add-数据通路)）。
 
 1. **指令译码**：从 RegFile 中取出 `R[rs1]` 和 `R[rs2]`，并为 S-Type 指令构造立即数 `imm`。同时配置控制逻辑（见下文）。
 
@@ -112,20 +112,20 @@
 
 > **注**：复习部分加载和存储
 >
-> 我们建议你在继续之前复习关于部分加载和存储的[上一节](#sec-partial-load-store)。
+> 我们建议你在继续之前复习关于部分加载和存储的[上一节](/courses/cs61c/learn/lec10#部分加载与存储)。
 
-回顾[前面的章节](#sec-rv-aligned)，根据 RISC-V 标准，字的加载和存储应指定字对齐的地址。因此，本课程（以及课程项目）中的 DMEM 内存访问遵循以下约定：
+回顾[前面的章节](/courses/cs61c/learn/lec10#字节序与对齐)，根据 RISC-V 标准，字的加载和存储应指定字对齐的地址。因此，本课程（以及课程项目）中的 DMEM 内存访问遵循以下约定：
 
 * 所有 DMEM 内存访问都是**字**访问。地址必须为 32 位宽，并且是 **4 的倍数**。
 * 加载一次读取一个字（4 字节）。
-* 存储一次最多写入 4 字节，由[位掩码](#sec-bitmasks)指定。
+* 存储一次最多写入 4 字节，由[位掩码](/courses/cs61c/learn/lec06#c-位运算)指定。
 
 考虑下图，它展示了内存中的每个字节，每个字节由其 32 位地址指代。
 
 * 在一次访问中，DMEM 可以访问图中某个红框内的一组 4 个字节，例如内存地址 `0-1-2-3` 或 `12-13-14-15` 处的字节。
 * 在一次访问中，DMEM 不能访问图中跨越两个红框的一组 4 个字节，例如内存地址 `13-14-15-16` 处的字节。这将需要两次访问。
 
-![按字节寻址的内存按行绘制，每个对齐的 4 字节字边界周围都有红框，用以说明有效的字访问。](https://notes.cs61c.org/content/datapath/images/aligned-memory.svg)
+![按字节寻址的内存按行绘制，每个对齐的 4 字节字边界周围都有红框，用以说明有效的字访问。](/learn/cs61c/assets/datapath-aligned-memory.svg)
 
 *对齐内存示意图（每 4 个字节周围有红框）。*
 
@@ -251,7 +251,7 @@
 
 >
 
->为了支持像 `beq` 这样的[分支指令](#sec-b-type)，我们必须考虑**状态元件更新**、**算术运算**和**数据选择器**。
+>为了支持像 `beq` 这样的[分支指令](/courses/cs61c/learn/lec14#学习成果)，我们必须考虑**状态元件更新**、**算术运算**和**数据选择器**。
 
 _状态元件更新_：
 
@@ -271,11 +271,11 @@ _状态元件更新_：
 1. `pc + imm`。
 1. 比较 `R[rs1]` 和 `R[rs2]`。
 
-在我们的单周期数据通路的 `EX` 阶段，我们只有一个通用 [ALU](#fig-element-alu) 可用。我们使用这个 ALU 来计算 `pc + imm`。我们将在[下文](#sec-datapath-asel)讨论细节。
+在我们的单周期数据通路的 `EX` 阶段，我们只有一个通用 [ALU](/courses/cs61c/learn/lec20#算术逻辑单元alu) 可用。我们使用这个 ALU 来计算 `pc + imm`。我们将在[下文](#alu-输入的多路选择器)讨论细节。
 
-由于这个 ALU 现在正忙，我们必须引入额外的组合逻辑，以便在同一个时钟周期内计算 `R[rs1]` 和 `R[rs2]` 的比较。我们将这个新的组合逻辑模块称为[**分支比较器**](#sec-datapath-branch-comparator)。
+由于这个 ALU 现在正忙，我们必须引入额外的组合逻辑，以便在同一个时钟周期内计算 `R[rs1]` 和 `R[rs2]` 的比较。我们将这个新的组合逻辑模块称为[**分支比较器**](#分支比较器模块)。
 
-我们将在[本节末尾](#sec-datapath-branch-comparator)讨论分支比较器的细节。
+我们将在[本节末尾](#分支比较器模块)讨论分支比较器的细节。
 
 #### PC 输入的多路选择器
 
@@ -283,7 +283,7 @@ _状态元件更新_：
 
 这两个新模块如下图所示。分支比较器执行逻辑操作以比较 `R[rs1]` 和 `R[rs2]`，并将两个 1 位宽的信号 `BrEq` 和 `BrLT` 送入控制逻辑。新的多路选择器使用 `PCSel`，根据分支结果更新 `PC`。
 
-![分支数据通路新增部分：分支比较器输出送入控制逻辑，以及一个 PCSel 多路选择器在 PC 加四和分支目标之间进行选择。](https://notes.cs61c.org/content/datapath/images/branch-new-blocks.png)
+![分支数据通路新增部分：分支比较器输出送入控制逻辑，以及一个 PCSel 多路选择器在 PC 加四和分支目标之间进行选择。](/learn/cs61c/assets/datapath-branch-new-blocks.webp)
 
 *分支比较器模块和 `PCSel` 多路选择器，带有 `PCSel` 控制信号。*
 
@@ -294,13 +294,13 @@ _状态元件更新_：
 * 将 `ASel` 设为 `1`，以传入程序计数器值 `pc`。
 * 将 `ASel` 设为 `0`，以传入寄存器值 `R[rs1]`。
 
-![数据通路，显示在 ALU 之前有一个额外的 ASel 多路选择器，它选择寄存器数据或 PC，以便分支指令能够计算 PC 加立即数。](https://notes.cs61c.org/content/datapath/images/branch-new-blocks-asel.png)
+![数据通路，显示在 ALU 之前有一个额外的 ASel 多路选择器，它选择寄存器数据或 PC，以便分支指令能够计算 PC 加立即数。](/learn/cs61c/assets/datapath-branch-new-blocks-asel.webp)
 
 *分支指令需要两个多路选择器和两个控制信号：`PCSel` 和 `ASel`。后者决定我们 ALU 的一个输入。*
 
 #### 立即数生成器模块
 
-我们还必须更新立即数生成器模块 `ImmGen`。B-Type 中的立即数[与 I-Type 和 S-Type 不同](#sec-imm-swirl)，并且有一个[隐式末尾零](#sec-implicit-zero-b-type)。更多内容请参阅[立即数生成器部分](#sec-immgen-b-type)。
+我们还必须更新立即数生成器模块 `ImmGen`。B-Type 中的立即数[与 I-Type 和 S-Type 不同](/courses/cs61c/learn/lec14#b-型与-i-型s-型立即数格式)，并且有一个[隐式末尾零](/courses/cs61c/learn/lec14#risc-v-扩展16-位指令)。更多内容请参阅[立即数生成器部分](/courses/cs61c/learn/lec20#i-types-typeb-type)。
 
 ### 追踪分支数据通路
 
@@ -318,7 +318,7 @@ _状态元件更新_：
 
     分支比较器比较 `R[rs1]` 和 `R[rs2]`（如果 `BrUn=1`，则进行无符号比较），并向控制逻辑输出两个信号 `BrEq` 和 `BrLT`。
 
-    经过一段延迟后，ALU 的输出在由 `PCSel` 控制的多路选择器处稳定。此外，在控制逻辑使用 `BrEq` 和 `BrLT` 信号判断是否采用分支之后，控制信号 `PCSel` 稳定（详见[下文](#sec-control-pcsel)）。
+    经过一段延迟后，ALU 的输出在由 `PCSel` 控制的多路选择器处稳定。此外，在控制逻辑使用 `BrEq` 和 `BrLT` 信号判断是否采用分支之后，控制信号 `PCSel` 稳定（详见[下文](#设置-pcsel)）。
 
 1. **访存**：（我们不访问 DMEM，因此跳过此步。）
 
@@ -334,16 +334,16 @@ _状态元件更新_：
 > * 将 `ALUSel` 设置为 `Add`。
 > * 将 `MemRW` 设置为 `Read`。这意味着**不**写入 `DMEM`。
 > * 将 `WBSel` 设置为 _无关项_ (*)[^dont-care]
-> * 如果 `BrEq` 和 `BrLT` 信号表明应当采用分支，则将 `PCSel` 设置为 `taken`；否则设置为 `not taken`。见[下文](#sec-control-pcsel)。
+> * 如果 `BrEq` 和 `BrLT` 信号表明应当采用分支，则将 `PCSel` 设置为 `taken`；否则设置为 `not taken`。见[下文](#设置-pcsel)。
 >
-> [^dont-care]: “无关项”的解释见[存储指令的控制信号](#sec-control-store)。
+> [^dont-care]: “无关项”的解释见[存储指令的控制信号](#追踪-store-数据通路)。
 >
 
 ### 分支比较器模块
 
 下图中的分支比较器模块接收两个数据输入和一个控制输入，然后输出对这两个输入进行比较的结果。
 
-![分支比较器模块，输入 A 和 B，选择信号 BrUn，输出 BrEq 和 BrLT，用于有符号或无符号分支判断。](https://notes.cs61c.org/content/datapath/images/element-branch-comparator.png)
+![分支比较器模块，输入 A 和 B，选择信号 BrUn，输出 BrEq 和 BrLT，用于有符号或无符号分支判断。](/learn/cs61c/assets/datapath-element-branch-comparator.webp)
 
 *分支比较器模块*
 
@@ -357,11 +357,11 @@ _状态元件更新_：
 
 > **注**：这个分支比较器如何计算分支是否“taken”？
 >
-> 复习 [B-Type instructions](#tab-rv32i-control)：`beq`、`bne`、`blt`、`bltu`、`bge`、`bgeu`。记住，所有其他分支比较都是伪指令。
+> 复习 [B-Type instructions](https://notes.cs61c.org/content/misc/rv32i-green-card#tab-rv32i-control)：`beq`、`bne`、`blt`、`bltu`、`bge`、`bgeu`。记住，所有其他分支比较都是伪指令。
 
 该分支块用于在数据通路上实现分支，其逻辑如下图所示：
 
-![带有分支比较器的数据通路图，该比较器从两个寄存器取值，使用 BrUn 标志作为选择输入，并向控制逻辑块输出 BrEq 和 BrLT 信号。控制逻辑块还确定用于判断分支是否发生的 PCSel，并接收 inst[31:0]。](https://notes.cs61c.org/content/datapath/images/branch-branch-comparator.png)
+![带有分支比较器的数据通路图，该比较器从两个寄存器取值，使用 BrUn 标志作为选择输入，并向控制逻辑块输出 BrEq 和 BrLT 信号。控制逻辑块还确定用于判断分支是否发生的 PCSel，并接收 inst[31:0]。](/learn/cs61c/assets/datapath-branch-branch-comparator.webp)
 
 控制逻辑设置两个控制信号：
 
@@ -378,7 +378,7 @@ _状态元件更新_：
 * `blt`（以及 `bltu`）：如果 `BrLT=1`，则 `PCSel=taken`。
 * `bge`（以及 `bgeu`）：如果 `BrLT=0`，则 `PCSel=taken`。对于整数 $A$ 和 $B$，检查 $A \geq B$ 等价于检查 $A \nless B$。
 
-[^control-logic]: 有关更多详细信息，请参见[后面的章节](#sec-datapath-control)。
+[^control-logic]: 有关更多详细信息，请参见[后面的章节](/courses/cs61c/learn/lec22#学习目标)。
 
 ## 支持跳转
 
@@ -403,10 +403,10 @@ _状态元件更新_：
 > **注**：复习跳转指令
 >
 > RISC-V 有两条无条件跳转指令。
-> 关于无条件跳转的总体概述，请复习[本节](#sec-jumps)。
+> 关于无条件跳转的总体概述，请复习[本节](/courses/cs61c/learn/lec12#跳转指令)。
 >
-> * `jal`（Jump and link，跳转并链接）：唯一的 J-Type 指令；请复习 [J-Type 详细信息](#sec-j-type)。
-> * `jalr`（Jump and link register，跳转并链接寄存器）：一条 I-Type 指令；请复习 [`jalr` 指令格式详细信息](#sec-jalr-itype)。
+> * `jal`（Jump and link，跳转并链接）：唯一的 J-Type 指令；请复习 [J-Type 详细信息](/courses/cs61c/learn/lec14#学习成果-1)。
+> * `jalr`（Jump and link register，跳转并链接寄存器）：一条 I-Type 指令；请复习 [`jalr` 指令格式详细信息](/courses/cs61c/learn/lec13#jalri-type)。
 >
 
 ### 针对 `jal` 的数据通路更新
@@ -418,11 +418,11 @@ _状态元件更新_：
 
 我们可以复用 R 型、I 型、S 型和 B 型数据通路的许多组件。我们需要**更新**两个模块，如下图所示。
 
-![跳转数据通路更新示意图：立即数生成器扩展以支持 J 型，写回多路选择器加宽以包含 PC 加 4 的链接值。](https://notes.cs61c.org/content/datapath/images/jal-new-blocks.png)
+![跳转数据通路更新示意图：立即数生成器扩展以支持 J 型，写回多路选择器加宽以包含 PC 加 4 的链接值。](/learn/cs61c/assets/datapath-jal-new-blocks.webp)
 
 *更新立即数生成器模块和 `WBSel` 多路选择器。*
 
-**立即数生成器**：升级 [立即数生成器](#sec-datapath-immgen) 以支持 J 型指令中的立即数。
+**立即数生成器**：升级 [立即数生成器](/courses/cs61c/learn/lec20#立即数生成器模块) 以支持 J 型指令中的立即数。
 
 **多路选择器**：`WBSel` 多路选择器现在必须在**三个值**之间进行选择，以得到 `wdata`（要写入 `R[rd]` 的数据）：
 
@@ -462,7 +462,7 @@ _状态元件更新_：
 > * 将 `WBSel` 设为 `2`（以在上方动画中选择 `pc + 4`）。
 > * 将 `PCSel` 设为 `taken`。
 >
-> [^dont-care]: “无关项”的解释见[存储指令的控制信号](#sec-control-store)。
+> [^dont-care]: “无关项”的解释见[存储指令的控制信号](#追踪-store-数据通路)。
 >
 
 ### 针对 `jalr` 的数据通路更新
@@ -520,7 +520,7 @@ _状态元件更新_：
 
 >
 
-至此，我们已经有了一个能够支持 R-Type、I-Type、S-Type、B-Type 和 J-Type 指令的数据通路。只剩下一种指令格式：**U-Type**（**高位立即数**）指令。继续之前，请复习 [U-Type 指令](#sec-u-type)。
+至此，我们已经有了一个能够支持 R-Type、I-Type、S-Type、B-Type 和 J-Type 指令的数据通路。只剩下一种指令格式：**U-Type**（**高位立即数**）指令。继续之前，请复习 [U-Type 指令](/courses/cs61c/learn/lec14#学习目标-1)。
 
 ### 支持 U-Type 所需的更新
 
@@ -531,7 +531,7 @@ _状态元件更新_：
 
 我们需要进行**两**项更新：
 
-* [**立即数生成器**](#sec-datapath-immgen) 现在必须支持 U-Type 指令中的立即数。
+* [**立即数生成器**](/courses/cs61c/learn/lec20#立即数生成器模块) 现在必须支持 U-Type 指令中的立即数。
 * ALU 必须支持将立即数直接传递过去（即仅选择 ALU 输入 `B` 并忽略输入 `A`）。`lui` 指令需要该操作。
 
 ### 追踪 `lui` 数据通路
@@ -566,7 +566,7 @@ _状态元件更新_：
 > * 将 `WBSel` 设为 `1`（以在上方动画中选择 `alu` 输出）。
 > * 将 `PCSel` 设为 `not taken`。
 >
-> [^dont-care]: 请查看 [存储指令的控制信号](#sec-control-store)，以了解“无关项”的解释。
+> [^dont-care]: 请查看 [存储指令的控制信号](#追踪-store-数据通路)，以了解“无关项”的解释。
 
 ### 追踪 `auipc` 数据通路
 

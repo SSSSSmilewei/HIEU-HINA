@@ -14,6 +14,7 @@ import { getSetting, setSetting } from "../db";
 import { HttpError, type Router, json } from "../http";
 import { adminLink, enqueue, flush } from "../notify";
 import { clientIp } from "../session";
+import { STUDENT_NO_RE } from "../members";
 import { requireAdmin } from "./common";
 
 /**
@@ -31,7 +32,7 @@ const HOUR_MS = 3_600_000;
 const Submit = z.object({
   name: z.string().trim().min(1, "名字还没填").max(20, "名字最多 20 个字"),
   className: z.string().trim().min(1, "班级还没填").max(30, "班级最多 30 个字"),
-  studentId: z.string().trim().regex(/^\d{6,15}$/, "学号应该是 6–15 位数字"),
+  studentId: z.string().trim().regex(STUDENT_NO_RE, "学号应该是 9 位数字，请核对"),
   phone: z.string().trim().regex(/^1\d{10}$/, "手机号应该是 1 开头的 11 位数字"),
   qq: z.string().trim().regex(/^\d{5,11}$/, "QQ 号应该是 5–11 位数字"),
   fresh: z.literal(true, { errorMap: () => ({ message: "报名只面向湖南涉外经济学院的在读新生，请勾选确认" }) }),

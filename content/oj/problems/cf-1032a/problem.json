@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1032a",
-  "title": "Kitchen Utensils",
+  "title": "厨房餐具",
+  "titleEn": "Kitchen Utensils",
   "kind": "io",
   "languages": [
     "c",

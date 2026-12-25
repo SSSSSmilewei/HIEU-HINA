@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-597a",
-  "title": "Divisibility",
+  "title": "整除",
+  "titleEn": "Divisibility",
   "kind": "io",
   "languages": [
     "c",

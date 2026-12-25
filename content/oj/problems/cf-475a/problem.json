@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-475a",
-  "title": "Bayan Bus",
+  "title": "Bayan 巴士",
+  "titleEn": "Bayan Bus",
   "kind": "io",
   "languages": [
     "c",

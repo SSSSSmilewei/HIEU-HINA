@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1159a",
-  "title": "A pile of stones",
+  "title": "一堆石子",
+  "titleEn": "A pile of stones",
   "kind": "io",
   "languages": [
     "c",

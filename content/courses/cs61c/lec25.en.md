@@ -13,7 +13,7 @@
 
 >
 
-From [earlier](#sec-pipeline-hazards):
+From [earlier](/courses/cs61c/learn/lec24#learning-outcomes):
 
 > The official notes here embed content from another section (#block-def-hazard-control); it is not duplicated on this site. See the original course notes:<https://notes.cs61c.org/content/pipeline-hazards/>
 
@@ -27,7 +27,7 @@ Control hazards occur with **jump and branch instructions**. We must begin fetch
 
 > **Note:** Show Answer
 >
-> This Quick Check was covered in an earlier section: [Pipelined Control](#sec-pipeline-control). Additionally, review `MEM` in the [five stages section](#sec-five-stages).
+> This Quick Check was covered in an earlier section: [Pipelined Control](/courses/cs61c/learn/lec23#pipelined-control). Additionally, review `MEM` in the [five stages section](/courses/cs61c/learn/lec23#five-stages-of-the-risc-v-pipelined-processor).
 >
 
 We demonstrate a control hazard with B-Type instructions in the corresponding waterfall diagram (see the official notes). We take the branch in the `MEM` stage, _after_ we know the result of the `ALU` and branch comparator from the `EX` stage. Otherwise, if we don't take the branch, we continue selecting the next instruction as `PC + 4`.

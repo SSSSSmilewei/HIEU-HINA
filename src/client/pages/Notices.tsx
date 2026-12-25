@@ -2,7 +2,7 @@ import { useState } from "react";
 import { api, cnToday, daysBetween, invalidate, longDay, useApi } from "../api";
 import { NoticeBody, plainBody } from "../components/NoticeBody";
 import { Icon } from "../icons";
-import { useRequireLogin } from "../session";
+import { useMe, useRequireLogin } from "../session";
 import type { Notice } from "../types";
 import { Dialog, Empty, ErrorBox, Seg, SkeletonCards, useConfirm, useDialogClose, useTitle, useToast } from "../ui";
 
@@ -93,6 +93,21 @@ export function NoticesPage() {
 }
 
 function NoticeCard({ n, i }: { n: Notice; i: number }) {
+  const { me } = useMe();
+  const toast = useToast();
+  const [busy, setBusy] = useState(false);
+  const pending = !!me.role && n.mustConfirm && !n.confirmed;
+  const confirmRead = async () => {
+    setBusy(true);
+    try {
+      await api(`/api/notices/${n.id}/confirm`, { method: "POST", body: {} });
+      invalidate("/api/notices");
+    } catch (e) {
+      toast((e as Error).message, "error");
+    } finally {
+      setBusy(false);
+    }
+  };
   const [open, setOpen] = useState(n.pinned || plainBody(n.body).length < 120);
   return (
     <article className="card row rise" style={{ alignItems: "flex-start", gap: 16, "--i": i } as React.CSSProperties}>
@@ -123,6 +138,11 @@ function NoticeCard({ n, i }: { n: Notice; i: number }) {
             相关链接
             <Icon name="external" size={12} stroke={2.2} />
           </a>
+        )}
+        {pending && (
+          <button type="button" className="btn btn-primary btn-sm" style={{ alignSelf: "flex-start" }} disabled={busy} onClick={() => void confirmRead()}>
+            我已阅读
+          </button>
         )}
       </span>
     </article>

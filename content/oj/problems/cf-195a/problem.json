@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-195a",
-  "title": "Let's Watch Football",
+  "title": "一起看足球吧",
+  "titleEn": "Let's Watch Football",
   "kind": "io",
   "languages": [
     "c",

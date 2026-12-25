@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-244b",
-  "title": "Undoubtedly Lucky Numbers",
+  "title": "毫无疑问的幸运数",
+  "titleEn": "Undoubtedly Lucky Numbers",
   "kind": "io",
   "languages": [
     "c",

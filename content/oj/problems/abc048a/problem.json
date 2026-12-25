@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc048a",
-  "title": "AtCoder *** Contest",
+  "title": "AtCoder *** 比赛",
+  "titleEn": "AtCoder *** Contest",
   "kind": "io",
   "languages": [
     "c",

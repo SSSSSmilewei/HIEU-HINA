@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc171b",
-  "title": "Mix Juice",
+  "title": "混合果汁",
+  "titleEn": "Mix Juice",
   "kind": "io",
   "languages": [
     "c",

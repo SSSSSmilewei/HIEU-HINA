@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc078a",
-  "title": "HEX",
+  "title": "十六进制",
+  "titleEn": "HEX",
   "kind": "io",
   "languages": [
     "c",

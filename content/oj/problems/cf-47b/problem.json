@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-47b",
-  "title": "Coins",
+  "title": "硬币",
+  "titleEn": "Coins",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1054a",
-  "title": "Elevator or Stairs?",
+  "title": "电梯还是楼梯？",
+  "titleEn": "Elevator or Stairs?",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-651a",
-  "title": "Joysticks",
+  "title": "游戏手柄",
+  "titleEn": "Joysticks",
   "kind": "io",
   "languages": [
     "c",

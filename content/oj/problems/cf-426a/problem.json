@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-426a",
-  "title": "Sereja and Mugs",
+  "title": "Sereja 与杯子",
+  "titleEn": "Sereja and Mugs",
   "kind": "io",
   "languages": [
     "c",

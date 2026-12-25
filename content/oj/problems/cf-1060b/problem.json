@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1060b",
-  "title": "Maximum Sum of Digits",
+  "title": "最大数位和",
+  "titleEn": "Maximum Sum of Digits",
   "kind": "io",
   "languages": [
     "c",

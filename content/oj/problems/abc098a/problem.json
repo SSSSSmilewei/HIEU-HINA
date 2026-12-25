@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc098a",
-  "title": "Add Sub Mul",
+  "title": "加减乘",
+  "titleEn": "Add Sub Mul",
   "kind": "io",
   "languages": [
     "c",

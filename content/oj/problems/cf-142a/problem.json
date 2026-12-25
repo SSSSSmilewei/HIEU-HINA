@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-142a",
-  "title": "Help Farmer",
+  "title": "帮助农夫",
+  "titleEn": "Help Farmer",
   "kind": "io",
   "languages": [
     "c",

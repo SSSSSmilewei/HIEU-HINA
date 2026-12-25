@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc045a",
-  "title": "Trapezoids",
+  "title": "梯形",
+  "titleEn": "Trapezoids",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "math",
     "implementation"
   ],
-  "statementEn": "You are given a trapezoid. The lengths of its upper base, lower base, and height are a, b, and h, respectively.\n\n<$image>$\n\nAn example of a trapezoid\n\nFind the area of this trapezoid.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\na\nb\nh\n\n### Output\n\nPrint the area of the given trapezoid. It is guaranteed that the area is an integer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n4\n2\n\nOutput:\n7\n```\n\n**Example 2**\n\n```text\nInput:\n4\n4\n4\n\nOutput:\n16\n```\n\n### Note\n\n## Constraints\n\n* 1≦a≦100\n* 1≦b≦100\n* 1≦h≦100\n* All input values are integers.\n* h is even.\n",
+  "statementEn": "You are given a trapezoid. The lengths of its upper base, lower base, and height are a, b, and h, respectively.\n\n*(Figure: see the original problem.)*\n\nAn example of a trapezoid\n\nFind the area of this trapezoid.\n\n### Input\n\nThe input is given from Standard Input in the following format:\n\na\nb\nh\n\n### Output\n\nPrint the area of the given trapezoid. It is guaranteed that the area is an integer.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n3\n4\n2\n\nOutput:\n7\n```\n\n**Example 2**\n\n```text\nInput:\n4\n4\n4\n\nOutput:\n16\n```\n\n### Note\n\n## Constraints\n\n* 1≦a≦100\n* 1≦b≦100\n* 1≦h≦100\n* All input values are integers.\n* h is even.\n",
   "rating": 500
 }

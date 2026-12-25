@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-672a",
-  "title": "Summer Camp",
+  "title": "夏令营",
+  "titleEn": "Summer Camp",
   "kind": "io",
   "languages": [
     "c",

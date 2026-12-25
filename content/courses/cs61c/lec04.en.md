@@ -18,7 +18,7 @@
 
 For now, imagine all your memory as one really big, infinitely large array starting at zero, as shown in the figure below.
 
-![Memory is drawn as a long byte-addressed array with addresses increasing left to right. The diagram shows variable x occupying four bytes with value 0x12345678 starting at address 0x100, a character array c holding b, y, e, and the null terminator starting at address 0x104, and pointer p storing address 0x00000100 starting at memory address 0x108.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/c-mem-byte-array.png)
+![Memory is drawn as a long byte-addressed array with addresses increasing left to right. The diagram shows variable x occupying four bytes with value 0x12345678 starting at address 0x100, a character array c holding b, y, e, and the null terminator starting at address 0x104, and pointer p storing address 0x00000100 starting at memory address 0x108.](/learn/cs61c/assets/c-pointers-arrays-strings-c-mem-byte-array.webp)
 
 *One view of memory as a single huge array, where each byte has an address.*
 
@@ -28,7 +28,7 @@ In this analogy, each cell of the array is **one byte wide**. Each byte, then, h
 
 Variable names can often refer to memory locations–specifically, blocks of memory. In the figure above, the variable `x` is (say) an unsigned 32-bit integer. The variable `x` has value `0x12345678`. Its **address**, by convention, is the address of the _first_ byte of the memory block, also known as the **lowest** address of the block. In the diagram, the address of `x` is `0x00000100`.[^endianness]
 
-[^endianness]: Which byte of `x` is stored at the lowest address? Depends on your architecture. Read about endianness in [another section](#sec-endianness).
+[^endianness]: Which byte of `x` is stored at the lowest address? Depends on your architecture. Read about endianness in [another section](/courses/cs61c/learn/lec06#learning-outcomes-1).
 
 In this chapter, we will cover three very closely-related concepts that get us closer to understanding how memory works under the hood: **pointers**, **arrays**, and **C strings**. Each of these concepts come with their own benefits and pitfalls. Let's dive in!
 
@@ -42,7 +42,7 @@ In other words, it “points” to a memory location. This "pointing" analogy is
 
 In the figure below, the pointer `p` "points to" `x`. But everything in C is bits under the hood, what this _actually_ means is that p is a variable that stores the address of `x`, or `0x00000100`. While `x` is (for example) an unsigned integer that occupies 32 bits, the value of `p` is the address of the **lowest** byte of `x`.
 
-![The same byte-addressed memory layout is shown with a blue arrow from pointer p to variable x. This visual indicates that p stores x's starting address, 0x00000100.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/c-mem-byte-array-ptr.png)
+![The same byte-addressed memory layout is shown with a blue arrow from pointer p to variable x. This visual indicates that p stores x's starting address, 0x00000100.](/learn/cs61c/assets/c-pointers-arrays-strings-c-mem-byte-array-ptr.webp)
 
 *The pointer `p` "points" to the location of `x` in memory. See the blue arrow.*
 
@@ -88,7 +88,7 @@ printf("p points to %d\n", *p);
 *p = 5;
 ```
 
-#### [Lines 1-2](#code-ptr-syntax): Pointer Declaration
+#### [Lines 1-2](#pointer-syntax): Pointer Declaration
 
 To declare a pointer, use the syntax:
 
@@ -98,11 +98,11 @@ int *p;
 
 This line tells the compiler that the variable `p` is the address of an `int`. Like with all C variables, uninitialized variables contain garbage, as represented with question marks in the figure below.
 
-![Initial state after declaration: pointer variable p exists at address 0x100 but holds an uninitialized unknown value, while integer x at 0x104 is set to 3.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/ptr-syntax-line1.png)
+![Initial state after declaration: pointer variable p exists at address 0x100 but holds an uninitialized unknown value, while integer x at 0x104 is set to 3.](/learn/cs61c/assets/c-pointers-arrays-strings-ptr-syntax-line1.webp)
 
 *Declare a pointer variable.*
 
-#### [Line 3](#code-ptr-syntax): The address operator, `&`
+#### [Line 3](#pointer-syntax): The address operator, `&`
 
 To get the address of any variable, use the syntax:
 
@@ -114,11 +114,11 @@ The ampersand (`&`) is the **address operator**. Colloquially, we can describe L
 
 In the figure below, two visual cues show this assignment. First, there is a blue arrow going from the box for the variable `p` and pointing at the box for the variable `x`. Second, because diagram arrows don't particularly translate well into bits, the value of `p` has been updated to the address of `x`, or `0x104`.
 
-![After assignment p = &x, pointer p stores address 0x104 and points to x.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/ptr-syntax-line3.png)
+![After assignment p = &x, pointer p stores address 0x104 and points to x.](/learn/cs61c/assets/c-pointers-arrays-strings-ptr-syntax-line3.webp)
 
 *Set `p` to point to `x`.*
 
-#### [Line 4](#code-ptr-syntax): The dereference operator, `*`
+#### [Line 4](#pointer-syntax): The dereference operator, `*`
 
 Consider the next line:
 
@@ -128,9 +128,9 @@ printf("p points to %d\n", *p);
 
 We haven't discussed format strings in much detail. Briefly, `%d` marks an integer placeholder in the format string. `printf` then interprets the first parameter as an integer to put into the placeholder, then prints the updated string to stdout.
 
-The star (`*`) is ([also](#deref-two-ways)) the **dereference operator**. Colloquially, dereferencing means that we follow the pointer and get the value it points to. As shown in the figure below, dereferencing `p` gets the integer value at `0x104`, which is the integer `3`.
+The star (`*`) is ([also](#line-5-dereference-and-assign)) the **dereference operator**. Colloquially, dereferencing means that we follow the pointer and get the value it points to. As shown in the figure below, dereferencing `p` gets the integer value at `0x104`, which is the integer `3`.
 
-![A black arrow between pointer p and x shows that dereferencing p follows address 0x104 to the integer x and reads value 3.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/ptr-syntax-line4.png)
+![A black arrow between pointer p and x shows that dereferencing p follows address 0x104 to the integer x and reads value 3.](/learn/cs61c/assets/c-pointers-arrays-strings-ptr-syntax-line4.webp)
 
 *Follow the pointer `p`, i.e., access the value that `p` points to.*
 
@@ -140,7 +140,7 @@ The string printed to stdout is
 p points to 3
 ```
 
-#### [Line 5](#code-ptr-syntax): Dereference and assign
+#### [Line 5](#pointer-syntax): Dereference and assign
 
 The final line:
 
@@ -150,7 +150,7 @@ The final line:
 
 This syntax also uses the star `*` to dereference. Here, because it is on the left-hand-side of an assignment statement (`=`), C interprets Line 5 as **setting** the value that `p` points to. As shown in the figure below, this updates the value at `0x104` to the integer `5`.
 
-![A new value for x demonstrates assignment through a pointer update: *p = 5 overwrites x from 3 to 5 while p still stores 0x104.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/ptr-syntax-line5.png)
+![A new value for x demonstrates assignment through a pointer update: *p = 5 overwrites x from 3 to 5 while p still stores 0x104.](/learn/cs61c/assets/c-pointers-arrays-strings-ptr-syntax-line5.webp)
 
 *Update the value that `p` points to.*
 
@@ -188,7 +188,7 @@ int main() {
 > * Line 6, returned: the value at `y` is still `3`.
 >
 
-![Pass-by-value example showing rectangles for variables x and y where local parameter x changes from 3 to 4, but caller variable y remains 3.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/pass-by-value.png)
+![Pass-by-value example showing rectangles for variables x and y where local parameter x changes from 3 to 4, but caller variable y remains 3.](/learn/cs61c/assets/c-pointers-arrays-strings-pass-by-value.webp)
 
 *`y` is not updated.*
 
@@ -216,7 +216,7 @@ int main() {
 > * Line 6, returned: the value at `y` is now updated `4`. This is because `y` is located at memory address `0x100`, and the `add_one` subroutine updated the value at this address, in memory.
 >
 
-![Pass-by-pointer example where p stores address 0x100 of y, and writing through p updates y from 3 to 4.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/pass-by-value-ptr.png)
+![Pass-by-pointer example where p stores address 0x100 of y, and writing through p updates y from 3 to 4.](/learn/cs61c/assets/c-pointers-arrays-strings-pass-by-value-ptr.webp)
 
 *`y` is updated from within the `add_one` function.*
 
@@ -228,7 +228,7 @@ At the time C was invented (early 1970s), compilers didn’t produce efficient c
 
 Nowadays, computers are hundreds of thousands of times faster than early computers, and compilers are much more efficient. That being said, pointers are still incredibly useful for understanding low-level system code, as well as implementation of “pass-by-reference” object paradigms in other languages.
 
-While pointers can often allow cleaner, more compact code, they are often the single largest source of bugs in C. Be careful! They surface most often when [managing dynamic memory](#sec-heap) and cause dangling references and memory leaks. Why? Because pointers give you the ability to access values in memory, _even when you shouldn't have access_.
+While pointers can often allow cleaner, more compact code, they are often the single largest source of bugs in C. Be careful! They surface most often when [managing dynamic memory](/courses/cs61c/learn/lec05#learning-outcomes-2) and cause dangling references and memory leaks. Why? Because pointers give you the ability to access values in memory, _even when you shouldn't have access_.
 
 #### Garbage Addresses
 
@@ -236,7 +236,7 @@ Here's one example. Like all local variables in C, declaring a local pointer var
 
 The example in the figure below shows code that will compile (albeit with a few warnings). In this case, `ptr` is allocated to space that should be interpreted as an `int *`, or as an address that has an `int`. Whatever bytes are there at the time of declaration are then interpreted as the address to store the value `5` in. Your program then exhibits undefined behavior. Wacko!
 
-![Code sketch with uninitialized int pointer ptr and statement *ptr = 5, alongside a box of unknown bits for ptr and an arrow to an unknown location. The figure illustrates undefined behavior from writing through a garbage address.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/garbage-addresses.png)
+![Code sketch with uninitialized int pointer ptr and statement *ptr = 5, alongside a box of unknown bits for ptr and an arrow to an unknown location. The figure illustrates undefined behavior from writing through a garbage address.](/learn/cs61c/assets/c-pointers-arrays-strings-garbage-addresses.webp)
 
 *The bytes stored at `ptr` are interpreted as an address of an `int`. This code could potentially update `5` in a random part of memory.*
 
@@ -262,9 +262,9 @@ struct llist *foo_ptr;
 
 Declaring the type of a pointer determines how the **dereferencing operator** (`*`) works, i.e., how many bytes to read/write when we "follow" pointers.
 
-Normally a pointer can only point to one type. In a [future chapter](#sec-generics) we discuss the `void *` pointer, a **generic pointer** that can point to anything. In this course we will use the generic pointer sparingly to help avoid program bugs...and security issues...and other things... That being said, we will encounter generic pointers when working with memory management functions in the C standard library (`stdlib`).
+Normally a pointer can only point to one type. In a [future chapter](#learning-outcomes) we discuss the `void *` pointer, a **generic pointer** that can point to anything. In this course we will use the generic pointer sparingly to help avoid program bugs...and security issues...and other things... That being said, we will encounter generic pointers when working with memory management functions in the C standard library (`stdlib`).
 
-We can also have pointers to functions, which we discuss in a [future chapter](#sec-generics). For now, if you are curious about the syntax:
+We can also have pointers to functions, which we discuss in a [future chapter](#learning-outcomes). For now, if you are curious about the syntax:
 
 ```c
 int (*fn) (void *, void *) = &foo;
@@ -277,7 +277,7 @@ In the first line, `fn` is a function that accepts two `void *` pointers and ret
 
 Regardless of pointer type, the pointer to the all-zero address is special. This is the `NULL` pointer, like Python's `None` or Java's `null`.
 
-![Pointer initialization with NULL: char pointer p stores the all-zero address 0x00000000.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/null.png)
+![Pointer initialization with NULL: char pointer p stores the all-zero address 0x00000000.](/learn/cs61c/assets/c-pointers-arrays-strings-null.webp)
 
 *The compiler resolves `NULL` to an address of all zeros, i.e., where all bits are 0.*
 
@@ -302,7 +302,7 @@ Remember that pointers store addresses of our byte-addressable memory:
 
 * `pointer - n` subtracts `n*sizeof(*ptr)` bytes from the memory address stored in `ptr`.
 
-Pointer arithmetic is particularly useful for accessing elements of arrays with [square-bracket indexing](#sec-array-indexing).
+Pointer arithmetic is particularly useful for accessing elements of arrays with [square-bracket indexing](#array-indexing-uses-pointer-arithmetic).
 
 Note you cannot add two pointers together (what does it mean to add two addresses??), but you can subtract two pointers[^pointer-subtraction].
 
@@ -353,7 +353,7 @@ ptr1 = ptr2;
 
 >
 
-![Starting struct-pointer state before ptr1 = ptr2: ptr2 stores 0x100 and points to a struct with fields x = 3 and y = 4, while ptr1 has an unspecified value.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/struct-pointers-q.png)
+![Starting struct-pointer state before ptr1 = ptr2: ptr2 stores 0x100 and points to a struct with fields x = 3 and y = 4, while ptr1 has an unspecified value.](/learn/cs61c/assets/c-pointers-arrays-strings-struct-pointers-q.webp)
 
 *Starting state before executing the line `ptr1 = ptr2;`*
 
@@ -364,7 +364,7 @@ ptr1 = ptr2;
 > The state is updated to the figure below. Colloquially, pointers `ptr1` and `ptr2` now point to the same struct in memory @ address `0x100`.
 >
 
-![State after ptr1 = ptr2: both ptr1 and ptr2 store 0x100 and point to the same struct with fields x = 3 and y = 4.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/struct-pointers-choiceb.png)
+![State after ptr1 = ptr2: both ptr1 and ptr2 store 0x100 and point to the same struct with fields x = 3 and y = 4.](/learn/cs61c/assets/c-pointers-arrays-strings-struct-pointers-choiceb.webp)
 
 *State after executing the line `ptr1 = ptr2;`*
 
@@ -396,9 +396,9 @@ int main() {
 }
 ```
 
-![Memory layout before calling increment_ptr in the failing single-pointer version: arr holds 50, 60, and 70, and pointer q, located at memory address 0x120, stores 0x100 pointing to arr[0].](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/array-indexing.png)
+![Memory layout before calling increment_ptr in the failing single-pointer version: arr holds 50, 60, and 70, and pointer q, located at memory address 0x120, stores 0x100 pointing to arr[0].](/learn/cs61c/assets/c-pointers-arrays-strings-array-indexing.webp)
 
-*Memory layout before executing Line 10 in the code below. We discuss arrays [later in this chapter](#sec-array).*
+*Memory layout before executing Line 10 in the code below. We discuss arrays [later in this chapter](#learning-outcomes-2).*
 
 Print output: `*q is 50`
 
@@ -423,7 +423,7 @@ int main() {
 }
 ```
 
-![Two-panel handle example: during the call, double pointer h stores address 0x120 of pointer q, which points to arr[0] (value 50). After an update to pointer q from 0x100 to 0x104, q now points to arr[1] (value 60).](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/pointer-handles-success.png)
+![Two-panel handle example: during the call, double pointer h stores address 0x120 of pointer q, which points to arr[0] (value 50). After an update to pointer q from 0x100 to 0x104, q now points to arr[1] (value 60).](/learn/cs61c/assets/c-pointers-arrays-strings-pointer-handles-success.webp)
 
 *The code above: Memory layout (top) during `increment_ptr` call and (bottom) after returning to `main`.*
 
@@ -495,7 +495,7 @@ arr2[0]; // 795
 
 Is there another way to access array elements? Yes, otherwise we would not have been so cryptic earlier.
 
-Square-bracket indexing for C arrays is what we call "syntactic sugar"–meaning, it exists for human readability, but the C compiler will translate it to two operations: [pointer arithmetic](#sec-pointer-arithmetic) followed by **dereference**:
+Square-bracket indexing for C arrays is what we call "syntactic sugar"–meaning, it exists for human readability, but the C compiler will translate it to two operations: [pointer arithmetic](#pointer-arithmetic) followed by **dereference**:
 
 The expression `arr[i]` is **equivalent** to the expression `*(arr+i)`. The latter treats the array name `arr` as a pointer, increments it, then dereferences.
 
@@ -517,7 +517,7 @@ int main () {
 }
 ```
 
-![Memory layout for pointer q and array arr, where arr contains 50, 60, and 70 in consecutive words at 0x100, 0x104, and 0x108. Pointer q stores 0x100, so q[0] and *q read 50, q[1] and *(q+1) read 60, and q[-1] refers to the preceding unknown word.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/array-indexing.png)
+![Memory layout for pointer q and array arr, where arr contains 50, 60, and 70 in consecutive words at 0x100, 0x104, and 0x108. Pointer q stores 0x100, so q[0] and *q read 50, q[1] and *(q+1) read 60, and q[-1] refers to the preceding unknown word.](/learn/cs61c/assets/c-pointers-arrays-strings-array-indexing.webp)
 
 *Memory layout for the code above.*
 
@@ -568,7 +568,7 @@ With the memory layout in the figure below, the output is:
 *a:3, a:10c, &a:10c
 ```
 
-![Memory layout for pointers p and q, scalar x, and array a, showing addresses used in the printf examples. It illustrates that p and q are pointer variables with their own addresses, while a names a contiguous block whose first element is set to 3 at 0x10c and whose second element is set to 2 at 0x110.](https://notes.cs61c.org/content/c-pointers-arrays-strings/images/array-addressing.png)
+![Memory layout for pointers p and q, scalar x, and array a, showing addresses used in the printf examples. It illustrates that p and q are pointer variables with their own addresses, while a names a contiguous block whose first element is set to 3 at 0x10c and whose second element is set to 2 at 0x110.](/learn/cs61c/assets/c-pointers-arrays-strings-array-addressing.webp)
 
 *Memory layout for the code above.*
 
@@ -576,7 +576,7 @@ The address of the array `a` is the address of the array itself, i.e., the addre
 
 > **Note:** Show Explanation
 >
-> * We discuss multiple declaration in a [previous section](#foot-multiple-declarations).
+> * We discuss multiple declaration in a [previous section](#struct-pointer-syntax).
 >
 > [^multiple-declarations]: You may notice that Line 8 declares two pointers by mashing the `*` next to `ptr1` and `ptr2`, respectively. We didn't discuss it, but a single-declaration `coord_t* ptr1;` is also valid. Most modern C programmers try to avoid declaring multiple variables on a single line where possible. But you'll see it often in legacy C applications. Read more on [Reddit](https://www.reddit.com/r/cpp/comments/vm8bwm/how_do_you_declare_pointer_variables/).
 >
@@ -714,7 +714,7 @@ for(i = 0; i <= N; ++i) {
 
 > **Warning:** Reminder 4
 >
-> Always pass in array lengths. See [array decay](#sec-array-decay).
+> Always pass in array lengths. See [array decay](#array-names-decay-with-functions).
 
 ## C Strings
 
@@ -737,7 +737,7 @@ When you make a character array, you should terminate the array with a null term
 char my_str[] = {'e', 'x', 'a', 'm', 'p', 'l', 'e', '\0'};
 ```
 
-declares an 8-byte `char` array on the stack, then initializes the array with the 8 specified `char`s. Read about the stack in [another section](#sec-stack).
+declares an 8-byte `char` array on the stack, then initializes the array with the 8 specified `char`s. Read about the stack in [another section](/courses/cs61c/learn/lec05#learning-outcomes-1).
 
 If you are using double quotes (`"`) to create a string, the null terminator is implicitly added, so you should not add it yourself. For example the code
 
@@ -819,10 +819,10 @@ char my_str[] = "hello";
 
 > **Note:** Explanation
 >
-> Why is the first string immutable while the second string is mutable? The answer is [memory layout](#sec-mem-layout). The first string is stored in the read-only data segment[^rodata] of memory, while the second string is stored on the stack.
+> Why is the first string immutable while the second string is mutable? The answer is [memory layout](#learning-outcomes). The first string is stored in the read-only data segment[^rodata] of memory, while the second string is stored on the stack.
 >
 
-[^rodata]: String literals are located in a read-only data segment, which we don't discuss in this class. Read more in the footnotes when we discuss [memory layout](#sec-mem-layout).
+[^rodata]: String literals are located in a read-only data segment, which we don't discuss in this class. Read more in the footnotes when we discuss [memory layout](#learning-outcomes).
 
 ## Summary
 
@@ -837,7 +837,7 @@ char my_str[] = "hello";
 * Strings are arrays of characters with a null terminator. The length is the # of characters, but memory needs 1 more for \0
 * **Beware**: The cost of efficiency is more overhead for the programmer. "C gives you a lot of extra rope, don’t hang yourself with it!"
 
-[^huge-caveat]: The biggest difference between arrays and pointers comes down to where they are located in memory; this difference leads to the many details you saw in this chapter. See the [next chapter](#sec-mem-layout) for an overarching framework of memory layout that will help you understand the distinction.
+[^huge-caveat]: The biggest difference between arrays and pointers comes down to where they are located in memory; this difference leads to the many details you saw in this chapter. See the [next chapter](#learning-outcomes) for an overarching framework of memory layout that will help you understand the distinction.
 
 ### Textbook Reading
 

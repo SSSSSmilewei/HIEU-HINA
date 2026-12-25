@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-195b",
-  "title": "After Training",
+  "title": "训练之后",
+  "titleEn": "After Training",
   "kind": "io",
   "languages": [
     "c",

@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1185a",
-  "title": "Ropewalkers",
+  "title": "走绳索的人",
+  "titleEn": "Ropewalkers",
   "kind": "io",
   "languages": [
     "c",

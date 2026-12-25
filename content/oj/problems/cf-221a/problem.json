@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-221a",
-  "title": "Little Elephant and Function",
+  "title": "小象与函数",
+  "titleEn": "Little Elephant and Function",
   "kind": "io",
   "languages": [
     "c",

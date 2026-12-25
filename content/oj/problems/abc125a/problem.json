@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc125a",
-  "title": "Biscuit Generator",
+  "title": "饼干生成器",
+  "titleEn": "Biscuit Generator",
   "kind": "io",
   "languages": [
     "c",

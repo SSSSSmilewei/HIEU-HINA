@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-141b",
-  "title": "Hopscotch",
+  "title": "跳房子",
+  "titleEn": "Hopscotch",
   "kind": "io",
   "languages": [
     "c",

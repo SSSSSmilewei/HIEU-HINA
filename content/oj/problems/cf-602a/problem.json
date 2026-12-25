@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-602a",
-  "title": "Two Bases",
+  "title": "两种进制",
+  "titleEn": "Two Bases",
   "kind": "io",
   "languages": [
     "c",

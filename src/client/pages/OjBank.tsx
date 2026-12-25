@@ -7,8 +7,12 @@ import type { ProblemList } from "../../shared/ojBank";
 import { allTags, BANK_PAGE_SIZE, type BankProblem, DIFFICULTY_TEXT, type Difficulty, filterProblems, formatRate, passRate, type ProblemStat, sortProblems, type StatusFilter, tagLabel, type BankSort } from "../../shared/ojMeta";
 import { ideClass, useIdeTheme } from "../ide/ideTheme";
 import { pixelSwitch, preloadAdventure } from "../pixel/skin";
+import { rememberBank } from "../ide/bankReturn";
 import { TopBar, useIdeShell } from "./Repos";
 import "../ide/ide.css";
+
+// 只给限定语言的题写明（见下面列表）
+const LANG_TEXT: Record<string, string> = { cpp: "C++", c: "C", java: "Java", python: "Python", sql: "SQL", scheme: "Scheme" };
 
 /**
  * 算法试炼 · 题库（故事 5.1；原「刷题区」，2026-12-11 改名）：/oj。题库列表、题单、筛选、通过率；点一道题进入做题界面 /oj/p/<题号>。
@@ -23,8 +27,6 @@ interface Bank {
   stats: Record<string, ProblemStat>;
   mine: { solved: string[]; tried: string[] } | null;
 }
-
-const LANG_TEXT: Record<string, string> = { cpp: "C++", c: "C", java: "Java", python: "Python", sql: "SQL", scheme: "Scheme" };
 
 export function OjBankPage() {
   useEffect(() => preloadAdventure(() => import("./OjExplore")), []);
@@ -99,6 +101,10 @@ export function OjBankPage() {
     if ((qs ? `?${qs}` : "") !== search) navigate(`/oj${qs ? `?${qs}` : ""}`, { replace: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, q, difficulty, tag, status, sort, shownPage, listId]);
+  // 记住现在的筛选和题目顺序：做题页的「返回题库」和「下一题」要用
+  useEffect(() => {
+    if (index) rememberBank({ search, ids: sorted.map((p) => p.id) });
+  }, [index, search, sorted]);
 
   return (
     <div className={ideClass(theme)} data-ide-theme={theme}>
@@ -109,7 +115,7 @@ export function OjBankPage() {
             <div className="oj-lists-h">题单</div>
             <button className="oj-list-item oj-explore-entry" onClick={(e) => pixelSwitch(true, e.currentTarget, () => navigate("/oj/explore"))}>
               <span>算法群岛</span>
-              <span className="ide-muted">试炼世界</span>
+              <span className="ide-muted">九大专题闯关</span>
             </button>
             <button className={`oj-list-item${!list ? " on" : ""}`} onClick={() => pickList("")}>
               <span>全部题目</span>
@@ -127,7 +133,7 @@ export function OjBankPage() {
             <p className="ide-muted oj-intro">
               {list
                 ? list.description
-                : "算法试炼的题库，和课程作业分开。每道题都可以用 C、C++、Java 或 Python 作答：「运行」只跑公开样例，「提交」会跑全部测试点，通过的代码自动保存到你的试炼仓库（oj-practice）。"}
+                : "算法试炼的题库，和课程作业分开。每道题都可以用 C、C++、Java、Python、Rust、Go 等 17 种语言作答，在做题页右上角选择：「运行」只跑公开样例，「提交」会跑全部测试点，通过的代码自动保存到你的试炼仓库（oj-practice）。"}
             </p>
             <div className="oj-filters" role="search">
               <input className="repo-input oj-search" placeholder="搜索题号或标题" value={q} onChange={(e) => (setQ(e.target.value), setPage(0))} aria-label="搜索题号或标题" />
@@ -215,6 +221,7 @@ export function OjBankPage() {
                           <a className="oj-title" href={`/oj/p/${p.id}`} onClick={(e) => (e.preventDefault(), e.stopPropagation(), navigate(`/oj/p/${p.id}`, { src: e.currentTarget.closest("tr") }))}>
                             {p.title}
                           </a>
+                          {p.titleEn && <span className="oj-langs" lang="en">{p.titleEn}</span>}
                           {/* 只有限定语言的题才写明；大多数题二十来种语言都能用，每行重复一遍只会挡住标题 */}
                           {p.languages.length < 8 && <span className="oj-langs">{p.languages.map((l) => LANG_TEXT[l] ?? l).join(" · ")}</span>}
                         </td>

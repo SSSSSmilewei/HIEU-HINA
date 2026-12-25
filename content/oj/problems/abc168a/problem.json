@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc168a",
-  "title": "∴ (Therefore)",
+  "title": "∴（因此）",
+  "titleEn": "∴ (Therefore)",
   "kind": "io",
   "languages": [
     "c",

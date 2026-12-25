@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-71b",
-  "title": "Progress Bar",
+  "title": "进度条",
+  "titleEn": "Progress Bar",
   "kind": "io",
   "languages": [
     "c",

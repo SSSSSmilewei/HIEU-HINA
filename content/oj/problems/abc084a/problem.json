@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc084a",
-  "title": "New Year",
+  "title": "新年",
+  "titleEn": "New Year",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "implementation",
     "math"
   ],
-  "statementEn": "How many hours do we have until New Year at M o'$clock (24-hour$ $notation) on$ 30th, December?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nM\n\n### Output\n\nIf we have x hours until New Year at M o'clock on 30th, December, print x.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n21\n\nOutput:\n27\n```\n\n**Example 2**\n\n```text\nInput:\n12\n\nOutput:\n36\n```\n",
+  "statementEn": "How many hours do we have until New Year at M o'clock (24-hour notation) on 30th, December?\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nM\n\n### Output\n\nIf we have x hours until New Year at M o'clock on 30th, December, print x.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n21\n\nOutput:\n27\n```\n\n**Example 2**\n\n```text\nInput:\n12\n\nOutput:\n36\n```\n",
   "rating": 500
 }

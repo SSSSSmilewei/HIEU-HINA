@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-197a",
-  "title": "Plate Game",
+  "title": "盘子游戏",
+  "titleEn": "Plate Game",
   "kind": "io",
   "languages": [
     "c",

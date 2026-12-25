@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-604a",
-  "title": "Uncowed Forces",
+  "title": "没被牛到的原力",
+  "titleEn": "Uncowed Forces",
   "kind": "io",
   "languages": [
     "c",

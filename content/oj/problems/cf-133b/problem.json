@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-133b",
-  "title": "Unary",
+  "title": "一元语言",
+  "titleEn": "Unary",
   "kind": "io",
   "languages": [
     "c",

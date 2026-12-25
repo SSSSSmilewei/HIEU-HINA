@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1185c1",
-  "title": "Exam in BerSU (easy version)",
+  "title": "BerSU 的考试（简单版）",
+  "titleEn": "Exam in BerSU (easy version)",
   "kind": "io",
   "languages": [
     "c",

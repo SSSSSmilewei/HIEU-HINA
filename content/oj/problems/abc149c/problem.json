@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc149c",
-  "title": "Next Prime",
+  "title": "下一个素数",
+  "titleEn": "Next Prime",
   "kind": "io",
   "languages": [
     "c",

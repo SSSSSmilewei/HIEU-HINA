@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-777a",
-  "title": "Shell Game",
+  "title": "贝壳游戏",
+  "titleEn": "Shell Game",
   "kind": "io",
   "languages": [
     "c",

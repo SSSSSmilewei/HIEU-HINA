@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-859b",
-  "title": "Lazy Security Guard",
+  "title": "懒惰的保安",
+  "titleEn": "Lazy Security Guard",
   "kind": "io",
   "languages": [
     "c",

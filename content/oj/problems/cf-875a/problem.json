@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-875a",
-  "title": "Classroom Watch",
+  "title": "教室值日",
+  "titleEn": "Classroom Watch",
   "kind": "io",
   "languages": [
     "c",

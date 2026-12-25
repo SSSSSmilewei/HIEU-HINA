@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1056b",
-  "title": "Divide Candies",
+  "title": "分糖果",
+  "titleEn": "Divide Candies",
   "kind": "io",
   "languages": [
     "c",

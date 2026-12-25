@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc046b",
-  "title": "Painting Balls with AtCoDeer",
+  "title": "AtCoDeer 给球涂色",
+  "titleEn": "Painting Balls with AtCoDeer",
   "kind": "io",
   "languages": [
     "c",

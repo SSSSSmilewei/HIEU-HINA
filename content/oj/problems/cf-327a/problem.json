@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-327a",
-  "title": "Flipping Game",
+  "title": "翻转游戏",
+  "titleEn": "Flipping Game",
   "kind": "io",
   "languages": [
     "c",

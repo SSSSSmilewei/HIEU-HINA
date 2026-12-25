@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc156c",
-  "title": "Rally",
+  "title": "集会",
+  "titleEn": "Rally",
   "kind": "io",
   "languages": [
     "c",
@@ -569,6 +570,6 @@
     "brute force",
     "math"
   ],
-  "statementEn": "There are N people living on a number line.\n\nThe $i-th$ person lives at coordinate X_i.\n\nYou are going to hold a meeting that all N people have to attend.\n\nThe meeting can be held at any integer coordinate. If you choose to hold the meeting at coordinate P, the $i-th$ person will $spend (X_i - P)^2$ points of stamina to attend the meeting.\n\nFind the minimum total points of stamina the N people have to spend.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nX_1 X_2 ... X_N\n\n### Output\n\nPrint the minimum total stamina the N people have to spend.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2\n1 4\n\nOutput:\n5\n```\n\n**Example 2**\n\n```text\nInput:\n7\n14 14 2 13 56 2 37\n\nOutput:\n2354\n```\n\n### Note\n\n### Constraints\n\n* All values in input are integers.\n* $1 \\leq N \\leq 100$\n* $1 \\leq X_i \\leq 100$\n",
+  "statementEn": "There are N people living on a number line.\n\nThe i-th person lives at coordinate $X_i$.\n\nYou are going to hold a meeting that all N people have to attend.\n\nThe meeting can be held at any integer coordinate. If you choose to hold the meeting at coordinate P, the i-th person will spend $(X_i - P)^2$ points of stamina to attend the meeting.\n\nFind the minimum total points of stamina the N people have to spend.\n\n### Input\n\nInput is given from Standard Input in the following format:\n\nN\nX_1 X_2 ... X_N\n\n### Output\n\nPrint the minimum total stamina the N people have to spend.\n\n### Examples\n\n**Example 1**\n\n```text\nInput:\n2\n1 4\n\nOutput:\n5\n```\n\n**Example 2**\n\n```text\nInput:\n7\n14 14 2 13 56 2 37\n\nOutput:\n2354\n```\n\n### Note\n\n### Constraints\n\n* All values in input are integers.\n* $1 \\leq N \\leq 100$\n* $1 \\leq X_i \\leq 100$\n",
   "rating": 600
 }

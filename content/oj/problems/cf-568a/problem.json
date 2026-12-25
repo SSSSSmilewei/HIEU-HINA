@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-568a",
-  "title": "Primes or Palindromes?",
+  "title": "素数还是回文数？",
+  "titleEn": "Primes or Palindromes?",
   "kind": "io",
   "languages": [
     "c",

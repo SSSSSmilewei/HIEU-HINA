@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-389a",
-  "title": "Fox and Number Game",
+  "title": "狐狸与数字游戏",
+  "titleEn": "Fox and Number Game",
   "kind": "io",
   "languages": [
     "c",

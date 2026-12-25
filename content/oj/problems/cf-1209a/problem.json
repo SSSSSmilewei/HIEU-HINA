@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-1209a",
-  "title": "Paint the Numbers",
+  "title": "给数字染色",
+  "titleEn": "Paint the Numbers",
   "kind": "io",
   "languages": [
     "c",

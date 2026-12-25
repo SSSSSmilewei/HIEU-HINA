@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc087c",
-  "title": "Candies",
+  "title": "糖果",
+  "titleEn": "Candies",
   "kind": "io",
   "languages": [
     "c",
@@ -579,6 +580,6 @@
     "dp",
     "brute force"
   ],
-  "statementEn": "We have a $2 \\times N$ grid. We will denote the square at the $i-th$ row and $j-th$ $column (1 \\leq i \\leq 2$, $1 \\leq j \\leq N) as (i$, $j)$.\n\nYou are initially in the $top-left$ square, (1, $1)$. You will travel to the $bottom-right$ square, (2, $N)$, by repeatedly moving right or down.\n\nThe $square (i$, $j) contains$ A_{i, j} candies. You will collect all the candies you visit during the travel. The $top-left$ and $bottom-right$ squares also contain candies, and you will also collect them.\n\nAt most how many candies can you collect when you choose the best way to travel?\n\nConstraints\n\n* $1 \\leq N \\leq 100$\n* $1 \\leq A_{i$, $j} \\leq 100 (1 \\leq i \\leq 2$, $1 \\leq j \\leq N)$\n\nInput\n\nInput is given from Standard Input in the following format:\n\n\nN\nA_{1, 1} A_{1, 2} ... A_{1, N}\nA_{2, 1} A_{2, 2} ... A_{2, N}\n\n\nOutput\n\nPrint the maximum number of candies that can be collected.\n\nExamples\n\nInput\n\n5\n3 2 2 4 1\n1 2 2 2 1\n\n\nOutput\n\n14\n\n\nInput\n\n4\n1 1 1 1\n1 1 1 1\n\n\nOutput\n\n5\n\n\nInput\n\n7\n3 3 4 5 4 5 3\n5 3 4 4 2 3 2\n\n\nOutput\n\n29\n\n\nInput\n\n1\n2\n3\n\n\nOutput\n\n5",
+  "statementEn": "We have a $2 \\times N$ grid. We will denote the square at the i-th row and j-th column $(1 \\leq i \\leq 2, 1 \\leq j \\leq N)$ as $(i, j)$.\n\nYou are initially in the top-left square, (1, 1). You will travel to the bottom-right square, $(2, N)$, by repeatedly moving right or down.\n\nThe square $(i, j)$ contains $A_{i, j}$ candies. You will collect all the candies you visit during the travel. The top-left and bottom-right squares also contain candies, and you will also collect them.\n\nAt most how many candies can you collect when you choose the best way to travel?\n\nConstraints\n\n* $1 \\leq N \\leq 100$\n* $1 \\leq A_{i, j} \\leq 100$ $(1 \\leq i \\leq 2, 1 \\leq j \\leq N)$\n\nInput\n\nInput is given from Standard Input in the following format:\n\n\nN\nA_{1, 1} A_{1, 2} ... A_{1, N}\nA_{2, 1} A_{2, 2} ... A_{2, N}\n\n\nOutput\n\nPrint the maximum number of candies that can be collected.\n\nExamples\n\nInput\n\n5\n3 2 2 4 1\n1 2 2 2 1\n\n\nOutput\n\n14\n\n\nInput\n\n4\n1 1 1 1\n1 1 1 1\n\n\nOutput\n\n5\n\n\nInput\n\n7\n3 3 4 5 4 5 3\n5 3 4 4 2 3 2\n\n\nOutput\n\n29\n\n\nInput\n\n1\n2\n3\n\n\nOutput\n\n5",
   "rating": 800
 }

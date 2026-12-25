@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-912b",
-  "title": "New Year's Eve",
+  "title": "除夕夜",
+  "titleEn": "New Year's Eve",
   "kind": "io",
   "languages": [
     "c",

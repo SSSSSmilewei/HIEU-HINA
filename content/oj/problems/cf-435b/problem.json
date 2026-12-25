@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-435b",
-  "title": "Pasha Maximizes",
+  "title": "Pasha 最大化",
+  "titleEn": "Pasha Maximizes",
   "kind": "io",
   "languages": [
     "c",

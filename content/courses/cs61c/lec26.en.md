@@ -16,7 +16,7 @@ In this chapter, we focus on the concept of **memory** and discuss how memory de
 
 > The official notes here embed content from another section (#fig-great-idea-new-school); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/caches-intro/>
 
-To jog your memory (hehe), let’s revisit the computer organization diagram from [a much earlier section](#sec-architecture-elements). As we will see in this chapter, the real situation is more complex than this diagram; we want to insert **cache** somewhere. But how?
+To jog your memory (hehe), let’s revisit the computer organization diagram from [a much earlier section](/courses/cs61c/learn/lec09#learning-outcomes-1). As we will see in this chapter, the real situation is more complex than this diagram; we want to insert **cache** somewhere. But how?
 
 > The official notes embed content from another section here (#fig-von-neumann); it is not duplicated on this site. See the original course notes: <https://notes.cs61c.org/content/caches-intro/>
 
@@ -35,7 +35,7 @@ Suppose you are a Cal student and you want to find a book in the Main Library, o
 
 A larger library exacerbates both kinds of latency: a large library has a huge catalog, making lookup time longer. In addition, a large library physically holds more books, so you have to walk farther on your round trip to retrieve a book.
 
-Just as the library is a huge “storage” for all books on campus, electronic memory has the same problem. Memory latency is also exacerbated by the technology used (e.g., SRAM, DRAM, and disk, see [the additional subsection below](#sec-storage)).
+Just as the library is a huge “storage” for all books on campus, electronic memory has the same problem. Memory latency is also exacerbated by the technology used (e.g., SRAM, DRAM, and disk, see [the additional subsection below](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-storage)).
 
 > **Tip:** The goal of the memory hierarchy.
 > We want a **large** and **fast** memory. Although this is impossible in theory, in practice we want to create the **illusion** that we can access a large-capacity memory as quickly as we access a very small memory. On the surface, we must appear to be accessing a truly large memory—as large as we can physically achieve—but at a speed as fast as the smallest component—registers. Can we achieve this? Let's take a look.
@@ -75,7 +75,7 @@ The key part of this analogy is your **desk**, which is located inside the libra
 
 > **Warning:** Review the memory hierarchy
 >
-> Review our current assumptions about [memory](#sec-memory-hierarchy-early): assume there is a processor, registers, and memory.
+> Review our current assumptions about [memory](/courses/cs61c/learn/lec09#memory-hierarchy): assume there is a processor, registers, and memory.
 >
 
 > Ideally, one would want to have an unlimited memory capacity, so that any particular … word would be immediately available. … We … have to admit that it is possible to construct a memory hierarchy in which each level has a larger capacity than the previous level but is slower to access.
@@ -90,7 +90,7 @@ Although hardware performance continues to improve, there remains a persistent a
 [^att]:  Maurice Wilkes. "The memory gap and the future of high performance memories." ACM SIGARCH 2001. DOI: [10.1145/373574.373576](https://dl.acm.org/doi/abs/10.1145/373574.373576)
 [^arxiv]: Amir Gholami et al. "AI and Memory Wall." IEEE Micro Journal 2024. Extended version available on arXiv.DOI: [10.1109/MM.2024.3373763](https://doi.org/10.1109/MM.2024.3373763), [arXiV:2403.14123](https://arxiv.org/abs/2403.14123)
 
-![Time-series graph showing the widening performance gap between processor speed and DRAM access speed over the 30 years from 1980 to 2010.](https://notes.cs61c.org/content/caches-intro/images/graph-processor-dram-gap.png)
+![Time-series graph showing the widening performance gap between processor speed and DRAM access speed over the 30 years from 1980 to 2010.](/learn/cs61c/assets/caches-intro-graph-processor-dram-gap.webp)
 
 *The performance gap between DRAM and CPU.*
 
@@ -98,11 +98,11 @@ By designing a **memory hierarchy**, we can take advantage of a small amount of 
 
 ### The Memory Hierarchy Revisited
 
-Previously, we assumed the memory hierarchy had only **two** levels: registers (on the CPU) and memory (DRAM is relatively close, but on a separate chip). Now we continue with the previous [discussion](#sec-memory-hierarchy-early) about the memory hierarchy.
+Previously, we assumed the memory hierarchy had only **two** levels: registers (on the CPU) and memory (DRAM is relatively close, but on a separate chip). Now we continue with the previous [discussion](/courses/cs61c/learn/lec09#memory-hierarchy) about the memory hierarchy.
 
 Here the official notes embed content from another section (#fig-3-memory-hierarchy); it is not duplicated on this site. See the original course notes:<https://notes.cs61c.org/content/caches-intro/>
 
-The mismatch between processor and memory speeds (i.e., the “cautious tango” described [earlier](#sec-memory-hierarchy)) motivates us to add a new level: **memory cache**, or cache for short. The cache is usually located on the same chip as the CPU and fits into the memory hierarchy as follows:
+The mismatch between processor and memory speeds (i.e., the “cautious tango” described [earlier](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-memory-hierarchy)) motivates us to add a new level: **memory cache**, or cache for short. The cache is usually located on the same chip as the CPU and fits into the memory hierarchy as follows:
 
 * **Size**: Smaller than memory, but definitely larger than the 32 registers on our RISC-V processor.
 * **Speed**: Uses hardware that is much faster than DRAM (used for main memory) but slower than registers.
@@ -118,7 +118,7 @@ Data moves between different levels of the memory hierarchy in different ways:
 
 * **Registers and memory**: Managed by the compiler. Load and store instructions move data in and out.
 * **Cache and memory**: Managed by cache controller hardware. We will describe the high-level operation but leave the implementation to a later course.
-* **Memory and disk**: Managed by the operating system and special hardware through [virtual memory](#sec-virtual-memory), a concept we will discuss later. It is also managed by the programmer/user through files and file streams.
+* **Memory and disk**: Managed by the operating system and special hardware through [virtual memory](/courses/cs61c/learn/lec36#learning-outcomes), a concept we will discuss later. It is also managed by the programmer/user through files and file streams.
 +++
 
 To summarize, what we are after is the illusion of “very large and fast memory”:
@@ -126,15 +126,15 @@ To summarize, what we are after is the illusion of “very large and fast memory
 * We make memory **fast** by using a hierarchy, in which higher levels use faster, smaller, and more expensive hardware and are physically closer to the processor.
 * We make memory **large** by exploiting the principle of **locality**: “cache” the “right” data in higher levels and delegate the storage of more data to lower levels. The lowest level contains all available data (though nowadays we do not go all the way down to disk, but stop at SSD).
 
-If needed, we review [Jim Gray’s analogy](#sec-memory-hierarchy), which concerns the time to access data in registers, cache, main memory, and disk.
+If needed, we review [Jim Gray’s analogy](https://notes.cs61c.org/content/caches-intro/memory-hierarchy#sec-memory-hierarchy), which concerns the time to access data in registers, cache, main memory, and disk.
 
 > Here the official notes embed content from another section (#fig-3-locality); it is not reproduced on this site, see the original course notes: <https://notes.cs61c.org/content/caches-intro/>
 
 ### Multilevel Cache
 
-You may have noticed that the [memory hierarchy diagram](#fig-3-memory-hierarchy) contains multiple caches labeled Level 1, Level 2, and Level 3. A computer can have multiple caches, where each cache is a **copy** of data from a lower level in the memory hierarchy.
+You may have noticed that the [memory hierarchy diagram](/courses/cs61c/learn/lec09#memory-hierarchy) contains multiple caches labeled Level 1, Level 2, and Level 3. A computer can have multiple caches, where each cache is a **copy** of data from a lower level in the memory hierarchy.
 
-Consider Apple’s A14 Bionic chip, which we introduced [earlier](#sec-intro-sds):
+Consider Apple’s A14 Bionic chip, which we introduced [earlier](/courses/cs61c/learn/lec16#learning-outcomes):
 
 > Here the official notes embed content from another section (#fig-apple-a14); it is not reproduced on this site, see the original course notes: <https://notes.cs61c.org/content/caches-intro/>
 
@@ -144,12 +144,12 @@ The L2 cache is located on the integrated circuit, usually adjacent to the CPU. 
 
 > **Tip**: IMEM and DMEM are caches!
 >
-> The L1 cache is usually embedded as two parts: **L1i** (instruction memory) and **L1d** (data memory). They are **exactly** the IMEM and DMEM blocks on our [RISC-V datapath](#sec-state-elements)!
+> The L1 cache is usually embedded as two parts: **L1i** (instruction memory) and **L1d** (data memory). They are **exactly** the IMEM and DMEM blocks on our [RISC-V datapath](/courses/cs61c/learn/lec20#learning-outcomes-1)!
 
 1. **L1 cache** (L1$[^cash-money]): usually embedded directly on the CPU, so it is not labeled in the figure above.  
-    * Size: tens or hundreds of [KiB](#sec-iec-prefixes).
-    * Hit time (see [Cache terminology](#sec-cache-terminology)): completed within one clock cycle or less.
-    * Miss rate (see [Cache terminology](#sec-cache-terminology)): 1-5%
+    * Size: tens or hundreds of [KiB](/courses/cs61c/learn/lec07#learning-outcomes-3).
+    * Hit time (see [Cache terminology](/courses/cs61c/learn/lec27#learning-outcomes)): completed within one clock cycle or less.
+    * Miss rate (see [Cache terminology](/courses/cs61c/learn/lec27#learning-outcomes)): 1-5%
 2. **L2 cache** (L2$): located on the integrated circuit, usually adjacent to the CPU.
     * Size: tens or hundreds of MiB.
     * Hit time: a few clock cycles
@@ -288,7 +288,7 @@ This course will use the following assumptions:
 
 Consider the memory hierarchy design in the figure below:
 
-![A rectangle representing a CPU with an L1 cache and a processor. Blue arrows show the processor accessing the L1 cache and returning from the L1 cache on a hit. A second rectangle on the right represents DRAM, which connects to the L1 cache inside the CPU via a green access arrow when there is an L1 cache miss, including a return arrow that incurs a miss penalty because the access goes outside the CPU box.](https://notes.cs61c.org/content/caches-intro/images/amat-l1-only.png)
+![A rectangle representing a CPU with an L1 cache and a processor. Blue arrows show the processor accessing the L1 cache and returning from the L1 cache on a hit. A second rectangle on the right represents DRAM, which connects to the L1 cache inside the CPU via a green access arrow when there is an L1 cache miss, including a return arrow that incurs a miss penalty because the access goes outside the CPU box.](/learn/cs61c/assets/caches-intro-amat-l1-only.webp)
 
 *A memory hierarchy containing only one L1 cache.*
 
@@ -315,7 +315,7 @@ $$
 
 When a miss penalty is incurred, we _still incur the round-trip hit time_. The figure below illustrates these two cases.
 
-![Probability tree for L1-cache-only, including the AMAT calculation and cycle costs for both hit and miss branches.](https://notes.cs61c.org/content/caches-intro/images/amat-l1-only-tree.png)
+![Probability tree for L1-cache-only, including the AMAT calculation and cycle costs for both hit and miss branches.](/learn/cs61c/assets/caches-intro-amat-l1-only-tree.webp)
 
 *Single-level cache performance analysis. In 95% of cases, we incur a 1-cycle delay for accessing the L1 cache. In 5% of cases, we incur a 201-cycle delay (for accessing the L1 cache and accessing memory).*
 
@@ -325,7 +325,7 @@ When a miss penalty is incurred, we _still incur the round-trip hit time_. The f
 
 Now, consider inserting an L2 cache into the hierarchy, as shown in the figure below:
 
-![Two-level memory hierarchy diagram, containing rectangles representing a CPU with an internal L1 cache, an L2 cache, and main memory (DRAM). Access arrows show: between the processor and L1 cache, the L1 cache is accessed with L1 hit time; between L1 and L2 cache, the L2 cache is accessed with L2 hit time; between DRAM and L2 cache, DRAM is accessed with miss penalty.](https://notes.cs61c.org/content/caches-intro/images/amat-l1-l2.png)
+![Two-level memory hierarchy diagram, containing rectangles representing a CPU with an internal L1 cache, an L2 cache, and main memory (DRAM). Access arrows show: between the processor and L1 cache, the L1 cache is accessed with L1 hit time; between L1 and L2 cache, the L2 cache is accessed with L2 hit time; between DRAM and L2 cache, DRAM is accessed with miss penalty.](/learn/cs61c/assets/caches-intro-amat-l1-l2.webp)
 
 *Memory hierarchy with an L1 cache and an L2 cache.*
 
@@ -342,7 +342,7 @@ What is the average memory access time (AMAT) in cycles?
 <details>
 <summary>Official solution</summary>
 
-Based on [AMAT assumptions](#sec-amat), the L2 cache miss rate is the fraction of L1 cache misses that _also_ miss in the L2 cache.
+Based on [AMAT assumptions](#average-memory-access-time), the L2 cache miss rate is the fraction of L1 cache misses that _also_ miss in the L2 cache.
 
 We can apply the formula below recursively:
 
@@ -358,7 +358,7 @@ $$
 
 Now, the L1 miss penalty includes both L2 hits and L2 misses, as shown in the figure below.
 
-![Two-level AMAT probability tree, first branching on L1 hit-miss with a 95% hit rate, then branching on L2 hit-miss with an 85% hit rate. The tree also calculates the latency incurred by accessing the caches.](https://notes.cs61c.org/content/caches-intro/images/amat-l1-l2-tree.png)
+![Two-level AMAT probability tree, first branching on L1 hit-miss with a 95% hit rate, then branching on L2 hit-miss with an 85% hit rate. The tree also calculates the latency incurred by accessing the caches.](/learn/cs61c/assets/caches-intro-amat-l1-l2-tree.webp)
 
 *Two-level cache performance analysis. In 95% of cases, we incur a latency of 1 cycle for accessing the L1 cache. In 5% of cases, we miss in the L1 cache. In this L1 miss case, in 85% of cases we incur a latency of 6 cycles (for accessing the L1 and L2 caches). In 15% of cases we incur a latency of 206 cycles (for accessing the L1 cache, L2 cache, and memory).*
 

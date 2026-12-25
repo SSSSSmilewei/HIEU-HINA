@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-675a",
-  "title": "Infinite Sequence",
+  "title": "无限数列",
+  "titleEn": "Infinite Sequence",
   "kind": "io",
   "languages": [
     "c",

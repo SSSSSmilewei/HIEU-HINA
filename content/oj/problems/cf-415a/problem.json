@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-415a",
-  "title": "Mashmokh and Lights",
+  "title": "Mashmokh 与灯",
+  "titleEn": "Mashmokh and Lights",
   "kind": "io",
   "languages": [
     "c",

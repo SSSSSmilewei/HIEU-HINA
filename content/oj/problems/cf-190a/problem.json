@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-190a",
-  "title": "Vasya and the Bus",
+  "title": "Vasya 与公交车",
+  "titleEn": "Vasya and the Bus",
   "kind": "io",
   "languages": [
     "c",

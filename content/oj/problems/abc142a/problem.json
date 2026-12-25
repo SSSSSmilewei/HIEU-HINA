@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "abc142a",
-  "title": "Odds of Oddness",
+  "title": "奇数的概率",
+  "titleEn": "Odds of Oddness",
   "kind": "io",
   "languages": [
     "c",

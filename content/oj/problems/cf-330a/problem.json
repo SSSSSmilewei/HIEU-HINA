@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-330a",
-  "title": "Cakeminator",
+  "title": "蛋糕终结者",
+  "titleEn": "Cakeminator",
   "kind": "io",
   "languages": [
     "c",

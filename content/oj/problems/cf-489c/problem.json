@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-489c",
-  "title": "Given Length and Sum of Digits...",
+  "title": "给定长度与数位和……",
+  "titleEn": "Given Length and Sum of Digits...",
   "kind": "io",
   "languages": [
     "c",

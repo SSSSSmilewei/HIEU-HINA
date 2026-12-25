@@ -1,7 +1,8 @@
 {
   "format": "hiana-problem@1",
   "id": "cf-68a",
-  "title": "Irrational problem",
+  "title": "无理问题",
+  "titleEn": "Irrational problem",
   "kind": "io",
   "languages": [
     "c",
